@@ -1,0 +1,25 @@
+# Assembles the game: base.html (9.2.0 build) + new modules inserted before the desktop block, version stamp, data scripts.
+import sys,re,shutil,os
+V=open('/home/claude/src/SURUM').read().strip();SRC='/home/claude/src';OUT=sys.argv[1]
+s=open(SRC+'/base.html',encoding='utf-8').read()
+mods=[l.strip() for l in open(SRC+'/MODULES').read().split() if l.strip()]
+code=''.join(open(os.path.join(SRC,m),encoding='utf-8').read() for m in mods)
+mk='// ================= DESKTOP v1'
+assert mk in s;s=s.replace(mk,code+mk,1)
+a="'seen','story','daily'])o[k]=P[k];"
+assert a in s;s=s.replace(a,"'seen','story','daily','look'])o[k]=P[k];")
+s=re.sub(r"window\.OTUKEN_SURUM='[0-9.]+'","window.OTUKEN_SURUM='%s'"%V,s)
+s=re.sub(r'\?v=[0-9.]+"','?v=%s"'%V,s)
+s=s.replace('<script src="veri/hnat.js?v=%s"></script>'%V,'<script src="veri/hnat.js?v=%s"></script>\n<script src="veri/hc.js?v=%s"></script>'%(V,V))
+for p in sorted(os.listdir(SRC+'/patches')) if os.path.isdir(SRC+'/patches') else []:
+  for line in open(os.path.join(SRC,'patches',p),encoding='utf-8').read().split('\n=====\n'):
+    if not line.strip():continue
+    old,new=line.split('\n-----\n');old=old.strip('\n');new=new.strip('\n');assert old in s,(p,old[:80]);s=s.replace(old,new,1)
+open(os.path.join(OUT,'index.html'),'w',encoding='utf-8').write(s)
+shutil.copy(SRC+'/hc.js',os.path.join(OUT,'veri','hc.js'))
+print('built',V,len(s))
+import subprocess
+for i,x in enumerate(re.findall(r'<script>(.*?)</script>',s,re.S)):
+  open('/tmp/_chk.js','w').write(x);r=subprocess.run(['node','--check','/tmp/_chk.js'],capture_output=True,text=True)
+  if r.returncode:print('SYNTAX ERROR in script',i,r.stderr[:600]);sys.exit(1)
+print('syntax ok')

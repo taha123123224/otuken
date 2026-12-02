@@ -1,0 +1,15 @@
+const ap={cls:selCls,body:c.body,
+-----
+const ap={pc:1,lk:hcLookStr(CLK),cls:selCls,body:c.body,
+=====
+const R=useModel(SHOWK,'S:'+selCls,()=>buildHuman(ap));
+-----
+const R=useModel(SHOWK,'S:'+selCls+hcLookStr(CLK),()=>buildHuman(ap));
+=====
+hp:Math.round(P.hp/S.maxHp*100)};
+-----
+hp:Math.round(P.hp/S.maxHp*100),lk:hcLookStr(P.look)};
+=====
+o.f=+p.f||0;o.m=!!p.m;
+-----
+o.f=+p.f||0;o.lk=typeof p.lk==='string'?p.lk.slice(0,16):'';o.m=!!p.m;
