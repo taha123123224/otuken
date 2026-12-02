@@ -4,6 +4,10 @@
 Oyunda kullanılan hazır varlıkların tamamı ticari kullanıma (Steam dahil) izin veren lisanslara sahiptir.
 
 3D MODELLER VE ANİMASYONLAR
+- Quaternius — Universal Base Characters (erkek ve kadın gövdeleri, yüzler, saç modelleri) — CC0 1.0
+  https://quaternius.com/packs/universalbasecharacters.html
+- Quaternius — Modular Character Outfits – Fantasy (sınıf kıyafetleri; renkleri oyun için yeniden boyandı) — CC0 1.0
+  https://quaternius.com/packs/modularcharacteroutfitsfantasy.html
 - Quaternius — Universal Animation Library 1 & 2 (kılıç, dövüş, büyü, balıkçılık, madencilik hareketleri) — CC0 1.0
   https://quaternius.com/packs/universalanimationlibrary.html
 - Quaternius — Ultimate Animated Animal Pack (kurt, tilki, geyik, karaca, at, boğa) — CC0 1.0
