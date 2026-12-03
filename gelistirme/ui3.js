@@ -3,7 +3,8 @@
 //    skill had to compile its shaders again mid-fight), and everything in the world is pre-compiled when play starts.
 const SMOOTH={held:new Set(),warm:false};
 setInterval(()=>{try{const ps=R3.info.programs;if(!ps)return;for(const p of ps)if(!SMOOTH.held.has(p)){p.usedTimes++;SMOOTH.held.add(p);}}catch(e){}},700);
-function smoothWarm(){if(SMOOTH.warm||!P)return;SMOOTH.warm=true;setTimeout(()=>{try{R3.compile(SC,CAM3);}catch(e){}},120);
+function smoothCompile(){try{if(R3.compileAsync)R3.compileAsync(SC,CAM3).catch(()=>{});else R3.compile(SC,CAM3);}catch(e){}}
+function smoothWarm(){if(SMOOTH.warm||!P)return;SMOOTH.warm=true;setTimeout(smoothCompile,120);setTimeout(warmStart,1500);
   // one invisible copy of every skill effect, far below the ground, so their shaders exist before the first real cast
   try{const x=P.x,y=P.y;const save=hW;const deep=-60;fx2Ring(x,y,40,'#ffffff',.05,deep);fx2Flash(x,y,'#ffffff',.1,deep);fx2Sparks(x,y,'#ffffff',2,1,deep);
     if(typeof spawnWave==='function')spawnWave(x,y+9e5,0,1.9,40,'#ffffff',2);if(typeof spawnRunes==='function')spawnRunes(x,y+9e5,40,'#ffffff',1);if(typeof spawnCrack==='function')spawnCrack(x,y+9e5,60,1,'#ffffff');void save;}catch(e){}}
@@ -54,3 +55,35 @@ setInterval(()=>{if(typeof state!=='undefined'&&state==='create'){if(!PORT.done)
 .xpbar{height:10px!important;border-radius:6px!important;box-shadow:0 0 0 1px #d8b26a55,0 2px 6px #000a}
 #clist canvas.port{border-radius:10px;box-shadow:0 0 0 1px #d8b26a77,0 4px 12px #000b}
 `;document.head.appendChild(st);}
+
+// models of every monster are built ahead of time, a few per frame, and parked in the model pool: a camp coming into view
+// no longer builds 3-4 skinned models (and compiles their shaders) in the same frame
+const WARM={q:[],t:0,pool:[]};
+function warmStart(){if(WARM.started)return;if(!(ANI.ready&&HERO.ready)){setTimeout(warmStart,1000);return;}WARM.started=1;
+  for(const type in MD){const d=MD[type];if(d.kind==='dragon')continue;const n=d.boss?1:2;for(let i=0;i<n;i++)WARM.q.push(type);}
+  const step=()=>{if(!WARM.q.length){const idle=WARM.pool.filter(R=>(POOL.get(R._ws)||[]).includes(R));for(const R of idle)R.root.visible=true;smoothCompile();for(const R of idle){R.root.visible=false;R.root.removeFromParent();}return;}
+    if(state!=='play'||document.hidden){setTimeout(step,300);return;}const t0=performance.now();
+    while(WARM.q.length&&performance.now()-t0<5){const type=WARM.q.shift();try{const m=mkMob(type,P.x,P.y);const d=m.d,k=d.kind;let sig,R;
+        if(k==='beast'){sig='b:'+type+(ANI.ready?'#a':'');R=buildBeast(d);R.bs=m.size/d.size;}else if(k==='spider'){sig='sp:'+type;R=buildSpider(d);R.bs=m.size/d.size;}else{sig='h:'+type;R=buildHuman(appearM(m));}
+        if(HERO.ready&&CFG.heroes!==false)sig+='#h';compactModel(R);SC.add(R.root);R.root.visible=false;R.root.position.set(P.x*U,-50,P.y*U);if(!POOL.has(sig))POOL.set(sig,[]);R._ws=sig;POOL.get(sig).push(R);WARM.pool.push(R);}catch(e){}}
+    setTimeout(step,70);};step();}
+// ---- F8: stutter monitor. Shows frame-time spikes and what happened in that frame (new shaders, models, textures, resolution changes, saves)
+const PM={on:false,ev:{model:0,resize:0,save:0},spikes:[],last:0,el:null,acc:0,n:0,fps:0};
+{const cm=compactModel;compactModel=function(R){PM.ev.model++;return cm(R);};}
+{const rs=resize;resize=function(){PM.ev.resize++;return rs.apply(this,arguments);};}
+{const sv=save;save=function(){PM.ev.save++;return sv.apply(this,arguments);};}
+{const fr=frame;let pp=0,pt=0,lt=0;frame=function(t){const j0=performance.now();const gap=lt?t-lt:16;lt=t;
+  const p0=(R3.info.programs||[]).length,t0=R3.info.memory.textures,g0=R3.info.memory.geometries,e0={...PM.ev};fr(t);const js=performance.now()-j0;
+  if(state!=='play')return;PM.acc+=gap;PM.n++;if(PM.acc>500){PM.fps=Math.round(PM.n*1000/PM.acc);PM.acc=0;PM.n=0;}
+  const dp=(R3.info.programs||[]).length-p0,dt2=R3.info.memory.textures-t0,dg=R3.info.memory.geometries-g0;
+  if(gap>45||js>30){const tags=[];if(dp>0)tags.push('+'+dp+' gölgelendirici');if(PM.ev.model>e0.model)tags.push('+'+(PM.ev.model-e0.model)+' model');if(dt2>0)tags.push('+'+dt2+' doku');if(dg>3)tags.push('+'+dg+' geometri');
+    if(PM.ev.resize>e0.resize)tags.push('çözünürlük');if(PM.ev.save>e0.save)tags.push('kayıt');PM.spikes.unshift({gap:Math.round(gap),js:Math.round(js),tags:tags.join(', ')||'—',z:ZONE_N[zoneW(P.x,P.y)]||''});PM.spikes.length=Math.min(PM.spikes.length,12);
+    if(PM.on)console.log('[takılma]',Math.round(gap)+'ms','js '+Math.round(js)+'ms',tags.join(', '));}
+  if(PM.on&&(t-PM.last>250)){PM.last=t;if(!PM.el){PM.el=document.createElement('div');PM.el.className='pmon';document.getElementById('game').appendChild(PM.el);}
+    PM.el.innerHTML=`<b>${PM.fps} FPS</b> · çözünürlük ×${(typeof DYN!=='undefined'?DYN:1).toFixed(2)} · ${CFG.quality}<br><small>Son takılmalar (kare süresi · JS · sebep):</small>`+PM.spikes.map(s=>`<div>${s.gap} ms · ${s.js} ms · ${s.tags} <i>${s.z}</i></div>`).join('')+(PM.spikes.length?'':'<div>Henüz takılma yok</div>');}};}
+addEventListener('keydown',e=>{if(e.code==='F8'){PM.on=!PM.on;if(PM.el)PM.el.hidden=!PM.on;e.preventDefault();}});
+{const st=document.createElement('style');st.textContent='.pmon{position:absolute;left:12px;top:150px;z-index:60;min-width:300px;padding:8px 10px;border-radius:10px;background:#000c;border:1px solid #d8b26a66;color:#eee;font:12px/1.45 var(--body);pointer-events:none}.pmon i{color:#9a8f78;font-style:normal}.pmon small{color:#cdbf9c}';document.head.appendChild(st);}
+
+// pooled (off-screen) models leave the scene graph, so the per-frame matrix update no longer walks thousands of hidden bones
+{const rm=relModel;relModel=function(obj){const L=LIVE.get(obj);rm(obj);if(L&&L.R&&L.R.root&&!L.R.root.visible)L.R.root.removeFromParent();};}
+{const um=useModel;useModel=function(obj,sig,build){const R=um(obj,sig,build);if(R&&R.root&&!R.root.parent)SC.add(R.root);return R;};}

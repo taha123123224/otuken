@@ -1,14 +1,14 @@
 {
- "surum": "9.6.0",
- "tarih": "2026-12-03T09:17:10.000Z",
- "notlar": "Harita büyüdü: köyün çevresindeki dağların yerine üç yeni bölge — Ay Ormanı (Sv. 60–75), Kızıl Kanyon (Sv. 64–79), Kara Yayla (Sv. 70–83). 12 yeni yaratık, 3 yeni patron (Tepegöz, Altın Ejder, Kara Su İyesi), yeni metin taşları, görevler ve ışınlanma noktaları. Bölgelere özgü sis, ışık ve süzülen ateş böcekleri / közler. Bozkır ve bataklık da genişledi.",
+ "surum": "9.6.1",
+ "tarih": "2026-12-03T09:46:18.000Z",
+ "notlar": "Takılma düzeltmeleri: uyarlanır çözünürlük artık sürekli ileri geri değişmiyor (en büyük takılma sebebi), canavar modelleri önceden hazırlanıyor, gölgelendiriciler arka planda derleniyor, ekran dışındaki modeller sahneden çıkarılıyor. F8 ile takılma göstergesi.",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 902507,
-   "sha256": "69ee93770538f628141c16d54bc189a601526095aadede4afd4adfbfb278d9f9"
+   "boyut": 907231,
+   "sha256": "4ae351ffa991a201cd49df848ed3e71b27f29aa5398b1fefb4e05df905c29af3"
   },
   {
    "yol": "veri/ha.js",

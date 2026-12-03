@@ -1,0 +1,10 @@
+function perfTick(dt){if(CFG.autoRes===false||state==='loading')return;PERF.acc+=dt;PERF.n++;PERF.cool-=dt;if(PERF.acc<1)return;const fps=PERF.n/PERF.acc;PERF.fps=fps;PERF.acc=0;PERF.n=0;if(PERF.cool>0)return;
+  if(fps<50&&DYN>.55){DYN=Math.max(.55,DYN-(fps<35?.15:.08));resize();PERF.cool=1.2;}else if(fps>58&&DYN<1){DYN=Math.min(1,DYN+.05);resize();PERF.cool=2.5;}}
+-----
+function perfTick(dt){if(CFG.autoRes===false||state==='loading')return;PERF.acc+=dt;PERF.n++;PERF.cool-=dt;if(PERF.acc<2)return;const fps=PERF.n/PERF.acc;PERF.fps=fps;PERF.acc=0;PERF.n=0;if(PERF.cool>0)return;
+  PERF.lo=fps<40?(PERF.lo||0)+1:0;PERF.hi=fps>57?(PERF.hi||0)+1:0;PERF.ch=PERF.ch||0;
+  if(PERF.lo>=2&&DYN>.6){DYN=Math.max(.6,DYN-(fps<28?.15:.1));resize();PERF.cool=6;PERF.lo=0;PERF.ch++;}else if(PERF.hi>=4&&DYN<1&&PERF.ch<4){DYN=Math.min(1,DYN+.1);resize();PERF.cool=10;PERF.hi=0;PERF.ch++;}}
+=====
+OVR=Math.min(1.5,dpr);cv.width=Math.round(W*OVR);cv.height=Math.round(H*OVR);
+-----
+OVR=Math.min(1.5,dpr);{const cw=Math.round(W*OVR),chh=Math.round(H*OVR);if(cv.width!==cw)cv.width=cw;if(cv.height!==chh)cv.height=chh;}
