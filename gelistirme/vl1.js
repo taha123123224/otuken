@@ -50,7 +50,7 @@ function koyInst(pre,items,opt){opt=opt||{};const out=[];const m4=new THREE.Matr
   for(const k in pre){const {g,m}=pre[k];const im=new THREE.InstancedMesh(g,m,items.length);items.forEach((it,i)=>{e.set(0,it.r||0,0);q.setFromEuler(e);s.setScalar((it.s||1)*KOY_S);m4.compose(p.set(it.x,it.y,it.z),q,s);im.setMatrixAt(i,m4);});
     im.instanceMatrix.needsUpdate=true;im.castShadow=opt.cast!==false;im.receiveShadow=true;im.computeBoundingSphere&&im.computeBoundingSphere();out.push(im);}return out;}
 // ---- village layout (tile offsets from the village centre; houses face the square)
-const KOY_HL=[['han',-60,13.3],['konak',-120,12.6],['ev',-25,12.6],['ev',-155,12.6],['kulube',28,11.8],['ev',62,12.6],['konak',118,12.6],['ahir',152,12.6]];
+const KOY_HL=[['han',-68,19.6],['konak',-112,18.9],['ev',-25,18.6],['ev',-46,18.6],['ev',-155,18.6],['kulube',-134,17.8],['kulube',25,17.8],['ev',47,18.6],['konak',68,18.9],['konak',112,18.9],['ev',134,18.6],['ahir',155,18.6]];
 // props: [piece, x, y, faceCentre(1) | ryDeg, solid?, scale?]
 const KOY_PL=[
   ['Anvil',-5.5,-2.2,1,1],['Workbench',-6.1,-4.1,1,1],['Barrel',-7.1,-4.9,0,1],['Whetstone',-3.5,-4.3,1,0],
@@ -63,8 +63,12 @@ const KOY_PL=[
 const KOY_GOODS=[['Potion_1',6.1,-4.0,.78,0,1],['Potion_2',6.5,-4.05,.78,40,1],['Potion_4',6.85,-4.1,.78,0,1],['SmallBottle',5.8,-3.95,.78,0,1],['Bottle_1',6.3,-4.3,.78,0,1],
   ['Sword_Bronze',-5.6,9.1,.72,80,1],['Axe_Bronze',-5.0,9.0,.72,60,1],['Shield_Wooden',-5.9,9.4,.72,10,1],
   ['Book_5',6.1,8.95,.72,20,1],['Book_7',6.6,9.1,.72,-30,1],['Scroll_1',6.9,8.9,.72,70,1],['Candle_1',5.9,9.3,.72,0,1],['Coin_Pile',6.7,-3.8,.78,0,.9]];
-const KOY_LAMP=[[45,9.4],[135,9.4],[-45,9.4],[-135,9.4],[0,15.4],[180,15.4],[90,15.4],[-90,15.4]];
+const KOY_LAMP=[[45,13.4],[135,13.4],[-45,13.4],[-135,13.4],[0,22.5],[180,22.5],[90,22.5],[-90,22.5]];
 const KOY_SIDE=[['Barrel',1,1,.6,-.6],['Crate_Wooden',-1,1,-.7,-1.1],['Barrel_Apples',1,-1,.6,1]];
+const KOY_NPCMOVE={smith:[-4.5,-3.1,-7.4,-5.2],shop:[5.5,-3.1,8.6,-5.0],arms:[-4.5,7.7,-7.0,11.2],books:[5.5,7.7,8.4,11.2],stable:[-2.4,3,-3.6,4.6],tele:[-1.6,-4.4,-2.2,-6.6],guard:[3.2,-1.7,4.4,-2.6]};
+for(const n of NPCS){const m=KOY_NPCMOVE[n.id];if(m){n.x=(VCX+m[2])*T;n.y=(VCY+m[3])*T;}}
+for(const arr of [KOY_PL,KOY_GOODS])for(const p of arr){let best=null,bd=3.6;for(const k in KOY_NPCMOVE){const m=KOY_NPCMOVE[k],d=Math.hypot(p[1]-m[0],p[2]-m[1]);if(d<bd){bd=d;best=m;}}
+  if(best){p[1]+=best[2]-best[0];p[2]+=best[3]-best[1];}else{p[1]*=1.45;p[2]*=1.45;}}
 function koyFace(x,y){return Math.atan2(-x,-y);}
 function koyLamp(a,r){const ar=a*Math.PI/180,x=Math.cos(ar)*r,y=Math.sin(ar)*r;return a%90?[x,y]:a%180?[x+2.1,y]:[x,y+2.1];}
 function koyHouses(){// map generation: footprints become solid house tiles

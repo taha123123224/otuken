@@ -18,7 +18,7 @@ function xmSnow(){if(XM.snow)return;const N=CFG.quality==='dusuk'?700:1600,P0=ne
     fragmentShader:'uniform float uA;varying float vA;void main(){vec2 d=gl_PointCoord-.5;float a=smoothstep(.5,.1,length(d))*vA*uA;if(a<.02)discard;gl_FragColor=vec4(vec3(.96,.98,1.),a);}'});
   XM.snow=new THREE.Points(g,m);XM.snow.frustumCulled=false;XM.snow.renderOrder=9;SC.add(XM.snow);}
 // ---- village: Christmas tree, snowman, presents, string lights between the square's lamps
-function xmVillage(){if(XM.tree)return;const at=(x,y)=>[VCX+x,VCY+y];const G=new THREE.Group();const tx=VCX+5.3,tz=VCY+3.3,ty=hAt(tx,tz);G.position.set(tx,ty,tz);SC.add(G);XM.tree=G;
+function xmVillage(){if(XM.tree)return;const at=(x,y)=>[VCX+x,VCY+y];const G=new THREE.Group();const tx=VCX+5.6,tz=VCY+4.2,ty=hAt(tx,tz);G.position.set(tx,ty,tz);SC.add(G);XM.tree=G;
   const green=new THREE.MeshStandardMaterial({color:0x1e5a2c,roughness:.85}),trunk=new THREE.MeshStandardMaterial({color:0x4a2e1a,roughness:.9});
   const tr=new THREE.Mesh(new THREE.CylinderGeometry(.16,.22,.7,10),trunk);tr.position.y=.35;G.add(tr);
   const tiers=[[1.35,1.3,.75],[1.12,1.15,1.45],[.9,1.05,2.1],[.66,.95,2.72],[.42,.8,3.28]];
@@ -40,7 +40,7 @@ function xmVillage(){if(XM.tree)return;const at=(x,y)=>[VCX+x,VCY+y];const G=new
     for(const [w,d] of [[s*1.02,s*.16],[s*.16,s*1.02]]){const rb=new THREE.Mesh(new THREE.BoxGeometry(w,s*1.02,d),rm);g2.add(rb);}const bow=new THREE.Mesh(new THREE.TorusGeometry(s*.16,s*.05,6,12),rm);bow.position.y=s*.56;bow.rotation.x=Math.PI/2.4;g2.add(bow);});
   solid[Math.floor(tz)*MW+Math.floor(tx)]=7;solid[Math.floor(tz)*MW+Math.floor(tx)-1]=7;
   // snowman
-  {const S=new THREE.Group();const sx=VCX-5.4,sz=VCY+.9;S.position.set(sx,hAt(sx,sz),sz);S.rotation.y=.9;SC.add(S);const wh=new THREE.MeshStandardMaterial({color:0xf2f6ff,roughness:.9}),bk=new THREE.MeshStandardMaterial({color:0x1a1a1e,roughness:.6});
+  {const S=new THREE.Group();const sx=VCX-8.2,sz=VCY+1.2;S.position.set(sx,hAt(sx,sz),sz);S.rotation.y=.9;SC.add(S);const wh=new THREE.MeshStandardMaterial({color:0xf2f6ff,roughness:.9}),bk=new THREE.MeshStandardMaterial({color:0x1a1a1e,roughness:.6});
     for(const [r,y] of [[.42,.38],[.31,.98],[.22,1.43]]){const b=new THREE.Mesh(new THREE.SphereGeometry(r,18,12),wh);b.position.y=y;b.castShadow=true;S.add(b);}
     for(const x of [-.08,.08]){const e=new THREE.Mesh(new THREE.SphereGeometry(.025,6,4),bk);e.position.set(x,1.5,.19);S.add(e);}for(let k=0;k<3;k++){const bt=new THREE.Mesh(new THREE.SphereGeometry(.03,6,4),bk);bt.position.set(0,.9+k*.12,.29);S.add(bt);}
     const n=new THREE.Mesh(new THREE.ConeGeometry(.04,.22,8),new THREE.MeshStandardMaterial({color:0xff7a1a}));n.rotation.x=Math.PI/2;n.position.set(0,1.43,.3);S.add(n);

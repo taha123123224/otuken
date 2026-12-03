@@ -1,14 +1,14 @@
 function zoneCalc(tx,ty){const d=hyp(tx+.5-VCX,ty+.5-VCY);if(d<9.5)return 0;
 -----
-function zoneCalc(tx,ty){const d=hyp(tx+.5-VCX,ty+.5-VCY);if(d<16.5)return 0;
+function zoneCalc(tx,ty){const d=hyp(tx+.5-VCX,ty+.5-VCY);if(d<24)return 0;if(d<40)return 1;
 =====
 if(hyp(x+.5-VCX,y+.5-VCY)<8.6)ground[y*MW+x]=2;
 -----
-if(hyp(x+.5-VCX,y+.5-VCY)<9.6)ground[y*MW+x]=2;
+if(hyp(x+.5-VCX,y+.5-VCY)<13.6)ground[y*MW+x]=2;
 =====
 if(s>9){off+=(r()-.5)*.9;off=clamp(off,-5,5);}
 -----
-if(s>9){const rv=r();if(s>16){off+=(rv-.5)*.9;off=clamp(off,-5,5);}}
+if(s>9){const rv=r();if(s>24){off+=(rv-.5)*.9;off=clamp(off,-5,5);}}
 =====
   [[-6,-6],[4,-6],[-6,5],[4,5]].forEach(([ox,oy])=>{const hx=VCX+ox,hy=VCY+oy;houses.push({tx:hx,ty:hy,w:3,h:2});for(let y=hy;y<hy+2;y++)for(let x=hx;x<hx+3;x++)solid[y*MW+x]=2;});
 -----
@@ -16,28 +16,36 @@ if(s>9){const rv=r();if(s>16){off+=(rv-.5)*.9;off=clamp(off,-5,5);}}
 =====
   for(const k of ['n','s'])for(const s of [10,32,56,80]){
 -----
-  for(const k of ['n','s'])for(const s of [18,32,56,80]){
+  for(const k of ['n','s'])for(const s of [26,40,60,80]){
 =====
   for(const k of ['e','w'])for(const s of [10,32,56,80]){
 -----
-  for(const k of ['e','w'])for(const s of [18,32,56,80]){
+  for(const k of ['e','w'])for(const s of [26,40,60,80]){
 =====
 if(z===1&&d<13)continue;
 -----
-if(z===1&&d<20)continue;
+if(z===1&&d<28)continue;
 =====
 if(z===0||hyp(x+.5-VCX,y+.5-VCY)<11)continue;
 -----
-if(z===0||hyp(x+.5-VCX,y+.5-VCY)<18)continue;
+if(z===0||hyp(x+.5-VCX,y+.5-VCY)<26)continue;
 =====
 h*=clamp((d-10)/9,0,1);
 -----
-h*=clamp((d-17)/8,0,1);
+h*=clamp((d-25)/8,0,1);
 =====
 for(const r of [9.5,32,56,80,103]){
 -----
-for(const r of [16.5,32,56,80,103]){
+for(const r of [24,40,56,80,103]){
 =====
 lab('Yongan Köyü',VCX*k,(VCY+13)*k,'#ffe08a');
 -----
-lab('Yongan Köyü',VCX*k,(VCY+19)*k,'#ffe08a');
+lab('Yongan Köyü',VCX*k,(VCY+27)*k,'#ffe08a');
+=====
+  for(const [ox,oy] of [[-8,-3],[8,-3],[-8,3],[8,3]])solid[(VCY+oy)*MW+VCX+ox]=5;
+-----
+  for(const [ox,oy] of [[-12,-5],[12,-5],[-12,5],[12,5]])solid[(VCY+oy)*MW+VCX+ox]=5;
+=====
+  for(const [ox,oz] of [[-7.4,-1.6],[7.4,-1.6],[-7.4,2.4],[7.4,2.4]])add(tug,lam,VCX+ox,VCY+oz,0);
+-----
+  for(const [ox,oz] of [[-12.4,-2.2],[12.4,-2.2],[-12.4,2.8],[12.4,2.8]])add(tug,lam,VCX+ox,VCY+oz,0);

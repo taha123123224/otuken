@@ -32,7 +32,7 @@ R("if(zone===10)fog.lerp(ENVC.z10||(ENVC.z10=new THREE.Color('#5e7262')),.55);",
 R("const fogK=Math.max(weather.type==='fog'?weather.k:0,zone===2?.25:zone===10?.55:0,","const fogK=Math.max(weather.type==='fog'?weather.k:0,zone===2?.25:zone===10?.55:zone===11?.4:zone===13?.35:zone===12?.15:0,")
 R("if(zone===10)HEMI.color.setRGB(.66,.8,.7);","if(zone===10)HEMI.color.setRGB(.66,.8,.7);if(zone===11)HEMI.color.setRGB(.55,.72,1);if(zone===12)HEMI.color.setRGB(1,.78,.6);if(zone===13)HEMI.color.setRGB(.78,.62,.95);")
 R("z===10?.62:z===9?.06:.1;","z===10?.62:z===9?.06:z===11?.5:z===12?.12:z===13?.45:.1;")
-R("for(const r of [16.5,32,56,80,103]){","for(const r of [16.5,32,56,80,103,158]){")
+R("for(const r of [24,40,56,80,103]){","for(const r of [24,40,56,80,103,158]){")
 R("const ZONE_THEME=['village','forest','deep','valley','snow','dungeon','dungeon','snow','dungeon','steppe','swamp'];","const ZONE_THEME=['village','forest','deep','valley','snow','dungeon','dungeon','snow','dungeon','steppe','swamp','deep','valley','dungeon'];")
 # terrain texture must stay within the GPU's texture limit on the bigger map
 R("const PX=CFG.quality==='dusuk'?8:CFG.quality==='orta'?10:CFG.quality==='yuksek'?12:13,S=MW*PX;","const PX0=CFG.quality==='dusuk'?8:CFG.quality==='orta'?10:CFG.quality==='yuksek'?12:13,PX=Math.min(PX0,Math.floor(Math.min(8192,R3.capabilities.maxTextureSize||4096)/MW)),S=MW*PX;")
@@ -41,5 +41,8 @@ R("const gcol={1:[.62,.86,.42],2:[.36,.6,.34],3:[.75,.4,.36],4:[.82,.84,.7],9:[1
 R("const dens=z===4?.18:z===3?.35:z===9?.85:.6;if(h>dens)continue;","const dens=z===4?.18:z===3?.35:z===9?.85:z===12?.12:z===13?.3:.6;if(h>dens)continue;")
 s=s.replace("vec2(${MW/1.5}.0,${MH/1.5}.0)","vec2(${(MW/1.5).toFixed(3)},${(MH/1.5).toFixed(3)})")
 assert '${MW/1.5}.0' not in s
-R("for(const R of [21,64,88]){","for(const R of [21,64,88,128]){")
+R("for(const R of [21,64,88]){","for(const R of [31,64,88,128]){")
 R("roadC[k]=[];for(let s=0;s<101;s++){","roadC[k]=[];for(let s=0;s<150;s++){")
+# calmer world: trees gather in groves with open clearings between them, fewer scattered rocks and props
+R("if(r()<dens*(.18+grove*grove*2.3)*(.6+nz[i]*.8))solid[i]=1;else if(z>=2&&r()<(z===4?.02:.014))solid[i]=4;","if(r()<dens*(.04+grove*grove*2.6)*(.6+nz[i]*.8))solid[i]=1;else if(z>=2&&r()<(z===4?.008:.005))solid[i]=4;")
+R("const z=zoneT(x,y);if(z===0||DGZ(z)||z===7)continue;const q=r();","const z=zoneT(x,y);if(z===0||DGZ(z)||z===7)continue;const q=r()*1.8;")

@@ -1,14 +1,14 @@
 {
- "surum": "9.6.1",
- "tarih": "2026-12-03T09:46:18.000Z",
- "notlar": "Takılma düzeltmeleri: uyarlanır çözünürlük artık sürekli ileri geri değişmiyor (en büyük takılma sebebi), canavar modelleri önceden hazırlanıyor, gölgelendiriciler arka planda derleniyor, ekran dışındaki modeller sahneden çıkarılıyor. F8 ile takılma göstergesi.",
+ "surum": "9.7.0",
+ "tarih": "2026-12-03T10:02:51.000Z",
+ "notlar": "Doğal yürüme ve koşma animasyonları, gerçek boyda silahlar, iki kat büyük köy meydanı (12 ev, dükkânlar meydanın kenarında), daha düzenli harita (ağaçlar korularda, daha az dağınık eşya). Yeni Demirci ekranı (örs, şans göstergesi, malzeme kartları, vuruş efekti), yeni Beceriler ekranı (seviye rozeti, ustalık çubukları), yeni Efsun tezgâhı (önce/şimdi karşılaştırma).",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 907231,
-   "sha256": "4ae351ffa991a201cd49df848ed3e71b27f29aa5398b1fefb4e05df905c29af3"
+   "boyut": 929067,
+   "sha256": "0df45ac37e9428012e2fe3ba0ee798b810b4617f218da548d430db7a2a4a59fe"
   },
   {
    "yol": "veri/ha.js",
