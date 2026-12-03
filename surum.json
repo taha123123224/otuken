@@ -1,14 +1,14 @@
 {
- "surum": "9.3.0",
- "tarih": "2026-12-02T09:11:08.000Z",
- "notlar": "Yeni karakter modelleri: erkek/kadın beden, saç modeli, saç ve ten rengi seçimi; köylüler de yenilendi",
+ "surum": "9.4.0",
+ "tarih": "2026-12-03T08:06:17.000Z",
+ "notlar": "Büyük yeni köy (hazır ortaçağ evleri, pazar tezgâhları, demirci, fenerler), 3B eşya simgeleri, nadirlik seviyeleri, eşya gücü ve kıyaslama, eşya kilidi, sıradanları toplu satma, yeni yazı tipi.",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 808903,
-   "sha256": "d3bf14dcdc66edb585513a09ae148149dfad26dd7bcca418db1bc50f6aeac97a"
+   "boyut": 843481,
+   "sha256": "d85103852d4205cec96e855163be3cba2f2a9d868d41cf82da3d5b2c1e8de2a4"
   },
   {
    "yol": "veri/ha.js",
@@ -36,6 +36,11 @@
    "sha256": "115bec8c75f1da37153684aa4208a0227259f90b82487c6892f533e14eee7dd9"
   },
   {
+   "yol": "veri/koy.js",
+   "boyut": 3294897,
+   "sha256": "d05bcae9d7d251211b350a2be405a16d0014bfdf36767f714201872de8741b0c"
+  },
+  {
    "yol": "veri/sfxb.js",
    "boyut": 411657,
    "sha256": "7080ad4338a5e6803956ad26a68cac9983f0878823cf8947e12cea4585de3631"
@@ -47,8 +52,8 @@
   },
   {
    "yol": "LISANSLAR.txt",
-   "boyut": 2379,
-   "sha256": "ba36aac7f83309e209c33d935710a6d040480973d02a1b1fdf4f5667d9a614cf"
+   "boyut": 2756,
+   "sha256": "81fb51363352ed5269fe5c0611204f21d4e45103a980afbd1c73016705905169"
   },
   {
    "yol": "fonts/alegreya-sans-latin-400-normal.woff2",
@@ -91,9 +96,29 @@
    "sha256": "53602e2a2e8094e5e5ae226e6be0d6cb423025e0f30db53292e831efa37c34aa"
   },
   {
+   "yol": "fonts/cinzel-latin-600-normal.woff2",
+   "boyut": 15204,
+   "sha256": "61efc27ceb7d08bb841652fa8979c0b6833b92548b7f9544c07968a6c02f28e4"
+  },
+  {
+   "yol": "fonts/cinzel-latin-700-normal.woff2",
+   "boyut": 15184,
+   "sha256": "8efa224fe70fef188a39c095e218b81fd31061809f2752537e33a9ec7b9c2263"
+  },
+  {
+   "yol": "fonts/cinzel-latin-ext-600-normal.woff2",
+   "boyut": 8352,
+   "sha256": "a5779eb98b5046090f99169b529743e356b452909295ad7db4cb70011e0425e0"
+  },
+  {
+   "yol": "fonts/cinzel-latin-ext-700-normal.woff2",
+   "boyut": 8256,
+   "sha256": "55b110958b9b614a410cf607c12b1ff2990fa3e5bd0bfacf17e5fd7dce681562"
+  },
+  {
    "yol": "fonts/fonts.css",
-   "boyut": 5176,
-   "sha256": "e0d8f224db44037167bac614ca0e0b4bf96bba55500193f8da80d5507904bad4"
+   "boyut": 6709,
+   "sha256": "2f7949ef999c284ab01aa8bd4bf12406627ad3e4dc4d14746d09b0c484748933"
   },
   {
    "yol": "fonts/marcellus-sc-latin-400-normal.woff2",

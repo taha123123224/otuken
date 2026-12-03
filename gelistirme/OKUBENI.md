@@ -3,8 +3,11 @@
 Yayındaki `index.html`, 9.2.0 sürümünün (commit `d095b14`) üzerine bu klasördeki modüllerin eklenmesiyle üretilir.
 
 - `ch1.js` — 9.3.0 karakter modelleri (Quaternius Universal Base Characters + Modular Character Outfits, CC0)
-- `patches/` — 9.2.0 koduna küçük metin değişiklikleri
+- `vl1.js` — 9.4.0 büyük köy (Quaternius Medieval Village MegaKit + Fantasy Props MegaKit, CC0): evler parçalardan kurulur, malzeme başına birleştirilip örneklenir
+- `it1.js` — 9.4.0 eşya sistemi: 3B eşya simgeleri, nadirlik, güç puanı, kıyas, kilit, sıradanları sat; Cinzel yazı tipi
+- `patches/` — 9.2.0 koduna küçük metin değişiklikleri (03-koy: köy yarıçapı, yollar, ev yerleşimi)
 - `build.py <klasör>` — `base.html` (= `git show d095b14:index.html`) + `MODULES` + `patches` → `index.html`, `veri/hc.js`
 - `mkdata.py` — `veri/hc.js` (model ve doku verisi) üretir
 - `surum.py <klasör> <sürüm> "<not>"` — masaüstü güncelleyicinin `surum.json` dosyası
+- `araclar/pack.mjs` + `list.json` — köy/eşya parçalarını tek GLB'de toplar (`veri/koy.js`)
 - `araclar/` — model ve doku hazırlama betikleri (gltf-transform, meshoptimizer, Pillow)

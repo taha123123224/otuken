@@ -14,6 +14,10 @@ Oyunda kullanılan hazır varlıkların tamamı ticari kullanıma (Steam dahil) 
   https://quaternius.com/packs/ultimateanimatedanimals.html
 - Quaternius — Stylized Nature MegaKit (eğri ve kuru ağaçlar, kayalar, eğrelti, çalı) — CC0 1.0
   https://quaternius.com/packs/stylizednaturemegakit.html
+- Quaternius — Medieval Village MegaKit (köy evleri: duvar, kapı, pencere, çatı, baca parçaları; araba, çit) — CC0 1.0
+  https://quaternius.com/packs/medievalvillagemegakit.html
+- Quaternius — Fantasy Props MegaKit (tezgâhlar, örs, fıçı, sandık, kese, fener; bazı eşya simgeleri) — CC0 1.0
+  https://quaternius.com/packs/fantasypropsmegakit.html
 - Gövde modeli ve yürüme/koşma kayıtları: "Soldier" (Mixamo, three.js örnekleri) — Mixamo lisansı oyunlarda kullanıma izin verir
 - Yüz taraması: "Lee Perry-Smith" — Infinite-Realities — CC BY 3.0 (atıf gerekli; oyun içi Yardım ekranında yer alır)
 
@@ -33,6 +37,6 @@ MÜZİK
 
 YAZILIM
 - three.js r158 — MIT lisansı
-- Yazı tipleri: Alegreya Sans, Marcellus SC, Noto Sans Old Turkic — SIL Open Font License 1.1
+- Yazı tipleri: Cinzel, Alegreya Sans, Marcellus SC, Noto Sans Old Turkic — SIL Open Font License 1.1
 
 Not: Steam'e yüklemeden önce müzik parçalarının kaynak sayfalarındaki lisans bilgisini bir kez daha kontrol etmeniz önerilir.
