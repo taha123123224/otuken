@@ -1,14 +1,14 @@
 {
- "surum": "9.4.0",
- "tarih": "2026-12-03T08:06:17.000Z",
- "notlar": "Büyük yeni köy (hazır ortaçağ evleri, pazar tezgâhları, demirci, fenerler), 3B eşya simgeleri, nadirlik seviyeleri, eşya gücü ve kıyaslama, eşya kilidi, sıradanları toplu satma, yeni yazı tipi.",
+ "surum": "9.5.0",
+ "tarih": "2026-12-03T08:33:16.000Z",
+ "notlar": "Yılbaşı güncellemesi: karla kaplı dünya ve kar yağışı, köy meydanında yılbaşı ağacı, kardan adam ve ışık zincirleri, kışlık arayüz, canavarlardan düşen Yılbaşı Hediyesi. Her sınıfa kendine özgü kıyafet (plaka zırhlı savaşçı, maskeli ninja, rünlü sura, cüppeli şaman). Yeni 3B simgeler (malzemeler, cevherler, balıklar, aletler, mühürler, yüzükler), yenilenmiş çanta, daha gösterişli beceri efektleri.",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 843481,
-   "sha256": "d85103852d4205cec96e855163be3cba2f2a9d868d41cf82da3d5b2c1e8de2a4"
+   "boyut": 880826,
+   "sha256": "8a0cf7b18dc64111562c477cfefaeb15e97d5caed058aa1a107998450d2f5d93"
   },
   {
    "yol": "veri/ha.js",
