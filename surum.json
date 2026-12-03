@@ -1,14 +1,14 @@
 {
- "surum": "9.5.0",
- "tarih": "2026-12-03T08:33:16.000Z",
- "notlar": "Yılbaşı güncellemesi: karla kaplı dünya ve kar yağışı, köy meydanında yılbaşı ağacı, kardan adam ve ışık zincirleri, kışlık arayüz, canavarlardan düşen Yılbaşı Hediyesi. Her sınıfa kendine özgü kıyafet (plaka zırhlı savaşçı, maskeli ninja, rünlü sura, cüppeli şaman). Yeni 3B simgeler (malzemeler, cevherler, balıklar, aletler, mühürler, yüzükler), yenilenmiş çanta, daha gösterişli beceri efektleri.",
+ "surum": "9.5.1",
+ "tarih": "2026-12-03T08:45:51.000Z",
+ "notlar": "Oyun içi takılmalar giderildi (beceri efektleri artık her seferinde yeniden derlenmiyor, oyun başında ön hazırlık yapılıyor). Arayüzdeki kar şeridi kaldırıldı. Her silah seviyesine ayrı kılıç biçimi, sınıf seçiminde gerçek 3B karakter portreleri, durum panelinde HP/SP/EXP çubukları ve yenilenmiş alt/üst çubuk tasarımı.",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 880826,
-   "sha256": "8a0cf7b18dc64111562c477cfefaeb15e97d5caed058aa1a107998450d2f5d93"
+   "boyut": 891427,
+   "sha256": "13937498aa956750c23b950cf6c0281c176999ab38a4ab9df4f15406482072d9"
   },
   {
    "yol": "veri/ha.js",

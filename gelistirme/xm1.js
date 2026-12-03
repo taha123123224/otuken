@@ -80,8 +80,6 @@ if(XM.on){
   {const bp=boxPreview;boxPreview=function(k){return k==='xmas'?'<div class="ct" style="margin-top:4px">Yılbaşı etkinliği · 20 Ocak\'a kadar</div>':bp(k);};}
 // ---- winter UI: snow caps, garland over the action bar, snowfall on the menus, event ribbon
 function xmUI(){if(!XM.on||document.getElementById('xmSnowC'))return;document.body.classList.add('xmas');
-  const cap='<i class="xm-cap" aria-hidden="true"></i>';for(const s of ['#hud .plate','#hud .mini','#dock','#create [data-cls]'])document.querySelectorAll(s).forEach(e=>{if(!e.querySelector(':scope>.xm-cap'))e.insertAdjacentHTML('afterbegin',cap);});
-  document.querySelectorAll('#hud .panel>header').forEach(e=>{if(!e.querySelector('.xm-cap'))e.insertAdjacentHTML('afterbegin',cap);});
   const d=document.getElementById('dock');if(d&&!d.querySelector('.xm-gar')){let h='<div class="xm-gar" aria-hidden="true"><svg viewBox="0 0 1000 40" preserveAspectRatio="none"><path d="M0 6 Q125 34 250 8 T500 8 T750 8 T1000 6" fill="none" stroke="#1d3a22" stroke-width="5"/><path d="M0 6 Q125 34 250 8 T500 8 T750 8 T1000 6" fill="none" stroke="#2f6a36" stroke-width="2" stroke-dasharray="3 5"/></svg>';
     const C=['#ff4a3a','#ffd27a','#5ad0ff','#6aff8a','#ff8ad8'];for(let i=0;i<32;i++){const t=(i+.5)/32,x=t*100,seg=(t*4)%1,y=6+Math.sin(seg*Math.PI)*(i<8?22:20)*.9;h+=`<b style="left:${x}%;top:${y}px;--c:${C[i%5]};animation-delay:${(i*.37)%2.4}s"></b>`;}d.insertAdjacentHTML('afterbegin',h+'</div>');}
   const c=document.createElement('canvas');c.id='xmSnowC';c.setAttribute('aria-hidden','true');document.getElementById('game').appendChild(c);
@@ -93,8 +91,6 @@ function xmUI(){if(!XM.on||document.getElementById('xmSnowC'))return;document.bo
   const mm=document.querySelector('#mainmenu .logo, #mainmenu h1');if(mm&&!document.querySelector('.xm-rib'))mm.insertAdjacentHTML('afterend','<div class="xm-rib"><span>❄</span> Yılbaşı Etkinliği · Mutlu Yıllar 2027 <span>❄</span><small>Canavarlardan Yılbaşı Hediyesi düşer · köy meydanında yılbaşı ağacı</small></div>');}
 {const st=document.createElement('style');st.textContent=`
 body.xmas{--frost:#cfe8ff}
-.xm-cap{position:absolute;left:-5px;right:-5px;top:-9px;height:16px;pointer-events:none;z-index:4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16'%3E%3Cpath d='M0 9 C8 2 16 3 22 7 C28 1 40 1 46 6 C52 2 60 3 66 8 C74 1 86 2 92 6 C98 2 108 2 114 7 L120 9 L120 16 L0 16Z' fill='%23f4f8ff'/%3E%3Cpath d='M0 13 C20 10 40 15 60 12 C80 10 100 15 120 12 L120 16 L0 16Z' fill='%23cfe0f4'/%3E%3C/svg%3E") repeat-x;background-size:120px 16px;filter:drop-shadow(0 2px 2px #0006);border-radius:8px 8px 0 0}
-.xm-cap::after{content:"";position:absolute;left:14%;top:12px;width:4px;height:9px;border-radius:0 0 3px 3px;background:linear-gradient(#f4f8ff,#cfe0f4);box-shadow:120px 0 0 -1px #e6f0fb,260px 2px 0 0 #e6f0fb,430px -1px 0 0 #e6f0fb}
 #hud .panel>header{position:relative}
 .xm-gar{position:absolute;left:3%;right:3%;top:-30px;height:40px;pointer-events:none;z-index:3}
 .xm-gar svg{position:absolute;inset:0;width:100%;height:40px}

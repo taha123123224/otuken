@@ -6,6 +6,8 @@ Yayındaki `index.html`, 9.2.0 sürümünün (commit `d095b14`) üzerine bu klas
 - `ch2.js` — 9.5.0 sınıf kıyafetleri (savaşçı plaka zırh, ninja sargı/maske, sura rünlü cübbe, şaman cüppe), kemiklere bağlı parçalar
 - `xm1.js` — 9.5.0 yılbaşı: kar örtüsü (gölgelendirici yaması), kar yağışı, yılbaşı ağacı, kardan adam, ışık zincirleri, kışlık arayüz, Yılbaşı Hediyesi
 - `fx2.js` — 9.5.0 beceri efektleri: şok halkaları, kıvılcımlar, ışık sütunları
+- `sw2.js` — 9.5.1 her silah seviyesine ayrı kılıç biçimi
+- `ui3.js` — 9.5.1 takılma düzeltmesi (gölgelendiriciler atılmıyor, oyun başında ön derleme), HP/SP/EXP çubuklu durum paneli, 3B sınıf portreleri, arayüz düzeni
 - `vl1.js` — 9.4.0 büyük köy (Quaternius Medieval Village MegaKit + Fantasy Props MegaKit, CC0): evler parçalardan kurulur, malzeme başına birleştirilip örneklenir
 - `it1.js` — 9.4.0 eşya sistemi: 3B eşya simgeleri, nadirlik, güç puanı, kıyas, kilit, sıradanları sat; Cinzel yazı tipi
 - `patches/` — 9.2.0 koduna küçük metin değişiklikleri (03-koy: köy yarıçapı, yollar, ev yerleşimi)
