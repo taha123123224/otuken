@@ -1,14 +1,14 @@
 {
- "surum": "9.5.1",
- "tarih": "2026-12-03T08:45:51.000Z",
- "notlar": "Oyun içi takılmalar giderildi (beceri efektleri artık her seferinde yeniden derlenmiyor, oyun başında ön hazırlık yapılıyor). Arayüzdeki kar şeridi kaldırıldı. Her silah seviyesine ayrı kılıç biçimi, sınıf seçiminde gerçek 3B karakter portreleri, durum panelinde HP/SP/EXP çubukları ve yenilenmiş alt/üst çubuk tasarımı.",
+ "surum": "9.6.0",
+ "tarih": "2026-12-03T09:17:10.000Z",
+ "notlar": "Harita büyüdü: köyün çevresindeki dağların yerine üç yeni bölge — Ay Ormanı (Sv. 60–75), Kızıl Kanyon (Sv. 64–79), Kara Yayla (Sv. 70–83). 12 yeni yaratık, 3 yeni patron (Tepegöz, Altın Ejder, Kara Su İyesi), yeni metin taşları, görevler ve ışınlanma noktaları. Bölgelere özgü sis, ışık ve süzülen ateş böcekleri / közler. Bozkır ve bataklık da genişledi.",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 891427,
-   "sha256": "13937498aa956750c23b950cf6c0281c176999ab38a4ab9df4f15406482072d9"
+   "boyut": 902507,
+   "sha256": "69ee93770538f628141c16d54bc189a601526095aadede4afd4adfbfb278d9f9"
   },
   {
    "yol": "veri/ha.js",
@@ -41,6 +41,11 @@
    "sha256": "d05bcae9d7d251211b350a2be405a16d0014bfdf36767f714201872de8741b0c"
   },
   {
+   "yol": "veri/mon.js",
+   "boyut": 2252008,
+   "sha256": "a6517d531e67807a7fd5f594a4f5d2fc9bdf4c1d45d86f93d93b05312635fe2d"
+  },
+  {
    "yol": "veri/sfxb.js",
    "boyut": 411657,
    "sha256": "7080ad4338a5e6803956ad26a68cac9983f0878823cf8947e12cea4585de3631"
@@ -52,8 +57,8 @@
   },
   {
    "yol": "LISANSLAR.txt",
-   "boyut": 2756,
-   "sha256": "81fb51363352ed5269fe5c0611204f21d4e45103a980afbd1c73016705905169"
+   "boyut": 3002,
+   "sha256": "becc3962f1cf0f536408b9c8acc03344e997238be02bb0217cc04c9fe18d030c"
   },
   {
    "yol": "fonts/alegreya-sans-latin-400-normal.woff2",

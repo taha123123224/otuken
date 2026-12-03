@@ -1,0 +1,5 @@
+import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import {prune,dedup,textureCompress,weld,quantize,resample} from '@gltf-transform/functions';import sharp from 'sharp';import fs from 'fs';
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS);const [dir,out,...names]=process.argv.slice(2);let tot=0;
+for(const n of names){const d=await io.read(`${dir}/${n}.gltf`);for(const a of d.getRoot().listAnimations())if(!['Bite_Front','Death','HitRecieve','Idle','Walk','Flying'].includes(a.getName()))a.dispose();await d.transform(resample({tolerance:.002}),prune(),dedup(),textureCompress({encoder:sharp,targetFormat:'png',resize:[128,128]}));
+  const b=await io.writeBinary(d);fs.writeFileSync(`${out}/${n}.glb`,b);tot+=b.length;const A=d.getRoot().listAnimations().map(a=>a.getName());const tris=d.getRoot().listMeshes().reduce((s,m)=>s+m.listPrimitives().reduce((x,p)=>x+p.getIndices().getCount()/3,0),0);console.log(n,b.length,tris,A.join(','));}
+console.log('total',tot);

@@ -6,7 +6,7 @@ function xmPatch(m){if(!m||m.userData.xm||!(m.isMeshLambertMaterial||m.isMeshSta
   const ob=m.onBeforeCompile;m.onBeforeCompile=function(sh,r){if(ob)ob.call(this,sh,r);sh.uniforms.uXmS=XM.u;
     sh.vertexShader='varying vec3 xmWP;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvec4 xmP=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nxmP=instanceMatrix*xmP;\n#endif\nxmWP=(modelMatrix*xmP).xyz;');
     sh.fragmentShader='uniform float uXmS;varying vec3 xmWP;\n'+sh.fragmentShader.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{vec3 xn=normalize((vec4(normal,0.)*viewMatrix).xyz);float xh=fract(sin(dot(floor(xmWP.xz*7.),vec2(12.9898,78.233)))*43758.5453);'+
-      'float xd=length(xmWP.xz-vec2(144.,144.));float xa=uXmS*mix(1.,.62,smoothstep(28.,70.,xd))*smoothstep(.42,.78,xn.y+(xh-.5)*.16);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.9,.94,1.)*(.92+xh*.08),xa);}');};
+      'float xd=length(xmWP.xz-vec2('+VCX+'.,'+VCY+'.));float xa=uXmS*mix(1.,.62,smoothstep(28.,70.,xd))*(1.-smoothstep(92.,106.,xd))*smoothstep(.42,.78,xn.y+(xh-.5)*.16);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.9,.94,1.)*(.92+xh*.08),xa);}');};
   m.customProgramCacheKey=()=>'xm'+(m.type);m.needsUpdate=true;}
 function xmPatchScene(){SC.traverse(o=>{if(!o.isMesh||o.isSkinnedMesh)return;if(o.userData.mob||o.userData.noSnow)return;const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms)xmPatch(m);});}
 // ---- falling snow around the camera (one draw call)
@@ -57,7 +57,7 @@ function xmVillage(){if(XM.tree)return;const at=(x,y)=>[VCX+x,VCY+y];const G=new
     bulbs.forEach((b,i)=>{m4.makeTranslation(b[0],b[1],b[2]);im.setMatrixAt(i,m4);im.setColorAt(i,new THREE.Color(0xffd27a));});im.instanceMatrix.needsUpdate=true;SC.add(im);XM.bulbs={im,n:bulbs.length};}
   xmPatchScene();}
 function xmTick(dt){if(!XM.on)return;XM.t.value+=dt;const z=P&&state==='play'?zoneW(P.x,P.y):0,cave=DGZ(z);const want=cave?0:1;XM.u.value+=(want-XM.u.value)*Math.min(1,dt*2);
-  if(XM.snow){XM.snow.visible=!cave&&CFG.weather!==false;XM.snow.material.uniforms.uC.value.copy(CAM3.position);}
+  if(XM.snow){XM.snow.visible=!cave&&z!==12&&CFG.weather!==false;XM.snow.material.uniforms.uC.value.copy(CAM3.position);}
   if(XM.tm){const t=XM.t.value;XM.tm.forEach((m,i)=>{const k=.55+.45*Math.max(0,Math.sin(t*2.3+i*2.1));m.color.setHSL([.11,.01,.55][i],1,.35+.35*k);});}
   if(XM.star)XM.star.rotation.y+=dt*.8;
   if(XM.bulbs.im&&(XM.tw-=dt)<0){XM.tw=.18;const C=[0xff4a3a,0xffd27a,0x5ad0ff,0x6aff8a,0xff8ad8],c=new THREE.Color();const t=XM.t.value;

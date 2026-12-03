@@ -8,6 +8,7 @@ Yayındaki `index.html`, 9.2.0 sürümünün (commit `d095b14`) üzerine bu klas
 - `fx2.js` — 9.5.0 beceri efektleri: şok halkaları, kıvılcımlar, ışık sütunları
 - `sw2.js` — 9.5.1 her silah seviyesine ayrı kılıç biçimi
 - `ui3.js` — 9.5.1 takılma düzeltmesi (gölgelendiriciler atılmıyor, oyun başında ön derleme), HP/SP/EXP çubuklu durum paneli, 3B sınıf portreleri, arayüz düzeni
+- `mp1.js` — 9.6.0 büyük harita (352×352), yeni bölgeler (Ay Ormanı, Kızıl Kanyon, Kara Yayla), yeni yaratıklar (Quaternius Cute Monsters, CC0), bölge atmosferi; `patches/05-map.py` harita kodundaki ayarlar
 - `vl1.js` — 9.4.0 büyük köy (Quaternius Medieval Village MegaKit + Fantasy Props MegaKit, CC0): evler parçalardan kurulur, malzeme başına birleştirilip örneklenir
 - `it1.js` — 9.4.0 eşya sistemi: 3B eşya simgeleri, nadirlik, güç puanı, kıyas, kilit, sıradanları sat; Cinzel yazı tipi
 - `patches/` — 9.2.0 koduna küçük metin değişiklikleri (03-koy: köy yarıçapı, yollar, ev yerleşimi)
