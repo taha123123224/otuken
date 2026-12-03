@@ -38,7 +38,7 @@ function xmVillage(){if(XM.tree)return;const at=(x,y)=>[VCX+x,VCY+y];const G=new
   [[.95,.5,.42],[-.9,.6,.36],[.2,1.05,.3],[-.35,-1.0,.4],[1.0,-.55,.3],[-1.15,-.2,.26]].forEach(([x,z,s],i)=>{const [a,b]=pc[i%pc.length];const g2=new THREE.Group();g2.position.set(x,s/2,z);g2.rotation.y=i*.7;G.add(g2);
     const bx=new THREE.Mesh(new THREE.BoxGeometry(s,s,s),new THREE.MeshStandardMaterial({color:a,roughness:.55}));bx.castShadow=true;g2.add(bx);const rm=new THREE.MeshStandardMaterial({color:b,roughness:.4,metalness:.3});
     for(const [w,d] of [[s*1.02,s*.16],[s*.16,s*1.02]]){const rb=new THREE.Mesh(new THREE.BoxGeometry(w,s*1.02,d),rm);g2.add(rb);}const bow=new THREE.Mesh(new THREE.TorusGeometry(s*.16,s*.05,6,12),rm);bow.position.y=s*.56;bow.rotation.x=Math.PI/2.4;g2.add(bow);});
-  solid[Math.floor(tz)*MW+Math.floor(tx)]=7;solid[Math.floor(tz)*MW+Math.floor(tx)-1]=7;
+  solid[Math.floor(tz)*MW+Math.floor(tx)]=7;solid[Math.floor(tz)*MW+Math.floor(tx)-1]=7;if(typeof pfMergeModel==='function')try{pfMergeModel({root:G,star:star});}catch(e){}
   // snowman
   {const S=new THREE.Group();const sx=VCX-8.2,sz=VCY+1.2;S.position.set(sx,hAt(sx,sz),sz);S.rotation.y=.9;SC.add(S);const wh=new THREE.MeshStandardMaterial({color:0xf2f6ff,roughness:.9}),bk=new THREE.MeshStandardMaterial({color:0x1a1a1e,roughness:.6});
     for(const [r,y] of [[.42,.38],[.31,.98],[.22,1.43]]){const b=new THREE.Mesh(new THREE.SphereGeometry(r,18,12),wh);b.position.y=y;b.castShadow=true;S.add(b);}
@@ -47,7 +47,7 @@ function xmVillage(){if(XM.tree)return;const at=(x,y)=>[VCX+x,VCY+y];const G=new
     const h1=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.03,16),bk);h1.position.y=1.6;S.add(h1);const h2=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.24,16),bk);h2.position.y=1.73;S.add(h2);
     const sc=new THREE.Mesh(new THREE.TorusGeometry(.2,.05,8,20),new THREE.MeshStandardMaterial({color:0xc8202a,roughness:.8}));sc.rotation.x=Math.PI/2;sc.position.y=1.24;S.add(sc);
     const am=new THREE.MeshStandardMaterial({color:0x4a2e1a});for(const s of [-1,1]){const a=new THREE.Mesh(new THREE.CylinderGeometry(.015,.02,.6,5),am);a.position.set(s*.42,1.08,0);a.rotation.z=s*1.0;S.add(a);}
-    solid[Math.floor(sz)*MW+Math.floor(sx)]=7;}
+    solid[Math.floor(sz)*MW+Math.floor(sx)]=7;if(typeof pfMergeModel==='function')try{pfMergeModel({root:S});}catch(e){}}
   // string lights between the lamps around the square
   if(typeof KOY_LAMP!=='undefined'){const pts=KOY_LAMP.filter(l=>l[0]%90).map(([a,r])=>koyLamp(a,r)).sort((p,q)=>Math.atan2(p[1],p[0])-Math.atan2(q[1],q[0]));const bulbs=[];const wire=[];
     for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length];const ax=Math.floor(VCX+p[0])+.5,az=Math.floor(VCY+p[1])+.5,bx=Math.floor(VCX+q[0])+.5,bz=Math.floor(VCY+q[1])+.5;const N=28;

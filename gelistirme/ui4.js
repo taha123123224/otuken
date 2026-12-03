@@ -4,7 +4,7 @@
 const LOCO_IDLE={war:'Sword_Idle',sura:'Sword_Idle',nin:'Idle_Loop',sham:'Idle_Loop'};
 function locoBrain(R){if(R.LB)return R.LB;const S=UAL.scene.clone(true),mx=new THREE.AnimationMixer(S),nodes={};for(const [u] of UAL_MAP)nodes[u]=S.getObjectByName(u);
   const mk=n=>{const c=UAL.clips[n];if(!c)return null;const a=mx.clipAction(c);a.play();a.setEffectiveWeight(0);return a;};
-  const L={root:S,mixer:mx,nodes,pel:nodes.pelvis,idle:mk(LOCO_IDLE[R.cls]||'Idle_Loop')||mk('Idle_Loop'),walk:mk('Walk_Loop'),jog:mk('Jog_Fwd_Loop'),sprint:mk('Sprint_Loop'),w:0};
+  const L={root:S,mixer:mx,nodes,pel:nodes.pelvis,idle:mk('Idle_Loop'),cidle:mk(LOCO_IDLE[R.cls]||'Idle_Loop'),walk:mk('Walk_Loop'),jog:mk('Jog_Fwd_Loop'),sprint:mk('Sprint_Loop'),w:0};
   // all loops share one phase so the feet stay in step through the blend
   R.LB=L;return L;}
 const _lq=new THREE.Quaternion(),_lrq=new THREE.Quaternion(),_lv=new THREE.Vector3(),_lv2=new THREE.Vector3();
@@ -12,13 +12,13 @@ function locoApply(R,dt){if(!UAL.ready||!R.uh0||!R.CL)return 0;const st=R._st||{
   const want=st.mount||st.dead?0:1;const L=locoBrain(R);L.w+=(want-L.w)*Math.min(1,dt*8);if(L.w<.01)return 0;
   const S=R.hc&&R.hc.holder?R.hc.holder.scale.x:1;const vs=v/Math.max(.5,S*1.0);
   const jog=clamp((vs-1.7)/1.3,0,1),spr=clamp((vs-6.8)/1.6,0,1),walk=clamp(vs/.8,0,1)*(1-jog),idle=1-clamp(vs/.8,0,1);
-  if(L.idle)L.idle.setEffectiveWeight(idle);if(L.walk){L.walk.setEffectiveWeight(walk);L.walk.timeScale=clamp(vs/1.35,.6,1.5);}
+  const cb=st.combat||st.swing>0?1:0;L.cb=(L.cb||0)+(cb-(L.cb||0))*Math.min(1,dt*4);if(L.idle)L.idle.setEffectiveWeight(idle*(1-L.cb));if(L.cidle&&L.cidle!==L.idle)L.cidle.setEffectiveWeight(idle*L.cb);if(L.walk){L.walk.setEffectiveWeight(walk);L.walk.timeScale=clamp(vs/1.35,.6,1.5);}
   if(L.jog){L.jog.setEffectiveWeight(jog*(1-spr));L.jog.timeScale=clamp(vs/3.1,.75,1.35);}if(L.sprint){L.sprint.setEffectiveWeight(jog*spr);L.sprint.timeScale=clamp(vs/5.6,.8,1.25);}
-  L.mixer.update(dt);L.root.updateMatrixWorld(true);const w=L.w,b=R.bones;R.root.getWorldQuaternion(_lrq);
+  L.mixer.update(dt);L.root.updateMatrixWorld(true);const w=L.w,b=R.bones;R.pose.rotation.x*=1-w;R.pose.rotation.z*=1-w;R.root.updateMatrixWorld(true);R.root.getWorldQuaternion(_lrq);
   for(const [un,hn] of UAL_MAP){const ub=L.nodes[un],hb=hn==='Hips'?b.Hips:b[hn]||R.inner.getObjectByName('mixamorig'+hn);if(!ub||!hb||!R.uh0[hn])continue;
     ub.getWorldQuaternion(_lq).multiply(UAL.q0[un]);_lq.premultiply(UAL.F).multiply(UAL.Fi);_lq.multiply(R.uh0[hn]);_lq.premultiply(_lrq);setWorldQ(hb,_lq,w);}
   // hip bob only (the loops run in place)
-  L.pel.getWorldPosition(_lv).sub(UAL.p0);const dy=_lv.y*(R.uhb.y/UAL.hipH);_lv2.copy(R.uhb);_lv2.y+=dy;R.root.localToWorld(_lv2);b.Hips.parent.worldToLocal(_lv2);b.Hips.position.lerp(_lv2,w);b.Hips.updateMatrixWorld(true);
+  L.pel.getWorldPosition(_lv).sub(UAL.p0);const dy=clamp(_lv.y*(R.uhb.y/UAL.hipH),-.06,.05);_lv2.copy(R.uhb);_lv2.y+=dy;R.root.localToWorld(_lv2);b.Hips.parent.worldToLocal(_lv2);b.Hips.position.lerp(_lv2,w);b.Hips.updateMatrixWorld(true);
   return w;}
 {const ud=ualDrive;ualDrive=function(R,st,v){R._st=st;return ud(R,st,v);};}
 {const ua=ualApply;ualApply=function(R,dt){let lw=0;if(CFG.loco!==false){try{lw=locoApply(R,dt);}catch(e){console.warn('loco',e);CFG.loco=false;}}const w=ua(R,dt);
@@ -135,4 +135,40 @@ addEventListener('keydown',e=>{if(e.code==='Escape'&&EFS.el&&!EFS.el.hidden){EFS
 .efs-cols .new .efs-r{color:#cfe8ff}.efs-r.nw{background:linear-gradient(90deg,#2a6ad844,#ffffff08);color:#fff;box-shadow:inset 2px 0 0 #9fd0ff;animation:efsn .6s ease-out both}
 @keyframes efsn{from{opacity:0;transform:translateX(10px)}}
 .efs-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+`;document.head.appendChild(st);}
+// 6) Player card (top-left): the real 3D face of your hero in a class-coloured ring, level crest, gradient name, HP/SP/EXP bars
+const PCARD={img:null,sig:'',t:0,busy:false};
+function pcardShot(){if(PCARD.busy||!HC.ready||!HERO.ready||!P||state!=='play')return;const ap=Object.assign({},appearP(),{pc:1,wsub:null,aura:null,lk:hcLookStr(P.look||{})});const sig=JSON.stringify(ap);
+  if(sig===PCARD.sig&&PCARD.img)return;if(performance.now()-PCARD.t<4000&&PCARD.img)return;PCARD.busy=true;PCARD.t=performance.now();
+  try{const PS=new THREE.Scene();PS.background=new THREE.Color('#10151c');PS.add(new THREE.HemisphereLight(0xfff0dc,0x2a3240,1.3));const k=new THREE.DirectionalLight(0xffffff,2.6);k.position.set(1.2,2.2,3);PS.add(k);
+    const rim=new THREE.DirectionalLight(0x9cc8ff,2.4);rim.position.set(-2.5,1.5,-2);PS.add(rim);const cam=new THREE.PerspectiveCamera(22,1,.05,50);const R=buildHuman(ap);PS.add(R.root);
+    for(let f=0;f<3;f++)animHuman(R,{face:Math.PI/2+.35,walk:0,moving:false,swing:0,combo:0,cast:0,seed:1},.016);R.root.updateMatrixWorld(true);
+    const hb=R.hc&&R.hc.bones&&R.hc.bones.Head;const hp=hb?hb.getWorldPosition(new THREE.Vector3()):new THREE.Vector3(0,1.5,0);const tg=hp.clone();tg.y+=.06;cam.position.set(tg.x+.18,tg.y+.05,tg.z+1.25);cam.lookAt(tg);
+    const S=192,vp=new THREE.Vector4(),sc=new THREE.Vector4();R3.getViewport(vp);R3.getScissor(sc);const st=R3.getScissorTest(),rt=R3.getRenderTarget(),pr=R3.getPixelRatio();R3.setRenderTarget(null);
+    R3.setViewport(0,0,S/pr,S/pr);R3.setScissor(0,0,S/pr,S/pr);R3.setScissorTest(true);R3.render(PS,cam);const c=document.createElement('canvas');c.width=c.height=S;c.getContext('2d').drawImage(R3.domElement,0,R3.domElement.height-S,S,S,0,0,S,S);
+    R3.setScissorTest(st);R3.setViewport(vp);R3.setScissor(sc);R3.setRenderTarget(rt);PCARD.img=c;PCARD.sig=sig;PS.remove(R.root);}catch(e){console.warn('pcard',e);}PCARD.busy=false;}
+{const dp=drawPortrait;drawPortrait=function(){if(!PCARD.img){dp();setTimeout(pcardShot,50);return;}const c=$('#portrait'),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);
+  g.save();g.beginPath();g.arc(c.width/2,c.height/2,c.width/2,0,TAU);g.clip();g.drawImage(PCARD.img,0,0,c.width,c.height);g.restore();setTimeout(pcardShot,50);};}
+{let lt=0;const up=()=>{if(P&&state==='play'){const pl=document.querySelector('#hud .plate');if(pl){pl.style.setProperty('--cc',{war:'#e0604a',nin:'#6fdcae',sura:'#b07aff',sham:'#ffd56b'}[P.cls]||'#d8b26a');
+    let ex=pl.querySelector('.pexp');if(!ex){const pb=pl.querySelector('.pbars');if(pb){pb.insertAdjacentHTML('beforeend','<div class="pexp"></div>');ex=pl.querySelector('.pexp');}}
+    if(ex&&typeof expNeed==='function'){const pc=clamp(P.exp/Math.max(1,expNeed(P.lvl)),0,1)*100;ex.textContent='Tecrübe %'+pc.toFixed(2);}}}};setInterval(up,500);}
+{const st=document.createElement('style');st.textContent=`
+#hud .plate{--cc:#d8b26a;padding:10px 18px 10px 12px!important;gap:14px!important;border-radius:22px!important;min-width:330px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--cc) 12%,#14110d) 0%,#0c0a08 55%) padding-box,linear-gradient(135deg,#f3d58f,#6a4a1c 35%,#2a1a0a 60%,#c9a15a) border-box!important;
+  border:1.5px solid transparent!important;box-shadow:0 14px 36px #000c,inset 0 1px 0 #ffe7a826!important}
+#hud .plate::after{display:none!important}
+#hud .portrait{width:78px!important;height:78px!important;border-radius:50%;padding:0;background:#0b0e12!important;
+  box-shadow:0 0 0 3px #0c0a08,0 0 0 5px var(--cc),0 0 0 7px #0c0a08,0 0 0 8px #d8b26a88,0 0 22px color-mix(in srgb,var(--cc) 55%,transparent)!important}
+#hud .portrait canvas{width:78px!important;height:78px!important;border-radius:50%}
+#hud .lvbadge{position:absolute;left:50%!important;right:auto!important;bottom:-10px!important;top:auto!important;transform:translateX(-50%);min-width:30px;height:22px;line-height:22px;text-align:center;
+  clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%);border-radius:0!important;padding:0 10px!important;font:800 13px var(--body)!important;background:linear-gradient(180deg,#ffe9a8,#d0a24a 55%,#8a5a1e)!important;color:#1a0e04!important}
+#hud .pname{font:700 19px var(--display)!important;letter-spacing:.05em}#hud .pname span{background:linear-gradient(180deg,#fff4d6,#e8c46a 70%,#b88a3a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 1px #000)}
+#hud .pclass{color:var(--cc)!important;font-weight:800!important;letter-spacing:.16em!important}
+#hud .yangline{align-items:center;gap:6px;justify-content:flex-start!important}#hud .yangline span{display:flex;align-items:center;gap:5px}#hud .yangline span::before{content:"";width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff4c0,#e8b03a 45%,#8a5a10)}
+#hud .yangline b{color:#ffd56b;font-variant-numeric:tabular-nums}
+#hud .pbars{width:210px!important;gap:4px!important}
+#hud .pb{height:14px!important;border-radius:8px!important;border:1px solid #000!important;box-shadow:0 0 0 1px #ffffff14,inset 0 2px 4px #000c!important}
+#hud .pb i{border-radius:7px!important;box-shadow:inset 0 1px 0 #ffffff55,inset 0 -3px 5px #0006}
+#hud .pb.ex{height:7px!important}#hud .pb.ex i{background:linear-gradient(90deg,#8a5aff,#c8a0ff)!important}
+#hud .pexp{font:700 9.5px var(--body);color:#b8a8e0;letter-spacing:.08em;text-align:right;margin-top:-1px}
 `;document.head.appendChild(st);}

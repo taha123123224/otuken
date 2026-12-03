@@ -1,14 +1,14 @@
 {
- "surum": "9.7.0",
- "tarih": "2026-12-03T10:02:51.000Z",
- "notlar": "Doğal yürüme ve koşma animasyonları, gerçek boyda silahlar, iki kat büyük köy meydanı (12 ev, dükkânlar meydanın kenarında), daha düzenli harita (ağaçlar korularda, daha az dağınık eşya). Yeni Demirci ekranı (örs, şans göstergesi, malzeme kartları, vuruş efekti), yeni Beceriler ekranı (seviye rozeti, ustalık çubukları), yeni Efsun tezgâhı (önce/şimdi karşılaştırma).",
+ "surum": "9.8.0",
+ "tarih": "2026-12-03T10:33:58.000Z",
+ "notlar": "Büyük performans güncellemesi: kare başına çizilen üçgen ~2,5 milyondan ~1 milyonun altına, çizim çağrısı yarıdan fazla azaldı (uzak ağaçlar hafif modele geçiyor, karakter zırhları tek parçaya birleşiyor, görüş mesafesi kaliteye göre). Daha doğal, dik koşu. Yeni oyuncu kartı: 3B yüz portresi, sınıf renkli halka, seviye arması, HP/SP/Tecrübe çubukları.",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 929067,
-   "sha256": "0df45ac37e9428012e2fe3ba0ee798b810b4617f218da548d430db7a2a4a59fe"
+   "boyut": 946819,
+   "sha256": "61286eb789709c671ef5d84ff4b5b22179ef4a2d965ed4af122bf1713b581ab6"
   },
   {
    "yol": "veri/ha.js",

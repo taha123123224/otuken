@@ -46,3 +46,4 @@ R("roadC[k]=[];for(let s=0;s<101;s++){","roadC[k]=[];for(let s=0;s<150;s++){")
 # calmer world: trees gather in groves with open clearings between them, fewer scattered rocks and props
 R("if(r()<dens*(.18+grove*grove*2.3)*(.6+nz[i]*.8))solid[i]=1;else if(z>=2&&r()<(z===4?.02:.014))solid[i]=4;","if(r()<dens*(.04+grove*grove*2.6)*(.6+nz[i]*.8))solid[i]=1;else if(z>=2&&r()<(z===4?.008:.005))solid[i]=4;")
 R("const z=zoneT(x,y);if(z===0||DGZ(z)||z===7)continue;const q=r();","const z=zoneT(x,y);if(z===0||DGZ(z)||z===7)continue;const q=r()*1.8;")
+R("const REG=24;","const REG=48;")
