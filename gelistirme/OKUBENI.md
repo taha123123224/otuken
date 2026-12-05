@@ -14,6 +14,10 @@ Yayındaki `index.html`, 9.2.0 sürümünün (commit `d095b14`) üzerine bu klas
 - `lb1.js` — 9.9.0 lobi: yenilikler kartı, sunucu durumu, sinematik çerçeve, cam menü kartı
 - `wd1.js` — 9.9.0 dünya düzeni: yollar boyunca ağaç ve fener dizileri, çitli tarlalar, ufukta dağ sıraları
 - `mb1.js` — 10.0.0 canavarlar: gerçek ayı silüeti (Boz Ayı, Yeti), eklemli ve kıllı örümcek bacakları
+- `wpn1.js` — 10.1.0 efsane kılıçlar: Dolunay Kılıcı (hilal ağız) ve Zehirli Kılıç (tırtıklı, zehirler), düşme kuralları
+- `an1.js` — 10.1.0 sınıf hareketleri: sınıfa özel bekleme/koşu/saldırı setleri, at üstünde oturma, eyer takımı
+- `bl1.js` — 10.1.0 sınıf pasifleri, ninja arkadan vuruş, güçlenen canavarlar, sıkılaşan ganimet; `patches/11-balance.txt` EXP eğrisi
+- `ux.js` + `ualx.py` — Universal Animation Library 2'den ek duruş döngüleri (CC0)
 - `patches/10-grass.py` — 10.0.0 otlar: çayır öbekleri, yol kenarı temiz, kısa boy
 - `vl1.js` — 9.4.0 büyük köy (Quaternius Medieval Village MegaKit + Fantasy Props MegaKit, CC0): evler parçalardan kurulur, malzeme başına birleştirilip örneklenir
 - `it1.js` — 9.4.0 eşya sistemi: 3B eşya simgeleri, nadirlik, güç puanı, kıyas, kilit, sıradanları sat; Cinzel yazı tipi

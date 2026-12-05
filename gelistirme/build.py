@@ -10,7 +10,7 @@ a="'seen','story','daily'])o[k]=P[k];"
 assert a in s;s=s.replace(a,"'seen','story','daily','look'])o[k]=P[k];")
 s=re.sub(r"window\.OTUKEN_SURUM='[0-9.]+'","window.OTUKEN_SURUM='%s'"%V,s)
 s=re.sub(r'\?v=[0-9.]+"','?v=%s"'%V,s)
-s=s.replace('<script src="veri/hnat.js?v=%s"></script>'%V,'<script src="veri/hnat.js?v=%s"></script>\n<script src="veri/hc.js?v=%s"></script>\n<script src="veri/koy.js?v=%s"></script>\n<script src="veri/mon.js?v=%s"></script>'%(V,V,V,V))
+s=s.replace('<script src="veri/hnat.js?v=%s"></script>'%V,'<script src="veri/hnat.js?v=%s"></script>\n<script src="veri/hc.js?v=%s"></script>\n<script src="veri/koy.js?v=%s"></script>\n<script src="veri/mon.js?v=%s"></script>\n<script src="veri/ux.js?v=%s"></script>'%(V,V,V,V,V))
 for p in [f for f in sorted(os.listdir(SRC+'/patches')) if f.endswith('.txt')]:
   for line in open(os.path.join(SRC,'patches',p),encoding='utf-8').read().split('\n=====\n'):
     if not line.strip():continue
@@ -19,7 +19,7 @@ for p in sorted(os.listdir(SRC+'/patches')):
   if p.endswith('.py'):
     env={'s':s};exec(open(os.path.join(SRC,'patches',p),encoding='utf-8').read(),env);s=env['s']
 open(os.path.join(OUT,'index.html'),'w',encoding='utf-8').write(s)
-shutil.copy(SRC+'/hc.js',os.path.join(OUT,'veri','hc.js'));shutil.copy(SRC+'/koy.js',os.path.join(OUT,'veri','koy.js'));shutil.copy(SRC+'/mon.js',os.path.join(OUT,'veri','mon.js'))
+shutil.copy(SRC+'/hc.js',os.path.join(OUT,'veri','hc.js'));shutil.copy(SRC+'/koy.js',os.path.join(OUT,'veri','koy.js'));shutil.copy(SRC+'/mon.js',os.path.join(OUT,'veri','mon.js'));shutil.copy(SRC+'/ux.js',os.path.join(OUT,'veri','ux.js'))
 print('built',V,len(s))
 import subprocess
 for i,x in enumerate(re.findall(r'<script>(.*?)</script>',s,re.S)):

@@ -48,20 +48,31 @@ function hcOutfit(R,o){if(!R.hc||!o.pc)return;const B=R.hc.bones,W=n=>B[n]?B[n].
     for(const [s,sg] of sides){const P=fr('upperarm_'+s);for(let k=0;k<2;k++)add(P,hemi(.25*u*(1-k*.15)),k?lea2:lac,sg*.05*u,(.05-k*.1)*u,0,0,0,-sg*.4,1.1,.6,1);
       const [G,gl]=seg('lowerarm_'+s,'hand_'+s);for(let k=0;k<5;k++)add(G,tor(.12*u-k*.004*u,.028*u),wrap,0,gl*(.3+k*.14),0,Math.PI/2+(k%2?.15:-.15));add(G,box(.05*u,gl*.5,.06*u),lac,0,gl*.6,-.13*u);
       const [L,ll]=seg('calf_'+s,'foot_'+s);for(let k=0;k<6;k++)add(L,tor(.13*u-k*.006*u,.03*u),wrap,0,ll*(.35+k*.11),0,Math.PI/2+(k%2?.18:-.18));add(L,sph(.13*u),lac,0,ll*.02,.07*u,0,0,0,1,1,.7);}}
-  else if(c==='sura'){const dk=hmat('#211a24',{r:.6,ds:1}),mt=hmat('#2e2832',{metal:1,r:.32}),mt2=hmat('#4a3e50',{metal:1,r:.28}),gl=hmat('#3a1050',{r:.4,em:0x9a30ff}),trim=hmat('#5a2a7a',{r:.5,em:0x40106a}),bone=hmat('#d8ccb4',{r:.6}),cap=hmat('#3a0c12',{r:.75,ds:1});
-    // dark plate with a demon face on the breast, glowing rune bands, a high collar and spiked pauldrons
-    const T=fr('spine_03');add(T,lat('scuir',[[.37,-.68],[.4,-.58],[.43,-.4],[.48,-.18],[.51,0],[.49,.15],[.42,.25],[.3,.31]]),mt,0,0,.03*u,0,0,0,1,1,.72);
-    for(const [y,r] of [[-.46,.45],[-.6,.41]])add(T,tor(r*u,.02*u),gl,0,y*u,.03*u,Math.PI/2,0,0,1,.72,1);add(T,tor(.44*u,.03*u),mt2,0,.2*u,.02*u,Math.PI/2,0,0,1,.74,1);
-    add(T,sph(.16*u),mt2,0,-.12*u,.3*u,0,0,0,1.15,.95,.5);for(const sg of [-1,1]){add(T,sph(.032*u),gl,sg*.07*u,-.08*u,.37*u);add(T,cone(.04*u,.22*u),bone,sg*.15*u,-.0*u,.32*u,-.3,0,-sg*.9);}
-    add(T,cone(.05*u,.14*u),mt2,0,-.26*u,.36*u,Math.PI);
-    const N=fr('neck_01');add(N,cyl(.3*u,.4*u,.24*u,20,true),mt,0,.0*u,-.03*u,-.12,0,0,1,1,.85);add(N,tor(.4*u,.025*u),gl,0,-.11*u,-.03*u,Math.PI/2-.12,0,0,1,.85,1);
-    for(const [s,sg] of sides){const big=s==='l'?1.2:1,P=fr('upperarm_'+s);for(let k=0;k<3;k++)add(P,hemi(.31*u*big*(1-k*.12)),k?mt2:mt,sg*.06*u,(.06-k*.1)*u,0,0,0,-sg*.38,1.12,.82,1.08);
-      for(let k=0;k<3;k++)add(P,cone(.05*u*big,.3*u*big),k===1?bone:mt2,sg*(.08+k*.07)*u,.3*u*big,(k-1)*.13*u,0,0,-sg*(.35+k*.25));add(P,tor(.31*u*big,.02*u),gl,sg*.06*u,.06*u,0,Math.PI/2,0,-sg*.38,1.12,1.08,1);
-      const [G,gln]=seg('lowerarm_'+s,'hand_'+s);add(G,cyl(.15*u,.12*u,gln*.6,12),mt,0,gln*.6,0);add(G,tor(.145*u,.022*u),gl,0,gln*.36,0,Math.PI/2);add(G,tor(.13*u,.022*u),gl,0,gln*.88,0,Math.PI/2);for(const z of [-1,1])add(G,cone(.035*u,.16*u),mt2,0,gln*.6,z*.14*u,z*Math.PI/2);
-      const [Th,tl]=seg('thigh_'+s,'calf_'+s);add(Th,pln(.34*u,tl*1.7),dk,sg*.04*u,tl*.78,-.2*u,-.06,Math.PI,0);add(Th,pln(.22*u,tl*1.5),dk,sg*.12*u,tl*.68,.0,0,sg*Math.PI/2,0);add(Th,box(.03*u,tl*1.6,.02*u),trim,sg*.2*u,tl*.78,-.22*u,-.06);
-      add(Th,box(.36*u,tl*.4,.05*u),mt,0,tl*.2,.27*u,-.12);
-      const [L,ll]=seg('calf_'+s,'foot_'+s);add(L,cyl(.17*u,.13*u,ll*.66,12),mt,0,ll*.5,.01*u);add(L,cone(.05*u,.2*u),mt2,0,ll*.06,.16*u,Math.PI/2.4);add(L,box(.04*u,ll*.6,.04*u),gl,0,ll*.5,.18*u);}
-    const Pv=fr('pelvis');add(Pv,tor(.44*u,.06*u),mt2,0,.06*u,0,Math.PI/2,0,0,1,.8,1);add(Pv,sph(.08*u),gl,0,.06*u,.36*u);add(Pv,pln(.55*u,.95*u),cap,0,-.48*u,-.34*u,.1,Math.PI);}
+  else if(c==='sura'){// Metin2-style novice sura: bare muscled torso in a black harness with an iron ring, one great curved pauldron,
+    // a grey feather mantle, red clawed gauntlets, a heavy belt with a red sash and dark leather war-skirt
+    const skin=hmat('#c09a82',{r:.7}),sk2=hmat('#a8826c',{r:.75}),blk=hmat('#16131a',{r:.55}),lea=hmat('#2c2024',{r:.7,ds:1}),ir=hmat('#4a4450',{metal:1,r:.3}),ir2=hmat('#6e6676',{metal:1,r:.25}),
+      red=hmat('#8e1a16',{r:.55}),red2=hmat('#5a0e0c',{r:.6,ds:1}),gd=hmat('#c9a24f',{metal:1,r:.3}),fth=hmat('#b8b4ae',{r:.9,ds:1}),fth2=hmat('#8a8680',{r:.9,ds:1}),gl=hmat('#3a1050',{r:.4,em:0x9a30ff}),claw=hmat('#e8dcc0',{r:.5});
+    const T=fr('spine_03');add(T,lat('ssk',[[.35,-.66],[.38,-.52],[.41,-.34],[.46,-.14],[.49,.02],[.47,.15],[.4,.24],[.28,.3]]),skin,0,0,.02*u,0,0,0,1,1,.7);
+    for(const sg of [-1,1]){add(T,sph(.2*u),sk2,sg*.17*u,.02*u,.22*u,0,0,sg*.15,1.2,.55,.28);for(let k=0;k<3;k++)add(T,sph(.075*u),sk2,sg*.075*u,(-.24-k*.13)*u,.27*u-k*.012*u,0,0,0,1,.75,.45);}
+    for(const sg of [-1,1]){add(T,box(.09*u,1.0*u,.04*u),blk,0,-.17*u,.345*u,-.06,0,sg*.6);add(T,box(.075*u,1.0*u,.035*u),blk,0,-.17*u,-.31*u,.08,0,sg*.6);}
+    add(T,tor(.085*u,.025*u),ir2,0,-.17*u,.36*u);add(T,cyl(.05*u,.05*u,.03*u,10),blk,0,-.17*u,.355*u,Math.PI/2);
+    add(T,box(.03*u,.08*u,.01*u),gl,.0,.1*u,.33*u,0,0,.5);add(T,box(.03*u,.08*u,.01*u),gl,.04*u,.1*u,.33*u,0,0,-.5);
+    const N=fr('neck_01');for(let k=0;k<9;k++){const a=(k/8-.5)*2.6;add(N,pln(.16*u,.5*u),k%2?fth:fth2,.3*u+Math.sin(a)*.1*u,-.22*u,Math.cos(a)*.16*u-.02*u,.2,Math.PI/2+a*.5,-.9);}
+    add(N,tor(.27*u,.05*u),fth2,.03*u,-.08*u,0,Math.PI/2,0,-.25,1,.9,.8);
+    const Hd=fr('Head');for(const sg of [-1,1])add(Hd,box(.012*u,.12*u,.012*u),hmat('#3a1840',{r:.6}),sg*.1*u,.14*u,.27*u,.25,0,sg*.25);
+    for(const [s,sg] of sides){const P=fr('upperarm_'+s);
+      if(s==='l'){for(let k=0;k<4;k++)add(P,hemi(.29*u*(1-k*.12)),k%2?ir2:ir,sg*.06*u,(.06-k*.09)*u,0,0,0,-sg*.42,1.15,.6,1.05);
+        for(let k=0;k<4;k++){const c=add(P,tor(.18*u,.045*u),ir2,sg*(.14+k*.04)*u,(.24-k*.02)*u,(k-1.5)*.13*u,0,Math.PI/2,0);c.geometry=ogk('scurv'+u.toFixed(3),()=>new THREE.TorusGeometry(.18*u,.045*u,6,12,Math.PI*.7));c.rotation.set(Math.PI/2,0,-sg*(.6+k*.1));}
+        add(P,tor(.29*u,.02*u),gl,sg*.06*u,.06*u,0,Math.PI/2,0,-sg*.42,1.15,1.05,1);}
+      else{for(let k=0;k<7;k++){const a=(k/6-.5)*2.2;add(P,pln(.14*u,.42*u),k%2?fth:fth2,sg*(.1+Math.cos(a)*.05)*u,.02*u,Math.sin(a)*.18*u,0,0,-sg*(.5+Math.abs(a)*.15));}
+        add(P,cyl(.17*u,.15*u,.12*u,12),lea,sg*.02*u,-.12*u,0);}
+      const [Ua,ul]=seg('upperarm_'+s,'lowerarm_'+s);add(Ua,cyl(.13*u,.12*u,ul*.55,12),skin,0,ul*.55,0);
+      const [G,gln]=seg('lowerarm_'+s,'hand_'+s);add(G,cyl(.16*u,.12*u,gln*.68,12),red,0,gln*.62,0);add(G,tor(.155*u,.025*u),gd,0,gln*.3,0,Math.PI/2);for(const z of [-1,0,1]){const c=add(G,cone(.03*u,.14*u),claw,z*.06*u,gln*.62,-.15*u,-Math.PI/2.3,0,0);}
+      const Hn=fr('hand_'+s);for(const z of [-1,0,1])add(Hn,cone(.022*u,.16*u),claw,z*.05*u,.22*u,.06*u,.25,0,0);add(Hn,box(.2*u,.12*u,.14*u),red2,0,.08*u,0);
+      const [Th,tl]=seg('thigh_'+s,'calf_'+s);add(Th,cyl(.2*u,.16*u,tl*.95,12),lea,0,tl*.5,0);add(Th,pln(.32*u,tl*1.3),red2,sg*.06*u,tl*.6,.2*u,-.05,0,0);add(Th,pln(.34*u,tl*1.6),lea,sg*.04*u,tl*.75,-.2*u,-.06,Math.PI,0);
+      const [L,ll]=seg('calf_'+s,'foot_'+s);add(L,cyl(.16*u,.13*u,ll*.6,12),ir,0,ll*.55,.01*u);add(L,sph(.11*u),ir2,0,ll*.06,.1*u,0,0,0,1,1,.7);add(L,cone(.04*u,.16*u),ir2,0,ll*.08,.17*u,Math.PI/2.2);}
+    const Pv=fr('pelvis');add(Pv,cyl(.42*u,.43*u,.16*u,24),blk,0,.08*u,0,0,0,0,1,1,.8);add(Pv,box(.2*u,.17*u,.06*u),gd,0,.08*u,.35*u);add(Pv,sph(.05*u),gl,0,.08*u,.39*u);
+    add(Pv,pln(.22*u,.75*u),red,-.14*u,-.32*u,.33*u,-.08,0,.12);add(Pv,pln(.16*u,.6*u),red2,-.24*u,-.26*u,.3*u,-.08,0,.3);}
   else if(c==='sham'){const wh=hmat('#efe6d2',{r:.85,ds:1}),te=hmat('#1d7a6c',{r:.8,ds:1}),te2=hmat('#13564c',{r:.8,ds:1}),gd=hmat('#d8ae55',{metal:1,r:.3}),gem=hmat('#2fc0b0',{r:.25,em:0x0c4a44}),bd=[hmat('#2fc0b0',{r:.3}),hmat('#c0402a',{r:.3}),hmat('#e8d8a0',{r:.3})];
     // layered priest robe: fitted bodice, gold breast ornament, short mantle, bell sleeves, sash and a feathered circlet
     const T=fr('spine_03');add(T,lat('srobe',[[.42,-.7],[.42,-.55],[.43,-.36],[.47,-.14],[.49,.04],[.46,.16],[.38,.25],[.27,.3]]),wh,0,0,.02*u,0,0,0,1,1,.74);

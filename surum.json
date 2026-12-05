@@ -1,14 +1,14 @@
 {
- "surum": "10.0.0",
- "tarih": "2026-12-05T16:27:11.000Z",
- "notlar": "Sura, ninja ve şaman zırhları yenilendi, yeni zırh/kask/çizme ikonları, yeni ayı ve örümcek modelleri, düzenli otlar",
+ "surum": "10.1.0",
+ "tarih": "2026-12-05T21:31:23.000Z",
+ "notlar": "Sınıflara özel hareket ve saldırılar, sınıf pasifleri, yeni sura zırhı, Dolunay ve Zehirli Kılıç, daha zor oyun, at üstünde oturma",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 977093,
-   "sha256": "c2b0b27618fddbdb686afdaf783fa05b27d603ef3eddf596cb00c714e2fec767"
+   "boyut": 995239,
+   "sha256": "138979133f70881ed5fc7cc48060207b9efa92f243e55fcee6ca6ecf8360ad81"
   },
   {
    "yol": "veri/ha.js",
@@ -49,6 +49,11 @@
    "yol": "veri/sfxb.js",
    "boyut": 411657,
    "sha256": "7080ad4338a5e6803956ad26a68cac9983f0878823cf8947e12cea4585de3631"
+  },
+  {
+   "yol": "veri/ux.js",
+   "boyut": 154392,
+   "sha256": "64b369df292b5da360e9deb4dec798a21415f05f0b1a9bb915b62984145b09c6"
   },
   {
    "yol": "three.min.js",
