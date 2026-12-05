@@ -1,14 +1,14 @@
 {
- "surum": "10.2.0",
- "tarih": "2026-12-05T22:01:42.000Z",
- "notlar": "3 yeni köy (Ergene, Kayı, Tengri), zırhlarda dövme metal ve deri dokusu, darbe alma animasyonu",
+ "surum": "10.2.1",
+ "tarih": "2026-12-05T22:54:32.000Z",
+ "notlar": "Donma/takılma düzeltmesi: yeni bölgelere girerken model ve gölgelendirici yükü dağıtıldı, girişte kısa hazırlık ekranı",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1007773,
-   "sha256": "b31c24a90c55b275073677b2e81d2731b16e429468777f3d353f783dfba8054d"
+   "boyut": 1013591,
+   "sha256": "504d8e94146d7f317f01244675c2c09bb504f0661128677b67fb42e5296dcb60"
   },
   {
    "yol": "veri/ha.js",

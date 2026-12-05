@@ -1,0 +1,11 @@
+if(!inView(m.x,m.y,m.boss?7:3.5))continue;const dead=
+-----
+if(!inView(m.x,m.y,m.boss?7:3.5))continue;if(!LIVE.has(m)&&!pfBudget())continue;const dead=
+=====
+for(const n of NPCS){if(!inView(n.x,n.y))continue;
+-----
+for(const n of NPCS){if(!inView(n.x,n.y))continue;if(!LIVE.has(n)&&!pfBudget())continue;
+=====
+if(!o.show||!inView(o.x,o.y))continue;
+-----
+if(!o.show||!inView(o.x,o.y))continue;if(!LIVE.has(o)&&!pfBudget())continue;

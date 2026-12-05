@@ -19,6 +19,7 @@ Yayındaki `index.html`, 9.2.0 sürümünün (commit `d095b14`) üzerine bu klas
 - `bl1.js` — 10.1.0 sınıf pasifleri, ninja arkadan vuruş, güçlenen canavarlar, sıkılaşan ganimet; `patches/11-balance.txt` EXP eğrisi
 - `vk1.js` — 10.2.0 yeni köyler: Ergene Köyü, Kayı Obası, Tengri Obası (meydan, evler, fenerler, tüccar, ışınlayıcı, muhafız, güvenli bölge)
 - `gx1.js` — 10.2.0 zırh yüzeyleri: dövme metal / deri / kumaş normal ve pürüzlülük haritaları, darbe alınca irkilme animasyonu
+- `pf2.js` + `patches/12-budget.txt` — 10.2.1 takılma düzeltmesi: karede en fazla 2 yeni model, gölgelendiriciler paralel derlenene kadar model gizli, girişte "Dünya hazırlanıyor" ısınması (tüm canavarlar, at, gölge gölgelendiricileri); `hitch.py` ölçüm betiği
 - `ux.js` + `ualx.py` — Universal Animation Library 2'den ek duruş döngüleri (CC0)
 - `patches/10-grass.py` — 10.0.0 otlar: çayır öbekleri, yol kenarı temiz, kısa boy
 - `vl1.js` — 9.4.0 büyük köy (Quaternius Medieval Village MegaKit + Fantasy Props MegaKit, CC0): evler parçalardan kurulur, malzeme başına birleştirilip örneklenir
