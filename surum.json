@@ -1,14 +1,14 @@
 {
- "surum": "10.1.0",
- "tarih": "2026-12-05T21:31:23.000Z",
- "notlar": "Sınıflara özel hareket ve saldırılar, sınıf pasifleri, yeni sura zırhı, Dolunay ve Zehirli Kılıç, daha zor oyun, at üstünde oturma",
+ "surum": "10.2.0",
+ "tarih": "2026-12-05T22:01:42.000Z",
+ "notlar": "3 yeni köy (Ergene, Kayı, Tengri), zırhlarda dövme metal ve deri dokusu, darbe alma animasyonu",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 995239,
-   "sha256": "138979133f70881ed5fc7cc48060207b9efa92f243e55fcee6ca6ecf8360ad81"
+   "boyut": 1007773,
+   "sha256": "b31c24a90c55b275073677b2e81d2731b16e429468777f3d353f783dfba8054d"
   },
   {
    "yol": "veri/ha.js",

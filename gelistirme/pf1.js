@@ -57,7 +57,7 @@ function pfSkinMerge(R){if(!R||!R.root||R._pfs)return;R._pfs=1;R.root.updateMatr
   R.root.traverse(m=>{if(!m.isMesh||m.isSkinnedMesh||m.isInstancedMesh||keep.has(m)||Array.isArray(m.material)||!m.geometry||!m.geometry.attributes.position||!m.geometry.attributes.normal)return;
     let p=m,vis=true;while(p&&p!==R.root){if(!p.visible){vis=false;break;}p=p.parent;}if(!vis)return;
     let b=m.parent;while(b&&!boneOf.has(b))b=b.parent;if(!b)return;const [si,bi]=boneOf.get(b);
-    const hasUv=!!m.geometry.attributes.uv&&!!m.material.map;const key=si+'|'+m.material.uuid+'|'+(hasUv?1:0)+'|'+(m.castShadow?1:0);if(!groups.has(key))groups.set(key,{si,uv:hasUv,list:[]});groups.get(key).list.push([m,bi]);});
+    const hasUv=!!m.geometry.attributes.uv&&!!(m.material.map||m.material.normalMap);const key=si+'|'+m.material.uuid+'|'+(hasUv?1:0)+'|'+(m.castShadow?1:0);if(!groups.has(key))groups.set(key,{si,uv:hasUv,list:[]});groups.get(key).list.push([m,bi]);});
   const inv=new THREE.Matrix4().copy(R.root.matrixWorld).invert(),M=new THREE.Matrix4(),nm=new THREE.Matrix3(),v3=new THREE.Vector3();let saved=0;
   for(const G of groups.values()){if(G.list.length<2)continue;let nv=0,ni=0;for(const [m] of G.list){const g=m.geometry;nv+=g.attributes.position.count;ni+=g.index?g.index.count:g.attributes.position.count;}
     const pos=new Float32Array(nv*3),nor=new Float32Array(nv*3),uv=G.uv?new Float32Array(nv*2):null,si=new Uint16Array(nv*4),sw=new Float32Array(nv*4),idx=new Uint32Array(ni);let vo=0,io=0;
