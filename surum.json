@@ -1,14 +1,14 @@
 {
- "surum": "9.9.0",
- "tarih": "2026-12-05T09:21:14.000Z",
- "notlar": "Yeni lobi, ufukta dağlar, düzenli yollar ve tarlalar, yeni karakter penceresi, savaşçı zırhı",
+ "surum": "10.0.0",
+ "tarih": "2026-12-05T16:27:11.000Z",
+ "notlar": "Sura, ninja ve şaman zırhları yenilendi, yeni zırh/kask/çizme ikonları, yeni ayı ve örümcek modelleri, düzenli otlar",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 965577,
-   "sha256": "1e8e3fea54c9f45f014619497c4f9d0e14893869be2e097c5f387f08fc4f2b82"
+   "boyut": 977093,
+   "sha256": "c2b0b27618fddbdb686afdaf783fa05b27d603ef3eddf596cb00c714e2fec767"
   },
   {
    "yol": "veri/ha.js",

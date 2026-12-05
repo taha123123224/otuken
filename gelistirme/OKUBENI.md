@@ -13,6 +13,8 @@ Yayındaki `index.html`, 9.2.0 sürümünün (commit `d095b14`) üzerine bu klas
 - `pf1.js` — 9.8.0 performans: uzak ağaçlara hafif yedek model, kaliteye göre görüş mesafesi, karakter zırh/kıyafet parçalarının tek deri ağına birleştirilmesi, düşükte hafif canavarlar, yazılım çizimi uyarısı
 - `lb1.js` — 9.9.0 lobi: yenilikler kartı, sunucu durumu, sinematik çerçeve, cam menü kartı
 - `wd1.js` — 9.9.0 dünya düzeni: yollar boyunca ağaç ve fener dizileri, çitli tarlalar, ufukta dağ sıraları
+- `mb1.js` — 10.0.0 canavarlar: gerçek ayı silüeti (Boz Ayı, Yeti), eklemli ve kıllı örümcek bacakları
+- `patches/10-grass.py` — 10.0.0 otlar: çayır öbekleri, yol kenarı temiz, kısa boy
 - `vl1.js` — 9.4.0 büyük köy (Quaternius Medieval Village MegaKit + Fantasy Props MegaKit, CC0): evler parçalardan kurulur, malzeme başına birleştirilip örneklenir
 - `it1.js` — 9.4.0 eşya sistemi: 3B eşya simgeleri, nadirlik, güç puanı, kıyas, kilit, sıradanları sat; Cinzel yazı tipi
 - `patches/` — 9.2.0 koduna küçük metin değişiklikleri (03-koy: köy yarıçapı, yollar, ev yerleşimi)

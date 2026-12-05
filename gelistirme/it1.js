@@ -31,28 +31,47 @@ function ico3Obj(d,plus){const t=d.tier||0,col=TIER_COL[t]||'#c0c6cc',dk=TIER_DA
   const spin=(o,y,x)=>{o.rotation.y=y;o.rotation.x=x||0;root.add(o);};
   switch(d.type){
     case 'weapon':{if(typeof buildWeapon3!=='function')return null;const w=buildWeapon3(d.sub,d.tier,plus);icoSwapMats(w);const a=new THREE.Group(),b=new THREE.Group();
-      b.add(w);b.rotation.y=Math.PI/2-.42;a.add(b);a.rotation.z=d.sub==='fan'?-.35:-Math.PI/4;root.add(a);return root;}
+      b.add(w);w.scale.multiplyScalar(1);b.scale.set(1.55,1,1.55);b.rotation.y=Math.PI/2-.42;a.add(b);a.rotation.z=d.sub==='fan'?-.35:-Math.PI/4;root.add(a);return root;}
     case 'equip':{const s=d.slot,g=new THREE.Group();
-      if(s==='armor'){IMesh(icoExtrude([[22,11],[32,22],[42,11],[56,20],[50,33],[46,31],[46,55],[18,55],[18,31],[14,33],[8,20]],.34,.07),metal,g);
-        for(const x of [-1,1]){const p=IMesh(new THREE.SphereGeometry(.22,20,12,0,Math.PI*2,0,Math.PI/2),metalDk,g);p.position.set(x*.6,.55,.08);p.rotation.z=-x*.5;p.scale.set(1.15,.8,1);}
-        const belt=IMesh(new THREE.BoxGeometry(.98,.15,.46),leather,g);belt.position.set(0,-.4,0);const bk=IMesh(new THREE.BoxGeometry(.2,.2,.08),gold,g);bk.position.set(0,-.4,.25);
-        for(const y of [.05,-.15]){const r=IMesh(new THREE.BoxGeometry(.9,.035,.03),metalDk,g);r.position.set(0,y,.23);}
-        if(t>=3){const gm=IMesh(new THREE.OctahedronGeometry(.09,0),IM(GEMS[t%GEMS.length],{metalness:.1,roughness:.1,emissive:new THREE.Color(GEMS[t%GEMS.length]).multiplyScalar(.35)}),g);gm.position.set(0,.22,.25);}
-        spin(g,-.38,.12);}
-      else if(s==='helmet'){const dome=IMesh(new THREE.SphereGeometry(.62,32,18,0,Math.PI*2,0,Math.PI/2),metal,g);dome.position.y=-.12;
-        const rim=IMesh(new THREE.TorusGeometry(.62,.06,10,40),metalDk,g);rim.rotation.x=Math.PI/2;rim.position.y=-.12;
-        const nose=IMesh(new THREE.BoxGeometry(.1,.42,.07),metalDk,g);nose.position.set(0,-.3,.62);
-        for(const x of [-1,1]){const ch=IMesh(new THREE.BoxGeometry(.3,.36,.06),metal,g);ch.position.set(x*.42,-.36,.42);ch.rotation.y=x*.75;}
-        const rid=IMesh(new THREE.TorusGeometry(.62,.045,8,40,Math.PI),t>=2?gold:metalDk,g);rid.rotation.y=Math.PI/2;rid.position.y=-.12;
-        if(t>=2){const pl=IMesh(new THREE.ConeGeometry(.13,.55,12),IM(t>=4?'#e0384a':'#c9a24f',{metalness:t>=4?.1:.8,roughness:.5}),g);pl.position.set(0,.66,-.08);pl.rotation.x=-.5;}
-        spin(g,-.55,.28);}
+      if(s==='armor'){// Metin2-style plate: shaped cuirass, layered pauldrons, gorget, tassets and a belt
+        const L=(pts,seg)=>new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vector2(r,y)),seg||32);
+        const cu=IMesh(L([[.36,-.62],[.4,-.52],[.44,-.32],[.5,-.08],[.53,.14],[.5,.3],[.42,.42],[.26,.5]]),metal,g);cu.scale.z=.62;
+        const rid=IMesh(new THREE.BoxGeometry(.06,.92,.06),t>=2?gold:metalDk,g);rid.position.set(0,-.08,.32);
+        for(const x of [-1,1]){const pc=IMesh(new THREE.SphereGeometry(.2,20,12),metal,g);pc.position.set(x*.2,.14,.2);pc.scale.set(1,.8,.5);}
+        for(const [y,r] of [[-.36,.45],[-.48,.42]]){const b=IMesh(new THREE.TorusGeometry(r,.022,8,40),metalDk,g);b.rotation.x=Math.PI/2;b.position.y=y;b.scale.y=.62;}
+        const gor=IMesh(new THREE.CylinderGeometry(.24,.34,.16,24,1,true),metalDk,g);gor.position.y=.5;gor.scale.z=.75;
+        for(const x of [-1,1])for(let k=0;k<3;k++){const p=IMesh(new THREE.SphereGeometry(.3*(1-k*.12),22,12,0,Math.PI*2,0,Math.PI/2),k?metalDk:metal,g);p.position.set(x*(.58+k*.03),.38-k*.11,0);p.rotation.z=-x*.55;p.scale.set(1.1,.75,1);
+          if(!k&&t>=2){const tr=IMesh(new THREE.TorusGeometry(.3,.025,8,32),gold,g);tr.position.copy(p.position);tr.rotation.set(Math.PI/2,0,-x*.55);tr.scale.set(1.1,1,1);}
+          if(!k&&t>=4){const sp=IMesh(new THREE.ConeGeometry(.06,.3,10),gold,g);sp.position.set(x*.66,.6,0);sp.rotation.z=-x*.6;}}
+        const belt=IMesh(new THREE.CylinderGeometry(.39,.39,.1,32),leather,g);belt.position.y=-.6;belt.scale.z=.64;const bk=IMesh(new THREE.BoxGeometry(.16,.14,.06),gold,g);bk.position.set(0,-.6,.27);
+        for(const x of [-.22,0,.22]){const ts=IMesh(new THREE.BoxGeometry(.2,.34,.04),metal,g);ts.position.set(x,-.82,.25-Math.abs(x)*.25);ts.rotation.set(-.12,x*.9,0);const te=IMesh(new THREE.BoxGeometry(.2,.035,.05),metalDk,g);te.position.set(x,-.98,.27-Math.abs(x)*.25);te.rotation.y=x*.9;}
+        if(t>=3){const gm=IMesh(new THREE.OctahedronGeometry(.08,0),IM(GEMS[t%GEMS.length],{metalness:.1,roughness:.1,emissive:new THREE.Color(GEMS[t%GEMS.length]).multiplyScalar(.35)}),g);gm.position.set(0,.3,.34);}
+        spin(g,-.42,.14);}
+      else if(s==='helmet'){// great helm: dome with a crest, cheek guards, nasal and (higher tiers) horns or wings
+        const dome=IMesh(new THREE.SphereGeometry(.6,32,18,0,Math.PI*2,0,Math.PI*.55),metal,g);dome.position.y=-.1;dome.scale.y=1.12;
+        const rim=IMesh(new THREE.TorusGeometry(.6,.06,10,40),metalDk,g);rim.rotation.x=Math.PI/2;rim.position.y=-.2;
+        const back=IMesh(new THREE.CylinderGeometry(.6,.66,.34,32,1,true,Math.PI*.35,Math.PI*1.3),metal,g);back.position.y=-.38;
+        const nose=IMesh(new THREE.BoxGeometry(.11,.46,.08),t>=2?gold:metalDk,g);nose.position.set(0,-.34,.62);
+        for(const x of [-1,1]){const ch=IMesh(new THREE.BoxGeometry(.32,.42,.06),metal,g);ch.position.set(x*.42,-.42,.44);ch.rotation.y=x*.72;const eb=IMesh(new THREE.BoxGeometry(.36,.05,.06),metalDk,g);eb.position.set(x*.22,-.12,.58);eb.rotation.y=x*.35;}
+        const crest=IMesh(new THREE.TorusGeometry(.66,.05,8,40,Math.PI),t>=2?gold:metalDk,g);crest.rotation.y=Math.PI/2;crest.position.y=-.1;crest.scale.y=1.1;
+        if(t>=2&&t<5){const pl=IMesh(new THREE.ConeGeometry(.13,.6,12),IM(t>=4?'#e0384a':'#c9a24f',{metalness:t>=4?.1:.8,roughness:.5}),g);pl.position.set(0,.74,-.12);pl.rotation.x=-.5;}
+        if(t>=3)for(const x of [-1,1]){const h=IMesh(new THREE.TorusGeometry(.32,.06,10,24,Math.PI*.6),t>=5?gold:IM('#e8dcc0',{metalness:.05,roughness:.5}),g);h.position.set(x*.62,.12,0);h.rotation.set(0,0,x>0?-.2:Math.PI+.2);
+          const tip=IMesh(new THREE.ConeGeometry(.06,.22,10),t>=5?gold:IM('#e8dcc0',{metalness:.05,roughness:.5}),g);tip.position.set(x*.74,.42,0);tip.rotation.z=-x*.4;}
+        if(t>=5){const gm=IMesh(new THREE.OctahedronGeometry(.1,0),IM(GEMS[t%GEMS.length],{metalness:.1,roughness:.1,emissive:new THREE.Color(GEMS[t%GEMS.length]).multiplyScalar(.4)}),g);gm.position.set(0,.18,.62);}
+        spin(g,-.5,.22);}
       else if(s==='shield'){const kite=[[32,7],[54,15],['q',55,44,32,58],['q',9,44,10,15]];IMesh(icoExtrude(kite,.16,.06),metal,g);const back=IMesh(icoExtrude(kite,.1,.04),metalDk,g);back.scale.set(1.09,1.07,1);back.position.z=-.08;
         const boss=IMesh(new THREE.SphereGeometry(.17,24,14),t>=2?gold:metalDk,g);boss.position.set(0,.13,.15);boss.scale.z=.7;
         const v=IMesh(new THREE.BoxGeometry(.07,1.2,.05),t>=2?gold:metalDk,g);v.position.set(0,-.05,.13);const h=IMesh(new THREE.BoxGeometry(1.05,.07,.05),t>=2?gold:metalDk,g);h.position.set(0,.13,.13);
         spin(g,-.42,.1);}
-      else if(s==='shoes'){const boot=[[20,9],[37,9],[37,37],[53,44],['q',57,54,50,56],[16,56],[18,37]];IMesh(icoExtrude(boot,.38,.08),metal,g);
-        const sole=IMesh(new THREE.BoxGeometry(1.25,.11,.5),dark,g);sole.position.set(.05,-.82,0);const cuff=IMesh(new THREE.BoxGeometry(.64,.14,.56),TIER_COL[Math.min(8,t+2)]?IM(TIER_COL[Math.min(8,t+2)]):gold,g);cuff.position.set(-.13,.66,0);
-        spin(g,-.62,.16);}
+      else if(s==='shoes'){// armoured boot: shin greave, knee cop, sabaton plates and sole
+        const sh=IMesh(new THREE.CylinderGeometry(.27,.22,.9,24),metal,g);sh.position.set(-.12,.25,0);sh.scale.z=.85;
+        const kn=IMesh(new THREE.SphereGeometry(.22,20,12),t>=2?gold:metalDk,g);kn.position.set(-.08,.68,.12);kn.scale.set(1,.8,.6);
+        const top=IMesh(new THREE.TorusGeometry(.27,.05,8,28),TIER_COL[Math.min(8,t+2)]?IM(TIER_COL[Math.min(8,t+2)]):gold,g);top.rotation.x=Math.PI/2;top.position.set(-.12,.68,0);top.scale.y=.85;
+        const ft=IMesh(new THREE.SphereGeometry(.3,24,14),metal,g);ft.position.set(.22,-.3,0);ft.scale.set(1.6,.7,.85);
+        for(let k=0;k<3;k++){const b=IMesh(new THREE.TorusGeometry(.26-k*.04,.02,8,24,Math.PI),metalDk,g);b.position.set(.12+k*.17,-.26,0);b.rotation.set(0,Math.PI/2,0);}
+        const sole=IMesh(new THREE.BoxGeometry(1.05,.1,.48),dark,g);sole.position.set(.14,-.5,0);
+        const st=IMesh(new THREE.BoxGeometry(.05,.8,.05),t>=2?gold:metalDk,g);st.position.set(-.12,.25,.24);
+        spin(g,-.55,.16);}
       else{const m=IM(METAL[d.idx||0],{roughness:.22}),gc=GEMS[d.idx||0],gem=IM(gc,{metalness:.05,roughness:.06,emissive:new THREE.Color(gc).multiplyScalar(.3),envMapIntensity:1.6});
         if(s==='neck'){const ch=IMesh(new THREE.TorusGeometry(.6,.045,10,48,Math.PI*1.4),m,g);ch.rotation.z=-Math.PI*.2+Math.PI;ch.position.y=.18;
           for(let k=0;k<9;k++){const a=Math.PI*1.2+k*Math.PI*.6/8;const b=IMesh(new THREE.SphereGeometry(.05,10,8),m,g);b.position.set(Math.cos(a)*.6,.18+Math.sin(a)*.6,0);}
