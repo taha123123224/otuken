@@ -19,8 +19,10 @@ function hcOutfit(R,o){if(!R.hc||!o.pc)return;const B=R.hc.bones,W=n=>B[n]?B[n].
   const sph=r=>ogk('s'+r.toFixed(3),()=>new THREE.SphereGeometry(r,14,10));
   const pln=(a,b)=>ogk(`p${a.toFixed(3)}_${b.toFixed(3)}`,()=>{const g=new THREE.PlaneGeometry(a,b,1,6);const p=g.attributes.position;for(let i=0;i<p.count;i++){const t=(p.getY(i)+b/2)/b;p.setZ(i,Math.sin((1-t)*Math.PI*.5)*a*.18);}g.computeVertexNormals();return g;});
   const c=o.cls,sides=[['r',1],['l',-1]];
-  if(c==='war'){const st=hmat('#a7afb8',{metal:1,r:.28}),dk=hmat('#4a5058',{metal:1,r:.4}),gd=hmat('#d8ae55',{metal:1,r:.25}),fur=hmat('#5e4530',{r:1}),red=hmat('#7a1a16',{r:.7,ds:1});
-    const T=fr('spine_03');add(T,cyl(.5*u,.42*u,.9*u,22),st,0,-.22*u,.03*u,0,0,0,1,1,.74);add(T,box(.07*u,.78*u,.06*u),gd,0,-.22*u,.39*u);
+  if(c==='war'){const st=hmat('#8e98a3',{metal:1,r:.3}),dk=hmat('#3e444c',{metal:1,r:.42}),gd=hmat('#d8ae55',{metal:1,r:.25}),fur=hmat('#5e4530',{r:1}),red=hmat('#7a1a16',{r:.7,ds:1});
+    const T=fr('spine_03');const lath=ogk('cuir'+u.toFixed(3),()=>new THREE.LatheGeometry([[.38,-.68],[.41,-.6],[.44,-.42],[.49,-.2],[.52,0],[.5,.14],[.43,.24],[.3,.3]].map(([r,y])=>new THREE.Vector2(r*u,y*u)),26));
+    add(T,lath,st,0,-.0*u,.03*u,0,0,0,1,1,.72);for(const [y,r] of [[-.44,.455],[-.53,.43],[-.62,.405]])add(T,tor(r*u,.022*u),dk,0,y*u,.03*u,Math.PI/2,0,0,1,.72,1);
+    for(const sx of [-1,1])add(T,sph(.2*u),st,sx*.19*u,-.04*u,.22*u,0,0,0,1,.85,.55);add(T,box(.06*u,.7*u,.05*u),gd,0,-.24*u,.365*u);
     add(T,tor(.47*u,.035*u),gd,0,-.66*u,.02*u,Math.PI/2,0,0,1,.76,1);add(T,tor(.44*u,.03*u),gd,0,.2*u,.02*u,Math.PI/2,0,0,1,.74,1);
     const N=fr('neck_01');add(N,tor(.33*u,.13*u),fur,0,-.1*u,-.02*u,Math.PI/2,0,0,1,.85,.55);
     for(const [s,sg] of sides){const P=fr('upperarm_'+s);for(let k=0;k<3;k++)add(P,hemi(.3*u*(1-k*.13)),k?dk:st,sg*.06*u,(.06-k*.11)*u,0,0,0,-sg*.35,1.1,.8,1.05);

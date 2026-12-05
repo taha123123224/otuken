@@ -1,14 +1,14 @@
 {
- "surum": "9.8.0",
- "tarih": "2026-12-03T10:33:58.000Z",
- "notlar": "Büyük performans güncellemesi: kare başına çizilen üçgen ~2,5 milyondan ~1 milyonun altına, çizim çağrısı yarıdan fazla azaldı (uzak ağaçlar hafif modele geçiyor, karakter zırhları tek parçaya birleşiyor, görüş mesafesi kaliteye göre). Daha doğal, dik koşu. Yeni oyuncu kartı: 3B yüz portresi, sınıf renkli halka, seviye arması, HP/SP/Tecrübe çubukları.",
+ "surum": "9.9.0",
+ "tarih": "2026-12-05T09:21:14.000Z",
+ "notlar": "Yeni lobi, ufukta dağlar, düzenli yollar ve tarlalar, yeni karakter penceresi, savaşçı zırhı",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 946819,
-   "sha256": "61286eb789709c671ef5d84ff4b5b22179ef4a2d965ed4af122bf1713b581ab6"
+   "boyut": 965577,
+   "sha256": "1e8e3fea54c9f45f014619497c4f9d0e14893869be2e097c5f387f08fc4f2b82"
   },
   {
    "yol": "veri/ha.js",

@@ -11,6 +11,8 @@ Yayındaki `index.html`, 9.2.0 sürümünün (commit `d095b14`) üzerine bu klas
 - `mp1.js` — 9.6.0 büyük harita (352×352), yeni bölgeler (Ay Ormanı, Kızıl Kanyon, Kara Yayla), yeni yaratıklar (Quaternius Cute Monsters, CC0), bölge atmosferi; `patches/05-map.py` harita kodundaki ayarlar
 - `ui4.js` — 9.7.0 doğal yürüme/koşma (UAL döngüleri), gerçek boy silahlar, yeni Demirci, Beceriler ve Efsun ekranları
 - `pf1.js` — 9.8.0 performans: uzak ağaçlara hafif yedek model, kaliteye göre görüş mesafesi, karakter zırh/kıyafet parçalarının tek deri ağına birleştirilmesi, düşükte hafif canavarlar, yazılım çizimi uyarısı
+- `lb1.js` — 9.9.0 lobi: yenilikler kartı, sunucu durumu, sinematik çerçeve, cam menü kartı
+- `wd1.js` — 9.9.0 dünya düzeni: yollar boyunca ağaç ve fener dizileri, çitli tarlalar, ufukta dağ sıraları
 - `vl1.js` — 9.4.0 büyük köy (Quaternius Medieval Village MegaKit + Fantasy Props MegaKit, CC0): evler parçalardan kurulur, malzeme başına birleştirilip örneklenir
 - `it1.js` — 9.4.0 eşya sistemi: 3B eşya simgeleri, nadirlik, güç puanı, kıyas, kilit, sıradanları sat; Cinzel yazı tipi
 - `patches/` — 9.2.0 koduna küçük metin değişiklikleri (03-koy: köy yarıçapı, yollar, ev yerleşimi)

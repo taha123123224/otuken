@@ -146,9 +146,10 @@ function pcardShot(){if(PCARD.busy||!HC.ready||!HERO.ready||!P||state!=='play')r
     const hb=R.hc&&R.hc.bones&&R.hc.bones.Head;const hp=hb?hb.getWorldPosition(new THREE.Vector3()):new THREE.Vector3(0,1.5,0);const tg=hp.clone();tg.y+=.06;cam.position.set(tg.x+.18,tg.y+.05,tg.z+1.25);cam.lookAt(tg);
     const S=192,vp=new THREE.Vector4(),sc=new THREE.Vector4();R3.getViewport(vp);R3.getScissor(sc);const st=R3.getScissorTest(),rt=R3.getRenderTarget(),pr=R3.getPixelRatio();R3.setRenderTarget(null);
     R3.setViewport(0,0,S/pr,S/pr);R3.setScissor(0,0,S/pr,S/pr);R3.setScissorTest(true);R3.render(PS,cam);const c=document.createElement('canvas');c.width=c.height=S;c.getContext('2d').drawImage(R3.domElement,0,R3.domElement.height-S,S,S,0,0,S,S);
-    R3.setScissorTest(st);R3.setViewport(vp);R3.setScissor(sc);R3.setRenderTarget(rt);PCARD.img=c;PCARD.sig=sig;PS.remove(R.root);}catch(e){console.warn('pcard',e);}PCARD.busy=false;}
+    R3.setScissorTest(st);R3.setViewport(vp);R3.setScissor(sc);R3.setRenderTarget(rt);PCARD.img=c;PCARD.sig=sig;PS.remove(R.root);PCARD.busy=false;try{drawPortrait();}catch(e){}return;}catch(e){console.warn('pcard',e);}PCARD.busy=false;}
 {const dp=drawPortrait;drawPortrait=function(){if(!PCARD.img){dp();setTimeout(pcardShot,50);return;}const c=$('#portrait'),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);
-  g.save();g.beginPath();g.arc(c.width/2,c.height/2,c.width/2,0,TAU);g.clip();g.drawImage(PCARD.img,0,0,c.width,c.height);g.restore();setTimeout(pcardShot,50);};}
+  g.save();g.beginPath();g.arc(c.width/2,c.height/2,c.width/2,0,TAU);g.clip();g.drawImage(PCARD.img,0,0,c.width,c.height);g.restore();};}
+setInterval(()=>{try{if(state==='play'&&P)pcardShot();}catch(e){}},3000);
 {let lt=0;const up=()=>{if(P&&state==='play'){const pl=document.querySelector('#hud .plate');if(pl){pl.style.setProperty('--cc',{war:'#e0604a',nin:'#6fdcae',sura:'#b07aff',sham:'#ffd56b'}[P.cls]||'#d8b26a');
     let ex=pl.querySelector('.pexp');if(!ex){const pb=pl.querySelector('.pbars');if(pb){pb.insertAdjacentHTML('beforeend','<div class="pexp"></div>');ex=pl.querySelector('.pexp');}}
     if(ex&&typeof expNeed==='function'){const pc=clamp(P.exp/Math.max(1,expNeed(P.lvl)),0,1)*100;ex.textContent='Tecrübe %'+pc.toFixed(2);}}}};setInterval(up,500);}
@@ -171,4 +172,35 @@ function pcardShot(){if(PCARD.busy||!HC.ready||!HERO.ready||!P||state!=='play')r
 #hud .pb i{border-radius:7px!important;box-shadow:inset 0 1px 0 #ffffff55,inset 0 -3px 5px #0006}
 #hud .pb.ex{height:7px!important}#hud .pb.ex i{background:linear-gradient(90deg,#8a5aff,#c8a0ff)!important}
 #hud .pexp{font:700 9.5px var(--body);color:#b8a8e0;letter-spacing:.08em;text-align:right;margin-top:-1px}
+`;document.head.appendChild(st);}
+// 7) Character sheet: hero card, glowing stat cards, grouped attribute tiles
+renderChar=function(){const c=CLS[P.cls],need=expNeed(P.lvl),ep=clamp(P.exp/Math.max(1,need),0,1)*100;let pw=0;for(const k in P.eq)if(P.eq[k])pw+=itPow(P.eq[k]);
+  const cc={war:'#e0604a',nin:'#6fdcae',sura:'#b07aff',sham:'#ffd56b'}[P.cls]||'#d8b26a';
+  const st=[['vit','Canlılık','Can ve savunma','#ff6a5a','♥'],['int','Zeka','SP ve büyü gücü','#6ab0ff','✦'],['str','Güç','Fiziksel saldırı','#ffa040','⚔'],['dex','Çeviklik','Kritik, hız, isabet','#6fdc8c','➶']];
+  let h=`<div class="cs" style="--cc:${cc}"><div class="cs-hero"><div class="cs-pt">${PCARD.img?`<img src="${PCARD.img.toDataURL('image/jpeg',.9)}" alt="">`:''}</div><div class="cs-id"><b>${esc(P.name)}</b><span>${c.n} · Seviye ${P.lvl}</span>
+    <div class="cs-xp"><i style="width:${ep.toFixed(1)}%"></i></div><small>${fmt(P.exp)} / ${fmt(need)} tecrübe · %${ep.toFixed(1)}</small></div><div class="cs-pow"><small>Ekipman gücü</small><b>${fmt(pw)}</b></div></div>
+    <div class="cs-pts ${P.statPts>0?'on':''}"><span>Statü puanı</span><b>${P.statPts}</b></div><div class="cs-stats">`;
+  for(const [k,n,ds,col,ic] of st){const bonus=S[k]-P[k];h+=`<div class="cs-st" style="--sc:${col}"><div class="ic">${ic}</div><div class="tx"><b>${n}</b><small>${ds}</small><div class="bar"><i style="width:${Math.min(100,P[k]/90*100)}%"></i></div></div>
+    <div class="val">${P[k]}${bonus?`<em>+${bonus}</em>`:''}</div><button class="btn" data-stat="${k}" ${P.statPts>0&&P[k]<90?'':'disabled'} aria-label="${n} artır">+</button></div>`;}
+  const tile=(n,v,cl)=>`<div class="cs-t ${cl||''}"><small>${n}</small><b>${v}</b></div>`;
+  h+=`</div><div class="cs-h">Saldırı</div><div class="cs-grid">${tile('Saldırı',S.atkMin+' – '+S.atkMax,'big')}${tile('Büyü Saldırısı',S.matk)}${tile('Kritik',`%${S.crit.toFixed(1)}`)}${tile('Delici',`%${S.pen.toFixed(0)}`)}${tile('Saldırı Hızı',`%${Math.round(S.aspd*100)}`)}${tile('Beceri Hasarı',`%${S.skill}`)}</div>
+    <div class="cs-h">Dayanıklılık</div><div class="cs-grid">${tile('Max. HP',fmt(S.maxHp),'hp')}${tile('Max. SP',fmt(S.maxMp),'sp')}${tile('Savunma',S.def)}${tile('HP Emme',`%${S.steal}`)}</div>
+    <div class="cs-h">Av ve hareket</div><div class="cs-grid">${tile('Canavarlara',`%${S.mon}`)}${tile('Metinlere',`%${S.metin}`)}${tile('EXP Bonusu',`%${Math.round((S.expB||0)*100)}`)}${tile('Düşme Bonusu',`%${Math.round((S.dropB||0)*100)}`)}${tile('Hareket Hızı',`%${Math.round(S.mspd*100*(P.mounted?1.65+((P.horseLv||1)-1)*.08:1))}`)}</div></div>`;
+  $('#b-char').innerHTML=h;};
+{const st=document.createElement('style');st.textContent=`
+.cs{display:flex;flex-direction:column;gap:9px}
+.cs-hero{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:10px;border-radius:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--cc) 18%,#120f0c),#0a0908 70%);border:1px solid color-mix(in srgb,var(--cc) 45%,#3a2a14)}
+.cs-pt{width:72px;height:72px;border-radius:50%;overflow:hidden;background:#0b0e12;box-shadow:0 0 0 2px #0c0a08,0 0 0 4px var(--cc),0 0 18px color-mix(in srgb,var(--cc) 50%,transparent)}.cs-pt img{width:100%;height:100%}
+.cs-id b{display:block;font:700 18px var(--display);color:#fff1d0}.cs-id span{font:800 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--cc)}
+.cs-xp{height:6px;border-radius:4px;background:#ffffff14;margin:6px 0 3px;overflow:hidden}.cs-xp i{display:block;height:100%;background:linear-gradient(90deg,#8a5aff,#c8a0ff)}.cs-id small{font-size:10.5px;color:#9a8f78}
+.cs-pow{text-align:right}.cs-pow small{display:block;font:800 9.5px var(--body);letter-spacing:.1em;text-transform:uppercase;color:#9a8f78}.cs-pow b{font:800 20px var(--display);color:#ffd56b}
+.cs-pts{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:10px;background:#0006;border:1px solid #ffffff14;font:700 13px var(--body);color:#cdbf9c}
+.cs-pts b{font:800 20px var(--display);color:#7a7468}.cs-pts.on{border-color:#ffd56b88;box-shadow:0 0 16px -4px #ffd56b}.cs-pts.on b{color:#ffd56b;animation:rqpulse 2s infinite}
+.cs-stats{display:grid;gap:6px}.cs-st{display:grid;grid-template-columns:36px 1fr auto auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:linear-gradient(90deg,color-mix(in srgb,var(--sc) 12%,#0c0d0f),#0a0b0c 70%);border:1px solid #ffffff12}
+.cs-st .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:18px;color:#fff;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--sc) 80%,#fff),var(--sc) 50%,color-mix(in srgb,var(--sc) 40%,#000));box-shadow:0 0 12px -3px var(--sc)}
+.cs-st .tx b{font:700 14px var(--display);color:#fff1d0}.cs-st .tx small{display:block;font-size:11px;color:#9a8f78}.cs-st .bar{height:4px;border-radius:3px;background:#ffffff12;margin-top:4px;overflow:hidden}.cs-st .bar i{display:block;height:100%;background:var(--sc)}
+.cs-st .val{font:800 20px var(--display);color:#fff;min-width:46px;text-align:right}.cs-st .val em{display:block;font:700 10.5px var(--body);color:#6fdc8c;font-style:normal}.cs-st .btn{width:32px;height:32px;padding:0;font-size:18px}
+.cs-h{font:800 10px var(--body);letter-spacing:.16em;text-transform:uppercase;color:#9a8f78;margin-top:2px}
+.cs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.cs-t{padding:6px 8px;border-radius:9px;background:#0006;border:1px solid #ffffff10}.cs-t small{display:block;font-size:10px;color:#9a8f78}.cs-t b{font:800 14px var(--body);color:#fff1d0;font-variant-numeric:tabular-nums}
+.cs-t.big{grid-column:span 1}.cs-t.hp b{color:#ff8a7a}.cs-t.sp b{color:#8ac0ff}
 `;document.head.appendChild(st);}
