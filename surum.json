@@ -1,14 +1,14 @@
 {
- "surum": "10.2.1",
- "tarih": "2026-12-05T22:54:32.000Z",
- "notlar": "Donma/takılma düzeltmesi: yeni bölgelere girerken model ve gölgelendirici yükü dağıtıldı, girişte kısa hazırlık ekranı",
+ "surum": "10.3.0",
+ "tarih": "2026-12-06T08:37:43.000Z",
+ "notlar": "Mixamo animasyonları: savaşçıya büyük kılıç kesmesi, suraya kılıç ve büyü, şamana büyü atışları, ninjaya yay germe; darbe alma, zafer pozu, sersemleme",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1013591,
-   "sha256": "504d8e94146d7f317f01244675c2c09bb504f0661128677b67fb42e5296dcb60"
+   "boyut": 1022135,
+   "sha256": "c9c0589034974075fe34c479c1e1d0b56baf0196ba07181b3285b6d70c727ed8"
   },
   {
    "yol": "veri/ha.js",
@@ -46,6 +46,11 @@
    "sha256": "a6517d531e67807a7fd5f594a4f5d2fc9bdf4c1d45d86f93d93b05312635fe2d"
   },
   {
+   "yol": "veri/mx.js",
+   "boyut": 724062,
+   "sha256": "21895362707095f07b29916f8518523fa7f0904b7984e94a76ba663173a27c06"
+  },
+  {
    "yol": "veri/sfxb.js",
    "boyut": 411657,
    "sha256": "7080ad4338a5e6803956ad26a68cac9983f0878823cf8947e12cea4585de3631"
@@ -62,8 +67,8 @@
   },
   {
    "yol": "LISANSLAR.txt",
-   "boyut": 3002,
-   "sha256": "becc3962f1cf0f536408b9c8acc03344e997238be02bb0217cc04c9fe18d030c"
+   "boyut": 3539,
+   "sha256": "23cd2314649a29f1cc45dccdb7bf17659e04123f7cf1333d5ade45f35787a282"
   },
   {
    "yol": "fonts/alegreya-sans-latin-400-normal.woff2",

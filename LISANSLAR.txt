@@ -42,3 +42,10 @@ YAZILIM
 - Yazı tipleri: Cinzel, Alegreya Sans, Marcellus SC, Noto Sans Old Turkic — SIL Open Font License 1.1
 
 Not: Steam'e yüklemeden önce müzik parçalarının kaynak sayfalarındaki lisans bilgisini bir kez daha kontrol etmeniz önerilir.
+
+Mixamo animasyonları (veri/mx.js)
+  Kaynak: mixamo.com (Adobe), proje sahibinin Adobe hesabıyla indirildi.
+  Kullanılanlar: Great Sword Slash, Sword And Shield Slash/Impact, Standing 1H/2H Magic Attack, 2H Magic Area Attack,
+  1H/2H Cast Spell, Standing Draw Arrow, Victory Idle, Dizzy Idle (X Bot iskeleti üzerinde).
+  Koşullar: Adobe Mixamo şartlarına göre oyunlarda telifsiz kullanılabilir; animasyonlar yalnızca oyuna işlenmiş halde
+  (22 kemikli animasyon verisi) dağıtılır, ham FBX dosyaları bu depoda yer almaz.

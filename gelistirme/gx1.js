@@ -40,4 +40,4 @@ function gxApply(root){if(CFG.quality==='dusuk')return;root.traverse(k=>{if(k.is
 {const io=typeof ico3Obj==='function'?ico3Obj:null;if(io)ico3Obj=function(){const r=io.apply(this,arguments);try{if(r&&CFG.quality!=='dusuk')r.traverse(k=>{if(k.isMesh&&k.material&&k.material.isMeshStandardMaterial&&k.material.metalness>.5)k.material=gxDetail(k.material);});}catch(e){}return r;};}
 // taking a heavy blow: the hero flinches (hit reaction clip) unless mid-swing or casting
 {const hp=hurtPlayer;hurtPlayer=function(raw,m){const h0=P&&P.hp;hp(raw,m);try{if(!P||P.dead||!(h0>P.hp))return;const L=typeof LIVE!=='undefined'&&LIVE.get(P),R=L&&L.R;if(!R||!R.uh0)return;
-  if((h0-P.hp)>S.maxHp*.06&&!(P.swing>0)&&!(R.U&&R.U.on)&&now-(P._hitAn||0)>1.2){P._hitAn=now;ualPlay(R,Math.random()<.5?'Hit_Chest':'Hit_Head',1.35);}}catch(e){}};}
+  if((h0-P.hp)>S.maxHp*.06&&!(P.swing>0)&&!(R.U&&R.U.on)&&now-(P._hitAn||0)>1.2){P._hitAn=now;if(!(typeof MX!=='undefined'&&MX.ready&&Math.random()<.6&&mxPlay(R,'Sword And Shield Impact',.55,{full:true})))ualPlay(R,Math.random()<.5?'Hit_Chest':'Hit_Head',1.35);}}catch(e){}};}
