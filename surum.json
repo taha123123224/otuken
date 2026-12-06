@@ -1,14 +1,14 @@
 {
- "surum": "10.3.0",
- "tarih": "2026-12-06T08:37:43.000Z",
- "notlar": "Mixamo animasyonları: savaşçıya büyük kılıç kesmesi, suraya kılıç ve büyü, şamana büyü atışları, ninjaya yay germe; darbe alma, zafer pozu, sersemleme",
+ "surum": "10.4.0",
+ "tarih": "2026-12-06T10:24:30.000Z",
+ "notlar": "Akıcılık güncellemesi: üst grafik ayarları ekran kartını daha az yoruyor, akıllı kalite yöneticisi, savaşta ve envanterde gölgelendirici donmaları giderildi",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1022135,
-   "sha256": "c9c0589034974075fe34c479c1e1d0b56baf0196ba07181b3285b6d70c727ed8"
+   "boyut": 1029114,
+   "sha256": "30871fe68ac5d02b2207e531d62dbd945d2c4e09caa47ca31c5483de52f88151"
   },
   {
    "yol": "veri/ha.js",

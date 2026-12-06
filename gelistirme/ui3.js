@@ -3,7 +3,7 @@
 //    skill had to compile its shaders again mid-fight), and everything in the world is pre-compiled when play starts.
 const SMOOTH={held:new Set(),warm:false};
 setInterval(()=>{try{const ps=R3.info.programs;if(!ps)return;for(const p of ps)if(!SMOOTH.held.has(p)){p.usedTimes++;SMOOTH.held.add(p);}}catch(e){}},700);
-function smoothCompile(){try{if(R3.compileAsync)R3.compileAsync(SC,CAM3).catch(()=>{});else R3.compile(SC,CAM3);}catch(e){}}
+function smoothCompile(){try{R3.compile(SC,CAM3);}catch(e){}}
 function smoothWarm(){if(SMOOTH.warm||!P)return;SMOOTH.warm=true;setTimeout(smoothCompile,120);setTimeout(warmStart,1500);
   // one invisible copy of every skill effect, far below the ground, so their shaders exist before the first real cast
   try{const x=P.x,y=P.y;const save=hW;const deep=-60;fx2Ring(x,y,40,'#ffffff',.05,deep);fx2Flash(x,y,'#ffffff',.1,deep);fx2Sparks(x,y,'#ffffff',2,1,deep);

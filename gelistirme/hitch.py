@@ -2,8 +2,10 @@ import time,json,sys
 from playwright.sync_api import sync_playwright
 q=sys.argv[1] if len(sys.argv)>1 else 'orta'; cls=sys.argv[2] if len(sys.argv)>2 else 'war'
 CFG="try{localStorage.setItem('ejder-diyari-cfg',JSON.stringify({quality:'%s',zoom:1.8,autoRes:false,pitch:.5}))}catch(e){}"%q
-HOOK="""(()=>{window.__H=[];const fr=frame;frame=function(t){const p0=(R3.info.programs||[]).length,t0=R3.info.memory.textures,g0=R3.info.memory.geometries,m0=PM.ev.model,j0=performance.now();fr(t);const js=performance.now()-j0;
- const PR=R3.info.programs||[];const dp=PR.length-p0,dt=R3.info.memory.textures-t0,dg=R3.info.memory.geometries-g0,dm=PM.ev.model-m0;if(dp||dt>0||dm||dg>20||js>60)window.__H.push({ph:window.__PH,dp,dt,dg,dm,js:Math.round(js),pn:PR.slice(p0).map(p=>(p.name||'')+'|'+(p.cacheKey||'').replace(/false,?/g,'').slice(0,90))});};return 1})()"""
+HOOK="""(()=>{Error.stackTraceLimit=60;window.__H=[];window.__CP=0;const C0=R3.compile.bind(R3);R3.compile=function(a,b,c){const p0=(R3.info.programs||[]).length;const r=C0(a,b,c);window.__CP+=(R3.info.programs||[]).length-p0;return r;};
+ const fr=frame;frame=function(t){const p0=(R3.info.programs||[]).length,cp0=window.__CP,t0=R3.info.memory.textures,g0=R3.info.memory.geometries,m0=PM.ev.model,j0=performance.now();fr(t);const js=performance.now()-j0;
+ const PR=R3.info.programs||[];const dpAll=PR.length-p0,dc=window.__CP-cp0,dp=dpAll-dc,dt=R3.info.memory.textures-t0,dg=R3.info.memory.geometries-g0,dm=PM.ev.model-m0;
+ if(dpAll||dt>0||dm||dg>20||js>60)window.__H.push({ph:window.__PH,dp,dc,dt,dg,dm,js:Math.round(js),pn:[]});};window.__OB={};const RB=R3.renderBufferDirect.bind(R3);R3.renderBufferDirect=function(cam,sc,geo,mat,obj,grp){const p0=R3.info.programs.length;RB(cam,sc,geo,mat,obj,grp);if(R3.info.programs.length>p0){let ch=[],o=obj;for(let i=0;i<6&&o;i++){ch.push((o.name||o.type)+(o.userData&&o.userData.noSnow?'*':''));o=o.parent;}const k=window.__PH+' '+mat.type+(mat.normalMap?'+N':'')+(mat.map?'+map':'')+(mat.onBeforeCompile&&mat.onBeforeCompile.toString().length>40?'+obc':'')+(obj.isSkinnedMesh?'+skin':'')+(obj.isInstancedMesh?'+inst':'')+' sh='+(sc===SC?'main':'other')+' rt='+(R3.getRenderTarget()?'rt':'scr')+' | '+ch.join('<');window.__OB[k]=(window.__OB[k]||0)+1;}};return 1})()"""
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
     pg=b.new_page(viewport={'width':960,'height':600});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.route('**/rest/v1/**',lambda r,q:r.abort());pg.add_init_script(CFG)
@@ -38,10 +40,19 @@ with sync_playwright() as p:
     from collections import defaultdict
     agg=defaultdict(lambda:[0,0,0,0,0,0])
     for h in H:
-        a=agg[h['ph']];a[0]+=1;a[1]+=h['dp'];a[2]+=max(0,h['dt']);a[3]+=h['dm'];a[4]+=max(0,h['dg']);a[5]=max(a[5],h['js'])
+        a=agg[h['ph']];a[0]+=1;a[1]+=h['dp'];a.append(h.get('dc',0));a[2]+=max(0,h['dt']);a[3]+=h['dm'];a[4]+=max(0,h['dg']);a[5]=max(a[5],h['js'])
     [print('BIG',h['ph'],h['js'],'p',h['dp'],'m',h['dm'],'t',h['dt'],'g',h['dg']) for h in H if h['js']>70]
-    [print('  P',n) for h in H if h['ph'] in ('forest-fight','skills','mount') for n in h['pn']]
-    print('phase: frames,programs,textures,models,geos,maxjs')
+    [print('  P',n) for h in H if h['ph'] in ('forest-fight','inv') for n in h['pn']]
+    print('phase: frames,SYNCprograms,textures,models,geos,maxjs')
     for k,v in agg.items():print(k,v)
+    OB=pg.evaluate("()=>__g.ev('JSON.stringify(window.__OB)')");OB=json.loads(OB) if isinstance(OB,str) else OB
+    for k,v in sorted(OB.items(),key=lambda x:-x[1]):print('OBJ',v,k[:260])
+    LS=pg.evaluate("()=>__g.ev('JSON.stringify(window.__LS)')");LS=json.loads(LS) if isinstance(LS,str) else LS
+    import re
+    agg={}
+    for k,v in LS.items():
+        ph=k.split(' ')[0];fr=[m for m in re.findall(r'at (\S+) \(http://localhost:8830/index.html[^:]*:(\d+)',k)][:6]
+        key=ph+' '+' < '.join(f+':'+l for f,l in fr);agg[key]=agg.get(key,0)+v
+    for k,v in sorted(agg.items(),key=lambda x:-x[1]):print('LINK',v,k[:400])
     print('total programs',pg.evaluate("()=>__g.ev('R3.info.programs.length')"))
     print(errs[:3]);b.close()

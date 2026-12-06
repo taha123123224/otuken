@@ -5,9 +5,14 @@
 // 2) a freshly built model stays hidden until its shaders have compiled in parallel (KHR_parallel_shader_compile)
 // 3) once the monster pool is pre-built, one hidden shadow pass compiles the shadow (depth) shaders up front; the horse is pre-built too
 const PF2={f:-1,n:0,warmed:false};
+// compile an object's shaders exactly as the main frame will draw it: same fog/environment, the scene's lights, and the
+// same output target (post-processing buffer or screen) — otherwise the frame still compiles its own variant and stalls
+function pfCompile(obj){const tmp=new THREE.Scene();tmp.fog=SC.fog;tmp.environment=SC.environment;const par=obj.parent,prev=R3.getRenderTarget();
+  try{tmp.add(obj);R3.setRenderTarget(postOn()&&PP.ok&&PP.rt?PP.rt:null);R3.compile(tmp,CAM3,SC);}catch(e){}
+  try{R3.setRenderTarget(prev);}catch(e){}if(par)par.add(obj);else tmp.remove(obj);}
 function pfBudget(){if(PF2.f!==FRAME){PF2.f=FRAME;PF2.n=0;}if(PF2.n>=2)return false;PF2.n++;return true;}
-{const cm=compactModel;compactModel=function(R){const r=cm(R);try{if(state==='play'&&R&&R.root&&R3.compileAsync&&CFG.asyncShaders!==false){R._pend=1;const done=()=>{R._pend=0;};
-  R3.compileAsync(R.root,CAM3,SC).then(done,done);setTimeout(done,900);}}catch(e){R._pend=0;}return r;};}
+{const cm=compactModel;compactModel=function(R){const r=cm(R);try{if(state==='play'&&R&&R.root&&CFG.asyncShaders!==false){R._pend=1;const done=()=>{R._pend=0;};
+  pfCompile(R.root);setTimeout(done,140);}}catch(e){R._pend=0;}return r;};}
 {const p3=place3;place3=function(R,x,y,lift){p3(R,x,y,lift);if(R._pend){R.root.visible=false;R._hid=1;}else if(R._hid){R._hid=0;R.root.visible=true;}};}
 // one short loading card at the start of play: every monster model is built into the pool, its shaders and shadow shaders are
 // compiled, the horse is readied — then the card fades and the world runs without first-time compile freezes
