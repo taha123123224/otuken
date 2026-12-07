@@ -1,0 +1,91 @@
+// ================= ZEMİN v2 (10.6.0): katmanlı PBR arazi =================
+// 8 dikişsiz katman (veri/z_*.webp, araclar/zemin.py ile üretilir): çayır, orman toprağı, toprak yol, taş döşeme, kaya, kum, kar, bozkır otu.
+// Karo türü + bölgeye göre ağırlık haritası; yükseklik tabanlı geçiş (otlar taşların arasından çıkar), eğimde kaya,
+// tekrar gizleme (yüksek ve üstü), normal haritası (orta ve üstü), boyanmış eski doku yalnızca bölge renk tonu olarak kalır.
+// Kış örtüsü artık arazide kar katmanıyla yapılır: yollar çiğnenmiş, taşlar ve ot uçları kardan seçilir.
+const ZM={names:['cayir','orman','toprak','tas','kaya','kum','kar','bozkir'],
+  avg:[[.309,.383,.154],[.3,.238,.111],[.38,.301,.206],[.432,.402,.351],[.371,.34,.303],[.677,.521,.345],[.853,.881,.911],[.442,.394,.23]],
+  C:null,N:null,W0:null,W1:null,ready:null,ok:false};
+function zmQ(){const q=CFG.quality;return q==='dusuk'?0:q==='orta'?1:q==='yuksek'?2:3;}
+function zmLoad(){if(ZM.ready)return ZM.ready;
+  ZM.ready=(async()=>{const Q=zmQ(),S=Q===0?256:Q===1?512:1024,L=ZM.names.length,v=window.OTUKEN_SURUM||'';
+    const cv=document.createElement('canvas');cv.width=cv.height=S;const g=cv.getContext('2d',{willReadFrequently:true});
+    const img=src=>new Promise((ok,no)=>{const i=new Image();i.decoding='async';i.onload=()=>ok(i);i.onerror=no;i.src=src;});
+    const mk=async(suf,srgb)=>{const data=new Uint8Array(S*S*4*L);
+      for(let k=0;k<L;k++){const im=await img('veri/z_'+ZM.names[k]+'_'+suf+'.webp?v='+v);g.clearRect(0,0,S,S);g.drawImage(im,0,0,S,S);data.set(g.getImageData(0,0,S,S).data,k*S*S*4);await new Promise(r=>setTimeout(r,0));}
+      const t=new THREE.DataArrayTexture(data,S,S,L);t.format=THREE.RGBAFormat;t.type=THREE.UnsignedByteType;if(srgb)t.colorSpace=THREE.SRGBColorSpace;
+      t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;
+      t.anisotropy=Math.min(Q>=2?8:4,R3.capabilities.getMaxAnisotropy());t.needsUpdate=true;
+      t.onUpdate=()=>{t.image={width:S,height:S,depth:L,data:null};};return t;};
+    try{ZM.C=await mk('c',true);ZM.N=await mk('n',false);ZM.ok=true;}catch(e){console.warn('zemin dokuları yüklenemedi',e);ZM.ok=false;}})();
+  return ZM.ready;}
+// per-tile layer weights → two RGBA textures (MW×MH), softened by a 3×3 blur
+function zmSplat(){const n=MW*MH,L=8,w=new Float32Array(n*L);
+  const water=i=>ground[i]===3;const sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const i=y*MW+x,o=i*L,gd=ground[i],z=ZT[i],s=solid[i],nn=nz[i],h=hash(x*3+1,y*5+2);
+    const set=(k,v)=>{w[o+k]+=v;};
+    if(gd===1){set(2,1);if(z===4)set(6,.6);}
+    else if(gd===2||gd===5){set(3,1);}
+    else if(gd===6){set(4,.55);set(2,.45);}
+    else if(gd===3){set(5,.6);set(2,.4);}
+    else if(gd===4){set(6,1);}
+    else if(s===8){set(4,1);}
+    else switch(z){
+      case 0:case 1:set(0,1);set(1,sm(.72,.95,nn)*.5);set(7,sm(.15,0,nn)*.35);break;
+      case 2:set(0,.55);set(1,.45+sm(.5,.9,nn)*.4);break;
+      case 3:set(0,.35);set(7,.35+sm(.4,.8,nn)*.3);set(1,.25);break;
+      case 4:set(6,1);set(4,sm(.7,.95,nn)*.4);break;
+      case 5:case 6:case 8:set(4,.5);set(2,.5);break;
+      case 7:set(4,.8);set(6,.25);break;
+      case 9:set(7,1);set(2,sm(.75,1,nn)*.4);set(0,sm(.2,0,nn)*.3);break;
+      case 10:set(1,.5);set(2,.3);set(0,.25);break;
+      case 11:set(1,.65);set(0,.35);break;
+      case 12:set(5,.75);set(4,.25+sm(.6,.9,nn)*.3);break;
+      case 13:set(7,.55);set(4,.25);set(2,.2);break;
+      default:set(0,1);}
+    if((s===1||s===5)&&gd!==1&&gd!==2)set(1,.7);
+    if(s===4)set(4,.5);
+    if(gd!==3&&gd!==1&&(z<5||z>8)){let wa=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<MW&&yy<MH&&water(yy*MW+xx))wa++;}if(wa)set(z===4?6:5,.35+wa*.12);}
+    if(h<.03&&gd===0&&z<4)set(2,.5);}
+  const b=new Float32Array(n*L);
+  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const o=(y*MW+x)*L;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=clamp(x+dx,0,MW-1),yy=clamp(y+dy,0,MH-1),q=(yy*MW+xx)*L,f=dx===0&&dy===0?4:dx===0||dy===0?2:1;for(let k=0;k<L;k++)b[o+k]+=w[q+k]*f;}}
+  const A=new Uint8Array(n*4),B=new Uint8Array(n*4);
+  for(let i=0;i<n;i++){let t=0;for(let k=0;k<L;k++)t+=b[i*L+k];t=t||1;for(let k=0;k<4;k++){A[i*4+k]=Math.round(b[i*L+k]/t*255);B[i*4+k]=Math.round(b[i*L+4+k]/t*255);}}
+  const tx=d=>{const t=new THREE.DataTexture(d,MW,MH,THREE.RGBAFormat,THREE.UnsignedByteType);t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return t;};
+  ZM.W0=tx(A);ZM.W1=tx(B);}
+function zmMaterial(){const Q=zmQ();const det=new THREE.CanvasTexture(GRAIN);det.wrapS=det.wrapT=THREE.RepeatWrapping;
+  const m=new THREE.MeshLambertMaterial({map:TERRtex});m.userData.xm=1; // snow is drawn by this shader, not the generic winter patch
+  const avg=ZM.avg.map(c=>new THREE.Vector3(...c.map(v=>Math.pow(v,2.2))));
+  const XMu=typeof XM!=='undefined'&&XM.on?XM.u:{value:0};
+  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,CLOUDU,{zC:{value:ZM.C},zN:{value:ZM.N},zW0:{value:ZM.W0},zW1:{value:ZM.W1},detailMap:{value:det},zAvg:{value:avg},uXmS:XMu});
+    sh.vertexShader='varying vec3 vTN;varying vec3 zWP;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvTN=normal;zWP=position;');
+    sh.fragmentShader=`precision highp sampler2DArray;
+uniform sampler2DArray zC,zN;uniform sampler2D zW0,zW1,detailMap;uniform vec3 zAvg[8];uniform float uCT,uCS,uXmS;varying vec3 vTN;varying vec3 zWP;
+vec2 zNrm=vec2(0.);
+`+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+{vec3 macro=diffuseColor.rgb;vec2 wuv=zWP.xz/vec2(${MW}.0,${MH}.0);vec4 a=texture2D(zW0,wuv),b=texture2D(zW1,wuv);
+ float w[8];w[0]=a.r;w[1]=a.g;w[2]=a.b;w[3]=a.a;w[4]=b.r;w[5]=b.g;w[6]=b.b;w[7]=b.a;
+ vec3 gN=normalize(vTN);float rk=smoothstep(.24,.46,1.-gN.y);
+ float dn=texture2D(detailMap,zWP.xz*.021).r,dn2=texture2D(detailMap,zWP.xz*.0047+.3).r;
+ for(int i=0;i<8;i++)w[i]*=1.-rk;w[4]+=rk;
+ {float xd=length(zWP.xz-vec2(${VCX}.0,${VCY}.0));float sn=uXmS*mix(1.,.6,smoothstep(28.,70.,xd))*(1.-smoothstep(92.,106.,xd))*(1.-rk*.7);
+  float pn=dn*.45+dn2*.55;sn*=smoothstep(.44,.68,pn+(1.-smoothstep(10.,34.,xd))*.05)*(1.-w[2]*.55-w[3]*.6-w[5]*.6);for(int i=0;i<8;i++)w[i]*=1.-sn;w[6]+=sn;}
+ vec2 uv=zWP.xz*.29;vec2 uv2=mat2(.8,-.6,.6,.8)*zWP.xz*.117+vec2(.37,.71);float am=smoothstep(.3,.7,dn2);
+ vec3 cs[8];vec3 ns[8];float sc[8];float mx=-1.;
+ for(int i=0;i<8;i++){sc[i]=-9.;if(w[i]<.015)continue;
+   vec3 c=texture(zC,vec3(uv,float(i))).rgb;${Q>=1?'vec3 nn=texture(zN,vec3(uv,float(i))).rgb;':'vec3 nn=vec3(.5,.5,.5);'}
+   ${Q>=2?'if(am>.01){vec3 c2=texture(zC,vec3(uv2,float(i))).rgb;vec3 n2=texture(zN,vec3(uv2,float(i))).rgb;c=mix(c,c2,am);nn=mix(nn,n2,am);}':''}
+   c*=i==0?vec3(1.12,1.2,1.0):i==7?vec3(1.08,1.06,1.):i==1?vec3(1.05,1.05,1.):vec3(1.);cs[i]=c;ns[i]=nn;sc[i]=w[i]+nn.b*${Q>=1?'.55':'0.'};mx=max(mx,sc[i]);}
+ vec3 col=vec3(0.),ref=vec3(0.);vec2 nr=vec2(0.);float tw=0.;
+ for(int i=0;i<8;i++){float f=max(sc[i]-mx+.2,0.);if(f<=0.)continue;col+=cs[i]*f;nr+=(ns[i].rg*2.-1.)*f;ref+=zAvg[i]*f;tw+=f;}
+ col/=tw;nr/=tw;ref/=tw;
+ vec3 tint=clamp(macro/max(ref,vec3(.03)),vec3(.55),vec3(1.6));col*=mix(vec3(1.),tint,.38)*(.9+.2*dn);
+ diffuseColor.rgb=col;zNrm=nr;}
+if(uCS>0.){vec2 wxz=zWP.xz;float cn=texture2D(detailMap,wxz*.0042+uCT*vec2(.0016,.0007)).r*.6+texture2D(detailMap,wxz*.0105+uCT*vec2(.0021,.0011)).r*.4;diffuseColor.rgb*=1.-smoothstep(.5,.68,cn)*uCS;}`)
+     .replace('#include <normal_fragment_maps>',Q>=1?`#include <normal_fragment_maps>
+{vec3 gN=normalize(vTN);vec3 T=normalize(vec3(1.,0.,0.)-gN*gN.x);vec3 B=cross(T,gN);vec3 wn=normalize(gN+(T*zNrm.x-B*zNrm.y)*.85);normal=normalize((viewMatrix*vec4(wn,0.)).xyz);}`:'#include <normal_fragment_maps>');};
+  m.customProgramCacheKey=()=>'zm'+Q;return m;}
+{const bt=buildTerrainTexture;buildTerrainTexture=async function(prog){const p=zmLoad();const r=await bt(prog);await p;return r;};}
+{const bt=buildTerrain;buildTerrain=function(){const r=bt.apply(this,arguments);
+  try{if(ZM.ok&&TMESH){zmSplat();const old=TMESH.material;TMESH.material=zmMaterial();old.dispose();}}catch(e){console.warn('zemin',e);}return r;};}
+{const ig=instGroup;instGroup=function(key,proto,mat,items,opt){if((key==='grass'||key==='flowers')&&mat&&mat.userData)mat.userData.xm=1;return ig.apply(this,arguments);};}

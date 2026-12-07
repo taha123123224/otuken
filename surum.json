@@ -1,14 +1,14 @@
 {
- "surum": "10.5.0",
- "tarih": "2026-12-07T22:01:31.000Z",
- "notlar": "Yeni giriş/kayıt ekranı ve Ötüken hesabı (bulut kayıt), yeni lobi, daha seyrek orman, kuşlar, baca dumanı, ateş böcekleri, gerçek başaklar, ekran kartına daha hafif çizim",
+ "surum": "10.6.0",
+ "tarih": "2026-12-07T23:29:05.000Z",
+ "notlar": "Yeni zemin: çayır, toprak yol, taş döşeme, orman, kaya, kum, kar ve bozkır için gerçekçi katmanlı dokular; yamalı kış örtüsü. Yeni arayüz: koçboynuzu süslü bronz çerçeveler, firuze kakmalar, yeni mini harita halkası, pencere ve giriş ekranı.",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1064455,
-   "sha256": "a5f7ccece3a4003e608f16c72ca47b1921a19075bc7adf0b35874258df8aec36"
+   "boyut": 1089194,
+   "sha256": "7e73ab8478d8d355d0d1512b5b66effafa864bdf47a7bc439162d9195094cb9b"
   },
   {
    "yol": "veri/ha.js",
@@ -61,14 +61,94 @@
    "sha256": "64b369df292b5da360e9deb4dec798a21415f05f0b1a9bb915b62984145b09c6"
   },
   {
+   "yol": "veri/z_bozkir_c.webp",
+   "boyut": 473870,
+   "sha256": "f07faf6c1e34bb2891c5e44513b3e293d18bcfb4c4b4cbde8888b713c40bec95"
+  },
+  {
+   "yol": "veri/z_bozkir_n.webp",
+   "boyut": 663674,
+   "sha256": "0f89056c949ff43870974014a60d5e4a4a62902595774a14d9ca86de94e0cfe2"
+  },
+  {
+   "yol": "veri/z_cayir_c.webp",
+   "boyut": 505350,
+   "sha256": "c17c10eb5f22f791739c43eb7447034c5ce723bf49c88f0b2cf97477cfdd567f"
+  },
+  {
+   "yol": "veri/z_cayir_n.webp",
+   "boyut": 637142,
+   "sha256": "af13d7eb86a84ea8b0c31bc7ae98e8ff7e82bfe43cc7f501bc1847c16b2dbe70"
+  },
+  {
+   "yol": "veri/z_kar_c.webp",
+   "boyut": 142412,
+   "sha256": "518bbd451512ff1a2720a2c178a3a9f6ffe96ad57c87d05accfc5cb133036966"
+  },
+  {
+   "yol": "veri/z_kar_n.webp",
+   "boyut": 112988,
+   "sha256": "f6c5f32937462dbceb506562a72dcd2a3701d70d748dcb748058649b66fd9873"
+  },
+  {
+   "yol": "veri/z_kaya_c.webp",
+   "boyut": 283942,
+   "sha256": "1b6dd21c1a95c4b72019c0a5768ad95cb0b08cbbde6c63bd6aeccf82d2d257d4"
+  },
+  {
+   "yol": "veri/z_kaya_n.webp",
+   "boyut": 561684,
+   "sha256": "fdc5fefab6504609324b8806527e79bfa5775484173f18b72800adfc11265b1e"
+  },
+  {
+   "yol": "veri/z_kum_c.webp",
+   "boyut": 150192,
+   "sha256": "ca67b3a9a9ea29f3631c2f49f5e490ccf020e7f9ea7f742c3fefc4369061fbc1"
+  },
+  {
+   "yol": "veri/z_kum_n.webp",
+   "boyut": 250954,
+   "sha256": "5ee88eddb5d7c29eb7a5fbf9671ffe52756c41a8162127b0e696309db830ac8c"
+  },
+  {
+   "yol": "veri/z_orman_c.webp",
+   "boyut": 284424,
+   "sha256": "9b5e73b247ebeed5cac7ee8262a62d19028d96128993fcf35a7fe121b3cbdc76"
+  },
+  {
+   "yol": "veri/z_orman_n.webp",
+   "boyut": 465208,
+   "sha256": "2331eadf292378001ab66c6cf710fe4e30af9d0d92513d762fea85b4266521c9"
+  },
+  {
+   "yol": "veri/z_tas_c.webp",
+   "boyut": 68282,
+   "sha256": "7cdf6e99af9beafedc29a17c5849b29eeaadbc316a571a12961805c6a30bb6a5"
+  },
+  {
+   "yol": "veri/z_tas_n.webp",
+   "boyut": 212788,
+   "sha256": "dcd0405aa6f1b657e23e31d7d869422f4e19391a2d65a9e21253cbc8d24fa241"
+  },
+  {
+   "yol": "veri/z_toprak_c.webp",
+   "boyut": 137606,
+   "sha256": "f1c230829fd155f5881057072897d3f71e07e510e81ce4e60d706d8fc7e29d8a"
+  },
+  {
+   "yol": "veri/z_toprak_n.webp",
+   "boyut": 353198,
+   "sha256": "c229dd115b13ca661f61fdf6429b8990d38f6387520d30a424a29908fc794df1"
+  },
+  {
    "yol": "three.min.js",
    "boyut": 651651,
    "sha256": "3b3a1c97de3ce65ec5b28c28d9f2805a738e9651622691ba771aa95c79d41d51"
   },
   {
    "yol": "LISANSLAR.txt",
-   "boyut": 3539,
-   "sha256": "23cd2314649a29f1cc45dccdb7bf17659e04123f7cf1333d5ade45f35787a282"
+   "boyut": 3987,
+   "sha256": "c26963b7174f1101da89afefc54213eeb2d362f10e354cac7216053cb004853d"
   },
   {
    "yol": "fonts/alegreya-sans-latin-400-normal.woff2",

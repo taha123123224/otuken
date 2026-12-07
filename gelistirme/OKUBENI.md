@@ -25,6 +25,8 @@ Yayındaki `index.html`, 9.2.0 sürümünün (commit `d095b14`) üzerine bu klas
 - `hs1.js` — 10.5.0 Ötüken hesabı: yeni giriş/kayıt ekranı, misafir modu, bulut kayıt eşitleme (4 karakter yuvası), lobi yeniden tasarımı, hesap rozeti
 - `lf1.js` — 10.5.0 canlı dünya: kuş sürüleri, baca dumanı, gece ateş böcekleri (her biri tek çizim çağrısı, GPU'da animasyon)
 - `patches/13-backbuffer.txt` — görüntü işleme açıkken ekran tamponunda gereksiz 4x MSAA kapatılır
+- `zm1.js` + `araclar/zemin.py` — 10.6.0 katmanlı arazi: 8 dikişsiz prosedürel doku (çayır, orman toprağı, toprak yol, taş döşeme, kaya, kum, kar, bozkır otu; renk + normal/yükseklik, `veri/z_*.webp`), karo türü ve bölgeye göre ağırlık haritası, yükseklik tabanlı geçiş, eğimde kaya, tekrar gizleme (yüksek+), normal haritası (orta+); kış örtüsü arazide yamalı kar katmanı, yollar ve meydan çiğnenmiş; ot kümeleri kar boyamasından çıkarıldı
+- `ui5.js` — 10.6.0 arayüz: koçboynuzu köşeli bronz çerçeveler ve firuze kakmalar (SVG, bu dosyada çizilir), keçe dokulu zemin, pahlı yuvalar/düğmeler, mini harita halkası ve bölge levhası, alt şeritte motif bordür, pencerelerin başlık şeridi, giriş ekranı kartı
 - Sunucu (`sunucu/src/index.js`): `/hesap/kayit|giris|cikis|ben|kayitlar` — PBKDF2 şifre, 30 günlük oturum, IP başına deneme sınırı, Durable Object deposunda 60 KB parçalı bulut kayıt
 - `ux.js` + `ualx.py` — Universal Animation Library 2'den ek duruş döngüleri (CC0)
 - `patches/10-grass.py` — 10.0.0 otlar: çayır öbekleri, yol kenarı temiz, kısa boy

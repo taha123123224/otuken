@@ -49,3 +49,9 @@ Mixamo animasyonları (veri/mx.js)
   1H/2H Cast Spell, Standing Draw Arrow, Victory Idle, Dizzy Idle (X Bot iskeleti üzerinde).
   Koşullar: Adobe Mixamo şartlarına göre oyunlarda telifsiz kullanılabilir; animasyonlar yalnızca oyuna işlenmiş halde
   (22 kemikli animasyon verisi) dağıtılır, ham FBX dosyaları bu depoda yer almaz.
+
+ÖTÜKEN 10.6.0 — zemin dokuları ve arayüz süsleri
+- veri/z_*.webp (çayır, orman toprağı, toprak yol, taş döşeme, kaya, kum, kar, bozkır otu) gelistirme/araclar/zemin.py
+  betiğiyle tamamen prosedürel üretilmiştir; dış kaynak içermez, projenin kendi eseridir.
+- Arayüz çerçeveleri, koçboynuzu köşe süsleri, motif bordürü ve mini harita halkası gelistirme/ui5.js içinde SVG
+  olarak çizilir; dış görsel içermez.
