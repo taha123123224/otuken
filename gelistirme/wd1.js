@@ -23,13 +23,19 @@ function wdLayout(){const isRoad=i=>ground[i]===1,F=wdFieldRects();const inF=(x,
 function wdFields(){if(WDF.done)return;WDF.done=1;const F=wdFieldRects();
   const cv=document.createElement('canvas');cv.width=64;cv.height=64;const g=cv.getContext('2d');g.fillStyle='#5a3e26';g.fillRect(0,0,64,64);for(let y=0;y<64;y+=8){g.fillStyle='#4a321e';g.fillRect(0,y,64,3);g.fillStyle='#6e4c30';g.fillRect(0,y+4,64,2);}
   const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.colorSpace=THREE.SRGBColorSpace;const soil=new THREE.MeshLambertMaterial({map:tex});
-  const crop=new THREE.MeshLambertMaterial({color:0xd8b04a,side:THREE.DoubleSide});const cg=new THREE.BufferGeometry();{const P=[];for(let k=0;k<3;k++){const a=k*Math.PI/3,c=Math.cos(a)*.16,s=Math.sin(a)*.16;P.push(-c,0,-s, c,0,s, c,.42,s, -c,0,-s, c,.42,s, -c,.42,-s);}
-    cg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));cg.computeVertexNormals();}
+  // a wheat tuft: nine thin leaning stalks, each with a seed head; green at the root, ripening to gold at the ear
+  const crop=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});const cg=new THREE.BufferGeometry();{const P=[],C=[],g0=new THREE.Color('#5f7a2c'),g1=new THREE.Color('#c9a544'),g2=new THREE.Color('#e7c76a');
+    const tri=(a,b,c,ca,cb,cc)=>{P.push(...a,...b,...c);C.push(ca.r,ca.g,ca.b,cb.r,cb.g,cb.b,cc.r,cc.g,cc.b);};
+    for(let k=0;k<9;k++){const a=k*2.399+.3,r=.03+(k%3)*.035,lean=.06+(k%4)*.03,h=.5+(k%5)*.06,bx=Math.cos(a)*r,bz=Math.sin(a)*r,tx=bx+Math.cos(a)*lean,tz=bz+Math.sin(a)*lean,w=.012,px=-Math.sin(a)*w,pz=Math.cos(a)*w;
+      tri([bx-px,0,bz-pz],[bx+px,0,bz+pz],[tx,h,tz],g0,g0,g1);
+      const ew=.028,eh=.16,ex=-Math.sin(a)*ew,ez=Math.cos(a)*ew;tri([tx-ex,h-eh*.55,tz-ez],[tx+ex,h-eh*.55,tz+ez],[tx+Math.cos(a)*.02,h+eh*.45,tz+Math.sin(a)*.02],g1,g1,g2);
+      tri([tx,h-eh,tz],[tx+ex*.8,h-eh*.5,tz+ez*.8],[tx-ex*.8,h-eh*.5,tz-ez*.8],g1,g2,g2);}
+    cg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));cg.setAttribute('color',new THREE.Float32BufferAttribute(C,3));cg.computeVertexNormals();}
   const crops=[],fence=[];
   for(const f of F){const seg=2,gw=f.w*seg,gh=f.h*seg;const geo=new THREE.PlaneGeometry(f.w,f.h,gw,gh);geo.rotateX(-Math.PI/2);const p=geo.attributes.position;const cx=f.x0+f.w/2,cy=f.y0+f.h/2;
     for(let i=0;i<p.count;i++){const x=p.getX(i)+cx,z=p.getZ(i)+cy;p.setY(i,hAt(x,z)+.04);p.setX(i,x);p.setZ(i,z);}geo.computeVertexNormals();const uv=geo.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*f.w/2,uv.getY(i)*f.h/2);
     const m=new THREE.Mesh(geo,soil);m.receiveShadow=true;SC.add(m);
-    for(let y=f.y0+.5;y<f.y0+f.h;y+=1)for(let x=f.x0+.35;x<f.x0+f.w-.2;x+=.42)crops.push([x,hAt(x,y)+.04,y+((x*7)%1)*.08,(x*13+y*7)%6]);
+    for(let y=f.y0+.5;y<f.y0+f.h;y+=1)for(let x=f.x0+.3;x<f.x0+f.w-.2;x+=.3)crops.push([x,hAt(x,y)+.04,y+((x*7)%1)*.08,(x*13+y*7)%6]);
     const L=1.64;for(const [ax,ay,bx,by] of [[f.x0-.3,f.y0-.3,f.x0+f.w+.3,f.y0-.3],[f.x0+f.w+.3,f.y0-.3,f.x0+f.w+.3,f.y0+f.h+.3],[f.x0+f.w+.3,f.y0+f.h+.3,f.x0-.3,f.y0+f.h+.3],[f.x0-.3,f.y0+f.h+.3,f.x0-.3,f.y0-.3]]){
       const len=Math.hypot(bx-ax,by-ay),n=Math.max(1,Math.round(len/L)),r=Math.atan2(-(by-ay),bx-ax);for(let k=0;k<n;k++){if(k===1&&ay===by&&ay<f.y0)continue;const t=(k+.5)/n,x=ax+(bx-ax)*t,z=ay+(by-ay)*t;fence.push({x,z,y:hAt(x,z),r,s:1});}}}
   const im=new THREE.InstancedMesh(cg,crop,crops.length);const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),v=new THREE.Vector3(),sc=new THREE.Vector3();

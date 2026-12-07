@@ -18,6 +18,10 @@ export default {
       const r = await env.DUNYA.get(id).fetch('https://dunya/durum');
       return new Response(await r.text(), { headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*' } });
     }
+    if (url.pathname.startsWith('/hesap/')) {
+      const id = env.DUNYA.idFromName('dunya');
+      return env.DUNYA.get(id).fetch(req);
+    }
     if (url.pathname === '/ws') {
       if (req.headers.get('Upgrade') !== 'websocket') return new Response('WebSocket bekleniyor', { status: 426 });
       const id = env.DUNYA.idFromName('dunya');
@@ -48,12 +52,76 @@ export class Dunya {
       for (const { st } of this.conns.values()) for (const r in st.rooms) ch[r] = (ch[r] || 0) + 1;
       return new Response(JSON.stringify({ ok: true, ad: 'Ötüken', baglanti: this.conns.size, kanallar: ch }));
     }
+    if (url.pathname.startsWith('/hesap/')) return this.hesap(req, url);
     const pair = new WebSocketPair(); const [client, server] = Object.values(pair);
     const st = { peer: rid(), uid: null, name: '', rooms: {}, subs: {}, tk: BURST, tt: Date.now() };
     this.ctx.acceptWebSocket(server);
     server.serializeAttachment(st);
     this.conns.set(st.peer, { ws: server, st });
     return new Response(null, { status: 101, webSocket: client });
+  }
+
+  // ---------- accounts (Ötüken hesabı) ----------
+  // POST /hesap/kayit {ad,sifre,uid?,key?}  POST /hesap/giris {ad,sifre}  POST /hesap/cikis
+  // GET /hesap/ben   GET|PUT /hesap/kayitlar (cloud save bundle)   — auth: "Authorization: Bearer <token>"
+  // Passwords: PBKDF2-SHA256 with a per-account salt. Tokens: random, 30 days. Login attempts are rate-limited per IP.
+  async hesap(req, url) {
+    const H = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type, authorization', 'access-control-allow-methods': 'GET, POST, PUT, OPTIONS', 'cache-control': 'no-store' };
+    const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: H });
+    if (req.method === 'OPTIONS') return new Response(null, { headers: H });
+    const st = this.ctx.storage, p = url.pathname, now = Date.now();
+    const ip = req.headers.get('cf-connecting-ip') || '?';
+    this.lim = this.lim || new Map();
+    const limited = (w) => { const k = ip + w; let e = this.lim.get(k); if (!e || now - e.t > 600000) { e = { n: 0, t: now }; this.lim.set(k, e); } e.n++; if (this.lim.size > 5000) this.lim.clear(); return e.n > (w === 'k' ? 8 : 25); };
+    const body = async () => { try { const t = await req.text(); if (t.length > 700000) return null; return JSON.parse(t); } catch (e) { return null; } };
+    const auth = async () => { const h = req.headers.get('authorization') || ''; const t = h.startsWith('Bearer ') ? h.slice(7) : ''; if (!/^[a-f0-9]{40}$/.test(t)) return null;
+      const s = await st.get('t:' + t); if (!s || s.exp < now) return null; const a = await st.get('h:' + s.k); return a ? { a, k: s.k, t } : null; };
+    const AD_RE = /^[A-Za-z0-9_ÇĞİÖŞÜçğıöşü]{3,16}$/u;
+    const pbk = async (pw, salt) => { const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+      const b = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(salt), iterations: 60000 }, key, 256); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); };
+    const token = async (k) => { const t = rid() + rid(); await st.put('t:' + t, { k, exp: now + 30 * 864e5 }); return t; };
+    const pub = (a, t) => ({ ok: true, token: t, ad: a.ad, uid: a.uid, key: a.key });
+    if (p === '/hesap/kayit' && req.method === 'POST') {
+      if (limited('k')) return J({ ok: false, code: 'cok_deneme' }, 429);
+      const b = await body(); if (!b) return J({ ok: false, code: 'bozuk' }, 400);
+      const ad = String(b.ad || '').trim(), pw = String(b.sifre || '');
+      if (!AD_RE.test(ad)) return J({ ok: false, code: 'ad_gecersiz' }, 400);
+      if (pw.length < 6 || pw.length > 72) return J({ ok: false, code: 'sifre_kisa' }, 400);
+      const k = ad.toLocaleLowerCase('tr');
+      if (await st.get('h:' + k)) return J({ ok: false, code: 'ad_alinmis' }, 409);
+      // keep the player's current online identity (friends, clan) when it is really theirs and not yet bound to an account
+      let uid = String(b.uid || ''), key = String(b.key || '');
+      let keep = false;
+      if (UID_RE.test(uid) && key.length >= 16 && key.length <= 128 && !(await st.get('hu:' + uid))) { const old = await st.get('a:' + uid); keep = !old || old === await sha(key); }
+      if (!keep) { uid = 'u' + rid().slice(0, 14); key = rid() + rid(); }
+      await st.put('a:' + uid, await sha(key));
+      const salt = rid(); const a = { ad, uid, key, salt, h: await pbk(pw, salt), t: now };
+      await st.put('h:' + k, a); await st.put('hu:' + uid, k);
+      return J(pub(a, await token(k)));
+    }
+    if (p === '/hesap/giris' && req.method === 'POST') {
+      if (limited('g')) return J({ ok: false, code: 'cok_deneme' }, 429);
+      const b = await body(); if (!b) return J({ ok: false, code: 'bozuk' }, 400);
+      const k = String(b.ad || '').trim().toLocaleLowerCase('tr'); const a = k && await st.get('h:' + k);
+      if (!a || await pbk(String(b.sifre || ''), a.salt) !== a.h) return J({ ok: false, code: 'yanlis' }, 401);
+      return J(pub(a, await token(k)));
+    }
+    const me = await auth();
+    if (!me) return J({ ok: false, code: 'oturum' }, 401);
+    if (p === '/hesap/ben') return J({ ok: true, ad: me.a.ad, uid: me.a.uid });
+    if (p === '/hesap/cikis' && req.method === 'POST') { await st.delete('t:' + me.t); return J({ ok: true }); }
+    if (p === '/hesap/kayitlar') {
+      const base = 's:' + me.k;
+      if (req.method === 'GET') { const m = await st.get(base); if (!m) return J({ ok: true, veri: null });
+        const parts = await st.get([...Array(m.n).keys()].map(i => base + ':' + i)); let v = ''; for (let i = 0; i < m.n; i++) v += parts.get(base + ':' + i) || '';
+        return J({ ok: true, veri: v, t: m.t }); }
+      if (req.method === 'PUT') { const t = await req.text(); if (t.length > 600000) return J({ ok: false, code: 'buyuk' }, 413);
+        const CH = 60000, n = Math.max(1, Math.ceil(t.length / CH)), o = {}; for (let i = 0; i < n; i++) o[base + ':' + i] = t.slice(i * CH, (i + 1) * CH);
+        const m0 = await st.get(base); await st.put(o); await st.put(base, { n, t: now });
+        if (m0 && m0.n > n) await st.delete([...Array(m0.n - n).keys()].map(i => base + ':' + (n + i)));
+        return J({ ok: true, t: now }); }
+    }
+    return J({ ok: false, code: 'yok' }, 404);
   }
 
   save(c) { try { c.ws.serializeAttachment(c.st); } catch (e) { } }

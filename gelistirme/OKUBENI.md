@@ -22,6 +22,10 @@ Yayındaki `index.html`, 9.2.0 sürümünün (commit `d095b14`) üzerine bu klas
 - `pf2.js` + `patches/12-budget.txt` — 10.2.1 takılma düzeltmesi: karede en fazla 2 yeni model, gölgelendiriciler paralel derlenene kadar model gizli, girişte "Dünya hazırlanıyor" ısınması (tüm canavarlar, at, gölge gölgelendiricileri); `hitch.py` ölçüm betiği
 - `mx1.js` + `veri/mx.js` + `mx2glb.py` — 10.3.0 Mixamo hareket katmanı: sınıflara özel vuruş/büyü/yay animasyonları, darbe alma, seviye atlama zafer pozu, sersemleme; saldırı kliplerinin yoğun bölümü otomatik bulunur
 - `pf3.js` — 10.4.0 akıcılık: üst ayarlarda süper örnekleme kaldırıldı, MSAA 2x (Sinematik 4x), akıllı kalite yöneticisi (ortam gölgelemesi → gölge yenileme → parlama, gölgelendirici derletmeden), ikon ve portre arka planda; `pf2.js` pfCompile ile modeller ana karedeki sis/ışık/hedefle önceden derlenir; `hitch.py` kare kilitleyen derlemeleri nesne bazında listeler
+- `hs1.js` — 10.5.0 Ötüken hesabı: yeni giriş/kayıt ekranı, misafir modu, bulut kayıt eşitleme (4 karakter yuvası), lobi yeniden tasarımı, hesap rozeti
+- `lf1.js` — 10.5.0 canlı dünya: kuş sürüleri, baca dumanı, gece ateş böcekleri (her biri tek çizim çağrısı, GPU'da animasyon)
+- `patches/13-backbuffer.txt` — görüntü işleme açıkken ekran tamponunda gereksiz 4x MSAA kapatılır
+- Sunucu (`sunucu/src/index.js`): `/hesap/kayit|giris|cikis|ben|kayitlar` — PBKDF2 şifre, 30 günlük oturum, IP başına deneme sınırı, Durable Object deposunda 60 KB parçalı bulut kayıt
 - `ux.js` + `ualx.py` — Universal Animation Library 2'den ek duruş döngüleri (CC0)
 - `patches/10-grass.py` — 10.0.0 otlar: çayır öbekleri, yol kenarı temiz, kısa boy
 - `vl1.js` — 9.4.0 büyük köy (Quaternius Medieval Village MegaKit + Fantasy Props MegaKit, CC0): evler parçalardan kurulur, malzeme başına birleştirilip örneklenir

@@ -1,14 +1,14 @@
 {
- "surum": "10.4.0",
- "tarih": "2026-12-06T10:24:30.000Z",
- "notlar": "Akıcılık güncellemesi: üst grafik ayarları ekran kartını daha az yoruyor, akıllı kalite yöneticisi, savaşta ve envanterde gölgelendirici donmaları giderildi",
+ "surum": "10.5.0",
+ "tarih": "2026-12-07T22:01:31.000Z",
+ "notlar": "Yeni giriş/kayıt ekranı ve Ötüken hesabı (bulut kayıt), yeni lobi, daha seyrek orman, kuşlar, baca dumanı, ateş böcekleri, gerçek başaklar, ekran kartına daha hafif çizim",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1029114,
-   "sha256": "30871fe68ac5d02b2207e531d62dbd945d2c4e09caa47ca31c5483de52f88151"
+   "boyut": 1064455,
+   "sha256": "a5f7ccece3a4003e608f16c72ca47b1921a19075bc7adf0b35874258df8aec36"
   },
   {
    "yol": "veri/ha.js",
