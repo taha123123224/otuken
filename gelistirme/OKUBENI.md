@@ -88,3 +88,5 @@ Yayındaki `index.html`, 9.2.0 sürümünün (commit `d095b14`) üzerine bu klas
 - `at1.js` + `patches/29-dunya3.py` — 10.20.0 hep güneşli gündüz, sis ve hava perdesi yok, açık mavi nehirler, sakin çim, ağaçlar ve gereksiz süsler seyreltildi, Yongan büyüdü, zindanlar 4 kat alan, yeni zindan kapısı, balıkta olta
 - `mt1.js` — 10.20.0 Market'te TL ile binekler (Kaplan, Aslan, Kar Leoparı, Bozkurt, Ruh Kurdu, Ak Geyik, Kara Boğa)
 - `mn1.js` — 10.20.0 yeni örümcek ve kürklü ayı modelleri; `patches/28-buz.py` Buzul Mağarası buz görünümü; `br1.js` sade taş kemer köprüler; `pz1.js` dev pazar meydanı ve surları
+- `bn1.js` + `model/m_*.glb` — 10.21.0 gerçek binek modelleri: Akhal-Teke at (varsayılan at), Sibirya kaplanı, altın aslan (Blender ile USDZ→GLB, aslana iskelet kuruldu), yordamsal yürüyüş/dörtnal; at markette satılmaz
+- `yl1.js` — 10.21.0 patika ağı (oba kapıları, kervansaray, pazar, zindan kapıları, balıkçılar → en yakın yol), yollar %30 geniş, yumuşak 3072/4096 gölge, arazide tam anizotropi; `mn1.js` kurtlara kürk kabukları

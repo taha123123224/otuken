@@ -1,14 +1,14 @@
 {
- "surum": "10.20.0",
- "tarih": "2026-12-09T19:40:14.000Z",
- "notlar": "Hep güneşli gündüz, sis yok, açık mavi nehirler, sade taş köprüler, dev pazar, yeni binekler, yeni örümcek ve ayı, buz mağarası, büyük zindanlar, balta ve olta düzeltmesi",
+ "surum": "10.21.0",
+ "tarih": "2026-12-09T20:19:46.000Z",
+ "notlar": "Gerçek at, kaplan ve aslan modelleri; patika ağı ve geniş yollar; kürklü kurtlar; yumuşak ve keskin gölgeler",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1546505,
-   "sha256": "4f0d7692c23db774d26c94b17095504282e4a09f60535fe424b6351770c473d8"
+   "boyut": 1558657,
+   "sha256": "0b3710be517273caae4c6c213843462dd2501b405add2b5b060ff4c2f5642c5d"
   },
   {
    "yol": "veri/ha.js",
@@ -39,6 +39,21 @@
    "yol": "veri/koy.js",
    "boyut": 3294897,
    "sha256": "d05bcae9d7d251211b350a2be405a16d0014bfdf36767f714201872de8741b0c"
+  },
+  {
+   "yol": "veri/m_aslan.glb",
+   "boyut": 2369268,
+   "sha256": "0adc450792a03063c191a64e5e76a24bbba4c6730af60ae3f4236d6278ace39c"
+  },
+  {
+   "yol": "veri/m_at.glb",
+   "boyut": 3658904,
+   "sha256": "98f2143566ec7f77207583fa6811ca061727202dcc88ceacd462e9ce126d7b40"
+  },
+  {
+   "yol": "veri/m_kaplan.glb",
+   "boyut": 5579332,
+   "sha256": "6f7d6f0b5426aae0585aef958c6838fce326100311aaf8e9bcf1cc40eecc6f1f"
   },
   {
    "yol": "veri/mon.js",

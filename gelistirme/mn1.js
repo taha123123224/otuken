@@ -71,3 +71,15 @@ function mnBear(d){const S=d.size/16,L=1.1*S,root=new THREE.Group(),body=grp(roo
   R.tor.position.y=L*.42+L*.18+Math.abs(Math.sin(w))*.04*L*mv+sw*L*.25-dd*L*.3;R.tor.rotation.z=sw*.55+Math.sin(w)*.03*mv;R.tor.rotation.x=Math.sin(w*.5)*.04*mv;
   R.head.rotation.y=Math.sin(now*.7)*.15*(1-mv);R.head.rotation.z=-sw*.3+Math.sin(now*1.1)*.03;R.jaw.rotation.z=-sw*.45-(st.aggro?.08+.05*Math.sin(now*4):0);
   R.body.rotation.x=dd*1.4;const q=st.squash>0?st.squash:0;R.root.scale.set(1+.08*q,1-.08*q,1+.08*q);};}
+// ---------------- kurt: kürk kabukları (iskelete bağlı)
+// Kurt modelinin her deri örgüsünün üstüne aynı iskelete bağlı 4 kat kabuk eklenir; kabuklar deriden dışa itilir ve
+// gövdeye yapışık 3B tüy deseniyle seyrelir. Sonuç: düz renkli poligon kurt yerine yumuşak, tüylü bir silüet.
+function mnWolfFur(R){if(!R||!R.inner||R._fur)return;R._fur=1;const q=CFG.quality;if(q==='dusuk'||q==='orta')return;const N=4;
+  const sk=[];R.inner.traverse(o=>{if(o.isSkinnedMesh)sk.push(o);});
+  for(const o of sk){o.geometry.computeBoundingBox();const gs=o.geometry.boundingBox.getSize(new THREE.Vector3()),gl=Math.max(gs.x,gs.y,gs.z)||1;const base=Array.isArray(o.material)?o.material[0]:o.material;
+    for(let l=1;l<=N;l++){const f=l/N;const m=new THREE.MeshStandardMaterial({color:(base.color?base.color.clone():new THREE.Color('#888')).multiplyScalar(.9+.3*f),roughness:1,vertexColors:!!base.vertexColors});
+      m.onBeforeCompile=sh=>{sh.uniforms.uF={value:gl*.022*f};sh.uniforms.uA={value:f};sh.uniforms.uK={value:220/gl};
+        sh.vertexShader='uniform float uF;varying vec3 vWP2;\n'+sh.vertexShader.replace('#include <skinning_vertex>','#include <skinning_vertex>\ntransformed+=normalize(objectNormal)*uF;vWP2=position;');
+        sh.fragmentShader='uniform float uA,uK;varying vec3 vWP2;\n'+sh.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n{vec3 c=floor(vWP2*uK);float h=fract(sin(dot(c,vec3(12.9898,78.233,37.719)))*43758.5453);if(h<uA*.85+.1)discard;}');};
+      m.customProgramCacheKey=()=>'wolffur';const s=new THREE.SkinnedMesh(o.geometry,m);s.bind(o.skeleton,o.bindMatrix);s.frustumCulled=false;s.castShadow=false;s.receiveShadow=true;o.parent.add(s);s.position.copy(o.position);s.quaternion.copy(o.quaternion);s.scale.copy(o.scale);}}}
+{const ba=buildAnimal;buildAnimal=function(k,d,opt){const R=ba.apply(this,arguments);try{if(R&&k==='Wolf'&&d&&!(opt&&opt.len&&d.size===16))mnWolfFur(R);}catch(e){console.warn('kurt kürk',e);}return R;};}

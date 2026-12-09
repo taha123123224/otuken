@@ -18,8 +18,10 @@ R1("disc.position.set(x,y0+1.75,z);disc.scale.set(1,1.15,1);","disc.position.set
 import re
 m=re.search(r"const dens=z===1\?\.09:z===2\?\.15:z===3\?\.12:z===9\?\.018:z===10\?\.13:z===11\?\.17:z===12\?\.012:z===13\?\.045:\.1;",s)
 assert m;s=s.replace(m.group(0),"const dens=(z===1?.09:z===2?.15:z===3?.12:z===9?.018:z===10?.13:z===11?.17:z===12?.012:z===13?.045:.1)*.45;",1)
-R1("useModel(HORSEK,'horse'+(ANI.ready?'#a':''),buildHorse)","useModel(HORSEK,'horse'+(ANI.ready?'#a':'')+(P.mountK||''),()=>P.mountK&&typeof buildMount==='function'?buildMount(P.mountK):buildHorse())")
-R1("useModel(hk,'horse'+(ANI.ready?'#a':''),buildHorse)","useModel(hk,'horse'+(ANI.ready?'#a':'')+(o.mk||''),()=>o.mk&&typeof buildMount==='function'?buildMount(o.mk):buildHorse())")
+R1("useModel(HORSEK,'horse'+(ANI.ready?'#a':''),buildHorse)","useModel(HORSEK,'horse'+(ANI.ready?'#a':'')+(P.mountK||'')+'#'+(typeof BN!=='undefined'?BN.v:0),()=>P.mountK&&typeof buildMount==='function'?buildMount(P.mountK):buildHorse())")
+R1("useModel(hk,'horse'+(ANI.ready?'#a':''),buildHorse)","useModel(hk,'horse'+(ANI.ready?'#a':'')+(o.mk||'')+'#'+(typeof BN!=='undefined'?BN.v:0),()=>o.mk&&typeof buildMount==='function'?buildMount(o.mk):buildHorse())")
 R1("mt:P.mounted?1:0,","mt:P.mounted?1:0,mk:P.mountK||null,")
 R1("o.mt=!!p.mt","o.mt=!!p.mt;o.mk=typeof p.mk==='string'&&typeof MOUNTS!=='undefined'&&MOUNTS[p.mk]?p.mk:null")
 R1("'tl','tlDay','tlLog'])o[k]=P[k];","'tl','tlDay','tlLog','mounts','mountK'])o[k]=P[k];")
+
+R1("function paintRoad(pts,w=2.4,mea=1.5){const P=","function paintRoad(pts,w=2.4,mea=1.5){w*=1.3;const P=")
