@@ -1,0 +1,3 @@
+if(ri>0){RAYS.uniforms.tM.value=PP.rt.texture;RAYS.uniforms.tD.value=dtex;RAYS.uniforms.uI.value=ri;pass(RAYS,PP.gr);}
+-----
+if(ri>0){RAYS.uniforms.tM.value=PP.rt.texture;RAYS.uniforms.tD.value=dtex;RAYS.uniforms.uI.value=ri;pass(RAYS,PP.gr);}else if(typeof volPass==='function'){try{ri=volPass(env,dtex);}catch(e){ri=0;}}

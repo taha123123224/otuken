@@ -1,14 +1,14 @@
 {
- "surum": "10.13.0",
- "tarih": "2026-12-09T13:12:26.000Z",
- "notlar": "Boyalı eşya ve menü simgeleri, alt menü eski yerinde, yeni yükleme ekranı sahnesi",
+ "surum": "10.14.0",
+ "tarih": "2026-12-09T13:42:24.000Z",
+ "notlar": "Gerçekçi hacimsel güneş ışığı, 56 etkinlik, Ötüken Portalı (sıralama, takvim, rehber), Market ve Ötüken TL, yeni zindanlar, zorluk",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1274159,
-   "sha256": "6d634b63a0d8da26e4ebdf706c21091e32abb48ffc19a36fc77bc656680a307f"
+   "boyut": 1313452,
+   "sha256": "35ce1f32d20ec8a5b961307d672dfb8be08ebacac0c9686ead9d4ff7df7a17c1"
   },
   {
    "yol": "veri/ha.js",

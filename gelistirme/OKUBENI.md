@@ -60,3 +60,7 @@ Yayındaki `index.html`, 9.2.0 sürümünün (commit `d095b14`) üzerine bu klas
 - `ev1.js` — 10.12.0 dünya etkinlikleri (her 30 dakikada 12 dk: Altın Saat, Tecrübe Rüzgârı, Metin Yağmuru, Köy Baskını) ve etkinlik şeridi; daha sert canavarlar, daha çok elit
 - `ic2.js` — 10.13.0 el boyaması tarzında eşya simgeleri (iksir, kâğıt, kitap, efsun, taş, sandık, kese, mühür, malzemeler) ve alt menü simgeleri; silah/zırh simgelerine renkli hale. `ui9.js` çıkarıldı (menü eski yerinde)
 - `ld1.js` — 10.13.0 yükleme ekranı arka planı: hareketli boyalı bozkır sahnesi (güneş ışınları, karlı dağlar, otağlar, tuğlar, uluyan bozkurt, kıvılcımlar)
+- `vl2.js` + `patches/23-hacim.txt` — 10.14.0 hacimsel güneş ışığı: gölge haritası boyunca ışın yürütme (volumetric light scattering), Henyey-Greenstein saçılması; eski şerit huzmeler kaldırıldı
+- `ev1.js` — 10.14.0 56 etkinlik (çarpanlar, bölge avları, 4 köyde baskınlar, elit akınları, demirci/cevher şenlikleri); zorluk: tecrübe %20, eşya düşmesi %30 daha az
+- `pt1.js` — 10.14.0 Ötüken Portalı (P): ana sayfa, canlı sıralama (oyuncu/sınıf/klan), 24 saatlik etkinlik takvimi, rehber, Market ve Ötüken TL. Gerçek ödeme altyapısı bağlı değil
+- `patches/24-zindan.py` — 10.14.0 zindanlar: daha geniş mağara, 5 bağlantılı oda, büyük patron salonu, daha çok kamp ve süs

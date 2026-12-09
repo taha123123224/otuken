@@ -10,7 +10,7 @@ const WX={snow:false,nx:rnd(900,1700),cov:.06,rays:null,dust:null,t:0,k:0};
   if(XM.snow){XM.snow.visible=XM.snow.visible&&WX.snow;}
   const c=document.getElementById('xmSnowC');if(c)c.style.display='none';};}
 // ---- güneş huzmeleri: kameraya dönen uzun yarı saydam şeritler, güneş yönüne eğik
-function wxRays(){if(WX.rays||!SC)return;const N=CFG.quality==='dusuk'?0:CFG.quality==='orta'?14:22;if(!N)return;
+function wxRays(){if(WX.rays||!SC)return;const N=0;if(!N)return;
   const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([-.5,0,0, .5,0,0, .5,1,0, -.5,0,0, .5,1,0, -.5,1,0],3));
   const io=new Float32Array(N*4);for(let i=0;i<N;i++){io[i*4]=R()*28;io[i*4+1]=R()*28;io[i*4+2]=R();io[i*4+3]=R()*6.28;}
   g.setAttribute('io',new THREE.InstancedBufferAttribute(io,4));g.instanceCount=N;
