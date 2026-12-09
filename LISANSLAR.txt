@@ -55,3 +55,10 @@ Mixamo animasyonları (veri/mx.js)
   betiğiyle tamamen prosedürel üretilmiştir; dış kaynak içermez, projenin kendi eseridir.
 - Arayüz çerçeveleri, koçboynuzu köşe süsleri, motif bordürü ve mini harita halkası gelistirme/ui5.js içinde SVG
   olarak çizilir; dış görsel içermez.
+
+ÖTÜKEN 10.7.0 — simge silüetleri
+- Beceri, statü ve ayar sekmesi simgelerindeki silüetler game-icons.net'ten alınmıştır
+  (https://game-icons.net, https://github.com/game-icons/icons) — Lorc (https://lorcblog.blogspot.com) ve
+  Delapouite (https://delapouite.com), Creative Commons Attribution 3.0 (CC BY 3.0) lisansıyla.
+  Boyama, ışık, renk ve çerçeveler gelistirme/sk1.js ve gelistirme/ui7.js içinde kodla eklenir (değiştirilmiş kullanım).
+- Lobi sahnesi (gökyüzü, dağlar, rün halkası, sancak, mangallar) gelistirme/st1.js içinde kodla üretilir; dış görsel içermez.

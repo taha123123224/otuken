@@ -23,7 +23,7 @@ const PF_LOD={dusuk:12,orta:20,yuksek:30,ultra:40,sinematik:52},PF_FAR={dusuk:46
     if(U0.cs0===undefined)U0.cs0=im.castShadow;if(U0.cs0)im.castShadow=d<(CFG.quality==='sinematik'?44:CFG.quality==='ultra'?36:28);
     if(!U0.px)continue;const lod=d>ld;const g=lod?U0.px:U0.hiG,m=lod?pfMat():U0.hiM;if(im.geometry!==g){im.geometry=g;im.material=m;}}};}
 // fog / view distance per quality (the far plane follows the fog)
-{const ae=applyEnv;applyEnv=function(env,tx,tz){ae(env,tx,tz);if(DGENV[env.z])return;const f=PF_FAR[CFG.quality];if(f&&SC.fog.far>f){SC.fog.far=f;SC.fog.near=Math.min(SC.fog.near,f*.45);const nf=Math.round(f+10);if(CAM3.far!==nf){CAM3.far=nf;CAM3.updateProjectionMatrix();}}};}
+{const ae=applyEnv;applyEnv=function(env,tx,tz){ae(env,tx,tz);if(DGENV[env.z])return;const f=PF_FAR[CFG.quality];if(f&&SC.fog.far>f){SC.fog.far=f;SC.fog.near=Math.min(SC.fog.near,f*.68);const nf=Math.round(f+10);if(CAM3.far!==nf){CAM3.far=nf;CAM3.updateProjectionMatrix();}}};}
 // graphics card check: if the browser fell back to software rendering, say so (that alone makes any game crawl)
 try{const c=document.createElement('canvas').getContext('webgl2')||document.createElement('canvas').getContext('webgl');const e=c&&c.getExtension('WEBGL_debug_renderer_info');PF.gpu=e?c.getParameter(e.UNMASKED_RENDERER_WEBGL):'';
   PF.soft=/swiftshader|llvmpipe|software|basic render|microsoft basic/i.test(PF.gpu);}catch(e){}

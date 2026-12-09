@@ -1,0 +1,15 @@
+float hk=1.-exp(-max(0.,dist-14.)*.018);c=mix(c,uHz,hk*.32*uIn);
+-----
+float hk=1.-exp(-max(0.,dist-40.)*.011);c=mix(c,uHz,hk*.12*uIn);
+=====
+float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,1.1);
+-----
+float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,1.18);
+=====
+weather.type=r<.56?'clear':r<.84?'rain':'fog';
+-----
+weather.type=r<.72?'clear':'rain';
+=====
+if(!CFG.weather&&OUTZ(z))a*=.5;MIST.visible=
+-----
+if(!CFG.weather&&OUTZ(z))a*=.5;if(!DGZ(z)&&z!==10)a*=.25;MIST.visible=

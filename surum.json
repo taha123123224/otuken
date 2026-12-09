@@ -1,14 +1,14 @@
 {
- "surum": "10.6.0",
- "tarih": "2026-12-07T23:29:05.000Z",
- "notlar": "Yeni zemin: çayır, toprak yol, taş döşeme, orman, kaya, kum, kar ve bozkır için gerçekçi katmanlı dokular; yamalı kış örtüsü. Yeni arayüz: koçboynuzu süslü bronz çerçeveler, firuze kakmalar, yeni mini harita halkası, pencere ve giriş ekranı.",
+ "surum": "10.7.0",
+ "tarih": "2026-12-09T08:32:41.000Z",
+ "notlar": "Yeni lobi ve karakter oluşturma sahnesi (gün batımı bozkır, rün halkası, ateşler, dönen karakter, gösteri hareketleri). Gereksiz sis ve pus kaldırıldı, renkler canlı. Yeni beceri simgeleri; yenilenen karakter, beceriler, eşya bilgi kartı, ayarlar ve oyuncu levhası.",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1089194,
-   "sha256": "7e73ab8478d8d355d0d1512b5b66effafa864bdf47a7bc439162d9195094cb9b"
+   "boyut": 1171279,
+   "sha256": "cae0b9f61e976d60f481cdb4ccb07e852cbf0f882117570d136ef98302d32fe2"
   },
   {
    "yol": "veri/ha.js",
@@ -147,8 +147,8 @@
   },
   {
    "yol": "LISANSLAR.txt",
-   "boyut": 3987,
-   "sha256": "c26963b7174f1101da89afefc54213eeb2d362f10e354cac7216053cb004853d"
+   "boyut": 4593,
+   "sha256": "5e03540d89cfaad3779cff12f6affd597908cd1f30287fd992208ba1aaca9ff8"
   },
   {
    "yol": "fonts/alegreya-sans-latin-400-normal.woff2",
