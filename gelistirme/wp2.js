@@ -15,9 +15,10 @@ defItem('u_fr_gdag',{uq:1,dg:'frost',name:'Kırağı Dişi',type:'weapon',slot:'
 defItem('u_fi_gaxe',{uq:1,dg:'fire',name:'Kızıl Ejder Teberi',type:'weapon',slot:'weapon',sub:'gaxe',cls:['war'],lvl:72,tier:8,atk:[290,352],price:priceFor(72)*3,fixed:[{k:'boss',v:12},{k:'crit',v:6}],d:'Ateş Kalesi\'nin efendisinin teberi. Savruldukça közler saçar.'});
 defItem('u_fi_axe',{uq:1,dg:'fire',name:'Kor Baltası',type:'weapon',slot:'weapon',sub:'axe',cls:['war','sura'],lvl:72,tier:8,atk:[262,318],price:priceFor(72)*3,fixed:[{k:'mon',v:14},{k:'pen',v:6}],d:'Lav ırmağında su verilmiş balta; kabzası hâlâ sıcaktır.'});
 // ---- 3B modeller
+function wp2Scale(g,k){for(const c of g.children){c.position.multiplyScalar(k);c.scale.multiplyScalar(k);}return g;}
 function wp2Mats(tier,plus){const em=plus>=7?new THREE.Color(TIER_COL[tier]||'#fff').multiplyScalar((plus-6)*.14).getHex():0;
   return {steel:mat((typeof EQ_BLADE!=='undefined'&&EQ_BLADE[tier])||'#c6cad0',{metal:1,emissive:em}),edge:mat('#f2f5f8',{metal:1,emissive:em}),gold:mat(tier>=5?'#e8c063':'#b88a3a',{metal:1}),
-    lea:mat('#3a2416'),wood:mat('#5a3a22'),dk:mat('#1a1410',{metal:1}),gem:mat(TIER_COL[tier]||'#e0384a',{emissive:new THREE.Color(TIER_COL[tier]||'#e0384a').multiplyScalar(.35).getHex()})};}
+    lea:mat('#4a2e1a'),wood:mat('#9a6a3a'),dk:mat('#1a1410',{metal:1}),gem:mat(TIER_COL[tier]||'#e0384a',{emissive:new THREE.Color(TIER_COL[tier]||'#e0384a').multiplyScalar(.35).getHex()})};}
 function wp2Grip(g,M,len){mesh(TP(.026,.03,10),M.lea,1,len,1,0,-.08-len/2+.13,0,g);for(let k=0;k<4;k++)mesh(TP(.031,.031,10),M.gold,1,.01,1,0,.03-k*len/4.5,0,g,false);}
 function wp2Saber(tier,plus){const g=new THREE.Group(),tip=new THREE.Object3D(),base=new THREE.Object3D();g.add(tip,base);g.userData={tip,base};const M=wp2Mats(tier,plus);
   wp2Grip(g,M,.26);const pm=mesh(USPH,M.gold,.04,.03,.035,.02,-.235,0,g);pm.rotation.z=-.5;mesh(USPH,M.gem,.018,.018,.018,.04,-.245,0,g,false);
@@ -42,7 +43,7 @@ function wp2GDag(tier,plus){const g=new THREE.Group(),tip=new THREE.Object3D(),b
   mesh2(wpExtrude('gdbE',[[.04,.1],[.05,.28],[.058,.46],[.054,.62],[.072,.74],[.064,.76],[.04,.62],[.042,.46],[.036,.28],[.03,.1]],.024),M.edge,g);
   mesh2(wpExtrude('gdbF',[[-.016,.12],[-.012,.5],[0,.52],[.002,.12]],.026),M.gem,g);
   tip.position.set(0,.74,-.06);base.position.set(0,.16,0);return g;}
-{const bw=buildWeapon3;buildWeapon3=function(sub,tier,plus){try{if(sub==='saber')return wp2Saber(tier|0,plus||0);if(sub==='axe')return wp2Axe(tier|0,plus||0,false);if(sub==='gaxe')return wp2Axe(tier|0,plus||0,true);if(sub==='gdag')return wp2GDag(tier|0,plus||0);}catch(e){console.warn('wp2',e);}return bw(sub,tier,plus);};}
+{const bw=buildWeapon3;buildWeapon3=function(sub,tier,plus){try{if(sub==='saber')return wp2Scale(wp2Saber(tier|0,plus||0),1.08);if(sub==='axe')return wp2Scale(wp2Axe(tier|0,plus||0,false),1.4);if(sub==='gaxe')return wp2Scale(wp2Axe(tier|0,plus||0,true),1.22);if(sub==='gdag')return wp2Scale(wp2GDag(tier|0,plus||0),1.2);}catch(e){console.warn('wp2',e);}return bw(sub,tier,plus);};}
 // ---- boyalı simgeler (64 birim, çapraz)
 function wp2Steel(g,x0,x1,tier){const b=(typeof EQ_BLADE!=='undefined'&&EQ_BLADE[tier])||'#c6cad0';return ic2Lin(g,x0,0,x1,0,[[0,ic2Shade(b,-.45)],[.42,ic2Shade(b,.35)],[.55,'#ffffff'],[.7,ic2Shade(b,.1)],[1,ic2Shade(b,-.5)]]);}
 function wp2Hilt(g,y,w,tier,big){const gc=tier>=5?'#e8c063':'#b88a3a';g.fillStyle=ic2Lin(g,0,y-3,0,y+3,[[0,ic2Shade(gc,.4)],[.5,gc],[1,ic2Shade(gc,-.45)]]);g.beginPath();g.roundRect(32-w/2,y-2.6,w,5.2,2.6);g.fill();ic2Ink(g,1.2);

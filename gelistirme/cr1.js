@@ -20,7 +20,7 @@ function crHook(m){if(!m||m.userData.cr)return m;let c=CRM.get(m.uuid);if(c)retu
   c.customProgramCacheKey=()=>pk()+'|cr1';if(c.isMeshStandardMaterial){c.roughness=Math.max(.42,Math.min(.85,c.roughness));}
   CRM.set(m.uuid,c);return c;}
 function crApply(R){const root=R&&(R.root||R);if(!root||!root.traverse||root.userData.cr)return R;root.userData.cr=1;
-  root.traverse(o=>{if(!o.isMesh||o.isSprite)return;if(o.material&&o.material.blending===THREE.AdditiveBlending)return;
+  const walk=(o,f)=>{if(o.userData&&o.userData.tip&&o!==root)return;f(o);for(const c of o.children)walk(c,f);};walk(root,o=>{if(!o.isMesh||o.isSprite)return;if(o.material&&o.material.blending===THREE.AdditiveBlending)return;
     if(Array.isArray(o.material))o.material=o.material.map(crHook);else o.material=crHook(o.material);});return R;}
 {const f=buildBeast;buildBeast=function(){return crApply(f.apply(this,arguments));};}
 {const f=buildSpider;buildSpider=function(){return crApply(f.apply(this,arguments));};}

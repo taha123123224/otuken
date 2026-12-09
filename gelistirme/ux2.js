@@ -45,7 +45,7 @@ function hvContent(t){const d=t.dataset;try{
   if(d.hot){const h=d.hot;if(h[0]==='s'){const sk=SKILLS[P.cls][+h[1]];if(sk)return `<div class="tx"><b>${sk.n}</b>${sk.d}<br><span style="color:#8fd0ff">SP ${sk.mp} · ${sk.cd} sn bekleme · Sv. ${P.skills[+h[1]]||0}</span></div>`;}
     else if(ITEMS[h])return uxCard(mkItem(h,{count:countItem(h)||1}));}
   const ti=t.getAttribute('data-tip')||t.getAttribute('title');if(ti){if(!t.dataset.tip){t.dataset.tip=ti;t.removeAttribute('title');}return `<div class="tx">${esc(t.dataset.tip)}</div>`;}}catch(e){}return null;}
-document.addEventListener('mouseover',e=>{const t=e.target.closest&&e.target.closest('[data-inv],[data-eq],[data-m2sel],[data-m2sell],[data-hot],[data-tip],[title]');
+document.addEventListener('mouseover',e=>{const t=e.target.closest&&e.target.closest('[data-m2sel],[data-m2sell],[data-tip],[title]');
   if(!t||t.closest('#portal,#hvTip')){if(HV.cur){HV.cur=null;hvEl().classList.remove('on');}return;}if(t===HV.cur)return;HV.cur=t;clearTimeout(HV.t);
   HV.t=setTimeout(()=>{if(HV.cur!==t)return;const h=hvContent(t);const el=hvEl();if(!h){el.classList.remove('on');return;}el.innerHTML=h;hvPos(e.clientX,e.clientY);el.classList.add('on');},140);},true);
 document.addEventListener('mousemove',e=>{if(HV.cur&&HV.el&&HV.el.classList.contains('on'))hvPos(e.clientX,e.clientY);},true);

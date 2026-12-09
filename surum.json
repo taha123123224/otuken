@@ -1,14 +1,14 @@
 {
- "surum": "10.19.0",
- "tarih": "2026-12-09T16:18:48.000Z",
- "notlar": "Yeni ejderha modeli, gerçekçi canlı ışığı, taş köprüler, düello modu, iki yeni zindan, yeni silah aileleri ve simgeleri",
+ "surum": "10.20.0",
+ "tarih": "2026-12-09T19:40:14.000Z",
+ "notlar": "Hep güneşli gündüz, sis yok, açık mavi nehirler, sade taş köprüler, dev pazar, yeni binekler, yeni örümcek ve ayı, buz mağarası, büyük zindanlar, balta ve olta düzeltmesi",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1516388,
-   "sha256": "5b3a8bb7141d2d3f767f6ba3a2ee58d83c3fe2f2d0d6ff2c6fd9b52d2dae1120"
+   "boyut": 1546505,
+   "sha256": "4f0d7692c23db774d26c94b17095504282e4a09f60535fe424b6351770c473d8"
   },
   {
    "yol": "veri/ha.js",

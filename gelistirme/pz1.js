@@ -3,7 +3,7 @@
 // tüccarlar (Bakkal, Silahçı, Kütüphaneci, Balıkçı) ve Pazar Kâhyası. Oyuncular meydanda kendi tezgâhlarını açar:
 // çantalarından eşya seçip fiyat koyarlar; aynı kanaldaki oyuncular tezgâhı açıp satın alır (eşya ve Yang doğrudan el değiştirir).
 // Satıcı çevrimiçi ve meydanda kalmalıdır; meydandan çıkınca tezgâh kapanır.
-const PZR={x:0,y:0,r:15,ok:false};
+const PZR={x:0,y:0,r:34,ok:false};
 const PZ={open:false,title:'',items:[],view:null,at:null,others:new Map(),reg:null,meshes:new Map(),me:null};
 SHOPS.pz={n:'Pazar Kâhyası',items:()=>[]};
 function pzSite(){const S=(MW/2)/440,r=PZR.r,cand=[];
@@ -22,14 +22,20 @@ function pzGen(){const s=pzSite();if(!s){console.warn('pazar: yer yok');return;}
   for(const z in spawnPts){const L=spawnPts[z];for(let k=L.length-1;k>=0;k--){const p=L[k];if(Math.hypot(p.tx+.5-cx,p.ty+.5-cy)<r+10)L.splice(k,1);}}
   const blk=(x,y)=>{const i=Math.floor(y)*MW+Math.floor(x);solid[i]=7;};
   // köşk
-  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)blk(cx+dx,cy+dy);
+  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)blk(cx+dx,cy+dy);
+  PZR.pav=[];for(let k=0;k<4;k++){const a=k/4*TAU+Math.PI/4,x=cx+Math.cos(a)*14,y=cy+Math.sin(a)*14;PZR.pav.push({x,y});for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)blk(x+dx,y+dy);}
   // tezgâhlar: 10 tane, merkeze bakar
   PZR.stalls=[];const roles=[['shop','Bakkal Börü'],['arms','Silahçı Temir'],['books','Kitapçı Bilge Ata'],['fish','Balıkçı Yula'],[null],[null],['shop','Baharatçı Ayaz'],[null],['arms','Zırhçı Kutlu'],[null]];
-  for(let k=0;k<10;k++){const a=k/10*TAU+.31,x=cx+Math.cos(a)*(r-3.2),y=cy+Math.sin(a)*(r-3.2);PZR.stalls.push({x,y,a,role:roles[k][0]});blk(x,y);blk(x+Math.cos(a+Math.PI/2)*.9,y+Math.sin(a+Math.PI/2)*.9);blk(x-Math.cos(a+Math.PI/2)*.9,y-Math.sin(a+Math.PI/2)*.9);
-    if(roles[k][0]){const nx=x-Math.cos(a)*1.6,ny=y-Math.sin(a)*1.6;NPCS.push({id:roles[k][0],name:roles[k][1],x:nx*T,y:ny*T,body:['#7a2a1e','#2a4a6a','#4a3a6a','#3a5a6a','#6a4a1e'][k%5],trim:'#e0b060',skin:'#c99570',hair:'#2a1a10',hs:'short',pz:1});}}
-  NPCS.push({id:'pz',name:'Pazar Kâhyası',x:(cx+.5)*T,y:(cy+2.6)*T,body:'#8a1f1a',trim:'#f0c860',skin:'#c99570',hair:'#d8d0c0',hs:'short',pz:1});
+  const RINGS=[[9.5,8,.2],[20,16,.1],[28.5,24,.05]];let ri=0;
+  for(const [R0,N,off] of RINGS)for(let k=0;k<N;k++){const a=k/N*TAU+off+.39,x=cx+Math.cos(a)*R0,y=cy+Math.sin(a)*R0;if(ground[Math.floor(y)*MW+Math.floor(x)]===1&&R0>12)continue;
+    const role=R0<12?roles[k%roles.length]:[null];PZR.stalls.push({x,y,a,role:role[0]});blk(x,y);blk(x+Math.cos(a+Math.PI/2)*.9,y+Math.sin(a+Math.PI/2)*.9);blk(x-Math.cos(a+Math.PI/2)*.9,y-Math.sin(a+Math.PI/2)*.9);
+    if(role[0]){const nx=x-Math.cos(a)*1.6,ny=y-Math.sin(a)*1.6;NPCS.push({id:role[0],name:role[1],x:nx*T,y:ny*T,body:['#7a2a1e','#2a4a6a','#4a3a6a','#3a5a6a','#6a4a1e'][ri++%5],trim:'#e0b060',skin:'#c99570',hair:'#2a1a10',hs:'short',pz:1});}}
+  NPCS.push({id:'pz',name:'Pazar Kâhyası',x:(cx+.5)*T,y:(cy+4.2)*T,body:'#8a1f1a',trim:'#f0c860',skin:'#c99570',hair:'#d8d0c0',hs:'short',pz:1});
   // fener direkleri ve kapı takları
-  PZR.posts=[];for(let k=0;k<16;k++){const a=k/16*TAU,x=cx+Math.cos(a)*(r+.2),y=cy+Math.sin(a)*(r+.2);const i=Math.floor(y)*MW+Math.floor(x);if(ground[i]===1){PZR.posts.push({x,y,a,gate:1});continue;}PZR.posts.push({x,y,a});blk(x,y);}}
+  PZR.wall=[];PZR.gates=[];{const RW=r+.4,N=Math.round(TAU*RW/.5);let gopen=[];for(let k=0;k<N;k++){const a=k/N*TAU,x=cx+Math.cos(a)*RW,y=cy+Math.sin(a)*RW,i=Math.floor(y)*MW+Math.floor(x);
+    const card=[0,Math.PI/2,Math.PI,-Math.PI/2].some(c=>Math.abs(angDiff(a,c))<2.6/RW);let road=false;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(ground[i+dy*MW+dx]===1)road=true;
+    if(card||road){gopen.push(a);continue;}if(gopen.length){const m=gopen[Math.floor(gopen.length/2)];PZR.gates.push(m);gopen=[];}PZR.wall.push([x,y,a]);blk(x,y);}
+    if(gopen.length)PZR.gates.push(gopen[Math.floor(gopen.length/2)]);}}
 {const gm=genMap;genMap=function(){gm();try{pzGen();}catch(e){console.warn('pazar gen',e);}};}
 
 // ---- 3B meydan
@@ -53,14 +59,18 @@ function pzBuild(){if(PZ.built||!SC||!PZR.ok)return;PZ.built=1;const cx=PZR.x,cy
   const r2=new THREE.Mesh(new THREE.ConeGeometry(2.2,1.2,8),tile);r2.position.y=5.8;r2.castShadow=true;K.add(r2);const fin=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),gold);fin.position.y=6.55;K.add(fin);
   for(let k=0;k<8;k++){const a=k/8*TAU,t=new THREE.Mesh(new THREE.ConeGeometry(.1,.5,5),tile);t.position.set(Math.cos(a)*3.4,3.55,Math.sin(a)*3.4);t.rotation.z=-Math.cos(a)*.9;t.rotation.x=Math.sin(a)*.9;K.add(t);
     const l=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.34,10),new THREE.MeshBasicMaterial({color:0xc83a1a}));l.position.set(Math.cos(a)*2.9,3.0,Math.sin(a)*2.9);K.add(l);}
-  const pl=new THREE.Mesh(new THREE.BoxGeometry(.1,.9,1.6),gold);pl.position.set(2.5,3.35,0);K.add(pl);SC.add(K);LIGHTSRC.push({x:cx,y:hAt(cx,cy)+3,z:cy,c:0xff8a3a,i:2,night:1});
+  const pl=new THREE.Mesh(new THREE.BoxGeometry(.1,.9,1.6),gold);pl.position.set(2.5,3.35,0);K.add(pl);K.scale.setScalar(1.7);SC.add(K);
+  for(const p of PZR.pav){const k2=K.clone();k2.scale.setScalar(.85);k2.position.set(p.x,hAt(p.x,p.y),p.y);SC.add(k2);}LIGHTSRC.push({x:cx,y:hAt(cx,cy)+3,z:cy,c:0xff8a3a,i:2,night:1});
   const COLS=['#b8302a','#2a6a9a','#6a3a8a','#2a7a5a','#c87a1a','#8a2a4a','#3a5a8a','#a8402a','#2a8a8a','#7a5a1a'];
   PZR.stalls.forEach((s,k)=>{const m=pzStallMesh(COLS[k]);m.position.set(s.x,hAt(s.x,s.y),s.y);m.rotation.y=-s.a+Math.PI;SC.add(m);if(k%3===0)LIGHTSRC.push({x:s.x,y:hAt(s.x,s.y)+2,z:s.y,c:0xff7a3a,i:1,night:1});});
-  for(const p of PZR.posts){if(p.gate)continue;const G=new THREE.Group();G.position.set(p.x,hAt(p.x,p.y),p.y);const po=new THREE.Mesh(new THREE.CylinderGeometry(.09,.11,2.6,8),wood);po.position.y=1.3;po.castShadow=true;G.add(po);
-    const arm=new THREE.Mesh(new THREE.BoxGeometry(.06,.06,.6),wood);arm.position.set(0,2.5,.25);G.add(arm);const l=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.42,10),new THREE.MeshBasicMaterial({color:0xff4a2a}));l.position.set(0,2.2,.5);G.add(l);G.rotation.y=-p.a;SC.add(G);}
-  // giriş takları (yolların meydana girdiği yerde)
-  const gates=[];for(const p of PZR.posts)if(p.gate){const L=gates[gates.length-1];if(L&&Math.abs(angDiff(p.a,L.a1))<.5){L.a1=p.a;}else gates.push({a0:p.a,a1:p.a});}
-  for(const gt of gates){const a=(gt.a0+gt.a1)/2,x=cx+Math.cos(a)*(r+.3),y=cy+Math.sin(a)*(r+.3),W=4.4,H=4.6,G=new THREE.Group();G.position.set(x,hAt(x,y),y);G.rotation.y=-a;
+  {const sm=wlStone('#a49b8b',cx,cy,0),sd=wlStone('#857d70',cx,cy,1),blk=new THREE.BoxGeometry(.56,2.6,.9);blk.translate(0,1.1,0);const mer=new THREE.BoxGeometry(.34,.5,.8);mer.translate(0,2.62,0);const cap=new THREE.BoxGeometry(.6,.14,1.1);cap.translate(0,2.38,0);
+    const L=PZR.wall,B=new THREE.InstancedMesh(blk,sm,L.length),C=new THREE.InstancedMesh(cap,sd,L.length),Mm=new THREE.InstancedMesh(mer,sm,Math.ceil(L.length/2)+1),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),p=new THREE.Vector3(),sc=new THREE.Vector3(1,1,1);let mi=0;
+    L.forEach(([x,y,a],i)=>{q.setFromEuler(e.set(0,-a,0));p.set(x,hAt(x,y)-.3,y);m4.compose(p,q,sc);B.setMatrixAt(i,m4);C.setMatrixAt(i,m4);if(i%2===0)Mm.setMatrixAt(mi++,m4);});Mm.count=mi;for(const I of [B,C,Mm]){I.castShadow=I.receiveShadow=true;SC.add(I);}
+    for(let k=0;k<8;k++){const a=k/8*TAU+Math.PI/8;if(PZR.gates.some(g=>Math.abs(angDiff(g,a))<.2))continue;const x=cx+Math.cos(a)*(r+.4),y=cy+Math.sin(a)*(r+.4),G=new THREE.Group();G.position.set(x,hAt(x,y)-.3,y);
+      const t=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.4,4.2,16),sm);t.position.y=2.1;t.castShadow=true;G.add(t);const rf=new THREE.Mesh(new THREE.ConeGeometry(1.7,1.4,12),tile);rf.position.y=5;rf.castShadow=true;G.add(rf);
+      for(let j=0;j<8;j++){const b=j/8*TAU,m=new THREE.Mesh(new THREE.BoxGeometry(.38,.45,.38),sm);m.position.set(Math.cos(b)*1.25,4.4,Math.sin(b)*1.25);G.add(m);}SC.add(G);}}
+  const gates=PZR.gates.map(a=>({a0:a,a1:a}));
+  for(const gt of gates){const a=(gt.a0+gt.a1)/2,x=cx+Math.cos(a)*(r+.4),y=cy+Math.sin(a)*(r+.4),W=5.2,H=5.2,G=new THREE.Group();G.position.set(x,hAt(x,y),y);G.rotation.y=-a;
     for(const sz of [-W/2,W/2]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.22,.26,H,10),red);c.position.set(0,H/2,sz);c.castShadow=true;G.add(c);}
     const bm=new THREE.Mesh(new THREE.BoxGeometry(.36,.42,W+.9),red);bm.position.y=H-.35;G.add(bm);const p2=new THREE.Mesh(new THREE.BoxGeometry(.12,.7,2.2),gold);p2.position.set(.22,H-1,0);G.add(p2);
     const rf=new THREE.Mesh(new THREE.CylinderGeometry(.01,1.1,.9,4,1),tile);rf.scale.set(1.1,.9,(W+2.2)/1.5);rf.rotation.y=Math.PI/4;rf.position.y=H+.35;rf.castShadow=true;G.add(rf);SC.add(G);}
@@ -83,7 +93,7 @@ function pzMsg(m){const d=m&&m.data;if(!d||m.isMe||!P)return;if(d.to&&d.to!==pzM
     if(!addItem(it)){P.gold+=price;log('Çantanda yer yok.','bad');return;}AU.play('buy');log(`${ITEMS[it.id].name} satın aldın: −${fmt(price)} Yang`,'good');try{save();}catch(x){}pzSend({t:'list',to:m.peer}).catch(()=>{});if(typeof renderInv==='function')renderInv();}
   else if(d.t==='no'&&PZ.view&&PZ.view.peer===m.peer){log('Bu eşya artık satışta değil.','bad');pzSend({t:'list',to:m.peer}).catch(()=>{});}}
 function pzOpen(){if(!pzIn()){log('Tezgâh yalnızca Büyük Pazar meydanında açılabilir.','bad');return;}if(!PZ.items.length){log('Önce tezgâha en az bir eşya koy.','bad');return;}
-  PZ.open=true;PZ.title=(PZ.title||P.name+' Tezgâhı').slice(0,32);PZ.at=[P.x,P.y,P.face];lastPres='';log('Tezgâhın açıldı. Meydandan ayrılırsan kapanır.','good');AU.play('quest');pzRender();}
+  PZ.open=true;PZ.title=(PZ.title||P.name+' Tezgâhı').slice(0,32);PZ.at=[P.x,P.y,P.face];P.auto=false;P.target=null;if(P.mounted)try{toggleMount();}catch(e){}lastPres='';log('Tezgâhın açıldı. Meydandan ayrılırsan kapanır.','good');AU.play('quest');pzRender();}
 function pzClose(msg){if(!PZ.open)return;PZ.open=false;PZ.at=null;lastPres='';if(msg)log(msg,'sys');pzRender();}
 function pzView(peer){const o=SOC.others.get(peer);if(!o)return;PZ.view={peer,n:o.n,title:o.pz,items:null};pzSend({t:'list',to:peer}).catch(()=>{PZ.view.items=[];});pzPanel(true);pzRender();}
 function pzBuy(u){const v=PZ.view;if(!v||!v.items)return;const e=v.items.find(x=>x.u===u);if(!e)return;if(P.gold<e.price){log('Yeterli Yang yok.','bad');AU.play('err');return;}if(freeCount()<1){log('Çantanda yer yok.','bad');return;}
@@ -134,7 +144,7 @@ function pzHud(){let el=document.getElementById('pzHud');const inside=state==='p
 function pzSign(txt){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.fillStyle='#1a0e06e0';g.beginPath();g.roundRect(4,8,248,48,12);g.fill();g.strokeStyle='#e8c063';g.lineWidth=3;g.stroke();
   g.font='700 24px Cinzel,serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#ffe08a';g.fillText(txt.slice(0,20),128,33);const t=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthWrite:false}));s.scale.set(2.6,.65,1);return s;}
 function pzTick(){if(state!=='play'||!P)return;try{const r=typeof CR==='function'?CR():null;if(r&&PZ.reg!==r){PZ.reg=r;r.on('pz',pzMsg,()=>{});}}catch(e){}
-  if(PZ.open&&(!pzIn()||P.dead||P.mounted||(PZ.at&&Math.hypot(P.x-PZ.at[0],P.y-PZ.at[1])>2.5*T)))pzClose('Tezgâhtan uzaklaştığın için tezgâh kapandı.');
+  if(PZ.open&&(!pzIn()||P.dead))pzClose(P.dead?'Tezgâhın kapandı.':'Pazar meydanından çıktığın için tezgâhın kapandı.');
   pzHud();const want=new Map();if(PZ.open&&PZ.at)want.set('me',{x:PZ.at[0]/T+Math.cos(PZ.at[2])*1.3,y:PZ.at[1]/T+Math.sin(PZ.at[2])*1.3,a:PZ.at[2],t:PZ.title});
   for(const o of SOC.others.values())if(o.pz){if(!o.pzA)o.pzA=[o.x/T+Math.cos(o.f||0)*1.3,o.y/T+Math.sin(o.f||0)*1.3,o.f||0];want.set(o.peer,{x:o.pzA[0],y:o.pzA[1],a:o.pzA[2],t:o.pz});}else o.pzA=null;
   for(const [k,m] of PZ.meshes)if(!want.has(k)||want.get(k).t!==m.userData.t){SC.remove(m);PZ.meshes.delete(k);}

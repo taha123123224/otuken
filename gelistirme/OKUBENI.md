@@ -85,3 +85,6 @@ Yayındaki `index.html`, 9.2.0 sürümünün (commit `d095b14`) üzerine bu klas
 - `dg2.js` + `patches/27-zindan2.py` — 10.19.0 iki yeni zindan: Buzul Mağarası (Buz Azdahası) ve Ateş Kalesi (Kızıl Ejder), yeni canavarlar, sandıklar, eşsiz silahlar
 - `dr1.js` — 10.19.0 yeni ejderha: iskeletli tek parça gövde, pullu doku, boynuzlu kafa, damarlı zar kanatlar (Buz Ejderi, Altın Ejder, yeni patronlar)
 - `cr1.js` — 10.19.0 bütün canlılara kenar ışığı ve ortam gölgesi; `br1.js` taş kemerli köprüler; `du1.js` düello modu
+- `at1.js` + `patches/29-dunya3.py` — 10.20.0 hep güneşli gündüz, sis ve hava perdesi yok, açık mavi nehirler, sakin çim, ağaçlar ve gereksiz süsler seyreltildi, Yongan büyüdü, zindanlar 4 kat alan, yeni zindan kapısı, balıkta olta
+- `mt1.js` — 10.20.0 Market'te TL ile binekler (Kaplan, Aslan, Kar Leoparı, Bozkurt, Ruh Kurdu, Ak Geyik, Kara Boğa)
+- `mn1.js` — 10.20.0 yeni örümcek ve kürklü ayı modelleri; `patches/28-buz.py` Buzul Mağarası buz görünümü; `br1.js` sade taş kemer köprüler; `pz1.js` dev pazar meydanı ve surları
