@@ -81,3 +81,7 @@ Yayındaki `index.html`, 9.2.0 sürümünün (commit `d095b14`) üzerine bu klas
 - `pz1.js` — 10.18.0 Büyük Pazar meydanı (köşk, tezgâhlar, tüccarlar) ve oyuncu tezgâhları (kanal odası üzerinden eşler arası alım satım)
 - `ev2.js` — 10.18.0 66 etkinlik, sinematik etkinlik afişi, 3/1 dk uyarı, etkinlik takvimi, hazine avı, gök taşı, dünya patronu
 - `mk2.js` — 10.18.0 market ürün görselleri; `hr1.js` at koşusu düzeltmesi; `patches/26-doga.txt` uçuşan parçacıklar azaltıldı, daha keskin simgeler
+- `wp2.js` — 10.19.0 yeni silah aileleri: Pala, Balta, Teber (iki elli), Büyük Hançer/Kama; kendi 3B modelleri; bütün silahlar için yeni boyalı simgeler
+- `dg2.js` + `patches/27-zindan2.py` — 10.19.0 iki yeni zindan: Buzul Mağarası (Buz Azdahası) ve Ateş Kalesi (Kızıl Ejder), yeni canavarlar, sandıklar, eşsiz silahlar
+- `dr1.js` — 10.19.0 yeni ejderha: iskeletli tek parça gövde, pullu doku, boynuzlu kafa, damarlı zar kanatlar (Buz Ejderi, Altın Ejder, yeni patronlar)
+- `cr1.js` — 10.19.0 bütün canlılara kenar ışığı ve ortam gölgesi; `br1.js` taş kemerli köprüler; `du1.js` düello modu

@@ -1,14 +1,14 @@
 {
- "surum": "10.18.0",
- "tarih": "2026-12-09T15:43:32.000Z",
- "notlar": "Büyük Pazar ve oyuncu tezgâhları, nehirler ve balıkçılar, yeni harita, kesintisiz surlar, yeni etkinlikler, at koşusu düzeltmesi, yeni arayüz",
+ "surum": "10.19.0",
+ "tarih": "2026-12-09T16:18:48.000Z",
+ "notlar": "Yeni ejderha modeli, gerçekçi canlı ışığı, taş köprüler, düello modu, iki yeni zindan, yeni silah aileleri ve simgeleri",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1467050,
-   "sha256": "8308e4e45cf4ef7844a3d28803aeb65eaa99aa5955c03dea3ed29d0344dd83b6"
+   "boyut": 1516388,
+   "sha256": "5b3a8bb7141d2d3f767f6ba3a2ee58d83c3fe2f2d0d6ff2c6fd9b52d2dae1120"
   },
   {
    "yol": "veri/ha.js",

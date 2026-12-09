@@ -44,7 +44,7 @@ function mp2Open(){const el=mp2UI();el.hidden=false;MP2.open=true;MP2.cx=P.x/T;M
 function mp2Close(){const el=document.getElementById('mp2');if(el)el.hidden=true;MP2.open=false;cancelAnimationFrame(MP2.raf);}
 function mp2Draw(){const cv=document.getElementById('mp2cv');const r=cv.getBoundingClientRect();if(cv.width!==Math.round(r.width)||cv.height!==Math.round(r.height)){cv.width=Math.round(r.width);cv.height=Math.round(r.height);}
   const g=cv.getContext('2d'),W2=cv.width,H2=cv.height,k=mp2K(cv);const B=mp2Base();const sx=x=>(x-MP2.cx)*k+W2/2,sy=y=>(y-MP2.cy)*k+H2/2;
-  const half=Math.max(W2,H2)/2/k;MP2.cx=clamp(MP2.cx,half*.3,MW-half*.3);MP2.cy=clamp(MP2.cy,half*.3,MH-half*.3);
+  const hx=W2/2/k,hy=H2/2/k;MP2.cx=MW*k<=W2?MW/2:clamp(MP2.cx,hx,MW-hx);MP2.cy=MH*k<=H2?MH/2:clamp(MP2.cy,hy,MH-hy);
   g.fillStyle='#1a120a';g.fillRect(0,0,W2,H2);g.imageSmoothingEnabled=true;g.drawImage(B,sx(0),sy(0),MW*k,MH*k);
   const lab=(t,x,y,col,sz,font)=>{g.font=font||`700 ${sz}px Cinzel,serif`;g.textAlign='center';g.textBaseline='middle';g.lineWidth=Math.max(3,sz/4);g.strokeStyle='rgba(20,12,4,.85)';g.lineJoin='round';g.strokeText(t,x,y);g.fillStyle=col;g.fillText(t,x,y);};
   // bölge adları
