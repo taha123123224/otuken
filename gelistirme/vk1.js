@@ -7,15 +7,17 @@ const VK=[
   {id:'kayi',n:'Kayı Obası',a:160,r:88,lv:35,cost:7000,col:'#ffb070',types:['kulube','ev','han','kulube','ev','konak','ahir']},
   {id:'tengri',n:'Tengri Obası',a:340,r:128,lv:55,cost:14000,col:'#9fd8ff',types:['konak','ev','kulube','han','ev','ev','ahir']}];
 for(const v of VK){const ar=v.a*Math.PI/180;v.x=Math.round(VCX+Math.cos(ar)*v.r);v.y=Math.round(VCY+Math.sin(ar)*v.r);v.face=Math.atan2(VCY-v.y,VCX-v.x);}
-const VK_REL=[25,70,115,160,205,250,295]; // house bearings around the plaza, relative to the way toward Yongan
+const VK_REL=[25,70,115,160,205,250,295];
+// 10.10: obalar büyüdü — dış halkada ikinci sıra evler (Yongan yolu ve karşısı açık kalır)
+const VK_RING=VK_REL.map(r=>[r,0]).concat([48,92,138,222,268,312].map(r=>[r,1])); // house bearings around the plaza, relative to the way toward Yongan
 function vkHousesAndGround(){const S=KOY_S;
   for(const v of VK){const cx=v.x,cy=v.y,base=v.face*180/Math.PI;
     // clear a circle: no trees, rocks or decorations; stone plaza in the middle, flattened dirt around it
-    for(let y=cy-15;y<=cy+15;y++)for(let x=cx-15;x<=cx+15;x++){if(x<2||y<2||x>=MW-2||y>=MH-2)continue;const d=Math.hypot(x+.5-cx,y+.5-cy),i=y*MW+x;if(d>14.5)continue;
+    for(let y=cy-23;y<=cy+23;y++)for(let x=cx-23;x<=cx+23;x++){if(x<2||y<2||x>=MW-2||y>=MH-2)continue;const d=Math.hypot(x+.5-cx,y+.5-cy),i=y*MW+x;if(d>22)continue;
       if(solid[i]===1||solid[i]===4||solid[i]===7)solid[i]=0;if(ground[i]===3)ground[i]=0;if(d<5.8)ground[i]=2;}
-    const keep=decos.filter(d=>Math.hypot(d.tx+.5-cx,d.ty+.5-cy)>14.5);if(keep.length!==decos.length){decos.length=0;decoB.clear();for(const d of keep){decos.push(d);const kk=Math.floor(d.tx/CH)+','+Math.floor(d.ty/CH);if(!decoB.has(kk))decoB.set(kk,[]);decoB.get(kk).push(d);}}
-    for(const z in spawnPts)spawnPts[z]=spawnPts[z].filter(p=>Math.hypot(p.tx-cx,p.ty-cy)>17);
-    VK_REL.forEach((rel,k)=>{const n=v.types[k%v.types.length],H=KOY_HOUSE[n];if(!H)return;const ar=(base+rel)*Math.PI/180,rr=n==='han'||n==='konak'?10.2:9.4,ox=Math.cos(ar)*rr,oy=Math.sin(ar)*rr,ry=koyFace(ox,oy),hw=H.W*S/2,hd=H.D*S/2,ca=Math.cos(ry),sa=Math.sin(ry);
+    const keep=decos.filter(d=>Math.hypot(d.tx+.5-cx,d.ty+.5-cy)>22);if(keep.length!==decos.length){decos.length=0;decoB.clear();for(const d of keep){decos.push(d);const kk=Math.floor(d.tx/CH)+','+Math.floor(d.ty/CH);if(!decoB.has(kk))decoB.set(kk,[]);decoB.get(kk).push(d);}}
+    for(const z in spawnPts)spawnPts[z]=spawnPts[z].filter(p=>Math.hypot(p.tx-cx,p.ty-cy)>26);
+    VK_RING.forEach(([rel,ring],k)=>{const n=v.types[(k+ring*3)%v.types.length],H=KOY_HOUSE[n];if(!H)return;const ar=(base+rel)*Math.PI/180,rr=ring?17.2:n==='han'||n==='konak'?10.2:9.4,ox=Math.cos(ar)*rr,oy=Math.sin(ar)*rr,ry=koyFace(ox,oy),hw=H.W*S/2,hd=H.D*S/2,ca=Math.cos(ry),sa=Math.sin(ry);
       const h={n,x:cx+ox,y:cy+oy,r:ry,hw,hd,tx:Math.round(cx+ox-1.5),ty:Math.round(cy+oy-1),w:3,h:2,kv:1,vk:v.id};h.door=[h.x+sa*(hd+.9),h.y+ca*(hd+.9)];houses.push(h);
       const ext=Math.ceil(Math.max(hw,hd)*1.5)+1;
       for(let ty=Math.floor(h.y-ext);ty<=h.y+ext;ty++)for(let tx=Math.floor(h.x-ext);tx<=h.x+ext;tx++){const dx=tx+.5-h.x,dy=ty+.5-h.y,lx=dx*ca-dy*sa,lz=dx*sa+dy*ca;if(Math.abs(lx)<hw+.15&&Math.abs(lz)<hd+.15)solid[ty*MW+tx]=2;}});
@@ -44,9 +46,9 @@ for(const v of VK){const P3=(lx,ly)=>{const [x,y]=vkRot(v,lx,ly);return [x*T,y*T
   for(const v of VK){g.fillStyle='#000a';g.beginPath();g.arc(v.x*k,v.y*k,5,0,TAU);g.fill();g.fillStyle=v.col;g.beginPath();g.arc(v.x*k,v.y*k,3.4,0,TAU);g.fill();
     g.lineWidth=3;g.strokeStyle='#000';g.strokeText(v.n,v.x*k,v.y*k-9);g.fillStyle=v.col;g.fillText(v.n,v.x*k,v.y*k-9);}}catch(e){}};}
 // arriving: a banner, and monsters give up the chase at the palisade
-let VK_IN=null;setInterval(()=>{try{if(!P||state!=='play')return;const tx=P.x/T,ty=P.y/T;let at=null;for(const v of VK)if(Math.hypot(tx-v.x,ty-v.y)<13)at=v;
+let VK_IN=null;setInterval(()=>{try{if(!P||state!=='play')return;const tx=P.x/T,ty=P.y/T;let at=null;for(const v of VK)if(Math.hypot(tx-v.x,ty-v.y)<21)at=v;
   if(at&&VK_IN!==at.id){VK_IN=at.id;toast(at.n,'Güvenli bölge · Tüccar ve Işınlayıcı burada');}else if(!at)VK_IN=null;
-  if(at)for(const m of mobs)if(!m.dead&&!m.metin&&m.aggro&&Math.hypot(m.x/T-at.x,m.y/T-at.y)<15){m.aggro=false;m.ret=true;}}catch(e){}},700);
+  if(at)for(const m of mobs)if(!m.dead&&!m.metin&&m.aggro&&Math.hypot(m.x/T-at.x,m.y/T-at.y)<23){m.aggro=false;m.ret=true;}}catch(e){}},700);
 {const rn=renderNpc;renderNpc=function(){rn();try{const n=curNpc;if(n&&n.id==='vguard'){const v=VK.find(x=>x.id===n.vk);
   const tip={ergene:'Kızıl Vadi\'nin hayaletleri geceleri çitlerimize kadar geliyor. Seviyen yeterliyse doğuya, şeytanların yuvasına git.',
     kayi:'Buzul Dağları\'ndan inen yetiler sürülerimize saldırıyor. Kuzeyin soğuğuna hazırlıklı ol, savaşçı.',

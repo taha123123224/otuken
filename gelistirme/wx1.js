@@ -18,10 +18,10 @@ function wxRays(){if(WX.rays||!SC)return;const N=CFG.quality==='dusuk'?0:CFG.qua
     transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
     vertexShader:`attribute vec4 io;uniform float uT;uniform vec3 uC,uS,uCam;varying vec2 vU;varying float vF;
       void main(){vec2 xz=mod(io.xy-uC.xz+14.,28.)+uC.xz-14.;vec3 base=vec3(xz.x,uC.y-.6,xz.y);
-        vec3 ax=normalize(vec3(uS.x*1.7,uS.y,uS.z*1.7));float L=4.5+io.z*3.5;float W=.9+io.z*1.9;
+        vec3 ax=normalize(vec3(uS.x*1.3,uS.y,uS.z*1.3));float L=4.5+io.z*3.5;float W=.9+io.z*1.9;
         vec3 side=normalize(cross(ax,normalize(uCam-base)));vec3 p=base+ax*position.y*L+side*position.x*W;
         vU=position.xy+vec2(.5,0.);float e=length(xz-uC.xz);vF=(1.-smoothstep(9.,13.5,e))*smoothstep(1.5,4.,e)*(.55+.45*sin(uT*.35+io.w));
-        gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
+        vF*=smoothstep(5.,10.,length(p-uCam));gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
     fragmentShader:`uniform vec3 uCol;uniform float uA;varying vec2 vU;varying float vF;
       void main(){float w=1.-abs(vU.x-.5)*2.;w=w*w*(3.-2.*w);float a=w*smoothstep(0.,.18,vU.y)*(1.-smoothstep(.35,1.,vU.y));gl_FragColor=vec4(uCol*a*uA*vF,1.);}`});
   WX.rays=new THREE.Mesh(g,m);WX.rays.frustumCulled=false;WX.rays.renderOrder=8;SC.add(WX.rays);

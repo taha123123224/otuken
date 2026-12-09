@@ -1,0 +1,3 @@
+SC.traverse(o=>{if(!o.isMesh||skip.has(o)||
+-----
+SC.traverse(o=>{if(!o.isMesh||skip.has(o)||(TMESH&&o.parent===TMESH)||

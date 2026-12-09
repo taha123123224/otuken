@@ -1,14 +1,14 @@
 {
- "surum": "10.9.0",
- "tarih": "2026-12-09T12:05:20.000Z",
- "notlar": "Çanta kaydırma, pikselleşme düzeltmesi, sınıfa özel beceri hareketleri ve efektleri, Sura kılıç tutuşu, nadir kar, güneş huzmeleri",
+ "surum": "10.10.0",
+ "tarih": "2026-12-09T12:26:14.000Z",
+ "notlar": "Dünya 4 kat büyüdü, daha seyrek orman ve canavar, büyük obalar, kamp ateşleri, güneş huzmesi düzeltmesi",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1213783,
-   "sha256": "1586930b507f0eb657c6f52a619072d2970c462cb224b100caf9230755e131f9"
+   "boyut": 1221419,
+   "sha256": "c1060380a99476c9d0a1cfb639ee0815c0505bdbc693818edd4d8efa8255c9af"
   },
   {
    "yol": "veri/ha.js",

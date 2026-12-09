@@ -50,3 +50,6 @@ Yayındaki `index.html`, 9.2.0 sürümünün (commit `d095b14`) üzerine bu klas
 - `patches/17-kalite.txt` — 10.9.0 pikselleşme düzeltmesi: dinamik çözünürlük en fazla %80'e iner ve geri yükselir, ayar değişince sıfırlanır
 - `sk2.js` + `patches/18-tutus.txt` — 10.9.0 16 becerinin her birine ayrı hareket (UAL + Mixamo) ve sınıfa özgü efekt; Kılıç Çevirme gövdeyi döndürür; Sura ve Savaşçı kılıcı yürürken aşağıda taşır
 - `wx1.js` + `patches/19-hava.txt` — 10.9.0 hava: kar yağışı yalnızca ara sıra, yağmur daha seyrek; gündüz güneş huzmeleri ve havada uçuşan toz
+- `patches/20-yogunluk.py` — 10.10.0 daha seyrek orman, kamp başına daha az canavar, yollardan uzak kamp yerleri
+- `patches/21-dunya.py` + `wd2.js` + `patches/22-parca.txt` — 10.10.0 dünya 4 kat (704×704 kare): köy aynı, bölgeler/yollar/göller/kapılar/inler/obalar 2 kat uzakta; arazi 121 parçaya bölünür (yalnız görünen çizilir)
+- `cf1.js` + `vk1.js` — 10.10.0 obalar büyüdü (ikinci ev halkası); Yongan ve obalarda kamp ateşleri (alev gölgelendiricisi, kıvılcım, ışık, çıtırtı)
