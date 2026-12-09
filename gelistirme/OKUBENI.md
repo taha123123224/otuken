@@ -67,3 +67,6 @@ Yayındaki `index.html`, 9.2.0 sürümünün (commit `d095b14`) üzerine bu klas
 - `mmo1.js` + `fonts_add/` — 10.15.0 yazı tipleri (Cinzel Decorative, Alegreya Sans, Alegreya Sans SC — OFL), Metin2 havasında karakter penceresi, yeni Silahçı/Bakkal/Kütüphaneci dükkânları (ızgara, kategori, ayrıntı ve adet seçimi, satış)
 - `wl1.js` + `vk1.js` — 10.15.0 Yongan ve obaların etrafına palisat çit, kapı kuleleri ve meşaleler; obalar üçüncü ev halkasıyla büyüdü
 - `st1.js` — 10.15.0 lobi: karakter vitrini yerine köyün üstünde süzülen sinematik kamera; `ld1.js` ilk yükleme ekranı canlı bozkır sahnesi
+- `patches/21-dunya.py` — 10.16.0 dünya 880×880 kareye çıktı (köyün dışı merkezden 2.5 kat uzakta; bölgeler arası yollar uzun)
+- `ks1.js` — 10.16.0 dört büyük yolda 12 kervansaray: taş avlu, han/ahır/kulübe, kamp ateşi, fenerler, Kervan Tüccarı, güvenli bölge, haritada işaret
+- `pt2.js` — 10.16.0 portal tasarımı: tam genişlik sinematik giriş, canlı sayaç şeridi, boyalı haber kartları, sınıf vitrini, sıralama kürsüsü, yan menülü Market, alt bilgi
