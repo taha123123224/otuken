@@ -32,7 +32,13 @@ function a2Ride(R,st,isMe){const b=R.bones;if(!b||!b.LeftUpLeg||!b.Hips)return;R
   if(R.wpn){const sc=R.wpn.scale.x||1;if(A2_MELEE[sub]){const blade=_a2v.set(.5,.86,sA*.06).normalize();_a2q.setFromUnitVectors(_a2Y,blade);_a2q.premultiply(new THREE.Quaternion().setFromAxisAngle(blade,sA*Math.PI/2));R.wpn.quaternion.slerp(_a2q,w);}
     (R.hR?R.hR.grip:b.RightHand).getWorldPosition(_a2v2);R.root.worldToLocal(_a2v2);const off=new THREE.Vector3(0,(R.wgy||0)*sc,0).applyQuaternion(R.wpn.quaternion);R.wpn.position.copy(_a2v2.sub(off));}
   if(R.wpnL&&R.hL){const sc=R.wpnL.scale.x||1;R.hL.grip.getWorldPosition(_a2v2);R.root.worldToLocal(_a2v2);const off=new THREE.Vector3(0,(R.wgy||0)*sc,0).applyQuaternion(R.wpnL.quaternion);R.wpnL.position.copy(_a2v2.sub(off));}}
-{const ah=animHero;animHero=function(R,st,dt){const r=ah(R,st,dt);try{if(R.capeG&&R.cls==='war')R.capeG.visible=false;
+// baltalar: sap ucundan tutulsun (kavrama noktası modelin gerçek sap ucundan hesaplanır)
+const A2_POLE={axe:.1,gaxe:.12};
+function a2Grip(R){const w=R.wpn;if(!w||R._wgK===w.uuid)return;R._wgK=w.uuid;const sub=R._wsub;const k=A2_POLE[sub];if(k==null)return;
+  w.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(w.matrixWorld).invert(),bx=new THREE.Box3(),m=new THREE.Matrix4();
+  w.traverse(o=>{if(o.isMesh&&o.geometry){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();const b=o.geometry.boundingBox.clone().applyMatrix4(m.multiplyMatrices(inv,o.matrixWorld));bx.union(b);}});
+  if(isFinite(bx.min.y))R.wgy=bx.min.y+k*(bx.max.y-bx.min.y)*.5;}
+{const ah=animHero;animHero=function(R,st,dt){const r=ah(R,st,dt);try{if(R.capeG&&R.cls==='war')R.capeG.visible=false;a2Grip(R);
     if(st&&st.mount&&!st.dead&&R.bones){const L=LIVE.get(P);a2Ride(R,st,!!(L&&L.R===R));}}catch(e){if(!A2.err){A2.err=1;console.warn('an2 ride',e);}}return r;};}
 // ---- boşta kendi kendine hareketler (oyuncu ve diğer oyuncular)
 const A2_IDLE={war:['Sword_Idle','Idle_LookAround_Loop','Idle_FoldArms_Loop','Sword_Idle'],nin:['Idle_LookAround_Loop','Sword_Idle','NinjaJump_Idle_Loop'],
@@ -48,16 +54,11 @@ const A2_NPC={smith:{loop:'Mining_Loop',ts:.95,prop:'anvil'},fish:{loop:'Fish_Ca
 {const um=useModel;useModel=function(obj,sig,build){const R=um(obj,sig,build);if(R&&typeof sig==='string'&&sig.startsWith('npc:'))R._npc=obj;return R;};}
 function a2Prop(n){if(n._prop||!SC)return;n._prop=1;const D=A2_NPC[n.id];if(!D)return;
   if(D.water){let bd=9,bx=0,by=1;const tx=Math.floor(n.x/T),ty=Math.floor(n.y/T);for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const i=(ty+dy)*MW+tx+dx;if(ground[i]===3){const d=Math.hypot(dx,dy);if(d<bd){bd=d;bx=dx;by=dy;}}}n._f0=Math.atan2(by,bx);return;}
-  if(D.prop==='anvil'){n._f0=Math.PI/2;const ax=n.x/T,ay=n.y/T+.95,y=hAt(ax,ay),g=new THREE.Group();g.position.set(ax,y,ay);SC.add(g);
-    const iron=new THREE.MeshStandardMaterial({color:0x34363a,metalness:.85,roughness:.38}),wood=new THREE.MeshStandardMaterial({color:0x5a3c22,roughness:.85}),hot=new THREE.MeshStandardMaterial({color:0xff7a2a,emissive:0xff5010,emissiveIntensity:2.2,roughness:.5});
-    const stump=new THREE.Mesh(new THREE.CylinderGeometry(.3,.36,.5,12),wood);stump.position.y=.25;g.add(stump);
-    const body=new THREE.Mesh(new THREE.BoxGeometry(.5,.2,.22),iron);body.position.y=.62;g.add(body);const wa=new THREE.Mesh(new THREE.BoxGeometry(.22,.16,.16),iron);wa.position.y=.46;g.add(wa);
-    const horn=new THREE.Mesh(new THREE.ConeGeometry(.1,.3,10),iron);horn.rotation.z=Math.PI/2;horn.position.set(.39,.64,0);g.add(horn);
-    const bar=new THREE.Mesh(new THREE.BoxGeometry(.36,.035,.06),hot);bar.position.set(-.03,.74,.02);g.add(bar);n._hot=bar;
-    // ocak: taş yığını içinde kor
+  if(D.prop==='anvil'){let A=null,bd=4;const nx=n.x/T,ny=n.y/T;if(typeof KOY_PL!=='undefined'&&!n.vk)for(const p of KOY_PL)if(p[0]==='Anvil'){const x=VCX+p[1],y=VCY+p[2],d=Math.hypot(x-nx,y-ny);if(d<bd){bd=d;A=[x,y];}}
+    if(!A)A=[nx,ny+.95];n._anv=A;n._f0=Math.atan2(A[1]-ny,A[0]-nx);const px=-Math.sin(n._f0),py=Math.cos(n._f0);const ax=nx+px*1.6-Math.cos(n._f0)*.4,ay=ny+py*1.6-Math.sin(n._f0)*.4;
     const st=new THREE.MeshStandardMaterial({color:0x6e655a,roughness:.95}),coal=new THREE.MeshStandardMaterial({color:0xff6a1a,emissive:0xff4a0a,emissiveIntensity:1.8});
-    const fg=new THREE.Group();fg.position.set(ax-1.3,hAt(ax-1.3,ay+.3),ay+.3);SC.add(fg);const base=new THREE.Mesh(new THREE.CylinderGeometry(.55,.62,.55,10),st);base.position.y=.27;fg.add(base);
-    const co=new THREE.Mesh(new THREE.CylinderGeometry(.44,.44,.06,10),coal);co.position.y=.56;fg.add(co);const lt=new THREE.PointLight(0xff7a30,1.6,6,2);lt.position.y=.9;fg.add(lt);n._fl=lt;}}
+    const fg=new THREE.Group();fg.position.set(ax,hAt(ax,ay),ay);SC.add(fg);const base=new THREE.Mesh(new THREE.CylinderGeometry(.5,.58,.6,10),st);base.position.y=.3;base.castShadow=true;fg.add(base);
+    const co=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,.06,10),coal);co.position.y=.62;fg.add(co);const lt=new THREE.PointLight(0xff7a30,1.6,6,2);lt.position.y=.9;fg.add(lt);n._fl=lt;}}
 function a2Hammer(R){if(R._ham||!R.bones||!R.bones.RightHand)return;const h=new THREE.Group(),wood=new THREE.MeshStandardMaterial({color:0x6a4426,roughness:.8}),iron=new THREE.MeshStandardMaterial({color:0x3c3e42,metalness:.85,roughness:.35});
   const hd=new THREE.Mesh(new THREE.CylinderGeometry(.016,.02,.38,8),wood);hd.position.y=.12;h.add(hd);const head=new THREE.Mesh(new THREE.BoxGeometry(.16,.07,.07),iron);head.position.y=.29;h.add(head);
   R.root.getWorldScale(_a2v);h.scale.setScalar(1/Math.max(.001,_a2v.x));R._hamG=h;R.root.add(h);R._ham=1;}
@@ -74,8 +75,8 @@ function a2Hammer(R){if(R._ham||!R.bones||!R.bones.RightHand)return;const h=new 
     // demirci: çekiç elinde, her vuruşta örsten kıvılcım
     if(n.id==='smith'){a2Hammer(R);const hm=R._hamG;if(hm){const hb=R.bones.RightHand;hb.getWorldPosition(_a2v);R.root.worldToLocal(_a2v);hm.position.copy(_a2v);hb.getWorldQuaternion(_a2q);R.root.getWorldQuaternion(_a2q2).invert();hm.quaternion.copy(_a2q2.multiply(_a2q)).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2));}
       const hit=!near&&R.U&&R.U.on&&R.U.name==='Mining_Loop';const ph=hit?((R.U.t*(D.ts||1))%UAL.clips.Mining_Loop.duration)/UAL.clips.Mining_Loop.duration:0;
-      if(hit&&ph>.42&&(R._lph||0)<=.42&&typeof burst==='function'){burst(n.x,n.y+.95*T-28,'#ffb347',9,110,.45);if(play&&Math.hypot(P.x-n.x,P.y-n.y)<9*T&&typeof AU!=='undefined')try{AU.play('clop',{v:.25});}catch(e){}}R._lph=ph;
-      if(n._hot)n._hot.material.emissiveIntensity=near?1.2:1.8+Math.sin(now*9)*.4;if(n._fl)n._fl.intensity=1.4+Math.sin(now*11)*.25+Math.sin(now*23)*.15;}}catch(e){if(!A2.e2){A2.e2=1;console.warn('an2 npc',e);}}
+      if(hit&&ph>.42&&(R._lph||0)<=.42&&typeof burst==='function'&&n._anv){burst(n._anv[0]*T,n._anv[1]*T-28,'#ffb347',9,110,.45);if(play&&Math.hypot(P.x-n.x,P.y-n.y)<9*T&&typeof AU!=='undefined')try{AU.play('clop',{v:.25});}catch(e){}}R._lph=ph;
+      if(n._fl)n._fl.intensity=1.4+Math.sin(now*11)*.25+Math.sin(now*23)*.15;}}catch(e){if(!A2.e2){A2.e2=1;console.warn('an2 npc',e);}}
   return r;};}
 // ---- lobi ve karakter oluşturma gösterileri
 const A2_SHOW={war:[['Sword_Heavy_Combo',1],['Sword_Idle',1],['Idle_FoldArms_Loop',1]],nin:[['Sword_Light_Combo',1.1],['NinjaJump_Idle_Loop',1],['Idle_LookAround_Loop',1]],
