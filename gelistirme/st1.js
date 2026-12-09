@@ -2,7 +2,7 @@
 // Lobide ve karakter oluşturmada dünya gizlenir, karakter kendi sahnesinde durur: gün batımında bozkır (katmanlı dağlar, uzak otağlar,
 // bulutlar, yıldızlar — tek gölgelendirici), arazi dokulu zemin, rün halkalı taş kürsü, iki mangal ateşi, iki tuğ, yükselen korlar.
 // Karakter sürükleyerek döndürülür; sınıf değişince gösteri hareketi yapar. Lobide dört sınıf sırayla sahneye çıkar.
-const ST={g:null,on:false,hid:[],spin:0,spinV:0,drag:null,cls:null,showT:0,lobbyT:0,lobbyCls:'war',u:{uT:{value:0},uCol:{value:new THREE.Color('#e8b04a')}},fires:[],ok:false};
+const ST={vill:true,g:null,on:false,hid:[],spin:0,spinV:0,drag:null,cls:null,showT:0,lobbyT:0,lobbyCls:'war',u:{uT:{value:0},uCol:{value:new THREE.Color('#e8b04a')}},fires:[],ok:false};
 const ST_COL={war:'#ffb347',nin:'#7fe0ff',sura:'#c07aff',sham:'#7dffb0'};
 function stActive(){return (state==='create'||(state==='menu'&&!CINE.on))&&CFG.lobiSahne!==false&&typeof ZM!=='undefined'&&ZM.ok&&!!TMESH;}
 function stLayerMat(top,side,sc,opt={}){const m=new THREE.MeshLambertMaterial({color:opt.col||0xffffff});m.userData.xm=1;
@@ -70,9 +70,9 @@ void main(){float az=atan(vP.z,vP.x);float el=(vP.y+12.6)/28.;
   }
   if(el<-.004){float gk=smoothstep(-.004,-.12,el);c=mix(vec3(.09,.06,.05),vec3(.05,.04,.035),gk);}
   gl_FragColor=vec4(c,1.);}`});
-  const bd=new THREE.Mesh(new THREE.CylinderGeometry(28,28,48,128,1,true),bm);bd.position.y=14;bd.renderOrder=-2;bd.frustumCulled=false;G.add(bd);
+  const bd=new THREE.Mesh(new THREE.CylinderGeometry(28,28,48,128,1,true),bm);ST.set=[bd];bd.position.y=14;bd.renderOrder=-2;bd.frustumCulled=false;G.add(bd);
   // --- ground: steppe + grass texture, fading into the dusk at the edge
-  const gr=new THREE.Mesh(new THREE.CircleGeometry(27,96),stLayerMat(7,7,.32,{mix:0,fade:24}));gr.rotation.x=-Math.PI/2;gr.position.y=-.21;gr.receiveShadow=true;G.add(gr);
+  const gr=new THREE.Mesh(new THREE.CircleGeometry(27,96),stLayerMat(7,7,.32,{mix:0,fade:24}));gr.rotation.x=-Math.PI/2;gr.position.y=-.21;gr.receiveShadow=true;G.add(gr);ST.set.push(gr);
   // --- dais: stepped stone, bronze inlay, glowing rune circle
   const d1=new THREE.Mesh(new THREE.CylinderGeometry(1.62,1.78,.14,72),stLayerMat(3,4,.55,{su:10}));d1.position.y=-.07;d1.receiveShadow=d1.castShadow=true;G.add(d1);
   const d0=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.25,.08,72),stLayerMat(3,4,.55,{su:12,col:0xbbb2a6}));d0.position.y=-.17;d0.receiveShadow=true;G.add(d0);
@@ -93,7 +93,7 @@ void main(){float az=atan(vP.z,vP.x);float el=(vP.y+12.6)/28.;
     vertexShader:`attribute float aR;uniform float uT;uniform float uS;varying float vL;void main(){float t=fract(uT*(.55+aR*.5)+aR*7.);vec3 p=position;p.y+=t*.95;p.x+=sin(uT*3.+aR*30.)*.06*t+(aR-.5)*.18*(1.-t);p.z+=cos(uT*2.6+aR*20.)*.06*t;
       vL=1.-t;vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=(.09+.2*(1.-t)*(1.-t))*uS/max(.5,-mv.z);gl_Position=projectionMatrix*mv;}`,
     fragmentShader:'varying float vL;void main(){float d=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,0.,d)*vL;vec3 c=mix(vec3(.9,.18,.02),vec3(1.,.62,.18),vL*vL);gl_FragColor=vec4(c*a*.55,1.);}'});
-  for(const sx of [-1,1]){const B=new THREE.Group();B.position.set(sx*2.75,0,-1.05);G.add(B);
+  for(const sx of [-1,1]){const B=new THREE.Group();B.position.set(sx*2.75,0,-1.05);G.add(B);ST.set.push(B);
     for(let k=0;k<3;k++){const a=k/3*TAU;const l=new THREE.Mesh(new THREE.CylinderGeometry(.025,.03,1.15,6),iron);l.position.set(Math.cos(a)*.22,.52,Math.sin(a)*.22);l.rotation.z=Math.cos(a)*.22;l.rotation.x=-Math.sin(a)*.22;l.castShadow=true;B.add(l);}
     const bowl=new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0,0),new THREE.Vector2(.16,.02),new THREE.Vector2(.3,.12),new THREE.Vector2(.36,.22),new THREE.Vector2(.33,.23)],24),brz);bowl.position.y=1.02;bowl.castShadow=true;B.add(bowl);
     const coal=new THREE.Mesh(new THREE.CircleGeometry(.31,20),new THREE.MeshBasicMaterial({color:0xff6a20}));coal.rotation.x=-Math.PI/2;coal.position.y=1.22;B.add(coal);
@@ -104,7 +104,7 @@ void main(){float az=atan(vP.z,vP.x);float el=(vP.y+12.6)/28.;
   const wood=new THREE.MeshStandardMaterial({color:0x4a3020,roughness:.8});wood.userData.xm=1;const hair=new THREE.MeshStandardMaterial({color:0x1a1410,roughness:1});hair.userData.xm=1;
   const banM=new THREE.MeshStandardMaterial({map:stBannerTex(),side:THREE.DoubleSide,roughness:.9});banM.userData.xm=1;
   banM.onBeforeCompile=sh=>{sh.uniforms.uT=U.uT;sh.vertexShader='uniform float uT;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfloat sw=(.5-uv.y);transformed.z+=sin(uT*1.6+position.x*2.+uv.y*3.)*.08*(1.-uv.y)+sin(uT*2.7+uv.y*5.)*.03;');};
-  for(const sx of [-1,1]){const T=new THREE.Group();T.position.set(sx*3.9,0,-2.9);T.rotation.y=-sx*.35;G.add(T);
+  for(const sx of [-1,1]){const T=new THREE.Group();T.position.set(sx*3.9,0,-2.9);T.rotation.y=-sx*.35;G.add(T);ST.set.push(T);
     const p=new THREE.Mesh(new THREE.CylinderGeometry(.04,.05,4.2,8),wood);p.position.y=2.1;p.castShadow=true;T.add(p);
     const orb=new THREE.Mesh(new THREE.SphereGeometry(.09,16,12),brz);orb.position.y=4.25;T.add(orb);
     const cr=new THREE.Mesh(new THREE.TorusGeometry(.13,.022,8,24,Math.PI*1.3),brz);cr.position.y=4.42;cr.rotation.z=Math.PI*.85;T.add(cr);
@@ -120,18 +120,18 @@ void main(){float az=atan(vP.z,vP.x);float el=(vP.y+12.6)/28.;
   const E=new THREE.Points(eg,em);E.frustumCulled=false;E.renderOrder=4;G.add(E);
   // --- class rim light and a soft warm fill
   ST.rim=new THREE.PointLight(0xffffff,6,7,1.4);ST.rim.position.set(0,2.2,-1.7);G.add(ST.rim);
-  ST.fill=new THREE.PointLight(0xffd8b0,4,10,1.4);ST.fill.position.set(-1.8,2.4,3.2);G.add(ST.fill);
+  ST.fill=new THREE.PointLight(0xffd8b0,5,10,1.4);ST.fill.position.set(-1.8,2.4,3.2);G.add(ST.fill);
   G.traverse(o=>{if(o.material)o.userData.noSnow=1;});
   ST.ok=true;}
 // world is hidden (not changed) for the frames the stage is drawn
-{const rf=renderFinal;renderFinal=function(env){if(!ST.on)return rf(env);const hero=LIVE.get(SHOWK);const hr=hero&&hero.R.root;ST.hid.length=0;
+{const rf=renderFinal;renderFinal=function(env){if(!ST.on)return rf(env);if(ST.vill){R3.shadowMap.needsUpdate=true;const mv=typeof MIST!=='undefined'&&MIST.visible;if(mv)MIST.visible=false;try{return rf(env);}finally{if(mv)MIST.visible=true;}}const hero=LIVE.get(SHOWK);const hr=hero&&hero.R.root;ST.hid.length=0;
   for(const o of SC.children){if(o===ST.g||o===hr||o.isLight||!o.visible)continue;o.visible=false;ST.hid.push(o);}
   R3.shadowMap.needsUpdate=true;try{return rf(env);}finally{for(const o of ST.hid)o.visible=true;ST.hid.length=0;}};}
-{const ae=applyEnv;applyEnv=function(env,tx,tz){ae(env,tx,tz);if(!ST.on)return;SC.fog.near=300;SC.fog.far=600;if(CAM3.far!==80){CAM3.far=80;CAM3.updateProjectionMatrix();}};}
-{const el=envLight;envLight=function(){if(ST.on)return {dark:.05,tint:[10,16,44],h:17.2,golden:1,sunX:0,z:0,menu:1};return el();};}
+{const ae=applyEnv;applyEnv=function(env,tx,tz){ae(env,tx,tz);if(!ST.on)return;SC.fog.near=ST.vill?45:300;SC.fog.far=ST.vill?150:600;if(CAM3.far!==80){CAM3.far=80;CAM3.updateProjectionMatrix();}};}
+{const el=envLight;envLight=function(){if(ST.on)return ST.vill?{dark:.2,tint:[10,16,44],h:18.15,golden:1,sunX:0,z:0,menu:1}:{dark:.05,tint:[10,16,44],h:17.2,golden:1,sunX:0,z:0,menu:1};return el();};}
 // lobby: the four classes take turns on the dais; drawn through the same showcase slot as character creation
 {const sw=sweepModels;sweepModels=function(){if(ST.on&&state==='menu'){ST.lobbyT-=FRAMEDT||.016;if(ST.lobbyT<=0){const ks=Object.keys(CLS);ST.lobbyCls=ST.cls?ks[(ks.indexOf(ST.lobbyCls)+1)%ks.length]:ST.lobbyCls;ST.lobbyT=11;}
-    const k=ST.lobbyCls,c=CLS[k],w=ITEMS[c.start.replace('0','5')]||ITEMS[c.start];const ap={cls:k,body:c.body,trim:c.trim,skin:c.skin,hair:c.hair,hs:c.hs,cape:c.cape,scarf:c.scarf,robe:c.robe,pants:c.pants,wsub:w.sub,wtier:w.tier,wplus:7,pauld:3,plate:3,aura:TIER_COL[w.tier]};
+    const k=ST.lobbyCls,c=CLS[k],w=ITEMS[c.start.replace('0','5')]||ITEMS[c.start];const ap={cls:k,body:c.body,trim:c.trim,skin:c.skin,hair:c.hair,hs:c.hs,cape:c.cape,scarf:c.scarf,robe:c.robe,pants:c.pants,wsub:w.sub,wtier:w.tier,wplus:7,pauld:1,plate:1};
     const Rh=useModel(SHOWK,'S:'+k,()=>buildHuman(ap));Rh.root.position.set(VCX,0,VCY+1.6);animHuman(Rh,{face:Math.PI/2,walk:0,moving:false,swing:0,combo:0,cast:0,seed:2});}
   return sw();};}
 // hero turn (drag), class show-off moves
@@ -145,6 +145,7 @@ function stShow(R,k){if(typeof mxPlay!=='function')return;const P2=(n,d,o)=>mxPl
 {const uc=updateCamera;updateCamera=function(dt){uc(dt);if(!(ST.on&&state==='menu'))return;const hx=VCX,hz=VCY+1.6,a=.28+Math.sin(now*.12)*.06,d=W<H?8.4:6.6;
     CAM3.position.set(hx+Math.sin(a)*d,1.75,hz+Math.cos(a)*d);CAM3.lookAt(hx,1.12,hz);CAM3.setViewOffset(W,H,W<900?0:-W*.17,H*.03,W,H);CAM3.updateMatrixWorld();};}
 function stTick(dt){const on=stActive();if(on&&!ST.g)stBuild();if(!ST.g)return;
+  if(ST.set)for(const o of ST.set)o.visible=!ST.vill;
   if(on!==ST.on){ST.on=on;ST.g.visible=on;document.body.classList.toggle('st-on',on);if(on){ST.cls=null;ST.lobbyT=11;ST.spin=0;}}
   {const pl=document.getElementById('stCls');if(pl){const vis=on&&state==='menu';pl.hidden=!vis;if(vis&&pl.dataset.k!==ST.lobbyCls){const c=CLS[ST.lobbyCls];pl.dataset.k=ST.lobbyCls;pl.style.setProperty('--cc',ST_COL[ST.lobbyCls]);pl.innerHTML=`<small>${c.role||''}</small><b>${c.n}</b>`;pl.classList.remove('in');void pl.offsetWidth;pl.classList.add('in');}}}
   if(!on)return;const t=ST.u.uT.value+=dt;const col=ST_COL[state==='menu'?ST.lobbyCls:selCls]||'#ffb347';ST.u.uCol.value.lerp(new THREE.Color(col),Math.min(1,dt*3));

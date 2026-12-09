@@ -62,8 +62,8 @@
 body.st-on #mfx{opacity:0!important;transition:opacity .4s}
 `;const st=document.createElement('style');st.id='ui6';st.textContent=css;document.head.appendChild(st);
   const fix=()=>{const mm=document.getElementById('mainmenu');if(mm&&!document.getElementById('stCls')){mm.insertAdjacentHTML('beforeend','<div id="stCls" hidden></div>');}
-    const n=mm&&mm.querySelector('.lb-news');if(n&&!n.dataset.v7){n.dataset.v7=1;const arts=n.querySelectorAll('article');const items=[['Yeni sahne','Lobi ve karakter oluşturma artık kendi sahnesinde: gün batımında bozkır, rün halkası, mangal ateşleri. Karakteri sürükleyerek döndür.'],
-      ['Canlı dünya','Gereksiz sis ve pus kaldırıldı; uzaklar net, renkler daha canlı.'],['Yeni zemin ve arayüz','Gerçekçi çayır, taş döşeme, toprak yol; koçboynuzu süslü yeni çerçeveler.']];
+    const n=mm&&mm.querySelector('.lb-news');if(n&&!n.dataset.v7){n.dataset.v7=1;const arts=n.querySelectorAll('article');const items=[['Yeni kasklar ve zırhlar','Sivri miğferler, zincir ense örtüleri, kartal sorgucu; savaşçıya pul pul lamel zırh ve altın göğüs aynası.'],
+      ['Gerçek çelik silahlar','Bıçaklar artık boyalı değil, gerçek çelik; seviye kabza, taş ve ışıklı şeritte görünür. Motifli, arması işli pelerinler.'],['Köy meydanında lobi','Karakterin akşam ışığında köy meydanında, rün halkalı kürsüde. Sürükleyerek döndür.']];
       arts.forEach((a,i)=>{if(items[i]){a.querySelector('b').textContent=items[i][0];a.querySelector('p').textContent=items[i][1];}});}
     const sg=document.getElementById('stage');if(sg&&!sg.querySelector('.stage-hint'))sg.insertAdjacentHTML('afterbegin','<div class="stage-hint">Döndürmek için sürükle</div>');};
   setInterval(()=>{try{fix();}catch(e){}},700);})();

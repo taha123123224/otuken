@@ -20,17 +20,17 @@ function hcOutfit(R,o){if(!R.hc||!o.pc)return;const B=R.hc.bones,W=n=>B[n]?B[n].
   const sph=r=>ogk('s'+r.toFixed(3),()=>new THREE.SphereGeometry(r,14,10));
   const pln=(a,b)=>ogk(`p${a.toFixed(3)}_${b.toFixed(3)}`,()=>{const g=new THREE.PlaneGeometry(a,b,1,6);const p=g.attributes.position;for(let i=0;i<p.count;i++){const t=(p.getY(i)+b/2)/b;p.setZ(i,Math.sin((1-t)*Math.PI*.5)*a*.18);}g.computeVertexNormals();return g;});
   const c=o.cls,sides=[['r',1],['l',-1]];
-  if(c==='war'){const st=hmat('#8e98a3',{metal:1,r:.3}),dk=hmat('#3e444c',{metal:1,r:.42}),gd=hmat('#d8ae55',{metal:1,r:.25}),fur=hmat('#5e4530',{r:1}),red=hmat('#7a1a16',{r:.7,ds:1});
+  if(c==='war'){const _P=EQ_MET[Math.min(8,o.plate!=null?o.plate:1)],st=eqMat(_P.b,{r:.3}),dk=eqMat(shade(_P.b,-.45),{r:.38}),gd=eqMat(_P.t,{r:.24}),lamM=eqLamMat(_P.b,14,6),lamT=eqLamMat(_P.b,3,2),fur=hmat('#5e4530',{r:1}),red=hmat('#7a1a16',{r:.7,ds:1});
     const T=fr('spine_03');const lath=ogk('cuir'+u.toFixed(3),()=>new THREE.LatheGeometry([[.38,-.68],[.41,-.6],[.44,-.42],[.49,-.2],[.52,0],[.5,.14],[.43,.24],[.3,.3]].map(([r,y])=>new THREE.Vector2(r*u,y*u)),26));
-    add(T,lath,st,0,-.0*u,.03*u,0,0,0,1,1,.72);for(const [y,r] of [[-.44,.455],[-.53,.43],[-.62,.405]])add(T,tor(r*u,.022*u),dk,0,y*u,.03*u,Math.PI/2,0,0,1,.72,1);
-    for(const sx of [-1,1])add(T,sph(.2*u),st,sx*.19*u,-.04*u,.22*u,0,0,0,1,.85,.55);add(T,box(.06*u,.7*u,.05*u),gd,0,-.24*u,.365*u);
+    add(T,lath,lamM,0,-.0*u,.03*u,0,0,0,1,1,.72);try{const mr=eqMirror(_P);mr.scale.setScalar(u*2.3);mr.position.set(0,-.06*u,.375*u);T.add(mr);}catch(e){}for(const [y,r] of [[-.44,.455],[-.53,.43],[-.62,.405]])add(T,tor(r*u,.022*u),dk,0,y*u,.03*u,Math.PI/2,0,0,1,.72,1);
+    add(T,box(.05*u,.36*u,.04*u),gd,0,-.44*u,.33*u);
     add(T,tor(.47*u,.035*u),gd,0,-.66*u,.02*u,Math.PI/2,0,0,1,.76,1);add(T,tor(.44*u,.03*u),gd,0,.2*u,.02*u,Math.PI/2,0,0,1,.74,1);
     const N=fr('neck_01');add(N,tor(.33*u,.13*u),fur,0,-.1*u,-.02*u,Math.PI/2,0,0,1,.85,.55);
     for(const [s,sg] of sides){const P=fr('upperarm_'+s);for(let k=0;k<3;k++)add(P,hemi(.3*u*(1-k*.13)),k?dk:st,sg*.06*u,(.06-k*.11)*u,0,0,0,-sg*.35,1.1,.8,1.05);
       add(P,tor(.3*u,.025*u),gd,sg*.06*u,.06*u,0,Math.PI/2,0,-sg*.35,1.1,1.05,1);
       const [G,gl]=seg('lowerarm_'+s,'hand_'+s);add(G,cyl(.15*u,.12*u,gl*.62,14),st,0,gl*.6,0);add(G,tor(.15*u,.03*u),gd,0,gl*.92,0,Math.PI/2);
       const [L,ll]=seg('calf_'+s,'foot_'+s);add(L,cyl(.2*u,.16*u,ll*.7,16),st,0,ll*.45,.015*u);add(L,box(.06*u,ll*.66,.05*u),gd,0,ll*.45,.2*u);add(L,sph(.17*u),dk,0,.02*ll,.08*u,0,0,0,1,1,.8);
-      const [H,hl]=seg('thigh_'+s,'calf_'+s);add(H,box(.42*u,hl*.42,.05*u),st,0,hl*.2,.27*u,-.12);add(H,box(.06*u,hl*.4,.07*u),gd,0,hl*.2,.3*u,-.12);add(H,box(.05*u,hl*.42,.36*u),dk,sg*.25*u,hl*.2,.03*u);}
+      const [H,hl]=seg('thigh_'+s,'calf_'+s);add(H,box(.42*u,hl*.42,.05*u),lamT,0,hl*.2,.27*u,-.12);add(H,box(.06*u,hl*.4,.07*u),gd,0,hl*.2,.3*u,-.12);add(H,box(.05*u,hl*.42,.36*u),dk,sg*.25*u,hl*.2,.03*u);}
     const Pv=fr('pelvis');add(Pv,tor(.44*u,.06*u),hmat('#3a2618',{r:.8}),0,.05*u,0,Math.PI/2,0,0,1,.78,1);add(Pv,box(.16*u,.16*u,.06*u),gd,0,.05*u,.36*u);
     add(Pv,pln(.5*u,.8*u),red,0,-.42*u,-.33*u,.1,Math.PI);}
   else if(c==='nin'){const blk=hmat('#17171c',{r:.85,ds:1}),lea=hmat('#5a3a26',{r:.7}),lea2=hmat('#24180f',{r:.8}),wrap=hmat('#3a3a42',{r:.9}),red=hmat('#b3141c',{r:.75,ds:1}),lac=hmat('#5a0c10',{metal:1,r:.3}),ir=hmat('#8a8f98',{metal:1,r:.35});

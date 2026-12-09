@@ -46,6 +46,7 @@ function hcAttach(R,o){const lk=hcLook(o),src=HC.src[lk.sx==='f'?'female':'male'
     const bs=k.skeleton.bones.map(b=>{const c=canon(b.name);return c?bones[c]:b;});k.bind(new THREE.Skeleton(bs,k.skeleton.boneInverses),k.bindMatrix);
     const m=k.material.clone();const mn=m.name||'';
     if(/Ranger|Peasant/.test(mn)&&HC.tex[lk.L.tex])m.map=HC.tex[lk.L.tex];
+    if(pi.kind==='fit'&&(pi.part==='Body'||pi.part==='Core')&&(o.cls==='war'||(o.vill&&o.helm))&&typeof eqLamellar==='function')eqLamellar(m,o);
     if(/Hair/.test(mn))m.color.set(lk.hcol||o.hair||'#2a1c12');
     if(/Superhero|Regular/.test(mn)){const t=lk.tone,sk=new THREE.Color(o.skin||'#d6a27a'),base=new THREE.Color('#d6a27a');m.color.setRGB(t*clamp(.55+.45*sk.r/base.r,.6,1.2),t*clamp(.55+.45*sk.g/base.g,.6,1.2),t*clamp(.55+.45*sk.b/base.b,.6,1.2));}
     m.envMap=ENVMAP||null;m.envMapIntensity=.7;m.emissive=new THREE.Color(0);k.material=m;mats.push(m);
@@ -79,10 +80,7 @@ function hcAttach(R,o){const lk=hcLook(o),src=HC.src[lk.sx==='f'?'female':'male'
 function hcHead(R,o,lk){const H=R.hc.bones.Head;if(!H)return;const g=new THREE.Group();const ws=H.getWorldScale(new THREE.Vector3()).x;g.scale.setScalar(1/ws*(lk.sx==='f'?.94:1));
   R.root.updateMatrixWorld(true);g.quaternion.copy(H.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(R.root.getWorldQuaternion(new THREE.Quaternion())).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),R.hc.holder.rotation.y)));
   H.add(g);const top=.2;g.position.set(0,0,0);
-  if(o.helm){const hc=o.helmCol||'#8d9095',hm=mat(hc,{metal:1});const cap=new THREE.Mesh(new THREE.SphereGeometry(.128,22,14,0,TAU,0,Math.PI*.55),hm);cap.position.set(0,top-.035,-.012);cap.scale.set(1,1.02,1.12);g.add(cap);
-    const rim=new THREE.Mesh(new THREE.TorusGeometry(.128,.009,6,26),mat(shade(hc,-.3),{metal:1}));rim.rotation.x=Math.PI/2;rim.position.set(0,top-.03,-.012);rim.scale.set(1,1.12,1);g.add(rim);
-    const nose=new THREE.Mesh(UBOX,hm);nose.scale.set(.012,.075,.012);nose.position.set(0,top-.06,.122);g.add(nose);
-    if(o.helm>1)for(const s of [-1,1]){const c=new THREE.Mesh(UCONE,mat('#e3b75a',{metal:1}));c.scale.set(.02,.16,.02);c.position.set(s*.07,top+.07,-.02);c.rotation.z=-s*.35;g.add(c);}}
+  if(o.helm){try{eqHelm(g,o,top+.04,1.085);}catch(e){console.warn('kask',e);}}
   else if(o.cls==='sura'){const hm=hmat('#2c2326',{r:.42});for(const s of [-1,1]){let par=new THREE.Group();par.position.set(s*.055,top+.0,.02);par.rotation.set(-.55,0,-s*.42);g.add(par);
       for(let k=0;k<4;k++){const r0=.018*(1-k*.22),r1=.018*(1-(k+1)*.22),L=.05;const seg=new THREE.Mesh(new THREE.CylinderGeometry(Math.max(.001,r1),r0,L,8),hm);seg.position.y=L/2;par.add(seg);const nx=new THREE.Group();nx.position.y=L;nx.rotation.x=-.42;par.add(nx);par=nx;}}}
   else if(o.cls==='sham'){const band=new THREE.Mesh(new THREE.TorusGeometry(.096,.008,6,28),hmat('#b8893a',{metal:1}));band.position.set(0,top-.01,-.006);band.rotation.x=Math.PI/2-.12;band.scale.set(1,1.1,1);g.add(band);

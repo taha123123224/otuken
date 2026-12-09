@@ -1,14 +1,14 @@
 {
- "surum": "10.7.0",
- "tarih": "2026-12-09T08:32:41.000Z",
- "notlar": "Yeni lobi ve karakter oluşturma sahnesi (gün batımı bozkır, rün halkası, ateşler, dönen karakter, gösteri hareketleri). Gereksiz sis ve pus kaldırıldı, renkler canlı. Yeni beceri simgeleri; yenilenen karakter, beceriler, eşya bilgi kartı, ayarlar ve oyuncu levhası.",
+ "surum": "10.8.0",
+ "tarih": "2026-12-09T10:30:28.000Z",
+ "notlar": "Yeni kasklar (sivri miğfer, kartal sorgucu, ejder ve buzul miğferleri, zincir ense örtüsü), savaşçıya lamel zırh ve altın göğüs aynası, gerçek çelik silahlar, motifli ve arması işli pelerinler. Lobi ve karakter oluşturma köy meydanında. Performans: uzak ağaçlar ve gölgeler sadeleştirilmiş modellerle çiziliyor; ani takılmalar azaldı.",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1171279,
-   "sha256": "cae0b9f61e976d60f481cdb4ccb07e852cbf0f882117570d136ef98302d32fe2"
+   "boyut": 1199483,
+   "sha256": "0859e4441604de6ab0999129c5f1c8f8fb9aebf56ab7280840958726bcf802de"
   },
   {
    "yol": "veri/ha.js",
