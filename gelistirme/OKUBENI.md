@@ -46,3 +46,7 @@ Yayındaki `index.html`, 9.2.0 sürümünün (commit `d095b14`) üzerine bu klas
 - `surum.py <klasör> <sürüm> "<not>"` — masaüstü güncelleyicinin `surum.json` dosyası
 - `araclar/pack.mjs` + `list.json` — köy/eşya parçalarını tek GLB'de toplar (`veri/koy.js`)
 - `araclar/` — model ve doku hazırlama betikleri (gltf-transform, meshoptimizer, Pillow)
+- `ui8.js` — 10.9.0 pencereler ekrana sığar; çanta kendi içinde kayar (alttaki eşyalara ulaşılır, efsunlanabilir)
+- `patches/17-kalite.txt` — 10.9.0 pikselleşme düzeltmesi: dinamik çözünürlük en fazla %80'e iner ve geri yükselir, ayar değişince sıfırlanır
+- `sk2.js` + `patches/18-tutus.txt` — 10.9.0 16 becerinin her birine ayrı hareket (UAL + Mixamo) ve sınıfa özgü efekt; Kılıç Çevirme gövdeyi döndürür; Sura ve Savaşçı kılıcı yürürken aşağıda taşır
+- `wx1.js` + `patches/19-hava.txt` — 10.9.0 hava: kar yağışı yalnızca ara sıra, yağmur daha seyrek; gündüz güneş huzmeleri ve havada uçuşan toz

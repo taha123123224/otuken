@@ -1,0 +1,3 @@
+if(R._uw>0&&R.hR){R.root.getWorldQuaternion(_hq3).invert();_hq3.multiply(ualWeaponQ(R,R.hR,-Math.PI/2,_UWQ));R.wpn.quaternion.slerp(_hq3,R._uw);}
+-----
+{const _uw2=Math.max(R._uw||0,typeof GRIPW==='function'?GRIPW(R,st):0);if(_uw2>0&&R.hR){R.root.getWorldQuaternion(_hq3).invert();_hq3.multiply(ualWeaponQ(R,R.hR,-Math.PI/2,_UWQ));R.wpn.quaternion.slerp(_hq3,_uw2);}if(typeof GRIPQ==='function')GRIPQ(R,st,A);}

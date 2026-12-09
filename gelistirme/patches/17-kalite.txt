@@ -1,0 +1,19 @@
+if(PERF.lo>=2&&DYN>.6){DYN=Math.max(.6,DYN-(fps<28?.15:.1));resize();PERF.cool=6;PERF.lo=0;PERF.ch++;}else if(PERF.hi>=4&&DYN<1&&PERF.ch<4){DYN=Math.min(1,DYN+.1);resize();PERF.cool=10;PERF.hi=0;PERF.ch++;}}
+-----
+if(PERF.lo>=2&&DYN>.8){DYN=Math.max(.8,DYN-.1);resize();PERF.cool=6;PERF.lo=0;}else if(PERF.hi>=3&&DYN<1){DYN=Math.min(1,DYN+.1);resize();PERF.cool=4;PERF.hi=0;}}
+=====
+if(PERF.fps<26&&DYN<=.56){FALLB.low++;}
+-----
+if(PERF.fps<26&&DYN<=.81){FALLB.low++;}
+=====
+const PRESETS={dusuk:{scale:.55,
+-----
+const PRESETS={dusuk:{scale:.75,
+=====
+orta:{scale:.8,lighting:true,
+-----
+orta:{scale:.9,lighting:true,
+=====
+if(['scale','quality'].includes(changedKey))resize();
+-----
+if(['scale','quality'].includes(changedKey)){DYN=1;resize();}

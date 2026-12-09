@@ -1,14 +1,14 @@
 {
- "surum": "10.8.0",
- "tarih": "2026-12-09T10:30:28.000Z",
- "notlar": "Yeni kasklar (sivri miğfer, kartal sorgucu, ejder ve buzul miğferleri, zincir ense örtüsü), savaşçıya lamel zırh ve altın göğüs aynası, gerçek çelik silahlar, motifli ve arması işli pelerinler. Lobi ve karakter oluşturma köy meydanında. Performans: uzak ağaçlar ve gölgeler sadeleştirilmiş modellerle çiziliyor; ani takılmalar azaldı.",
+ "surum": "10.9.0",
+ "tarih": "2026-12-09T12:05:20.000Z",
+ "notlar": "Çanta kaydırma, pikselleşme düzeltmesi, sınıfa özel beceri hareketleri ve efektleri, Sura kılıç tutuşu, nadir kar, güneş huzmeleri",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1199483,
-   "sha256": "0859e4441604de6ab0999129c5f1c8f8fb9aebf56ab7280840958726bcf802de"
+   "boyut": 1213783,
+   "sha256": "1586930b507f0eb657c6f52a619072d2970c462cb224b100caf9230755e131f9"
   },
   {
    "yol": "veri/ha.js",
