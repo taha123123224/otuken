@@ -7,7 +7,7 @@
 const BRC={map:null,L:[]};
 function brDeck(c,a){const t=clamp((a+c.Ld/2)/c.Ld,0,1),q=2*t-1;return c.hA+(c.hB-c.hA)*t+.1+c.rise*(1-q*q);}
 {const ha=hAt;hAt=function(tx,ty){const h=ha(tx,ty);const m=BRC.map;if(!m)return h;const x=Math.floor(tx),y=Math.floor(ty);if(x<0||y<0||x>=MW||y>=MH)return h;const k=m[y*MW+x];if(!k)return h;
-  const c=BRC.L[k-1],dx=tx-c.cx,dy=ty-c.cz,a=dx*c.ux+dy*c.uy,b=-dx*c.uy+dy*c.ux;if(Math.abs(b)>c.W/2+.6)return h;return Math.max(h,brDeck(c,a)+.11);};}
+  const c=BRC.L[k-1],dx=tx-c.cx,dy=ty-c.cz,a=dx*c.ux+dy*c.uy,b=-dx*c.uy+dy*c.ux;if(Math.abs(b)>c.W/2+.6)return h;if(Math.abs(a)>c.Ld/2){const t=clamp((Math.abs(a)-c.Ld/2)/1.6,0,1);const e=brDeck(c,Math.sign(a)*c.Ld/2)+.11;return e+(h-e)*t*t*(3-2*t);}return Math.max(h,brDeck(c,a)+.11);};}
 function brMat(wood){const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:wood?.8:.9,metalness:0});if(wood)return m;
   m.onBeforeCompile=sh=>{sh.vertexShader='varying vec3 brP;varying vec3 brN;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nbrP=(modelMatrix*vec4(transformed,1.)).xyz;brN=normalize(mat3(modelMatrix)*objectNormal);');
     sh.fragmentShader='varying vec3 brP;varying vec3 brN;\nfloat brh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
@@ -23,18 +23,24 @@ buildBridges=function(){const S=[],Wd=[];const isB=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH
     const C=[],q=[[x0,y0]];seen[y0*MW+x0]=1;while(q.length){const [x,y]=q.pop();C.push([x,y]);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){const xx=x+dx,yy=y+dy;if(isB(xx,yy)&&!seen[yy*MW+xx]){seen[yy*MW+xx]=1;q.push([xx,yy]);}}}
     let mx=0,my=0;for(const [x,y] of C){mx+=x+.5;my+=y+.5;}mx/=C.length;my/=C.length;let sxx=0,syy=0,sxy=0;for(const [x,y] of C){const a=x+.5-mx,b=y+.5-my;sxx+=a*a;syy+=b*b;sxy+=a*b;}
     let th=.5*Math.atan2(2*sxy,sxx-syy);
-    {const ends=[];for(const [x,y] of C)for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const i=(y+dy)*MW+x+dx;if(ground[i]===1&&!BRG[i])ends.push([x+.5+dx,y+.5+dy]);}
-      if(ends.length>=2){let best=0,A=null,B=null;for(let i=0;i<ends.length;i++)for(let j=i+1;j<ends.length;j++){const d=Math.hypot(ends[i][0]-ends[j][0],ends[i][1]-ends[j][1]);if(d>best){best=d;A=ends[i];B=ends[j];}}if(best>1.5)th=Math.atan2(B[1]-A[1],B[0]-A[0]);}}
+    // yönü yolun kendisi belirler: iki kıyıdaki yol uçlarından yol boyunca birkaç adım ilerlenir, iki tarafın ağırlık merkezleri birleştirilir
+    {const ends=[];for(const [x,y] of C)for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const i=(y+dy)*MW+x+dx;if(ground[i]===1&&!BRG[i])ends.push([x+dx,y+dy]);}
+      if(ends.length>=2){let best=0,A=null,B=null;for(let i=0;i<ends.length;i++)for(let j=i+1;j<ends.length;j++){const d=Math.hypot(ends[i][0]-ends[j][0],ends[i][1]-ends[j][1]);if(d>best){best=d;A=ends[i];B=ends[j];}}
+        if(best>1.5){const walk=(S0,O)=>{const seen=new Set(),q=[[S0[0],S0[1],0]],L=[];seen.add(S0[1]*MW+S0[0]);while(q.length){const [x,y,d]=q.shift();L.push([x,y]);if(d>=7)continue;
+              for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){const xx=x+dx,yy=y+dy,k=yy*MW+xx;if(xx<0||yy<0||xx>=MW||yy>=MH||seen.has(k))continue;if(ground[k]!==1||BRG[k])continue;if(Math.hypot(xx-O[0],yy-O[1])<Math.hypot(x-O[0],y-O[1])-.2)continue;seen.add(k);q.push([xx,yy,d+1]);}}
+            let sx=0,sy=0;for(const p of L){sx+=p[0];sy+=p[1];}return [sx/L.length,sy/L.length];};
+          const Ac=walk(A,B),Bc=walk(B,A);th=Math.atan2(Bc[1]-Ac[1],Bc[0]-Ac[0]);}}}
     const ux=Math.cos(th),uy=Math.sin(th);let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;
     for(const [x,y] of C){const a=(x+.5-mx)*ux+(y+.5-my)*uy,b=-(x+.5-mx)*uy+(y+.5-my)*ux;a0=Math.min(a0,a-.5);a1=Math.max(a1,a+.5);b0=Math.min(b0,b-.5);b1=Math.max(b1,b+.5);}
-    const Ld=a1-a0+1.2,W=Math.min(Math.max(b1-b0,2.6),4.4),ca=(a0+a1)/2,cb=(b0+b1)/2,cx=mx+ux*ca-uy*cb,cz=my+uy*ca+ux*cb,rot=-th;
+    const Ld=a1-a0+1.2,W=Math.min(Math.max(b1-b0+.2,2.8),6.2),ca=(a0+a1)/2,cb=(b0+b1)/2,cx=mx+ux*ca-uy*cb,cz=my+uy*ca+ux*cb,rot=-th;
     const P=(lx,lz)=>[cx+ux*lx-uy*lz,cz+uy*lx+ux*lz];
     // kıyıdaki yol yüksekliği (köprünün biraz dışından, en yüksek nokta)
-    const bank=s=>{let h=-9;for(const o of [0,.6,1.2])for(const lz of [-W/3,0,W/3]){const [x,z]=P(s*(Ld/2+o),lz);h=Math.max(h,BRC_RAW(x,z));}return Math.max(h,-.2);};
+    const bank=s=>{let h=0,n=0;for(const o of [.4,1,1.6])for(const lz of [-W/4,0,W/4]){const [x,z]=P(s*(Ld/2+o),lz);h+=BRC_RAW(x,z);n++;}return Math.max(h/n,-.25);};
     const c={cx,cz,ux,uy,Ld,W,hA:bank(-1),hB:bank(1),rise:clamp((a1-a0)*.1,.35,1.15)};BRC.L.push(c);const ci=BRC.L.length;
-    for(const [x,y] of C)map[y*MW+x]=ci;
-    // kıyıdaki bir kare de köprüye dahil (döşeme ucu yolun üstüne biner)
-    for(let k=0;k<2;k++){const s=k?1:-1;for(const lz of [-W/2+.3,0,W/2-.3])for(const o of [-.3,.3]){const [x,z]=P(s*(Ld/2+o),lz);const tx=Math.floor(x),ty=Math.floor(z);if(tx>=0&&ty>=0&&tx<MW&&ty<MH&&!map[ty*MW+tx])map[ty*MW+tx]=ci;}}
+    // döşemenin altında kalan her kare (köşegen köprülerde de) köprü yüksekliğini kullanır
+    {const R0=Math.ceil(Ld/2+W/2+2);for(let ty=Math.floor(cz)-R0;ty<=Math.floor(cz)+R0;ty++)for(let tx=Math.floor(cx)-R0;tx<=Math.floor(cx)+R0;tx++){if(tx<0||ty<0||tx>=MW||ty>=MH)continue;
+      let hit=false;for(const [ox,oy] of [[.5,.5],[.1,.1],[.9,.1],[.1,.9],[.9,.9]]){const dx=tx+ox-cx,dy=ty+oy-cz,a=dx*ux+dy*uy,b=-dx*uy+dy*ux;if(Math.abs(a)<=Ld/2+1.6&&Math.abs(b)<=W/2+.05){hit=true;break;}}if(hit&&!map[ty*MW+tx]){map[ty*MW+tx]=ci;const k=ty*MW+tx;if(solid[k]===3)solid[k]=0;}}
+      for(const [x,y] of C){const k=y*MW+x;if(map[k]!==ci){solid[k]=3;}}}
     const D=a=>brDeck(c,a),N=Math.max(6,Math.ceil(Ld/.45)),seg=Ld/N;
     // döşeme: eğime göre dönmüş kısa levhalar, kenarda bordür taşı
     for(let i=0;i<N;i++){const a=-Ld/2+seg*(i+.5),y=D(a),sl=Math.atan2(D(a+seg/2)-D(a-seg/2),seg);const [px,pz]=P(a,0);

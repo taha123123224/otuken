@@ -1,14 +1,14 @@
 {
- "surum": "10.23.0",
- "tarih": "2026-12-09T22:35:50.000Z",
- "notlar": "Şehir ve köylerde evler surların dibinde, ortada geniş taş döşeli meydan; esnaf ve köylüler aralıklı; konak ve hanlar üç katlı; Bozkurt tarzı yazı tipi (Alegreya SC) ve bronz perçinli pencere çerçeveleri; yeni Nesne Market (gruplu kategoriler, öne çıkan afiş, kurdeleli kartlar); baltalar sap ucundan tutulur; demirci şehrin örsünde çalışır",
+ "surum": "10.24.0",
+ "tarih": "2026-12-09T23:31:01.000Z",
+ "notlar": "Köprüler yolun doğrultusuna oturur, gereksiz köprüler kalktı, köprüde takılma ve batma yok; şehir içinden nehir kalktı; gerçekçi su; daha gerçekçi sur taşı; kalıcı pazar tezgâhı ve yeni tezgâhlar; 6 yoldaş ve pasif güçleri; yeni silahlar ve 4 sınıf takımı; simge zeminleri; pencereler düzgün sıralanır; beceriler penceresi kaymaz; erkek demirci çekiçle döver; takılma azaltma",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1607777,
-   "sha256": "1ad0d3a78135e32b415fc23a3a5bf736e82e2622f823d563e706f3071417c14d"
+   "boyut": 1638162,
+   "sha256": "d4f96bc1b1f7a27ce13bc4f7f64ea5d66e8c31f9b843826e22c7b45f166ba736"
   },
   {
    "yol": "veri/ha.js",
