@@ -1,14 +1,14 @@
 {
- "surum": "10.21.0",
- "tarih": "2026-12-09T20:19:46.000Z",
- "notlar": "Gerçek at, kaplan ve aslan modelleri; patika ağı ve geniş yollar; kürklü kurtlar; yumuşak ve keskin gölgeler",
+ "surum": "10.22.0",
+ "tarih": "2026-12-09T22:13:47.000Z",
+ "notlar": "Atlı binici eyere oturur ve kılıcı kaldırır; yeni dörtnal; boşta hareketler; demirci ve NPC'ler işinde; kambur taş köprüler; derin nehir yatağı; Nesne Market yeni tasarım ve 3D binek portreleri; savaşçı pelerini kalktı; lobi ve oyuna giriş vuruşu",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1558657,
-   "sha256": "0b3710be517273caae4c6c213843462dd2501b405add2b5b060ff4c2f5642c5d"
+   "boyut": 1594977,
+   "sha256": "fe09fb65f6e81084a7eddc23cf72e0c8d54b93d3753a476a6f25654d981ff98d"
   },
   {
    "yol": "veri/ha.js",

@@ -30,25 +30,51 @@ function bnBuild(k){const D=BN_DEF[k],src=BN.src[k];if(!src)return null;const ro
     // yön işaretleri: üst kemiği + döndürünce ayak öne mi gidiyor, alt eklem + bükünce ayak geri mi gidiyor
     const f0=footW(L);const t=new THREE.Quaternion().setFromAxisAngle(L[0].ax,.3);L[0].b.quaternion.premultiply(t);inner.updateMatrixWorld(true);const f1=footW(L);L[0].b.quaternion.copy(L[0].q0);
     const sgn=(f1.x-f0.x)>=0?1:-1;const j=L[1];j.b.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(j.ax,.4));inner.updateMatrixWorld(true);const f2=footW(L);j.b.quaternion.copy(j.q0);inner.updateMatrixWorld(true);
-    const ks=(f2.x-f0.x)<=0?1:-1;R.legs.push({key,L,sgn,ks,front:key[0]==='F',left:key[1]==='L'});}
-  R.neck=(D.neck||[]).map(nm=>prep(bones[nm],lat)).filter(Boolean);R.tail=(D.tail||[]).map(nm=>prep(bones[nm],up)).filter(Boolean);R.rootB=prep(bones[D.root],lat);
+    const ks=(f2.x-f0.x)<=0?1:-1;
+    // her alt eklem için bükülme yönü: anatomik yöne göre (ön: dirsek öne, diz ve bilek geri; arka: stifle geri, sinir öne, bilek geri)
+    const front=key[0]==='F',n=L.length,DIR=front?(n>=5?[0,1,-1,-1,-1]:[0,1,-1,-1]):(n>=4?[0,-1,1,-1]:[0,-1,1]);
+    const fl=L.map((j,i)=>{if(!i)return 0;const x0=footW(L).x;j.b.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(j.ax,.25));inner.updateMatrixWorld(true);const x1=footW(L).x;j.b.quaternion.copy(j.q0);inner.updateMatrixWorld(true);return ((x1-x0)>=0?1:-1)*(DIR[i]||-1);});
+    R.legs.push({key,L,sgn,ks,fl,front:key[0]==='F',left:key[1]==='L'});}
+  R.neck=(D.neck||[]).map(nm=>prep(bones[nm],lat)).filter(Boolean);R.tail=(D.tail||[]).map(nm=>prep(bones[nm],up)).filter(Boolean);
+  // kuyruk aşağı sarksın: ilk kemiği yan eksende, ucu aşağı inecek yöne büker
+  R.tailD=(D.tail||[]).map(nm=>prep(bones[nm],lat)).filter(Boolean);if(R.tailD.length){const tp=()=>{const v=new THREE.Vector3();R.tailD[R.tailD.length-1].b.getWorldPosition(v);return v.y;};const y0=tp();const t0=R.tailD[0];t0.b.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(t0.ax,.3));inner.updateMatrixWorld(true);R.tailS=tp()<y0?1:-1;t0.b.quaternion.copy(t0.q0);inner.updateMatrixWorld(true);}R.rootB=prep(bones[D.root],lat);
   // eyer
-  {const sd=new THREE.Group();body.add(sd);sd.position.set(0,1.36,0);const red=mat('#7a1f1a'),gold=mat('#d2a84a',{metal:1}),lea=mat('#3b2416');
-    const bl=new THREE.Mesh(new THREE.BoxGeometry(.7,.04,.8),red);bl.castShadow=true;sd.add(bl);const tr=new THREE.Mesh(new THREE.BoxGeometry(.72,.014,.82),gold);tr.position.y=-.014;sd.add(tr);
-    const se=new THREE.Mesh(new THREE.CylinderGeometry(.2,.22,.1,14),lea);se.scale.set(1.2,1,.95);se.position.y=.06;se.castShadow=true;sd.add(se);R.saddle=sd;}
+  {const sd=new THREE.Group();body.add(sd);sd.position.set(0,1.36,0);const red=mat('#7a1f1a'),gold=mat('#d2a84a',{metal:1}),lea=mat('#3b2416'),lea2=mat('#24160c'),ir=mat('#8a8f98',{metal:1});
+    const rB=k==='horse'?.36:.32;const drape=new THREE.Mesh(new THREE.CylinderGeometry(rB,rB,.72,24,1,true,Math.PI/2-1.25,2.5),red);drape.material.side=THREE.DoubleSide;drape.rotation.z=Math.PI/2;drape.position.y=-rB+.03;drape.castShadow=true;sd.add(drape);
+    for(const z of [-1,1]){const hem=new THREE.Mesh(new THREE.BoxGeometry(.72,.035,.02),gold);hem.position.set(0,-rB+.03+Math.cos(1.25)*rB,z*Math.sin(1.25)*(rB+.005));hem.rotation.x=z*1.25;sd.add(hem);
+      const st=new THREE.Mesh(new THREE.BoxGeometry(.035,.3,.012),lea2);st.position.set(.06,-.14,z*(rB+.02));sd.add(st);const sr=new THREE.Mesh(new THREE.TorusGeometry(.05,.012,6,12),ir);sr.position.set(.06,-.3,z*(rB+.06));sd.add(sr);R['stir'+(z<0?'L':'R')]=sr;}
+    const se=new THREE.Mesh(new THREE.CylinderGeometry(.2,.23,.09,16),lea);se.scale.set(1.25,1,.92);se.position.y=.055;se.castShadow=true;sd.add(se);
+    const cant=new THREE.Mesh(new THREE.TorusGeometry(.12,.035,8,14,Math.PI),lea);cant.position.set(-.2,.1,0);cant.rotation.y=Math.PI/2;sd.add(cant);
+    const pom=new THREE.Mesh(new THREE.CylinderGeometry(.03,.045,.13,10),lea);pom.position.set(.22,.13,0);pom.rotation.z=-.3;sd.add(pom);const pk=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),gold);pk.position.set(.245,.2,0);sd.add(pk);
+    const gir=new THREE.Mesh(new THREE.TorusGeometry(rB+.02,.022,6,24,Math.PI),lea2);gir.position.set(.1,-rB+.03,0);gir.rotation.set(0,Math.PI/2,Math.PI);sd.add(gir);R.saddle=sd;}
   return R;}
-const BN_WALK={FL:.25,FR:.75,HL:0,HR:.5},BN_RUN={FL:.45,FR:.57,HL:0,HR:.12};const _bnq=new THREE.Quaternion(),_bnv=new THREE.Vector3();
+// yürüyüş (dört vuruş) ve dörtnal (dönel, asılı evreli) için faz farkları, basma oranı
+const BN_WALK={HL:0,FL:.25,HR:.5,FR:.75},BN_RUN={HL:0,HR:.1,FL:.36,FR:.46};const _bnq=new THREE.Quaternion(),_bnv=new THREE.Vector3();
+const bnSm=t=>t*t*(3-2*t);
+// bir bacağın faz p'deki açıları: [üst salınım, eklem bükümleri...]; basışta bacak düz ve geriye süpürür, salınımda katlanıp öne gelir
+function bnLeg(l,p,duty,amp,run,mv){let sw,flex;if(p<duty){const t=p/duty;sw=amp*(1-2*t);flex=Math.sin(t*Math.PI)*.08*(1+run);}
+  else{const t=(p-duty)/(1-duty);sw=amp*(-1+2*bnSm(t));flex=Math.sin(Math.pow(t,.8)*Math.PI);}
+  const n=l.L.length,out=[l.sgn*sw*mv];
+  // ön bacak: dirsek az, diz (carpus) çok, bilek orta; arka: diz az, sinir (hock) çok, bilek orta
+  const W=l.front?(n>=5?[0,.35,1.3,.85,.45]:[0,.5,1.2,.7]):(n>=4?[0,.55,1.0,.6]:[0,.6,1.0]),K=(.8+.5*run)*mv;
+  for(let i=1;i<n;i++)out.push(l.fl[i]*flex*(W[i]||.5)*K);
+  // arka bacağın üst kemiği salınım sonunda öne uzanır
+  return out;}
 function bnAnim(R,st){const A=R.A,dt=Math.min(.05,typeof FRAMEDT!=='undefined'&&FRAMEDT>0?FRAMEDT:.016);R.root.rotation.y=-st.face;
-  R.root.getWorldPosition(_bnv);if(A.px!=null){const v=Math.hypot(_bnv.x-A.px,_bnv.z-A.pz)/dt;A.v+=(Math.min(v,14)-A.v)*Math.min(1,dt*6);}A.px=_bnv.x;A.pz=_bnv.z;
-  const v=st.moving===false&&A.v<.3?0:A.v,run=clamp((v-3.2)/2.5,0,1),mv=clamp(v/1.4,0,1);A.ph=(A.ph+dt*(v>.05?(.55+v*.17)*(1-run*.25):0))%1;
-  for(const l of R.legs){const off=BN_WALK[l.key]*(1-run)+BN_RUN[l.key]*run,p=(A.ph+off)%1,c=Math.cos(p*TAU),s2=Math.sin(p*TAU);
-    const amp=(.32+.28*run)*mv,lift=Math.max(0,s2)*mv;
-    const ang=[l.sgn*amp*c,-l.ks*lift*(l.front?.9:.7),l.ks*lift*(l.front?.5:.8),-l.ks*lift*.3];
+  R.root.getWorldPosition(_bnv);if(A.px!=null){const v=Math.hypot(_bnv.x-A.px,_bnv.z-A.pz)/dt;A.v+=(Math.min(v,16)-A.v)*Math.min(1,dt*5);}A.px=_bnv.x;A.pz=_bnv.z;
+  const v=st.moving===false&&A.v<.3?0:A.v;A.run=(A.run||0)+((v>4.2?1:0)-(A.run||0))*Math.min(1,dt*4);const run=A.run,mv=clamp(v/1.2,0,1);
+  // adım uzunluğu ile hız eşleşir: kayma yok
+  const stride=1.55+run*1.9;A.ph=(A.ph+dt*(v>.05?Math.max(.6,v/stride):0))%1;
+  const duty=.62-run*.24,amp=(.3+.26*run);
+  for(const l of R.legs){const off=BN_WALK[l.key]*(1-run)+BN_RUN[l.key]*run,p=(A.ph+off+1)%1;const ang=bnLeg(l,p,duty,amp,run,mv);
     l.L.forEach((j,i)=>{const a=ang[i]||0;j.b.quaternion.copy(j.q0);if(a)j.b.quaternion.premultiply(_bnq.setFromAxisAngle(j.ax,a));});}
-  const bob=Math.abs(Math.sin(A.ph*TAU*2))*(.04+.1*run)*mv,br=Math.sin(now*1.6)*.012*(1-mv);R.body.position.y=bob*1.2+br;
-  if(R.rootB){R.rootB.b.quaternion.copy(R.rootB.q0).premultiply(_bnq.setFromAxisAngle(R.rootB.ax,Math.sin(A.ph*TAU*2)*.05*run));}
-  R.neck.forEach((j,i)=>{j.b.quaternion.copy(j.q0).premultiply(_bnq.setFromAxisAngle(j.ax,(Math.sin(A.ph*TAU*2+.8)*(.04+.06*run)*mv+Math.sin(now*.9)*.02*(1-mv))/Math.max(1,R.neck.length/3)));});
-  R.tail.forEach((j,i)=>{j.b.quaternion.copy(j.q0).premultiply(_bnq.setFromAxisAngle(j.ax,Math.sin(now*2.2-i*.6)*.08*(1+mv)));});}
+  // gövde: yürürken hafif iki vuruşlu inip kalkma; dörtnalda asılı evrede yükselir, gövde öne-arkaya yatar
+  const g=A.ph*TAU,walkBob=(.025*Math.abs(Math.sin(g*2)))*(1-run)*mv,galBob=(.09*Math.max(0,Math.sin(g-1.2))-.02)*run*mv,br=Math.sin(now*1.6)*.012*(1-mv);
+  R.body.position.y=walkBob+galBob+br;R.body.rotation.z=Math.sin(g+.6)*.06*run*mv;
+  if(R.rootB){R.rootB.b.quaternion.copy(R.rootB.q0).premultiply(_bnq.setFromAxisAngle(R.rootB.ax,Math.sin(g+.4)*.05*run*mv));}
+  const nod=Math.sin(g*(run>.5?1:2)+2.2)*(.05+.08*run)*mv+Math.sin(now*.9)*.02*(1-mv);
+  R.neck.forEach((j,i)=>{j.b.quaternion.copy(j.q0).premultiply(_bnq.setFromAxisAngle(j.ax,nod/Math.max(1,R.neck.length/2)));});
+  R.tail.forEach((j,i)=>{j.b.quaternion.copy(j.q0);const d=R.tailD&&R.tailD[i];if(d)j.b.quaternion.premultiply(_bnq.setFromAxisAngle(d.ax,R.tailS*((i?.18:.75)*(1-run*.45*mv))));j.b.quaternion.premultiply(_bnq.setFromAxisAngle(j.ax,Math.sin(now*2.2-i*.6)*.06*(1+mv)));});}
 // at: varsayılan binek artık Akhal-Teke
 {const bh=buildHorse;buildHorse=function(){bnLoad('horse');const R=BN.src.horse?bnBuild('horse'):null;return R||bh.apply(this,arguments);};}
 {const am=animHorse;animHorse=function(R,st){if(R&&R.bn)return bnAnim(R,st);return am.apply(this,arguments);};}

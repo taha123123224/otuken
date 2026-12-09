@@ -1,28 +1,72 @@
-// ================= BR1 v10.20: sade taş kemer köprüler =================
-// Her köprü (yolun suyu kestiği bitişik kareler) tek parça olarak kurulur: yolun giriş-çıkış uçlarından köprünün yönü bulunur,
-// o yöne döndürülmüş tek bir düz taş döşeme, iki yanda kesintisiz korkuluk (babalar + küpeşte), altta bir ya da birkaç
-// yuvarlak kemer ve uçlarda fenerli taş direkler. Kare kare duvar parçaları yok; çapraz geçen köprüler de düz ve temiz görünür.
-buildBridges=function(){const parts=[];const isB=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&BRG[y*MW+x];const seen=new Uint8Array(MW*MH);
-  const DECK='#b0a690',RAIL='#c2b8a2',ARCH='#968c7a',DK='#6f685c';
+// ================= BR1 v10.22: kambur taş kemer köprüler =================
+// Her köprü (yolun suyu kestiği bitişik kareler) tek parça kurulur: yolun iki ucundan yön bulunur, döşeme iki kıyıdaki
+// yol yüksekliğinden başlayıp ortada kamburlaşır (yolla kesintisiz birleşir). Altında su seviyesinden kalkan yarım daire
+// kemer(ler), kemer taşları ve kilit taşı; yanlarda taş babalar arasında ahşap küpeşte; uçlarda başlıklı taş direkler.
+// Taş yüzeyler gölgelendiricide örülür (sıra sıra yontma taş, harç çizgileri, taş taş renk farkı), döşeme arnavut kaldırımı.
+// Köprü üstünde yürüme yüksekliği döşeme profilinden gelir (hAt sarmalayıcısı); altındaki yatak artık yükseltilmez.
+const BRC={map:null,L:[]};
+function brDeck(c,a){const t=clamp((a+c.Ld/2)/c.Ld,0,1),q=2*t-1;return c.hA+(c.hB-c.hA)*t+.1+c.rise*(1-q*q);}
+{const ha=hAt;hAt=function(tx,ty){const h=ha(tx,ty);const m=BRC.map;if(!m)return h;const x=Math.floor(tx),y=Math.floor(ty);if(x<0||y<0||x>=MW||y>=MH)return h;const k=m[y*MW+x];if(!k)return h;
+  const c=BRC.L[k-1],dx=tx-c.cx,dy=ty-c.cz,a=dx*c.ux+dy*c.uy,b=-dx*c.uy+dy*c.ux;if(Math.abs(b)>c.W/2+.6)return h;return Math.max(h,brDeck(c,a)+.11);};}
+function brMat(wood){const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:wood?.8:.9,metalness:0});if(wood)return m;
+  m.onBeforeCompile=sh=>{sh.vertexShader='varying vec3 brP;varying vec3 brN;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nbrP=(modelMatrix*vec4(transformed,1.)).xyz;brN=normalize(mat3(modelMatrix)*objectNormal);');
+    sh.fragmentShader='varying vec3 brP;varying vec3 brN;\nfloat brh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      {vec3 n=abs(brN);vec2 uv;float rh;if(n.y>.62){uv=brP.xz*vec2(3.1,3.6);rh=1.;}else{uv=vec2((n.x>n.z?brP.z:brP.x)*1.9,brP.y*3.4);rh=0.;}
+       float row=floor(uv.y);uv.x+=mod(row,2.)*.5+brh(vec2(row,7.))*.3;vec2 id=vec2(floor(uv.x),row),f=fract(uv);
+       float e=min(min(f.x,1.-f.x)*(rh>.5?1.:1.8),min(f.y,1.-f.y));float mortar=1.-smoothstep(.02,.07,e);
+       float v=brh(id);vec3 tint=mix(vec3(.86,.83,.78),vec3(1.08,1.04,.96),v);tint*=mix(1.,.93,brh(id+3.1));
+       float bev=smoothstep(.0,.2,e)*.12+.9;diffuseColor.rgb*=tint*bev;diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*.42,mortar);
+       float wet=smoothstep(-.35,-.75,brP.y);diffuseColor.rgb*=1.-wet*.35;diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.75,.9,.7),wet*.4);}`);};return m;}
+buildBridges=function(){const S=[],Wd=[];const isB=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&BRG[y*MW+x];const seen=new Uint8Array(MW*MH);BRC.map=null;BRC.L=[];const map=new Uint16Array(MW*MH);
+  const STONE='#c9bea6',DK='#a89c84',CAP='#d8cfba',WOOD='#7a5534',WOOD2='#5e3f24',WY=-.62;
   for(let y0=1;y0<MH-1;y0++)for(let x0=1;x0<MW-1;x0++){if(!BRG[y0*MW+x0]||seen[y0*MW+x0])continue;
     const C=[],q=[[x0,y0]];seen[y0*MW+x0]=1;while(q.length){const [x,y]=q.pop();C.push([x,y]);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){const xx=x+dx,yy=y+dy;if(isB(xx,yy)&&!seen[yy*MW+xx]){seen[yy*MW+xx]=1;q.push([xx,yy]);}}}
     let mx=0,my=0;for(const [x,y] of C){mx+=x+.5;my+=y+.5;}mx/=C.length;my/=C.length;let sxx=0,syy=0,sxy=0;for(const [x,y] of C){const a=x+.5-mx,b=y+.5-my;sxx+=a*a;syy+=b*b;sxy+=a*b;}
     let th=.5*Math.atan2(2*sxy,sxx-syy);
     {const ends=[];for(const [x,y] of C)for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const i=(y+dy)*MW+x+dx;if(ground[i]===1&&!BRG[i])ends.push([x+.5+dx,y+.5+dy]);}
       if(ends.length>=2){let best=0,A=null,B=null;for(let i=0;i<ends.length;i++)for(let j=i+1;j<ends.length;j++){const d=Math.hypot(ends[i][0]-ends[j][0],ends[i][1]-ends[j][1]);if(d>best){best=d;A=ends[i];B=ends[j];}}if(best>1.5)th=Math.atan2(B[1]-A[1],B[0]-A[0]);}}
-    const ux=Math.cos(th),uy=Math.sin(th);let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9,h=.06;
-    for(const [x,y] of C){const a=(x+.5-mx)*ux+(y+.5-my)*uy,b=-(x+.5-mx)*uy+(y+.5-my)*ux;a0=Math.min(a0,a-.5);a1=Math.max(a1,a+.5);b0=Math.min(b0,b-.5);b1=Math.max(b1,b+.5);h=Math.max(h,hAt(x,y),hAt(x+1,y),hAt(x,y+1),hAt(x+1,y+1));}
-    const L=a1-a0+.6,W=Math.min(Math.max(b1-b0,2.4),4.2),ca=(a0+a1)/2,cb=(b0+b1)/2,cx=mx+ux*ca-uy*cb,cz=my+uy*ca+ux*cb,top=h+.16,rot=-th;
+    const ux=Math.cos(th),uy=Math.sin(th);let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;
+    for(const [x,y] of C){const a=(x+.5-mx)*ux+(y+.5-my)*uy,b=-(x+.5-mx)*uy+(y+.5-my)*ux;a0=Math.min(a0,a-.5);a1=Math.max(a1,a+.5);b0=Math.min(b0,b-.5);b1=Math.max(b1,b+.5);}
+    const Ld=a1-a0+1.2,W=Math.min(Math.max(b1-b0,2.6),4.4),ca=(a0+a1)/2,cb=(b0+b1)/2,cx=mx+ux*ca-uy*cb,cz=my+uy*ca+ux*cb,rot=-th;
     const P=(lx,lz)=>[cx+ux*lx-uy*lz,cz+uy*lx+ux*lz];
-    parts.push(part(BX(L,.3,W),DECK,M(cx,top-.15,cz,1,1,1,rot),.015));
-    for(const s of [-1,1]){const [px,pz]=P(0,s*(W/2-.12));parts.push(part(BX(L,.14,.3),DK,M(px,top+.06,pz,1,1,1,rot)));
-      const n=Math.max(2,Math.round(L/1.1));for(let k=0;k<=n;k++){const [bx,bz]=P(-L/2+.25+k*(L-.5)/n,s*(W/2-.12));parts.push(part(BX(.2,.62,.2),RAIL,M(bx,top+.44,bz,1,1,1,rot)));}
-      parts.push(part(BX(L-.3,.12,.26),RAIL,M(px,top+.8,pz,1,1,1,rot)));parts.push(part(BX(L-.3,.07,.12),RAIL,M(px,top+.36,pz,1,1,1,rot)));
-      for(const e of [-1,1]){const [ex,ez]=P(e*(L/2-.1),s*(W/2-.12));parts.push(part(BX(.42,1.25,.42),RAIL,M(ex,top+.5,ez,1,1,1,rot)));parts.push(part(BX(.56,.12,.56),DK,M(ex,top+1.16,ez,1,1,1,rot)));
-        parts.push(part(BX(.26,.3,.26),'#ffb05a',M(ex,top+1.37,ez,1,1,1,rot)));parts.push(part(CO(.34,.3,4),'#3a3f44',M(ex,top+1.66,ez,1,1,1,rot+Math.PI/4)));LIGHTSRC.push({x:ex,y:top+1.4,z:ez,c:0xffa050,i:.8,night:1});}}
-    const nA=Math.max(1,Math.round(L/5.5)),span=L/nA,rr=Math.min(span/2*.8,2.4),bot=top-.3-Math.max(1.2,rr+.25),half=L/2;
-    const sh=new THREE.Shape();sh.moveTo(-half,bot);sh.lineTo(-half,top-.3);sh.lineTo(half,top-.3);sh.lineTo(half,bot);for(let i=nA-1;i>=0;i--){const ci=-half+span*(i+.5);sh.lineTo(ci+rr,bot);sh.absarc(ci,bot,rr,0,Math.PI,false);}sh.lineTo(-half,bot);
-    const g=new THREE.ExtrudeGeometry(sh,{depth:W-.2,bevelEnabled:false,curveSegments:16});g.translate(0,0,-(W-.2)/2);g.rotateY(rot);parts.push(part(g,ARCH,M(cx,0,cz),.02));
-    for(let i=0;i<nA;i++)for(let k=0;k<=10;k++){const ci=-half+span*(i+.5),a=k/10*Math.PI;for(const s of [-1,1]){const [vx,vz]=P(ci+Math.cos(a)*(rr+.14),s*(W/2-.08));
-      const geo=BX(.36,.3,.08);geo.rotateZ(a-Math.PI/2);geo.rotateY(rot);parts.push(part(geo,'#aaa08c',M(vx,bot+Math.sin(a)*(rr+.14),vz)));}}}
-  if(!parts.length)return;for(let i=0;i<parts.length;i+=3000){const g=merge(parts.slice(i,i+3000));const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.88}));m.castShadow=m.receiveShadow=true;SC.add(m);}};
+    // kıyıdaki yol yüksekliği (köprünün biraz dışından, en yüksek nokta)
+    const bank=s=>{let h=-9;for(const o of [0,.6,1.2])for(const lz of [-W/3,0,W/3]){const [x,z]=P(s*(Ld/2+o),lz);h=Math.max(h,BRC_RAW(x,z));}return Math.max(h,-.2);};
+    const c={cx,cz,ux,uy,Ld,W,hA:bank(-1),hB:bank(1),rise:clamp((a1-a0)*.1,.35,1.15)};BRC.L.push(c);const ci=BRC.L.length;
+    for(const [x,y] of C)map[y*MW+x]=ci;
+    // kıyıdaki bir kare de köprüye dahil (döşeme ucu yolun üstüne biner)
+    for(let k=0;k<2;k++){const s=k?1:-1;for(const lz of [-W/2+.3,0,W/2-.3])for(const o of [-.3,.3]){const [x,z]=P(s*(Ld/2+o),lz);const tx=Math.floor(x),ty=Math.floor(z);if(tx>=0&&ty>=0&&tx<MW&&ty<MH&&!map[ty*MW+tx])map[ty*MW+tx]=ci;}}
+    const D=a=>brDeck(c,a),N=Math.max(6,Math.ceil(Ld/.45)),seg=Ld/N;
+    // döşeme: eğime göre dönmüş kısa levhalar, kenarda bordür taşı
+    for(let i=0;i<N;i++){const a=-Ld/2+seg*(i+.5),y=D(a),sl=Math.atan2(D(a+seg/2)-D(a-seg/2),seg);const [px,pz]=P(a,0);
+      S.push(part(BX(seg+.04,.26,W),i%2?STONE:'#c2b79f',M(px,y-.13,pz,1,1,1,rot,0,sl)));
+      for(const s of [-1,1]){const [bx,bz]=P(a,s*(W/2-.14));S.push(part(BX(seg+.03,.2,.28),DK,M(bx,y+.04,bz,1,1,1,rot,0,sl)));}}
+    // yan duvarlar + kemerler (tek parça çıkarım: üstü döşemeyi izler, altta su seviyesinden kalkan kemer açıklıkları)
+    const span=a1-a0,nA=span>9?Math.round(span/5.5):1,sp=span/nA,yMid=D(0);
+    const springY=WY-.12,bot=-2.1;let rr=Math.min(sp/2*.86,Math.max(.6,yMid-.42-springY));
+    const sh=new THREE.Shape();sh.moveTo(-Ld/2,bot);for(let i=0;i<=N;i++){const a=-Ld/2+seg*i;sh.lineTo(a,D(a)-.2);}sh.lineTo(Ld/2,bot);
+    for(let i=nA-1;i>=0;i--){const cA=ca-ca+(a0-ca+.0)+sp*(i+.5);const r2=Math.min(rr,D(cA)-.45-springY);sh.lineTo(cA+r2,bot);sh.lineTo(cA+r2,springY);sh.absarc(cA,springY,r2,0,Math.PI,false);sh.lineTo(cA-r2,bot);}
+    sh.lineTo(-Ld/2,bot);
+    {const g=new THREE.ExtrudeGeometry(sh,{depth:W-.3,bevelEnabled:false,curveSegments:20});g.translate(0,0,-(W-.3)/2);g.rotateY(rot);S.push(part(g,STONE,M(cx,0,cz),.012));}
+    // kemer taşları (iki yüzde, çıkıntılı) ve kilit taşı; ayaklarda su kesici
+    for(let i=0;i<nA;i++){const cA=(a0-ca)+sp*(i+.5),r2=Math.min(rr,D(cA)-.45-springY);const nV=Math.max(9,Math.round(r2*7));
+      for(let k=0;k<=nV;k++){const an=k/nV*Math.PI;for(const s of [-1,1]){const [vx,vz]=P(cA+Math.cos(an)*(r2+.17),s*(W-.3)/2+s*.04);
+        const geo=BX(.36,k===Math.round(nV/2)?.5:.3,.16);geo.rotateZ(an-Math.PI/2);geo.rotateY(rot);S.push(part(geo,k===Math.round(nV/2)?CAP:DK,M(vx,springY+Math.sin(an)*(r2+.17),vz),.01));}}
+      if(i>0){const pA=(a0-ca)+sp*i;for(const s of [-1,1]){const [wx,wz]=P(pA,s*((W-.3)/2+.35));S.push(part(CY(.01,.5,1.8,4),DK,M(wx,WY-.2,wz,1,1,1,rot+Math.PI/4)));}}}
+    // korkuluk: taş babalar, aralarında iki sıra ahşap küpeşte
+    const nP=Math.max(3,Math.round(Ld/1.5));
+    for(const s of [-1,1]){const lz=s*(W/2-.14);let prev=null;
+      for(let k=0;k<=nP;k++){const a=-Ld/2+.2+k*(Ld-.4)/nP,y=D(a)+.14;const [bx,bz]=P(a,lz);const end=k===0||k===nP;
+        if(end){S.push(part(BX(.46,1.25,.46),STONE,M(bx,y+.5,bz,1,1,1,rot)));S.push(part(BX(.56,.12,.56),CAP,M(bx,y+1.17,bz,1,1,1,rot)));S.push(part(CO(.3,.3,4),DK,M(bx,y+1.38,bz,1,1,1,rot+Math.PI/4)));}
+        else{S.push(part(BX(.26,.86,.26),STONE,M(bx,y+.36,bz,1,1,1,rot)));S.push(part(BX(.32,.08,.32),CAP,M(bx,y+.83,bz,1,1,1,rot)));}
+        if(prev){const [pa,py]=prev,len=a-pa,sl=Math.atan2(y-py,len),ma=(a+pa)/2,my2=(y+py)/2;const [rx,rz]=P(ma,lz);
+          Wd.push(part(BX(len-.2,.1,.09),WOOD,M(rx,my2+.66,rz,1,1,1,rot,0,sl)));Wd.push(part(BX(len-.2,.07,.07),WOOD2,M(rx,my2+.32,rz,1,1,1,rot,0,sl)));
+          for(let u=1;u<4;u++){const ua=pa+len*u/4,uy2=py+(y-py)*u/4;const [qx,qz]=P(ua,lz);Wd.push(part(BX(.05,.36,.05),WOOD2,M(qx,uy2+.49,qz,1,1,1,rot)));}}
+        prev=[a,y];}
+      // uç fenerleri (gece ışığı)
+      for(const e of [-1,1]){const [ex,ez]=P(e*(Ld/2-.2),lz);LIGHTSRC.push({x:ex,y:D(e*(Ld/2-.2))+1.5,z:ez,c:0xffa050,i:.6,night:1});}}
+  }
+  BRC.map=map;
+  const add=(arr,mat)=>{for(let i=0;i<arr.length;i+=3000){const g=merge(arr.slice(i,i+3000));const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=true;SC.add(m);}};
+  if(S.length)add(S,brMat(0));if(Wd.length)add(Wd,brMat(1));};
+// köprü profili hesaplanırken ham zemin yüksekliği (sarmalayıcıdan önceki)
+function BRC_RAW(x,z){const m=BRC.map;BRC.map=null;try{return hAt(x,z);}finally{BRC.map=m;}}
