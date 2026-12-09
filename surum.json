@@ -1,14 +1,14 @@
 {
- "surum": "10.16.0",
- "tarih": "2026-12-09T14:22:07.000Z",
- "notlar": "Dünya 880x880, yollarda kervansaraylar, yeni portal tasarımı",
+ "surum": "10.17.0",
+ "tarih": "2026-12-09T14:52:52.000Z",
+ "notlar": "Altın saat ışığı (sis yok), Higgsfield arka planları, yükseltme parıltıları ve güç aurası, daha canlı at",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1359076,
-   "sha256": "d7faddf35563ab05b9fee7f43657b99deaf09ecf3f82e0d2c3366b43cc15eb35"
+   "boyut": 1376257,
+   "sha256": "b3b2dfc109e64fbab0dd29ce8ea7938442de3333096626252da860157b141070"
   },
   {
    "yol": "veri/ha.js",

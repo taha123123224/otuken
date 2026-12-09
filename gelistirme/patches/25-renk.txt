@@ -1,0 +1,5 @@
+float lg=dot(c,vec3(.2126,.7152,.0722));c*=mix(vec3(.94,1.01,1.05),vec3(1.05,1.0,.93),smoothstep(.15,.75,lg))*uGr+vec3(1.-uGr);c=mix(c,c*c*(3.-2.*c),.22*uGr);
+    float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,1.18);
+-----
+float lg=dot(c,vec3(.2126,.7152,.0722));c*=mix(vec3(.9,1.0,1.08),vec3(1.08,1.0,.9),smoothstep(.12,.7,lg))*uGr+vec3(1.-uGr);c=mix(c,c*c*(3.-2.*c),.34*uGr);
+    float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,1.24);

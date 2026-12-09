@@ -70,3 +70,7 @@ Yayındaki `index.html`, 9.2.0 sürümünün (commit `d095b14`) üzerine bu klas
 - `patches/21-dunya.py` — 10.16.0 dünya 880×880 kareye çıktı (köyün dışı merkezden 2.5 kat uzakta; bölgeler arası yollar uzun)
 - `ks1.js` — 10.16.0 dört büyük yolda 12 kervansaray: taş avlu, han/ahır/kulübe, kamp ateşi, fenerler, Kervan Tüccarı, güvenli bölge, haritada işaret
 - `pt2.js` — 10.16.0 portal tasarımı: tam genişlik sinematik giriş, canlı sayaç şeridi, boyalı haber kartları, sınıf vitrini, sıralama kürsüsü, yan menülü Market, alt bilgi
+- `lt1.js` + `patches/25-renk.txt` — 10.17.0 altın saat ışığı: alçak güneş, uzun keskin gölgeler, sıcak güneş/serin gölge, pus yok, daha kontrastlı renk; hacimsel ışık varsayılan kapalı
+- `bg1.js` — 10.17.0 Higgsfield (z_image) ile üretilen giriş, yükleme ve portal arka planları (Higgsfield CDN'den yüklenir, yüklenene dek boyalı sahne)
+- `fx3.js` — 10.17.0 silah +4–9 akan enerji şeritleri ve kıvılcımlar, zırh +7–9 kenar ışığı, seviye/güce göre 3 kademeli aura (rün halkası, yükselen zerreler, dönen rün kalkanları)
+- `hr1.js` — 10.17.0 at: dörtnala gövde dalgası, dönüşte yatma, nal tozu, yer hızına kilitli adım, parlak doru tüy
