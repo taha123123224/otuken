@@ -64,3 +64,6 @@ Yayındaki `index.html`, 9.2.0 sürümünün (commit `d095b14`) üzerine bu klas
 - `ev1.js` — 10.14.0 56 etkinlik (çarpanlar, bölge avları, 4 köyde baskınlar, elit akınları, demirci/cevher şenlikleri); zorluk: tecrübe %20, eşya düşmesi %30 daha az
 - `pt1.js` — 10.14.0 Ötüken Portalı (P): ana sayfa, canlı sıralama (oyuncu/sınıf/klan), 24 saatlik etkinlik takvimi, rehber, Market ve Ötüken TL. Gerçek ödeme altyapısı bağlı değil
 - `patches/24-zindan.py` — 10.14.0 zindanlar: daha geniş mağara, 5 bağlantılı oda, büyük patron salonu, daha çok kamp ve süs
+- `mmo1.js` + `fonts_add/` — 10.15.0 yazı tipleri (Cinzel Decorative, Alegreya Sans, Alegreya Sans SC — OFL), Metin2 havasında karakter penceresi, yeni Silahçı/Bakkal/Kütüphaneci dükkânları (ızgara, kategori, ayrıntı ve adet seçimi, satış)
+- `wl1.js` + `vk1.js` — 10.15.0 Yongan ve obaların etrafına palisat çit, kapı kuleleri ve meşaleler; obalar üçüncü ev halkasıyla büyüdü
+- `st1.js` — 10.15.0 lobi: karakter vitrini yerine köyün üstünde süzülen sinematik kamera; `ld1.js` ilk yükleme ekranı canlı bozkır sahnesi

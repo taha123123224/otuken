@@ -1,14 +1,14 @@
 {
- "surum": "10.14.0",
- "tarih": "2026-12-09T13:42:24.000Z",
- "notlar": "Gerçekçi hacimsel güneş ışığı, 56 etkinlik, Ötüken Portalı (sıralama, takvim, rehber), Market ve Ötüken TL, yeni zindanlar, zorluk",
+ "surum": "10.15.0",
+ "tarih": "2026-12-09T14:07:21.000Z",
+ "notlar": "Yeni dükkânlar ve karakter penceresi, yazı tipleri, çitli büyük obalar, sinematik lobi, yeni ilk yükleme ekranı",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1313452,
-   "sha256": "35ce1f32d20ec8a5b961307d672dfb8be08ebacac0c9686ead9d4ff7df7a17c1"
+   "boyut": 1339001,
+   "sha256": "8922e2651e2e309a52063b6436409acf6019168593e7597014a2bceee44c220d"
   },
   {
    "yol": "veri/ha.js",
@@ -152,8 +152,8 @@
   },
   {
    "yol": "LISANSLAR.txt",
-   "boyut": 4825,
-   "sha256": "ff651ee53c0ee472503ea1820048d16cdf0419bb73d2a50abd4519bb9c993002"
+   "boyut": 4972,
+   "sha256": "e836a532b9280a703d1a6f1aa6cb6d4c86620e4e1122fdc5abb9c32e0e43d8a4"
   },
   {
    "yol": "fonts/alegreya-sans-latin-400-normal.woff2",
@@ -194,6 +194,46 @@
    "yol": "fonts/alegreya-sans-latin-ext-800-normal.woff2",
    "boyut": 21860,
    "sha256": "53602e2a2e8094e5e5ae226e6be0d6cb423025e0f30db53292e831efa37c34aa"
+  },
+  {
+   "yol": "fonts/alegreya-sans-sc-latin-500-normal.woff2",
+   "boyut": 23372,
+   "sha256": "83c3cc6232249869051282f4fefc0b5026549cfe624db3cb8eff4051919c94eb"
+  },
+  {
+   "yol": "fonts/alegreya-sans-sc-latin-700-normal.woff2",
+   "boyut": 23352,
+   "sha256": "d04c0ee096b4ca0f8dccc04324766c29b68701db5a14ff0476e98c48d7107a7b"
+  },
+  {
+   "yol": "fonts/alegreya-sans-sc-latin-ext-500-normal.woff2",
+   "boyut": 24224,
+   "sha256": "4280d8811fc7a6913e23c4698266382fe6af861e49b82367fed5180cd85cc08a"
+  },
+  {
+   "yol": "fonts/alegreya-sans-sc-latin-ext-700-normal.woff2",
+   "boyut": 24668,
+   "sha256": "c29ba29d268d1e2043c4bce21326d5f09322f5995e8f7748c94db6e3aac6ad0e"
+  },
+  {
+   "yol": "fonts/cinzel-decorative-latin-400-normal.woff2",
+   "boyut": 14416,
+   "sha256": "97d28bf5a628c4f0305a6f837e85d5ae7dbf44485f04d2a4cada8d7810c9bb03"
+  },
+  {
+   "yol": "fonts/cinzel-decorative-latin-700-normal.woff2",
+   "boyut": 15488,
+   "sha256": "0826d61da654ac987a9f0046cdc6bcb95eba7f8d2d20f93531d51d008fedea14"
+  },
+  {
+   "yol": "fonts/cinzel-decorative-latin-ext-400-normal.woff2",
+   "boyut": 8024,
+   "sha256": "57d6cf9d284ab796528836ae25094b144107bc087111fe539b7404e5fc338812"
+  },
+  {
+   "yol": "fonts/cinzel-decorative-latin-ext-700-normal.woff2",
+   "boyut": 8600,
+   "sha256": "3e593aeea80c73130f0125e39894a7466999982f77330a9a43eea9de44d9608a"
   },
   {
    "yol": "fonts/cinzel-latin-600-normal.woff2",

@@ -113,3 +113,15 @@ function ldsStart(el){const bg=el.querySelector('.ld-bg');if(!bg)return;if(!LDS.
   const loop=n=>{if(el.classList.contains('off')||el.style.display==='none'){LDS.raf=0;return;}LDS.t+=Math.min(.05,(n-last)/1000);last=n;try{ldsDraw(c,LDS.t);}catch(e){}LDS.raf=requestAnimationFrame(loop);};LDS.raf=requestAnimationFrame(loop);}
 {const pl=pfLoadCard;pfLoadCard=function(on,pct,txt){pl(on,pct,txt);try{if(on&&!LDS.raf)ldsStart(LD.el);}catch(e){}};}
 {const st=document.createElement('style');st.textContent='#pfload .ld-bg{background:#0b0a0d!important}#pfload .pfl-c{margin-bottom:4vh!important}#pfload .ld-logo{font-size:clamp(40px,7vw,76px)!important}';document.head.appendChild(st);}
+// ---- 10.15: siteye ilk girişteki yükleme ekranı da aynı canlı bozkır sahnesini kullanır; logo, çubuk ve ipuçları sahnenin önünde
+{const st=document.createElement('style');st.textContent=`#loading{background:#0b0a0d!important;overflow:hidden}#loading>*:not(.ldcv){position:relative;z-index:1}
+#loading .ldcv{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+#loading .logo{font-family:'Cinzel Decorative','Cinzel',serif!important;font-size:clamp(46px,8vw,96px)!important;letter-spacing:.2em!important;background:linear-gradient(180deg,#fff2c8,#d8a448 60%,#8a5a1e);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 4px 10px #000)}
+#loading .loadbar{width:min(520px,80vw)!important;height:9px!important;border-radius:6px!important;background:#00000088!important;border:1px solid #c9a24f77!important;overflow:hidden;box-shadow:0 0 0 1px #0008}
+#loading .loadbar i{background:linear-gradient(90deg,#7a5420,#e8c063,#fff0b8)!important;box-shadow:0 0 12px #e8c06388}
+#loading .loadtxt{font-family:'Alegreya Sans SC',sans-serif!important;letter-spacing:.2em;color:#f0dcae!important;text-shadow:0 2px 6px #000}
+#loading .loadtip{font:italic 15px/1.45 Georgia,serif!important;color:#ead9b4!important;text-shadow:0 2px 6px #000;max-width:620px}
+#loading .tamga{display:none!important}#loading{justify-content:flex-end!important;padding-bottom:9vh}`;document.head.appendChild(st);}
+(function ldBoot(){const el=document.getElementById('loading');if(!el){setTimeout(ldBoot,50);return;}if(el.querySelector('.ldcv'))return;const c=document.createElement('canvas');c.className='ldcv';el.prepend(c);let last=performance.now(),t=0;
+  const loop=n=>{if(el.hidden||getComputedStyle(el).display==='none')return;const dpr=Math.min(1.5,window.devicePixelRatio||1),w=Math.round(innerWidth*dpr),h=Math.round(innerHeight*dpr);if(c.width!==w||c.height!==h){c.width=w;c.height=h;}
+    t+=Math.min(.05,(n-last)/1000);last=n;try{if(typeof ldsDraw==='function'&&typeof ic2Rng==='function')ldsDraw(c,t);}catch(e){}requestAnimationFrame(loop);};requestAnimationFrame(loop);})();

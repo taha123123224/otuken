@@ -62,8 +62,7 @@
 body.st-on #mfx{opacity:0!important;transition:opacity .4s}
 `;const st=document.createElement('style');st.id='ui6';st.textContent=css;document.head.appendChild(st);
   const fix=()=>{const mm=document.getElementById('mainmenu');if(mm&&!document.getElementById('stCls')){mm.insertAdjacentHTML('beforeend','<div id="stCls" hidden></div>');}
-    const n=mm&&mm.querySelector('.lb-news');if(n&&!n.dataset.v7){n.dataset.v7=1;const arts=n.querySelectorAll('article');const items=[['Yeni kasklar ve zırhlar','Sivri miğferler, zincir ense örtüleri, kartal sorgucu; savaşçıya pul pul lamel zırh ve altın göğüs aynası.'],
-      ['Gerçek çelik silahlar','Bıçaklar artık boyalı değil, gerçek çelik; seviye kabza, taş ve ışıklı şeritte görünür. Motifli, arması işli pelerinler.'],['Köy meydanında lobi','Karakterin akşam ışığında köy meydanında, rün halkalı kürsüde. Sürükleyerek döndür.']];
+    const n=mm&&mm.querySelector('.lb-news');if(n&&!n.dataset.v15){n.dataset.v15=1;const arts=n.querySelectorAll('article');const items=[['Ötüken Portalı ve Market','P tuşu: sıralama, 56 etkinliklik takvim, rehber; Ötüken TL ile Market.'],['Büyük obalar, çitli köyler','Obalar üç halka evle kocaman; Yongan ve obalar palisat çit, kapı kuleleri ve kamp ateşleriyle çevrili.'],['Yeni dükkânlar ve karakter penceresi','Silahçı, Bakkal ve Kütüphaneci yeniden tasarlandı; yeni yazı tipleri ve hacimsel güneş ışığı.']];
       arts.forEach((a,i)=>{if(items[i]){a.querySelector('b').textContent=items[i][0];a.querySelector('p').textContent=items[i][1];}});}
     const sg=document.getElementById('stage');if(sg&&!sg.querySelector('.stage-hint'))sg.insertAdjacentHTML('afterbegin','<div class="stage-hint">Döndürmek için sürükle</div>');};
   setInterval(()=>{try{fix();}catch(e){}},700);})();

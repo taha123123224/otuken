@@ -130,7 +130,7 @@ void main(){float az=atan(vP.z,vP.x);float el=(vP.y+12.6)/28.;
 {const ae=applyEnv;applyEnv=function(env,tx,tz){ae(env,tx,tz);if(!ST.on)return;SC.fog.near=ST.vill?45:300;SC.fog.far=ST.vill?150:600;if(CAM3.far!==80){CAM3.far=80;CAM3.updateProjectionMatrix();}};}
 {const el=envLight;envLight=function(){if(ST.on)return ST.vill?{dark:.2,tint:[10,16,44],h:18.15,golden:1,sunX:0,z:0,menu:1}:{dark:.05,tint:[10,16,44],h:17.2,golden:1,sunX:0,z:0,menu:1};return el();};}
 // lobby: the four classes take turns on the dais; drawn through the same showcase slot as character creation
-{const sw=sweepModels;sweepModels=function(){if(ST.on&&state==='menu'){ST.lobbyT-=FRAMEDT||.016;if(ST.lobbyT<=0){const ks=Object.keys(CLS);ST.lobbyCls=ST.cls?ks[(ks.indexOf(ST.lobbyCls)+1)%ks.length]:ST.lobbyCls;ST.lobbyT=11;}
+{const sw=sweepModels;sweepModels=function(){if(ST.on&&state==='menu'&&!stMap()){ST.lobbyT-=FRAMEDT||.016;if(ST.lobbyT<=0){const ks=Object.keys(CLS);ST.lobbyCls=ST.cls?ks[(ks.indexOf(ST.lobbyCls)+1)%ks.length]:ST.lobbyCls;ST.lobbyT=11;}
     const k=ST.lobbyCls,c=CLS[k],w=ITEMS[c.start.replace('0','5')]||ITEMS[c.start];const ap={cls:k,body:c.body,trim:c.trim,skin:c.skin,hair:c.hair,hs:c.hs,cape:c.cape,scarf:c.scarf,robe:c.robe,pants:c.pants,wsub:w.sub,wtier:w.tier,wplus:7,pauld:1,plate:1};
     const Rh=useModel(SHOWK,'S:'+k,()=>buildHuman(ap));Rh.root.position.set(VCX,0,VCY+1.6);animHuman(Rh,{face:Math.PI/2,walk:0,moving:false,swing:0,combo:0,cast:0,seed:2});}
   return sw();};}
@@ -142,12 +142,13 @@ function stShow(R,k){if(typeof mxPlay!=='function')return;const P2=(n,d,o)=>mxPl
   const seq={war:[['Great Sword Slash',1.1],['Victory Idle',2.2,{full:true}]],nin:[['Sword And Shield Slash',.9],['Standing Draw Arrow',1.4]],sura:[['Standing 1H Magic Attack 02',1.2],['Victory Idle',2,{full:true}]],sham:[['Standing 2H Magic Area Attack 02',1.6],['Standing 2H Magic Attack 01',1.2]]}[k]||[['Victory Idle',2,{full:true}]];
   let t=0;for(const [n,d,o] of seq){setTimeout(()=>{const L=LIVE.get(SHOWK);if(L&&L.R===R&&ST.on)P2(n,d,o);},t*1000);t+=d+.25;}}
 // camera: lobby frames the hero to the right of the menu; creation keeps its own framing, a touch wider
-{const uc=updateCamera;updateCamera=function(dt){uc(dt);if(!(ST.on&&state==='menu'))return;const hx=VCX,hz=VCY+1.6,a=.28+Math.sin(now*.12)*.06,d=W<H?8.4:6.6;
+{const uc=updateCamera;updateCamera=function(dt){uc(dt);if(!(ST.on&&state==='menu'))return;if(stMap()){stMapCam();return;}const hx=VCX,hz=VCY+1.6,a=.28+Math.sin(now*.12)*.06,d=W<H?8.4:6.6;
     CAM3.position.set(hx+Math.sin(a)*d,1.75,hz+Math.cos(a)*d);CAM3.lookAt(hx,1.12,hz);CAM3.setViewOffset(W,H,W<900?0:-W*.17,H*.03,W,H);CAM3.updateMatrixWorld();};}
 function stTick(dt){const on=stActive();if(on&&!ST.g)stBuild();if(!ST.g)return;
   if(ST.set)for(const o of ST.set)o.visible=!ST.vill;
+  if(ST.g&&ST.on)ST.g.visible=!stMap();
   if(on!==ST.on){ST.on=on;ST.g.visible=on;document.body.classList.toggle('st-on',on);if(on){ST.cls=null;ST.lobbyT=11;ST.spin=0;}}
-  {const pl=document.getElementById('stCls');if(pl){const vis=on&&state==='menu';pl.hidden=!vis;if(vis&&pl.dataset.k!==ST.lobbyCls){const c=CLS[ST.lobbyCls];pl.dataset.k=ST.lobbyCls;pl.style.setProperty('--cc',ST_COL[ST.lobbyCls]);pl.innerHTML=`<small>${c.role||''}</small><b>${c.n}</b>`;pl.classList.remove('in');void pl.offsetWidth;pl.classList.add('in');}}}
+  {const pl=document.getElementById('stCls');if(pl){const vis=on&&state==='menu'&&!stMap();pl.hidden=!vis;if(vis&&pl.dataset.k!==ST.lobbyCls){const c=CLS[ST.lobbyCls];pl.dataset.k=ST.lobbyCls;pl.style.setProperty('--cc',ST_COL[ST.lobbyCls]);pl.innerHTML=`<small>${c.role||''}</small><b>${c.n}</b>`;pl.classList.remove('in');void pl.offsetWidth;pl.classList.add('in');}}}
   if(!on)return;const t=ST.u.uT.value+=dt;const col=ST_COL[state==='menu'?ST.lobbyCls:selCls]||'#ffb347';ST.u.uCol.value.lerp(new THREE.Color(col),Math.min(1,dt*3));
   ST.rim.color.copy(ST.u.uCol.value);ST.ring.rotation.z=t*.05;
   for(const [i,L] of ST.fires.entries())L.intensity=4.2+Math.sin(t*13+i*3)*.6+Math.sin(t*7.3+i)*.7+(R()-.5)*.6;
@@ -157,3 +158,12 @@ function stTick(dt){const on=stActive();if(on&&!ST.g)stBuild();if(!ST.g)return;
 addEventListener('pointerdown',e=>{if(!ST.on)return;const tg=e.target;if(tg&&tg.closest&&tg.closest('button,input,a,.ccard,.lb-news,.mcard,.cinfo,.cside,#clist,select,label'))return;ST.drag={x:e.clientX,s:ST.spin};ST.spinV=0;},true);
 addEventListener('pointermove',e=>{if(!ST.drag)return;const ns=ST.drag.s+(e.clientX-ST.drag.x)*.012;ST.spinV=(ns-ST.spin)*30;ST.spin=ns;});
 addEventListener('pointerup',()=>{ST.drag=null;});
+
+// 10.15: lobi artık karakter vitrini değil, dünyanın üstünde ağır ağır süzülen sinematik bir kamera: Yongan'ın damları, kamp ateşleri, yollar ve ufuktaki dağlar
+function stMap(){return state==='menu'&&CFG.lobiHarita!==false;}
+const _smT=new THREE.Vector3();
+function stMapCam(){const t=now*.035,cx=VCX+.5,cz=VCY+2,r=19+Math.sin(t*.7)*4,a=t,h=13+Math.sin(t*.9)*2.5;
+  CAM3.position.set(cx+Math.cos(a)*r,hAt(cx,cz)+h,cz+Math.sin(a)*r);_smT.set(cx+Math.cos(a+1.9)*5,hAt(cx,cz)+.5,cz+Math.sin(a+1.9)*5);CAM3.lookAt(_smT);
+  CAM3.setViewOffset(W,H,W<900?0:-W*.12,0,W,H);if(CAM3.far<260){CAM3.far=260;CAM3.updateProjectionMatrix();}CAM3.updateMatrixWorld();
+  if(typeof tgX!=='undefined'){tgX=cx;tgZ=cz;}}
+{const ae=applyEnv;applyEnv=function(env,tx,tz){ae(env,tx,tz);if(ST.on&&stMap()){SC.fog.near=60;SC.fog.far=240;if(CAM3.far<260){CAM3.far=260;CAM3.updateProjectionMatrix();}}};}

@@ -64,3 +64,5 @@ Mixamo animasyonları (veri/mx.js)
   Delapouite (https://delapouite.com), Creative Commons Attribution 3.0 (CC BY 3.0) lisansıyla.
   Boyama, ışık, renk ve çerçeveler gelistirme/sk1.js ve gelistirme/ui7.js içinde kodla eklenir (değiştirilmiş kullanım).
 - Lobi sahnesi (gökyüzü, dağlar, rün halkası, sancak, mangallar) gelistirme/st1.js içinde kodla üretilir; dış görsel içermez.
+
+- 10.15.0 yazı tipleri: Cinzel Decorative (Natanael Gama), Alegreya Sans ve Alegreya Sans SC (Huerta Tipográfica) — SIL Open Font License 1.1
