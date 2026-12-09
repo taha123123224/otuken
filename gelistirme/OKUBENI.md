@@ -58,3 +58,5 @@ Yayındaki `index.html`, 9.2.0 sürümünün (commit `d095b14`) üzerine bu klas
 - `ui9.js` — 10.11.0 alt menü: menü düğmeleri sağ altta tek sıra, dock daraldı, beceri yuvaları büyüdü
 - `sfx2.js` (→ `veri/sfx2.js`) — 10.12.0 ek CC0 ses bankası: sınıfa özel beceri sesleri (ağır darbe/çelik, bıçak/savrulma, karanlık büyü/alev, şaman ateşi/şimşek/çan), etkinlik gongu
 - `ev1.js` — 10.12.0 dünya etkinlikleri (her 30 dakikada 12 dk: Altın Saat, Tecrübe Rüzgârı, Metin Yağmuru, Köy Baskını) ve etkinlik şeridi; daha sert canavarlar, daha çok elit
+- `ic2.js` — 10.13.0 el boyaması tarzında eşya simgeleri (iksir, kâğıt, kitap, efsun, taş, sandık, kese, mühür, malzemeler) ve alt menü simgeleri; silah/zırh simgelerine renkli hale. `ui9.js` çıkarıldı (menü eski yerinde)
+- `ld1.js` — 10.13.0 yükleme ekranı arka planı: hareketli boyalı bozkır sahnesi (güneş ışınları, karlı dağlar, otağlar, tuğlar, uluyan bozkurt, kıvılcımlar)
