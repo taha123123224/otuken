@@ -1,9 +1,9 @@
 // ================= BG1 v10.17: Higgsfield ile üretilmiş arka plan resimleri =================
 // Giriş/ilk yükleme: bozkırda otağ obası (gün batımı) · dünya yükleme: kayalıkta uluyan bozkurt · portal: çitli bozkır şehri.
 // Resimler yüklenene kadar el boyaması tuval sahnesi görünür; resim gelince yumuşakça üstüne geçer.
-const BG_IMG={giris:'https://d8j0ntlcm91z4.cloudfront.net/user_3L8E0Y3D0JM0NqZpwgaH522GNTe/hf_20261209_143936_03a5bcfe-066a-4f22-9002-694d4ffec399.png',
-  yukleme:'https://d8j0ntlcm91z4.cloudfront.net/user_3L8E0Y3D0JM0NqZpwgaH522GNTe/hf_20261209_143944_1c63b27e-9c24-489b-a3da-970e4abfba8a.png',
-  portal:'https://d8j0ntlcm91z4.cloudfront.net/user_3L8E0Y3D0JM0NqZpwgaH522GNTe/hf_20261209_143950_969e8eb7-fa38-4284-bbb3-129fb6a3e685.png'};
+const BG_IMG={giris:'https://d8j0ntlcm91z4.cloudfront.net/user_3L8E0Y3D0JM0NqZpwgaH522GNTe/hf_20261209_152855_5a21e599-30d9-44a2-b43a-128bc3eb3d9b.png',
+  yukleme:'https://d8j0ntlcm91z4.cloudfront.net/user_3L8E0Y3D0JM0NqZpwgaH522GNTe/hf_20261209_152853_e1b05656-c620-4fde-8e45-1339497c005f.png',
+  portal:'https://d8j0ntlcm91z4.cloudfront.net/user_3L8E0Y3D0JM0NqZpwgaH522GNTe/hf_20261209_152853_e1b05656-c620-4fde-8e45-1339497c005f.png'};
 const BG_OK={};function bgLoad(k,cb){if(BG_OK[k]===true){cb&&cb();return;}const im=new Image();im.onload=()=>{BG_OK[k]=true;document.body.classList.add('bg-'+k);cb&&cb();};im.onerror=()=>{BG_OK[k]=false;};im.src=BG_IMG[k];}
 {const st=document.createElement('style');st.textContent=`
 .bgimg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease;z-index:0;pointer-events:none}

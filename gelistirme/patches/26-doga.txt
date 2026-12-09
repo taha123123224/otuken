@@ -1,0 +1,23 @@
+z<=2&&!night?16:0
+-----
+z<=2&&!night?2:0
+=====
+WX.rays.visible=WX.dust.visible=WX.k>.01
+-----
+WX.rays.visible=WX.k>.01;WX.dust.visible=false
+=====
+function motesInit(){if(MOTES.pts)return;const N=420
+-----
+function motesInit(){if(MOTES.pts)return;const N=70
+=====
+o.pt=typeof p.pt==='string'?p.pt.slice(0,40):null;
+-----
+o.pt=typeof p.pt==='string'?p.pt.slice(0,40):null;o.pz=typeof p.pz==='string'?p.pz.slice(0,32):null;
+=====
+pt:SOC.party?SOC.party.id:null,hp:
+-----
+pt:SOC.party?SOC.party.id:null,pz:(typeof PZ!=='undefined'&&PZ.open?PZ.title:null),hp:
+=====
+c.width=c.height=96;const g=c.getContext('2d');g.scale(1.5,1.5);ICO_TMP=false;
+-----
+c.width=c.height=144;const g=c.getContext('2d');g.scale(2.25,2.25);ICO_TMP=false;

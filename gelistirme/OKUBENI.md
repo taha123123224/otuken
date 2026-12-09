@@ -74,3 +74,10 @@ Yayındaki `index.html`, 9.2.0 sürümünün (commit `d095b14`) üzerine bu klas
 - `bg1.js` — 10.17.0 Higgsfield (z_image) ile üretilen giriş, yükleme ve portal arka planları (Higgsfield CDN'den yüklenir, yüklenene dek boyalı sahne)
 - `fx3.js` — 10.17.0 silah +4–9 akan enerji şeritleri ve kıvılcımlar, zırh +7–9 kenar ışığı, seviye/güce göre 3 kademeli aura (rün halkası, yükselen zerreler, dönen rün kalkanları)
 - `hr1.js` — 10.17.0 at: dörtnala gövde dalgası, dönüşte yatma, nal tozu, yer hızına kilitli adım, parlak doru tüy
+- `ux2.js` + `ux3.js` — 10.18.0 arayüz: kaydırmasız karakter penceresi, çantada eşya kartı çantanın yanında açılır, her şeyin üzerinde açıklayıcı bilgi kutusu, yeni oyuncu künyesi
+- `mp2.js` — 10.18.0 yeni dünya haritası (M): kabartmalı arazi, bölge adları, köy/oba/kervansaray/pazar/zindan simgeleri, katman düğmeleri, yakınlaştırma ve kaydırma
+- `wl2.js` — 10.18.0 kesintisiz surlar: Yongan'a mazgallı taş sur ve burçlar, obalara taş temelli palisat, kapılara kırmızı direkli Çin tarzı kapı takları
+- `nt1.js` — 10.18.0 üç büyük nehir, köprüler, iskeleli balıkçı obaları ve Balıkçı NPC'leri, yeni balıklar (Yayın, Mersin), boyalı balık/olta simgeleri, gerçekçi kuşlar
+- `pz1.js` — 10.18.0 Büyük Pazar meydanı (köşk, tezgâhlar, tüccarlar) ve oyuncu tezgâhları (kanal odası üzerinden eşler arası alım satım)
+- `ev2.js` — 10.18.0 66 etkinlik, sinematik etkinlik afişi, 3/1 dk uyarı, etkinlik takvimi, hazine avı, gök taşı, dünya patronu
+- `mk2.js` — 10.18.0 market ürün görselleri; `hr1.js` at koşusu düzeltmesi; `patches/26-doga.txt` uçuşan parçacıklar azaltıldı, daha keskin simgeler
