@@ -53,3 +53,6 @@ Yayındaki `index.html`, 9.2.0 sürümünün (commit `d095b14`) üzerine bu klas
 - `patches/20-yogunluk.py` — 10.10.0 daha seyrek orman, kamp başına daha az canavar, yollardan uzak kamp yerleri
 - `patches/21-dunya.py` + `wd2.js` + `patches/22-parca.txt` — 10.10.0 dünya 4 kat (704×704 kare): köy aynı, bölgeler/yollar/göller/kapılar/inler/obalar 2 kat uzakta; arazi 121 parçaya bölünür (yalnız görünen çizilir)
 - `cf1.js` + `vk1.js` — 10.10.0 obalar büyüdü (ikinci ev halkası); Yongan ve obalarda kamp ateşleri (alev gölgelendiricisi, kıvılcım, ışık, çıtırtı)
+- `gn1.js` — 10.11.0 kadın/erkek yürüyüşü ayrı (kadında kalça salınımı ve omuz dengesi, erkekte geniş omuz dönüşü)
+- `ld1.js` — 10.11.0 tam ekran yükleme ekranı: gün batımı bozkır, Ötüken yazısı, aşamalar, ipuçları, ekran kartına göre en iyi ayar önerisi
+- `ui9.js` — 10.11.0 alt menü: menü düğmeleri sağ altta tek sıra, dock daraldı, beceri yuvaları büyüdü

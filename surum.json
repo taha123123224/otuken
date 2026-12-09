@@ -1,14 +1,14 @@
 {
- "surum": "10.10.0",
- "tarih": "2026-12-09T12:26:14.000Z",
- "notlar": "Dünya 4 kat büyüdü, daha seyrek orman ve canavar, büyük obalar, kamp ateşleri, güneş huzmesi düzeltmesi",
+ "surum": "10.11.0",
+ "tarih": "2026-12-09T12:40:59.000Z",
+ "notlar": "Kadın/erkek ayrı yürüyüş, yeni yükleme ekranı ve ayar önerisi, yeni alt menü",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1221419,
-   "sha256": "c1060380a99476c9d0a1cfb639ee0815c0505bdbc693818edd4d8efa8255c9af"
+   "boyut": 1232477,
+   "sha256": "9f1c20ec2986543293e56d2d2d2a851b52bacfcf8f86aecb5e1a1d22bb8ec9a0"
   },
   {
    "yol": "veri/ha.js",
