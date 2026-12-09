@@ -9,7 +9,7 @@ const BG_OK={};function bgLoad(k,cb){if(BG_OK[k]===true){cb&&cb();return;}const 
 .bgimg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease;z-index:0;pointer-events:none}
 .bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b0806e6 0%,#0b080666 38%,transparent 65%),radial-gradient(120% 90% at 50% 40%,transparent 50%,#000a 100%)}
 .bgimg.on{opacity:1}.bgimg.kb{animation:bgKb 40s ease-in-out infinite alternate}@keyframes bgKb{from{transform:scale(1.04)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
-#loading .bgimg{z-index:0}#pfload .bgimg{z-index:0}
+#loading>.bgimg{position:absolute!important;inset:0;z-index:0!important}#pfload .bgimg{z-index:0}
 .hsx .bgimg{z-index:0}.hsx .bgimg::after{background:linear-gradient(90deg,#0b0806cc 0%,#0b080655 45%,#0b0806cc 100%),linear-gradient(0deg,#0b0806 0%,transparent 40%)}
 #portal .phero .bgimg{z-index:0}#portal .phero .bgimg::after{background:none}`;document.head.appendChild(st);}
 function bgAttach(host,k,before){if(!host||host.querySelector(':scope>.bgimg.k-'+k))return;const d=document.createElement('div');d.className='bgimg kb k-'+k;d.style.backgroundImage=`url("${BG_IMG[k]}")`;

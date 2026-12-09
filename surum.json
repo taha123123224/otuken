@@ -1,14 +1,14 @@
 {
  "surum": "10.17.0",
- "tarih": "2026-12-09T14:52:52.000Z",
+ "tarih": "2026-12-09T14:55:00.000Z",
  "notlar": "Altın saat ışığı (sis yok), Higgsfield arka planları, yükseltme parıltıları ve güç aurası, daha canlı at",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1376257,
-   "sha256": "b3b2dfc109e64fbab0dd29ce8ea7938442de3333096626252da860157b141070"
+   "boyut": 1376303,
+   "sha256": "989a47f942434d17df0db5859862441d3bff1eec3d324664612228d95d262815"
   },
   {
    "yol": "veri/ha.js",
