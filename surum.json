@@ -1,14 +1,14 @@
 {
- "surum": "10.11.0",
- "tarih": "2026-12-09T12:40:59.000Z",
- "notlar": "Kadın/erkek ayrı yürüyüş, yeni yükleme ekranı ve ayar önerisi, yeni alt menü",
+ "surum": "10.12.0",
+ "tarih": "2026-12-09T12:49:21.000Z",
+ "notlar": "Dünya etkinlikleri, sınıfa özel beceri sesleri, daha zor canavarlar",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1232477,
-   "sha256": "9f1c20ec2986543293e56d2d2d2a851b52bacfcf8f86aecb5e1a1d22bb8ec9a0"
+   "boyut": 1238197,
+   "sha256": "a7ad4a933cb88e5b0fd6e56897b7194eebce48af97052ad95dad91ee86814632"
   },
   {
    "yol": "veri/ha.js",
@@ -49,6 +49,11 @@
    "yol": "veri/mx.js",
    "boyut": 724062,
    "sha256": "21895362707095f07b29916f8518523fa7f0904b7984e94a76ba663173a27c06"
+  },
+  {
+   "yol": "veri/sfx2.js",
+   "boyut": 260590,
+   "sha256": "89ddbaa1762fe0076c22a8c9957f8b273ad6b909422137330a005e9de867deab"
   },
   {
    "yol": "veri/sfxb.js",
@@ -147,8 +152,8 @@
   },
   {
    "yol": "LISANSLAR.txt",
-   "boyut": 4593,
-   "sha256": "5e03540d89cfaad3779cff12f6affd597908cd1f30287fd992208ba1aaca9ff8"
+   "boyut": 4825,
+   "sha256": "ff651ee53c0ee472503ea1820048d16cdf0419bb73d2a50abd4519bb9c993002"
   },
   {
    "yol": "fonts/alegreya-sans-latin-400-normal.woff2",

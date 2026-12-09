@@ -23,12 +23,15 @@ function sk2Kits(){
 {const ah=animHuman;animHuman=function(R,st,dt){const r=ah(R,st,dt);try{const a=st&&st.anim;if(a&&a.k==='spin'&&R&&R.root&&!st.mount){const d=ANIM_DUR.spin||.6,p=Math.min(1,a.t/d),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;R.root.rotation.y-=e*Math.PI*4;}}catch(e){}return r;};}
 // sınıfa özgü ek efektler
 function sk2Fx(cls,sk){const n=CFG.particles||1,x=P.x,y=P.y,f=P.face,c=sk.col;
+  {const S={war:{cone:'wClang',spin:'wSpin',dash:'wHeavy',buff:'gong'},nin:{strike:'nKnife',cone:'nSlash',proj:'nKnife',dot:'whoosh'},sura:{buff:'sDark',cone:'sDark',dash:'sFire',proj:'sDark'},sham:{cone:'shFire',chain:'shZap',heal:'bell',buff:'gong'}}[cls];const k=S&&S[sk.type];if(k)try{AU.play(k,{v:.75});}catch(e){}
+   if(cls==='nin'&&sk.type==='cone')for(let h=1;h<sk.hits;h++)later(h*.11,()=>{try{AU.play('nSlash',{v:.5});}catch(e){}});
+   if(cls==='war'&&sk.type==='dash')later(.22,()=>{try{AU.play('wHeavy',{v:.9});}catch(e){}});}
   const pc=(k,o)=>{for(let j=0;j<Math.round(k*n);j++)parts.push(o(j));};
   if(cls==='war'){
     if(sk.type==='cone'){fx.push({k:'shock',x:x+Math.cos(f)*sk.r*.55,y:y+Math.sin(f)*sk.r*.28,r:sk.r*.6,t:.4,max:.4,col:'#ffcf7a'});
       pc(18,()=>{const a=f+rnd(-.8,.8),s=rnd(80,220);return {x:x+Math.cos(a)*40,y:y-6,vx:Math.cos(a)*s,vy:Math.sin(a)*s*.5-rnd(40,120),life:.55,max:.55,col:'rgba(150,120,90,.7)',r:rnd(3,6)};});}
     else if(sk.type==='spin'){pc(26,()=>{const a=R()*TAU,s=rnd(160,300);return {x,y:y-24,vx:Math.cos(a)*s,vy:Math.sin(a)*s*.5,life:.45,max:.45,col:pick(['#fff2c0','#ffd27a','#ffffff']),r:rnd(1.5,3),glow:1};});}
-    else if(sk.type==='dash'){later(.22,()=>{fx.push({k:'shock',x:P.x,y:P.y,r:95,t:.5,max:.5,col:'#ffb070'});shake(.16);AU.play('impact',{v:.8});
+    else if(sk.type==='dash'){later(.22,()=>{fx.push({k:'shock',x:P.x,y:P.y,r:95,t:.5,max:.5,col:'#ffb070'});shake(.16);
       pc(22,()=>{const a=R()*TAU,s=rnd(60,180);return {x:P.x,y:P.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s*.4-60,life:.7,max:.7,col:'rgba(140,110,80,.7)',r:rnd(4,8)};});});}
     else if(sk.type==='buff'){later(.45,()=>{fx.push({k:'shock',x:P.x,y:P.y,r:150,t:.6,max:.6,col:'#ff7a5a'});shake(.22);AU.play('impact',{v:.9});
       pc(30,()=>{const a=R()*TAU,s=rnd(100,260);return {x:P.x,y:P.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s*.4-80,life:.8,max:.8,col:pick(['rgba(130,100,70,.8)','#ff9a6a']),r:rnd(3,7)};});});}

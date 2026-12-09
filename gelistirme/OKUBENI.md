@@ -56,3 +56,5 @@ Yayındaki `index.html`, 9.2.0 sürümünün (commit `d095b14`) üzerine bu klas
 - `gn1.js` — 10.11.0 kadın/erkek yürüyüşü ayrı (kadında kalça salınımı ve omuz dengesi, erkekte geniş omuz dönüşü)
 - `ld1.js` — 10.11.0 tam ekran yükleme ekranı: gün batımı bozkır, Ötüken yazısı, aşamalar, ipuçları, ekran kartına göre en iyi ayar önerisi
 - `ui9.js` — 10.11.0 alt menü: menü düğmeleri sağ altta tek sıra, dock daraldı, beceri yuvaları büyüdü
+- `sfx2.js` (→ `veri/sfx2.js`) — 10.12.0 ek CC0 ses bankası: sınıfa özel beceri sesleri (ağır darbe/çelik, bıçak/savrulma, karanlık büyü/alev, şaman ateşi/şimşek/çan), etkinlik gongu
+- `ev1.js` — 10.12.0 dünya etkinlikleri (her 30 dakikada 12 dk: Altın Saat, Tecrübe Rüzgârı, Metin Yağmuru, Köy Baskını) ve etkinlik şeridi; daha sert canavarlar, daha çok elit

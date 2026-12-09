@@ -28,6 +28,8 @@ SES EFEKTLERİ (hepsi CC0 1.0)
 - "80 CC0 RPG SFX" ve "80 CC0 Creature SFX"
 - Ben Burnes — Organic Wooshes mikro paketi
 - Warfork — oyuncu sesleri (CC0)
+- 10.12.0 ek ses bankası (veri/sfx2.js): Kenney Impact Sounds, 80 CC0 RPG SFX, 75 CC0 breaking-falling-hit SFX,
+  100 CC0 SFX, 25 CC0 bang SFX, 50/60 CC0 sci-fi SFX, Ben Burnes "Organic Wooshes" ve "Kitchen Knives" mikro paketleri
   Derleme: github.com/lavenderdotpet/CC0-Public-Domain-Sounds
 
 MÜZİK
