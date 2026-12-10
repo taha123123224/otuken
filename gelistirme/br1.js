@@ -46,6 +46,8 @@ buildBridges=function(){const S=[],Wd=[];const isB=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH
     for(let i=0;i<N;i++){const a=-Ld/2+seg*(i+.5),y=D(a),sl=Math.atan2(D(a+seg/2)-D(a-seg/2),seg);const [px,pz]=P(a,0);
       S.push(part(BX(seg+.04,.26,W),i%2?STONE:'#c2b79f',M(px,y-.13,pz,1,1,1,rot,0,sl)));
       for(const s of [-1,1]){const [bx,bz]=P(a,s*(W/2-.14));S.push(part(BX(seg+.03,.2,.28),DK,M(bx,y+.04,bz,1,1,1,rot,0,sl)));}}
+    // uç rampaları: döşemenin ucundan yola inen taş levha (boşluğu kapatır)
+    for(const sgn of [-1,1]){const a0=sgn*c.Ld/2,y0=D(a0);for(let k=0;k<3;k++){const a=a0+sgn*(k*.55+.27);const [px,pz]=P(a,0);const yy=y0-.03*(k+1);S.push(part(BX(.56,.22,W-.1),k%2?STONE:'#c2b79f',M(px,yy-.12,pz,1,1,1,rot)));}}
     // yan duvarlar + kemerler (tek parça çıkarım: üstü döşemeyi izler, altta su seviyesinden kalkan kemer açıklıkları)
     const span=a1-a0,nA=span>9?Math.round(span/5.5):1,sp=span/nA,yMid=D(0);
     const springY=WY-.12,bot=-2.1;let rr=Math.min(sp/2*.86,Math.max(.6,yMid-.42-springY));
@@ -72,6 +74,14 @@ buildBridges=function(){const S=[],Wd=[];const isB=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH
       for(const e of [-1,1]){const [ex,ez]=P(e*(Ld/2-.2),lz);LIGHTSRC.push({x:ex,y:D(e*(Ld/2-.2))+1.5,z:ez,c:0xffa050,i:.6,night:1});}}
   }
   BRC.map=map;
+  // köprü uçlarında arazi döşemeye kadar yükseltilir/alçaltılır: yol ile köprü arasında basamak ya da boşluk kalmaz
+  try{if(TMESH){const pos=TMESH.geometry.attributes.position;let ch=false;
+    for(const c of BRC.L){const E=[brDeck(c,-c.Ld/2)+.02,brDeck(c,c.Ld/2)+.02],R0=Math.ceil(c.Ld/2+c.W/2+4);
+      for(let y=Math.floor(c.cz)-R0;y<=Math.floor(c.cz)+R0;y++)for(let x=Math.floor(c.cx)-R0;x<=Math.floor(c.cx)+R0;x++){if(x<0||y<0||x>MW||y>MH)continue;
+        const dx=x-c.cx,dy=y-c.cz,a=dx*c.ux+dy*c.uy,b=-dx*c.uy+dy*c.ux,ab=Math.abs(a),bb=Math.abs(b);if(ab<c.Ld/2-1.4||ab>c.Ld/2+3.2||bb>c.W/2+1.6)continue;
+        const e=E[a<0?0:1],ta=ab<=c.Ld/2+.25?0:clamp((ab-c.Ld/2-.25)/2.9,0,1),tb=clamp((bb-c.W/2-.2)/1.4,0,1),w=(1-ta*ta*(3-2*ta))*(1-tb*tb*(3-2*tb));if(w<=0)continue;
+        const i=y*HW+x,y0=HG[i];let tgt=e-.03;if(ab<c.Ld/2-.3)tgt=Math.min(y0,e-.25);const ny=y0+(tgt-y0)*w;if(Math.abs(ny-y0)<1e-3)continue;HG[i]=ny;pos.setY(i,ny);ch=true;}}
+    if(ch){pos.needsUpdate=true;TMESH.geometry.computeVertexNormals();TMESH.geometry.computeBoundingSphere();}}}catch(e){console.warn('köprü arazi',e);}
   const add=(arr,mat)=>{for(let i=0;i<arr.length;i+=3000){const g=merge(arr.slice(i,i+3000));const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=true;SC.add(m);}};
   if(S.length)add(S,brMat(0));if(Wd.length)add(Wd,brMat(1));};
 // köprü profili hesaplanırken ham zemin yüksekliği (sarmalayıcıdan önceki)

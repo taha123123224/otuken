@@ -1,14 +1,14 @@
 {
- "surum": "10.25.0",
- "tarih": "2026-12-10T08:38:29.000Z",
- "notlar": "Daha dolgun karakter bedenleri (sınıfa göre), her zırhın kendi renk düzeni ve parçaları (omuzluk, göğüs plakası, kolluk, baldırlık, bel etekliği, yaka), karakter oluşturmada yapı (ince/normal/iri) ve yüz boyası; yeni lobi menüsü ve Karakterlerim kartları; güncel Yenilikler",
+ "surum": "10.26.0",
+ "tarih": "2026-12-10T09:12:26.000Z",
+ "notlar": "Köprü uçları yolla aynı seviyede (arazi köprü ucuna göre düzeltildi, taş rampa); pazar tezgâhları gerçek tezgâh modelleriyle; yeni lobi menüsü (süslemeli, modern MMORPG düzeni); Karakterlerim'de karakterlerin gerçek 3D modelleri; donma azaltma (NPC modelleri ve simgeler boşta önceden hazırlanır)",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1660934,
-   "sha256": "0e9285f0a04267784e275d37560ad75f411c75edfa4c8585b808a1baef5a1cc2"
+   "boyut": 1672837,
+   "sha256": "1989948097995aa1b933b6fb377a7d8b109a132871f44f87055329e0373c2ecc"
   },
   {
    "yol": "veri/ha.js",
