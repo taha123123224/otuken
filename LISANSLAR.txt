@@ -89,4 +89,3 @@ TRIPO AI İLE ÜRETİLEN MODELLER (10.29.0)
   NOT: Ücretsiz planda üretilen çıktılar Tripo koşullarına göre ticari kullanıma açık değildir. Oyun ticari olarak
   yayınlanmadan önce bu modeller ücretli (Pro) planda yeniden üretilmeli/dışa aktarılmalıdır.
 
-- veri/z_tas_c.webp, z_tas_n.webp: "Rocky Terrain 03" — Poly Haven (polyhaven.com), CC0.

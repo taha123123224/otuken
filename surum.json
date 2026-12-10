@@ -1,7 +1,7 @@
 {
- "surum": "10.35.1",
- "tarih": "2026-12-10T19:55:53.000Z",
- "notlar": "Etkinlik şeridi ve hazine pusulası kısaltıldı (harita ve düğmeleri kapatmıyor)",
+ "surum": "10.35.2",
+ "tarih": "2026-12-10T20:01:52.000Z",
+ "notlar": "Kasaba zemini eski taş döşemeye döndü; isim plakaları ve 11 Market çerçevesi yeniden tasarlandı (metal kenar, kanat, taç, alev, yıldız, yaprak, ışık efektleri; Market'te canlı önizleme)",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
@@ -12,8 +12,8 @@
   },
   {
    "yol": "oyna.html",
-   "boyut": 1830404,
-   "sha256": "446c2c29c75d2bbaf58ebfa3b0d9cfc80c88778ad6b398acb4fef0d012f2dfb8"
+   "boyut": 1836877,
+   "sha256": "79fffe2eb3f44e4c8394df3aa3b7c4c87ae21b82d7d6c06eef68e9f9f6a6d507"
   },
   {
    "yol": "site/bg.webp",
@@ -292,13 +292,13 @@
   },
   {
    "yol": "veri/z_tas_c.webp",
-   "boyut": 487434,
-   "sha256": "dda6edd5ee2546a9a7abd7f5098bbcb058dbb58819346903bf9fea771447b120"
+   "boyut": 195632,
+   "sha256": "f84f07843cee52ba2c19224c859e12ec7078f4dbdae110ea0d38dd39e29ecd00"
   },
   {
    "yol": "veri/z_tas_n.webp",
-   "boyut": 534444,
-   "sha256": "15fdf4cdfff298700c0bb059cfad180210ae0a13da4b132c57a5a4c12ea1b973"
+   "boyut": 328170,
+   "sha256": "12283fcab53e45a6d451bd0d5bd69d065d2a55dbe14fad4665bf5b96d98a6580"
   },
   {
    "yol": "veri/z_toprak_c.webp",
@@ -362,8 +362,8 @@
   },
   {
    "yol": "LISANSLAR.txt",
-   "boyut": 6895,
-   "sha256": "e40f29f681a2dfe9cedfeb0756cd4dcbeddbbeeb6a8e9bb20d4aadfb5cd42225"
+   "boyut": 6804,
+   "sha256": "8bc8917252b63b7ab7cd02e4667e4d26e94deed5ca7f20a67e3bf6a417a26ac5"
   },
   {
    "yol": "fonts/alegreya-sans-latin-400-normal.woff2",
