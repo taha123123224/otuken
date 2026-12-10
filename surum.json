@@ -1,14 +1,14 @@
 {
- "surum": "10.30.2",
- "tarih": "2026-12-10T13:28:12.000Z",
- "notlar": "Binici eyere tam oturuyor (kalça eyerin üstünde ortalanır); pazarda tezgâha ya da satıcıya tıklayınca tezgâh açılır, başkalarının tezgâhından satın alınabilir",
+ "surum": "10.30.3",
+ "tarih": "2026-12-10T13:47:24.000Z",
+ "notlar": "Yürürken silah taşıma ve kol duruşu yeniden yazıldı: kılıç öne-yukarı tutuluyor, büyük kılıç omuz hizasında, hançer önde; kollar gövdeye yakın sallanıyor",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1738205,
-   "sha256": "caa6b55fb4c8d90c8c9b09524964395e09ec516e16cdb83368d439697c3976e7"
+   "boyut": 1741255,
+   "sha256": "9060f68d91848b9ded007e2e445101a361009fe98a6cd3b7aa96c90353442afc"
   },
   {
    "yol": "veri/eqv_bas.glb",
