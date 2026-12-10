@@ -2,7 +2,7 @@
 import sys,os,json,hashlib,datetime
 D,V,NOT=sys.argv[1],sys.argv[2],sys.argv[3]
 old=json.load(open(os.path.join(D,'surum.json'))) if os.path.exists(os.path.join(D,'surum.json')) else {}
-files=['index.html']+['veri/'+f for f in sorted(os.listdir(os.path.join(D,'veri')))]+['three.min.js','LISANSLAR.txt']+['fonts/'+f for f in sorted(os.listdir(os.path.join(D,'fonts')))]+['ses/'+f for f in sorted(os.listdir(os.path.join(D,'ses')))]
+files=['index.html']+(['oyna.html'] if os.path.exists(os.path.join(D,'oyna.html')) else [])+(['site/'+f for f in sorted(os.listdir(os.path.join(D,'site')))] if os.path.isdir(os.path.join(D,'site')) else [])+['veri/'+f for f in sorted(os.listdir(os.path.join(D,'veri')))]+['three.min.js','LISANSLAR.txt']+['fonts/'+f for f in sorted(os.listdir(os.path.join(D,'fonts')))]+['ses/'+f for f in sorted(os.listdir(os.path.join(D,'ses')))]
 ds=[]
 for f in files:
   b=open(os.path.join(D,f),'rb').read();ds.append({'yol':f,'boyut':len(b),'sha256':hashlib.sha256(b).hexdigest()})

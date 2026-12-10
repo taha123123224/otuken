@@ -1,14 +1,44 @@
 {
- "surum": "10.32.2",
- "tarih": "2026-12-10T15:26:09.000Z",
- "notlar": "Yürüme animasyonu eski hâline döndü (binekteki silah duruşu korunuyor)",
+ "surum": "10.33.0",
+ "tarih": "2026-12-10T17:44:54.000Z",
+ "notlar": "Yeni web sitesi (OYNA ile oyun açılır); karakter penceresi yeniden tasarlandı; sohbet kutusu teması; Tripo kılıçları artık görünen elin avucunda; zemindeki kâğıt gibi çiçek kümeleri kaldırıldı; net (HD) görüntü ve keskin dokular",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1768226,
-   "sha256": "cb2d0d726d9200767c0b922ac677868ff8c6066a8a29a48c0546734d81b63c74"
+   "boyut": 24279,
+   "sha256": "9658cb1bdec4e22f26c23bb45903c3ec55af70e6120643f6602f1cec17407976"
+  },
+  {
+   "yol": "oyna.html",
+   "boyut": 1784390,
+   "sha256": "2abd784ca6a207de9dfd507ae7bc34a1ec188a367a43fcf7d9f63bab9bc3773e"
+  },
+  {
+   "yol": "site/bg.webp",
+   "boyut": 42658,
+   "sha256": "6327914d7aed68fdabec5517cfa4ed53496350912ce3b51e0ed11afd98c9b634"
+  },
+  {
+   "yol": "site/k_nin.webp",
+   "boyut": 29586,
+   "sha256": "10ef2e053eb861932edbe257015c0d8d5e32c3f4ccbea8718c6c08558709261f"
+  },
+  {
+   "yol": "site/k_sham.webp",
+   "boyut": 30878,
+   "sha256": "f25cf7e51368096e8e1f488b519de8bccc1399f5f57b444362e56f757e57dfbd"
+  },
+  {
+   "yol": "site/k_sura.webp",
+   "boyut": 37352,
+   "sha256": "f5f4c768674df89a6b96cefd6bd4e9d2550fcbcabd59ab491f48a2492457322a"
+  },
+  {
+   "yol": "site/k_war.webp",
+   "boyut": 37958,
+   "sha256": "d23e5666f6f6019ab42c7913d70b1e610b7c67670f6ab21e471a4ed119ee8452"
   },
   {
    "yol": "veri/eqv_bas.glb",

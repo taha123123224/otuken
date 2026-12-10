@@ -95,3 +95,14 @@ function tkwBuild(sub,tier,plus){const f=tkwFile(sub,tier);const S=TKW.src[f];if
 
 // Tripo silahının merkezi kabzanın ortasıdır: eski modeller için yapılan tutuş kaydırması uygulanmaz
 {const bh=buildHuman;buildHuman=function(o){const R=bh.apply(this,arguments);try{if(R&&R.wpn&&R.wpn.userData&&R.wpn.userData.tk){R.wgy=0;R._tkw=1;}}catch(e){}return R;};}
+
+// Tripo gövdesinde silah, gizli iskeletin eline değil GÖRÜNEN elin avucuna oturtulur (her karede): bilek→orta parmak
+// kökü çizgisinin %60'ı, avuç içine doğru biraz derinde. Yön gizli elden gelir (aynı döndürmeler kopyalanır).
+const _tks=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()];
+function tkSeat(R){const B=R.hc.bones;for(const [wk,s,sg] of [['wpn','r',1],['wpnL','l',-1]]){const w=R[wk];if(!w)continue;
+  const h=B['hand_'+s],m=B['middle_01_'+s],ix=B['index_01_'+s],pk=B['pinky_01_'+s];if(!h||!m)continue;m.updateWorldMatrix(true,false);if(ix)ix.updateWorldMatrix(false,false);if(pk)pk.updateWorldMatrix(false,false);
+  const hp=h.getWorldPosition(_tks[0]),mp=m.getWorldPosition(_tks[1]);const f=_tks[2].copy(mp).sub(hp);const L=f.length();if(L<1e-4)continue;f.multiplyScalar(1/L);
+  const gp=_tks[3].copy(hp).lerp(mp,.6);
+  if(ix&&pk){const g=_tks[4].copy(ix.getWorldPosition(_tks[5])).sub(pk.getWorldPosition(_tks[6]));g.addScaledVector(f,-g.dot(f)).normalize();const back=g.cross(_tks[5].copy(f).negate());if(sg<0)back.negate();gp.addScaledVector(back,-.24*L);}
+  R.root.worldToLocal(gp);const sc=w.scale.x||1;const off=_tks[6].set(0,(R.wgy||0)*sc,0).applyQuaternion(w.quaternion);w.position.copy(gp).sub(off);}}
+{const hp=hcPose;hcPose=function(R){const r=hp.apply(this,arguments);try{if(R&&R.hc&&R.hc.tk)tkSeat(R);}catch(e){if(!TK.seatErr){TK.seatErr=1;console.warn('tkSeat',e);}}return r;};}

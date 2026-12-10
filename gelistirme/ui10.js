@@ -91,6 +91,17 @@ ${W}#hud .mini .zone,${W}#hud .mini .clock{background:linear-gradient(180deg,#4a
 ${W}#hud .tframe{background:linear-gradient(180deg,#1d1813,#100c09)!important;border:1px solid var(--u10b)!important;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000,inset 0 0 0 2px #3a2c1e!important;border-radius:3px!important}
 ${W}#hud .bar{border:1px solid #000!important;box-shadow:0 0 0 1px #5a4430,inset 0 1px 3px #000!important;border-radius:2px!important;background:#0a0807!important}
 ${W}#hud .chatf,${W}#hud .log{background:linear-gradient(180deg,#14100ccc,#0c0a08dd)!important;border:1px solid #4a3826!important;box-shadow:0 0 0 1px #000!important;border-radius:3px!important}
+/* sohbet */
+${W}#hud .log{padding:24px 10px 8px!important;border:1px solid #000!important;border-radius:3px!important;background:${UI10.noise},linear-gradient(180deg,#17120ee6,#0c0a08ee)!important;
+  box-shadow:0 0 0 1px #5e4830,inset 0 0 0 1px #000,inset 0 0 0 2px #2e2318,0 10px 26px #000a!important;backdrop-filter:blur(3px)}
+${W}#hud .log::before{content:"Sohbet";position:absolute;left:0;right:0;top:0;height:19px;display:flex;align-items:center;justify-content:center;font:600 11px var(--u10f);letter-spacing:.14em;color:#d9c49a;
+  background:linear-gradient(180deg,#2c231b,#16110c);border-bottom:1px solid #4a3826;box-shadow:inset 0 1px 0 #ffffff12;border-radius:3px 3px 0 0;pointer-events:none}
+${W}#hud .log>div{padding:2px 6px!important;margin:1px 0!important;border-radius:2px;text-shadow:0 1px 2px #000,0 0 4px #000!important;font-size:12.5px!important;line-height:1.45!important}
+${W}#hud .log>div:nth-child(odd){background:#ffffff05}
+${W}#hud .chatf{padding:4px!important;gap:4px!important;border:1px solid #000!important;border-radius:3px!important;background:linear-gradient(180deg,#1d1813,#0f0c09)!important;box-shadow:0 0 0 1px #5e4830,inset 0 1px 0 #ffffff10!important}
+${W}#hud .chatf select{background:linear-gradient(180deg,#5a2216,#341008)!important;border:1px solid #a8704a!important;color:#ffe6c0!important;font:600 12px var(--u10f)!important;border-radius:2px!important}
+${W}#hud .chatf input{background:#090706!important;border:1px solid #3d3022!important;color:#f0e6d2!important;font-size:13px!important}
+${W}#hud .chatf input:focus{border-color:#b08a52!important;outline:none!important;box-shadow:0 0 0 1px #000,0 0 10px #c99a5244!important}
 /* Karakterlerim */
 ${W}#charsM .mbox{width:min(1000px,96vw)!important}
 ${W}#charsBody .slots{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))!important;gap:26px!important;padding:16px 12px!important}

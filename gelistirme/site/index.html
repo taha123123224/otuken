@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ÖTÜKEN — Bozkırın Efsanesi</title>
+<meta name="description" content="ÖTÜKEN: tarayıcıda oynanan, ücretsiz, çok oyunculu Türk bozkırı MMORPG'si. İndirme yok, hemen oyna.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--g1:#ffe9b0;--g2:#e0b060;--g3:#8a5a20;--ink:#e9dcc2;--mut:#a8977a;--bg:#0c0907;--red:#a8331e;--line:#5e4830}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#0a0806;color:var(--ink);font:16px/1.6 'Alegreya Sans',system-ui,sans-serif;min-height:100vh;
+  background:radial-gradient(ellipse at 50% 0%,#2a1a10 0%,transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),#0a0806}
+a{color:var(--g2);text-decoration:none}a:hover{color:var(--g1)}
+img{max-width:100%;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- başlık ---------- */
+.hero{position:relative;height:min(78vh,720px);min-height:520px;overflow:hidden;isolation:isolate;border-bottom:1px solid #000;box-shadow:0 1px 0 var(--line)}
+.hero .bg{position:absolute;inset:0;background:url(site/bg.webp) center 62%/cover no-repeat;z-index:-3;transform:scale(1.04);animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.1) translateY(-1.5%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,#0a080600 40%,#0a0806 100%),radial-gradient(ellipse at 50% 40%,transparent 30%,#0007 100%)}
+.hero .chars{position:absolute;inset:auto 0 0 0;height:100%;pointer-events:none;z-index:-1}
+.hero .grp{position:absolute;bottom:0;display:flex;align-items:flex-end}
+.hero .grp.l{left:max(0px,calc(50% - 720px))}.hero .grp.r{right:max(0px,calc(50% - 720px));flex-direction:row-reverse}
+.hero .grp img{height:min(70vh,610px);width:auto;filter:drop-shadow(0 0 24px #000) drop-shadow(0 8px 30px #0009);opacity:0;animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;position:relative;z-index:2}
+.hero .grp img+img{height:min(58vh,510px);margin-left:-110px;z-index:1;filter:brightness(.72) drop-shadow(0 0 20px #000);animation-delay:.25s}
+.hero .grp.r img+img{margin-left:0;margin-right:-110px}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.hero .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);text-align:center;width:min(640px,92vw)}
+.logo{font:700 clamp(58px,10vw,124px)/1.25 'Cinzel',serif;letter-spacing:.06em;margin:0;padding-top:.08em;
+  background:linear-gradient(180deg,#fff6d6 0%,#ffdc8a 38%,#c68a32 62%,#7a4a14 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 #3a2008) drop-shadow(0 0 28px #ff9a3a55) drop-shadow(0 10px 20px #000)}
+.runes{font:22px 'Noto Sans Old Turkic',serif;letter-spacing:.5em;color:#e8b86a;opacity:.85;margin:6px 0 4px;text-shadow:0 0 12px #ff9a3a66}
+.tag{font:600 clamp(14px,1.6vw,18px) 'Alegreya SC',serif;letter-spacing:.32em;color:#f0d9a8;text-transform:uppercase;text-shadow:0 2px 8px #000}
+.play{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:28px;padding:0 54px;height:72px;min-width:300px;
+  font:700 30px 'Cinzel',serif;letter-spacing:.16em;color:#fff3d8;text-shadow:0 2px 0 #4a1208,0 0 14px #ffb06a88;border:0;cursor:pointer;isolation:isolate;
+  clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%)}
+.play::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,#ffe7a8,#c98a32 45%,#6a3a10)}
+.play::after{content:"";position:absolute;inset:3px;z-index:-1;clip-path:inherit;background:radial-gradient(ellipse at 50% 0%,#ff8a5a 0%,transparent 70%),linear-gradient(180deg,#b8381e,#7a1a0c 55%,#4a0c04);
+  box-shadow:inset 0 1px 0 #fff6}
+.play:hover{filter:brightness(1.15) drop-shadow(0 0 22px #ff7a3a88);color:#fff}.play:active{transform:translateY(1px)}
+.play svg{width:26px;height:26px;fill:#ffe7b0;filter:drop-shadow(0 1px 0 #4a1208)}
+.sub{margin-top:12px;font:500 14px 'Alegreya Sans',sans-serif;color:#d9c49a;letter-spacing:.06em;text-shadow:0 1px 4px #000}
+.sub b{color:#ffd88a}
+.srv{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:4px 14px;border-radius:2px;background:#0009;border:1px solid #3a2c1e;font-size:13px;color:#cbb994}
+.srv i{width:8px;height:8px;border-radius:50%;background:#7a6a52;box-shadow:0 0 0 2px #0006}.srv.on i{background:#5ee07a;box-shadow:0 0 10px #5ee07a}
+
+/* ---------- üst menü ---------- */
+nav.top{position:sticky;top:0;z-index:20;display:flex;justify-content:center;gap:2px;padding:0 10px;background:linear-gradient(180deg,#1e1813f2,#0f0c09f2);border-bottom:1px solid #000;box-shadow:0 1px 0 var(--line),0 10px 30px #0008;backdrop-filter:blur(6px)}
+nav.top a{position:relative;padding:14px 18px;font:700 14px 'Alegreya SC',serif;letter-spacing:.14em;color:#d9c49a;text-transform:uppercase}
+nav.top a:hover,nav.top a.on{color:#fff0c8}
+nav.top a::after{content:"";position:absolute;left:18px;right:18px;bottom:8px;height:1px;background:linear-gradient(90deg,transparent,var(--g2),transparent);opacity:0;transition:opacity .2s}
+nav.top a:hover::after,nav.top a.on::after{opacity:1}
+nav.top .np{margin-left:12px;align-self:center;padding:8px 18px;background:linear-gradient(180deg,#b8381e,#6a160a);border:1px solid #e09a5a;border-radius:2px;color:#fff3d8;box-shadow:0 0 0 1px #000,inset 0 1px 0 #fff4}
+nav.top .np::after{display:none}
+
+/* ---------- çerçeve (oyundaki pencere teması) ---------- */
+.fr{position:relative;background:linear-gradient(180deg,#1d1813,#100c09);border:1px solid var(--line);border-radius:3px;
+  box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000,inset 0 0 0 2px #3a2c1e,inset 0 0 0 3px #000,inset 0 0 30px #000a,0 18px 40px #000a}
+.fr::after{content:"";position:absolute;inset:-14px;pointer-events:none;z-index:2;
+  background:var(--tl) left top/62px 62px no-repeat,var(--tr) right top/62px 62px no-repeat,var(--bl) left bottom/42px 42px no-repeat,var(--br) right bottom/42px 42px no-repeat;filter:drop-shadow(0 2px 2px #000c)}
+.fr>h2,.fr>.h{margin:3px 3px 0;height:34px;display:flex;align-items:center;justify-content:center;gap:10px;font:700 15px 'Alegreya SC',serif;letter-spacing:.16em;color:#ecdcb4;text-transform:uppercase;
+  background:linear-gradient(180deg,#2c231b,#16110c);border:1px solid #000;border-bottom-color:#4a3826;box-shadow:inset 0 1px 0 #ffffff12;text-shadow:0 1px 0 #000}
+.fr>.in{padding:16px 18px 18px}
+
+/* ---------- düzen ---------- */
+main{max-width:1240px;margin:0 auto;padding:44px 22px 30px;display:grid;grid-template-columns:230px minmax(0,1fr) 290px;gap:34px;align-items:start}
+.side{display:flex;flex-direction:column;gap:34px}
+.menu{display:flex;flex-direction:column;gap:7px}
+.menu a{display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;font:700 14px 'Alegreya SC',serif;letter-spacing:.1em;color:#e6d4ae;border-radius:2px;
+  background:linear-gradient(180deg,#3a2c22 0%,#271d16 48%,#1c1510 52%,#231a13 100%);border:1px solid #6e5538;box-shadow:0 0 0 1px #000,inset 0 1px 0 #ffffff1c}
+.menu a:hover{filter:brightness(1.2);border-color:#b58b56;color:#fff}
+.menu a.pri{background:linear-gradient(180deg,#9a3420,#6a1c0e 48%,#561408 52%,#6a1c0e);border-color:#d08a52}
+.menu svg{width:16px;height:16px;fill:var(--g2);flex:none}
+/* haberler: parşömen */
+.parch{color:#3a2614;background:radial-gradient(ellipse at 50% 0%,#fff6dc,#f0dcae 55%,#d8b97a 100%);border-radius:2px;box-shadow:inset 0 0 0 1px #8a6a3a,inset 0 0 40px #a0783a66,inset 0 0 6px #6a4a1a}
+.news article{padding:16px 18px;border-bottom:1px dashed #a08050}.news article:last-child{border-bottom:0}
+.news h3{margin:0 0 4px;font:700 19px 'Alegreya SC',serif;color:#5a1a0a;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.news h3 small{font:600 12px 'Alegreya Sans',sans-serif;color:#8a6a40;white-space:nowrap}
+.news p{margin:0;font-size:15.5px;color:#3e2a16}
+.news .badge{display:inline-block;margin-right:8px;padding:0 7px;border-radius:2px;font:700 11px 'Alegreya SC',serif;letter-spacing:.1em;color:#fff3d8;background:#8a2a14;vertical-align:2px}
+.news .badge.y{background:#2a6a3a}.news .badge.e{background:#2a4a8a}
+/* sınıflar */
+.classes{grid-column:1/-1}
+.cls{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.cl{position:relative;display:flex;flex-direction:column;align-items:center;padding:16px 12px 18px;border-radius:3px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 80%,color-mix(in srgb,var(--c) 28%,transparent),transparent 65%),linear-gradient(180deg,#1d1813,#0e0b08);
+  border:1px solid #000;box-shadow:inset 0 0 0 1px #4a3826,0 12px 30px #0009;transition:transform .25s,box-shadow .25s}
+.cl:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--c),0 0 30px color-mix(in srgb,var(--c) 35%,transparent),0 18px 40px #000b}
+.cl img{height:330px;width:auto;object-fit:contain;filter:drop-shadow(0 10px 18px #000)}
+.cl h3{margin:8px 0 0;font:700 22px 'Cinzel',serif;letter-spacing:.06em;color:var(--c);text-shadow:0 0 14px color-mix(in srgb,var(--c) 50%,transparent),0 2px 0 #000}
+.cl .r{font:600 12px 'Alegreya SC',serif;letter-spacing:.18em;color:#b8a07a;text-transform:uppercase}
+.cl p{margin:8px 0 0;font-size:14.5px;color:#cbb994;text-align:center}
+.cl .st{display:flex;gap:6px;margin-top:10px}.cl .st span{font:700 11px 'Alegreya SC',serif;letter-spacing:.08em;padding:2px 7px;border-radius:2px;background:#0c0a08;border:1px solid #3a2c1e;color:#e6d4ae}
+/* sağ sütun */
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat div{padding:10px;text-align:center;background:#0c0a08;border:1px solid #000;box-shadow:inset 0 0 0 1px #2e2318;border-radius:2px}
+.stat b{display:block;font:800 22px 'Alegreya Sans',sans-serif;color:#ffd88a}.stat small{font:600 11px 'Alegreya SC',serif;letter-spacing:.12em;color:var(--mut)}
+.feat{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.feat li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#d6c6a4}
+.feat li::before{content:"";flex:none;width:9px;height:9px;margin-top:7px;transform:rotate(45deg);background:linear-gradient(135deg,#ffe2a0,#a8641c);box-shadow:0 0 0 1px #000}
+.btn{display:flex;align-items:center;justify-content:center;height:42px;margin-top:12px;font:700 15px 'Alegreya SC',serif;letter-spacing:.12em;color:#fff3d8;border-radius:2px;
+  background:linear-gradient(180deg,#9a3420,#6a1c0e 48%,#561408 52%,#6a1c0e);border:1px solid #d08a52;box-shadow:0 0 0 1px #000,inset 0 1px 0 #fff3}
+.btn:hover{filter:brightness(1.15);color:#fff}
+.kb{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;color:#cbb994}.kb kbd{font:700 12px 'Alegreya Sans',sans-serif;padding:1px 8px;border-radius:2px;background:#0c0a08;border:1px solid #4a3826;box-shadow:0 2px 0 #000;color:#ffe2a0;text-align:center}
+/* rehber */
+.guide{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{padding:20px 20px 18px}.step .n{font:700 40px 'Cinzel',serif;color:#e0b060;opacity:.9;line-height:1}
+.step h3{margin:6px 0 6px;font:700 18px 'Alegreya SC',serif;color:#f0deb4}.step p{margin:0;color:#bfae8c;font-size:15px}
+footer{border-top:1px solid #000;box-shadow:0 -1px 0 var(--line);margin-top:30px;padding:26px 20px 40px;text-align:center;color:#8f8068;font-size:13.5px}
+footer .fl{font:700 26px 'Cinzel',serif;letter-spacing:.08em;background:linear-gradient(180deg,#ffe2a0,#a8641c);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2.sec{grid-column:1/-1;margin:10px 0 -8px;display:flex;align-items:center;gap:16px;font:700 26px 'Cinzel',serif;letter-spacing:.08em;color:#f0d9a8;text-shadow:0 2px 0 #000}
+h2.sec::before,h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#c99a52aa)}h2.sec::after{background:linear-gradient(90deg,#c99a52aa,transparent)}
+@media (max-width:1050px){main{grid-template-columns:1fr}.cls{grid-template-columns:repeat(2,1fr)}.guide{grid-template-columns:1fr}.hero .grp img+img{display:none}.hero .grp img{height:44vh;opacity:.55!important}}
+@media (max-width:560px){.cls{grid-template-columns:1fr}nav.top a{padding:12px 9px;font-size:12px}.hero .chars{display:none}.play{min-width:0;padding:0 34px;font-size:24px}}
+</style>
+</head>
+<body>
+<header class="hero" id="ana">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="chars" aria-hidden="true"><div class="grp l"><img src="site/k_war.webp" alt=""><img src="site/k_nin.webp" alt=""></div><div class="grp r"><img src="site/k_sham.webp" alt=""><img src="site/k_sura.webp" alt=""></div></div>
+  <div class="mid">
+    <h1 class="logo">ÖTÜKEN</h1>
+    <div class="runes" aria-hidden="true">𐰇𐱅𐰜𐰤</div>
+    <div class="tag">Bozkırın Efsanesi</div>
+    <a class="play" href="oyna.html" id="oyna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Oyna</a>
+    <div class="sub"><b>Ücretsiz</b> · Tarayıcıda oyna · İndirme yok</div>
+    <div class="srv" id="srv"><i></i><span>Sunucu kontrol ediliyor…</span></div>
+  </div>
+</header>
+<nav class="top" aria-label="Site">
+  <a href="#ana" class="on">Ana Sayfa</a><a href="#haberler">Haberler</a><a href="#siniflar">Sınıflar</a><a href="#rehber">Rehber</a><a href="#oyun">Oyun</a><a class="np" href="oyna.html">Oyna</a>
+</nav>
+<main>
+  <aside class="side">
+    <div class="fr"><div class="h">Menü</div><div class="in menu">
+      <a class="pri" href="oyna.html"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>Hemen Oyna</a>
+      <a href="oyna.html"><svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.3-8 5.2V21h16v-1.8c0-2.9-3.6-5.2-8-5.2z"/></svg>Hesap Oluştur</a>
+      <a href="#haberler"><svg viewBox="0 0 24 24"><path d="M4 4h13v15a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zm15 4h1v11a1 1 0 0 1-2 0V8zM7 7v4h7V7zm0 6v1.5h7V13zm0 3.5V18h7v-1.5z"/></svg>Haberler</a>
+      <a href="#siniflar"><svg viewBox="0 0 24 24"><path d="M14.5 3.5h6v6L10 20l-2.2-.4-.4-2.2zM5 15l4 4-2 2-4-4z"/></svg>Sınıflar</a>
+      <a href="#rehber"><svg viewBox="0 0 24 24"><path d="M12 2.5 21 7v10l-9 4.5L3 17V7zm0 4.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>Başlangıç Rehberi</a>
+      <a href="#oyun"><svg viewBox="0 0 24 24"><path d="M12 2.8l8 3v6c0 5-3.4 8.6-8 10.4C7.4 20.4 4 16.8 4 11.8v-6z"/></svg>Oyun Hakkında</a>
+    </div></div>
+    <div class="fr"><div class="h">Kontroller</div><div class="in kb">
+      <kbd>WASD</kbd><span>Yürü</span><kbd>Boşluk</kbd><span>Saldır</span><kbd>1-4</kbd><span>Beceriler</span><kbd>I</kbd><span>Envanter</span><kbd>C</kbd><span>Karakter</span><kbd>K</kbd><span>Beceri penceresi</span><kbd>M</kbd><span>Harita</span><kbd>Enter</kbd><span>Sohbet</span>
+    </div></div>
+  </aside>
+
+  <section id="haberler" class="fr" aria-labelledby="hh"><h2 id="hh">Haberler ve Güncellemeler</h2><div class="in"><div class="parch news" id="news">
+    <article><h3><span><i class="badge">Yeni</i><span id="nv">Son güncelleme</span></span><small id="nd"></small></h3><p id="nn">Yükleniyor…</p></article>
+    <article><h3><span><i class="badge y">Görsel</i>Yeni pencere teması ve simgeler</span><small>Aralık 2026</small></h3><p>Bütün pencereler bronz köşeli yeni temaya geçti. 73 eşyanın simgesi baştan, ayrıntılı 3B olarak çizildi. Karakter penceresi, sohbet ve Karakterlerim ekranı yenilendi.</p></article>
+    <article><h3><span><i class="badge e">Etkinlik</i>Yılbaşı etkinliği</span><small>20 Ocak'a kadar</small></h3><p>Karlı köyler, yılbaşı ağacı ve canavarlardan düşen Yılbaşı Hediyesi. Ara sıra kar yağar; yağış sırasında bozkır beyaza bürünür.</p></article>
+    <article><h3><span><i class="badge y">Karakterler</i>Yeni sınıf görünümleri</span><small>Aralık 2026</small></h3><p>Savaşçı, Ninja, Sura ve Şaman yeni ayrıntılı gövdelere kavuştu; her sınıfın zırhı seviyeyle değişiyor, silahlar yeniden tasarlandı.</p></article>
+    <article><h3><span><i class="badge e">Etkinlik</i>Hazine Avı ve Gök Taşı Yağmuru</span><small>Her gün</small></h3><p>Gün içinde dönüşümlü 66 etkinlik: bölgende beliren hazine sandıkları, gökten düşen taşlar, Altın Balık Akını ve daha fazlası. Takvim oyunda üst şeritte.</p></article>
+  </div></div></section>
+
+  <aside class="side">
+    <div class="fr"><div class="h">Sunucu</div><div class="in">
+      <div class="stat"><div><b id="st1">—</b><small>Durum</small></div><div><b id="st2">—</b><small>Gecikme</small></div><div><b>4</b><small>Sınıf</small></div><div><b id="sv">—</b><small>Sürüm</small></div></div>
+      <a class="btn" href="oyna.html">Oyuna Gir</a>
+    </div></div>
+    <div class="fr" id="oyun"><div class="h">Oyunda Seni Bekleyenler</div><div class="in"><ul class="feat">
+      <li>Açık bozkır dünyası: obalar, kaleler, nehirler, zindanlar</li>
+      <li>Metin taşları ve dalga dalga canavarlar</li>
+      <li>Demircide +9'a kadar eşya geliştirme, efsun ve taş takma</li>
+      <li>Binekler, evcil hayvanlar, balıkçılık</li>
+      <li>Pazar tezgâhı kur, oyuncularla ticaret yap</li>
+      <li>Parti, lonca, arkadaş listesi ve sohbet</li>
+    </ul></div></div>
+  </aside>
+
+  <h2 class="sec" id="siniflar">Sınıflar</h2>
+  <section class="classes" aria-label="Sınıflar"><div class="cls">
+    <div class="cl" style="--c:#ff7a4a"><img src="site/k_war.webp" alt="Savaşçı" loading="lazy"><h3>Savaşçı</h3><div class="r">Ön saf · Yakın dövüş</div><p>Ağır zırh, iki elli kılıçlar ve sarsılmaz bir irade. Düşmanın ortasına dalar, hasarı göğüsler.</p><div class="st"><span>Can ●●●●</span><span>Güç ●●●●</span></div></div>
+    <div class="cl" style="--c:#5fe0a8"><img src="site/k_nin.webp" alt="Ninja" loading="lazy"><h3>Ninja</h3><div class="r">Gölge · Hız</div><p>Hançer ve yay ustası. Hızlı, kritik vuruşlu, gölgeden saldıran avcı.</p><div class="st"><span>Çeviklik ●●●●</span><span>Kritik ●●●</span></div></div>
+    <div class="cl" style="--c:#b783ff"><img src="site/k_sura.webp" alt="Sura" loading="lazy"><h3>Sura</h3><div class="r">Kara büyü · Kılıç</div><p>Kılıcını kara büyüyle besleyen savaşçı büyücü. Lanetler ve can emme.</p><div class="st"><span>Güç ●●●</span><span>Zekâ ●●●</span></div></div>
+    <div class="cl" style="--c:#5fc0ff"><img src="site/k_sham.webp" alt="Şaman" loading="lazy"><h3>Şaman</h3><div class="r">Gök · Şifa</div><p>Yelpazeyle gökten şimşek çağırır, dostlarını iyileştirir ve güçlendirir.</p><div class="st"><span>Zekâ ●●●●</span><span>Destek ●●●●</span></div></div>
+  </div></section>
+
+  <h2 class="sec" id="rehber">Başlangıç Rehberi</h2>
+  <section class="guide" aria-label="Rehber">
+    <div class="fr step"><div class="n">I</div><h3>Karakterini oluştur</h3><p>Oyna'ya bas, misafir olarak gir ya da hesap aç. Sınıfını ve görünümünü seç; ilerlemen kaydedilir.</p></div>
+    <div class="fr step"><div class="n">II</div><h3>Obada görevleri al</h3><p>Köy önderi ve tüccarlarla konuş. İlk görevler seni seviye 10'a taşır ve ilk binek seni bekler.</p></div>
+    <div class="fr step"><div class="n">III</div><h3>Metinleri kır</h3><p>Metin taşları en iyi ganimeti verir. Demircide eşyanı geliştir, taş tak, efsunla; lonca kur ve zindanlara gir.</p></div>
+  </section>
+</main>
+<footer><div class="fl">ÖTÜKEN</div><p>Tarayıcıda oynanan ücretsiz bozkır MMORPG'si · Karakterler ve görseller ÖTÜKEN için üretildi.</p><p><a href="oyna.html">Oyna</a> · <a href="LISANSLAR.txt">Lisanslar</a></p></footer>
+<script>
+// pencere köşe süsleri (oyundaki temanın aynısı)
+(()=>{const gold=`<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#fbe7b0'/><stop offset='.35' stop-color='#d9a75a'/><stop offset='.7' stop-color='#8a5a24'/><stop offset='1' stop-color='#4a2c10'/></linearGradient><radialGradient id='r' cx='.4' cy='.35' r='.7'><stop offset='0' stop-color='#ff8a6a'/><stop offset='.45' stop-color='#a01c10'/><stop offset='1' stop-color='#300604'/></radialGradient></defs>`;
+ const o=`stroke='#170c04' stroke-width='1.2' stroke-linejoin='round'`;
+ const TL=`<svg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'>${gold}<path d='M22 16h62v10H28v58H18V22a6 6 0 0 1 4-6z' fill='url(#g)' ${o}/><path d='M30 19.5h54M21.5 30v54' stroke='#fff3c8' stroke-opacity='.55' stroke-width='.9'/><path d='M30 23h54M25 30v54' stroke='#000' stroke-opacity='.45' stroke-width='1.2'/><path d='M40 17c2-7 9-9 13-6-3 0-6 2-6 6M17 40c-7 2-9 9-6 13 0-3 2-6 6-6' fill='url(#g)' ${o}/><path d='M56 17c3-5 9-6 12-3-3 0-5 1-6 3M17 56c-5 3-6 9-3 12 0-3 1-5 3-6' fill='url(#g)' ${o}/><path d='M14 14C10 6 4 4 1 5c5 2 7 6 8 12zM14 14C6 10 4 4 5 1c2 5 6 7 12 8z' fill='url(#g)' ${o}/><path d='M16 9C17 3 21 0 26 0c-4 3-5 6-4 11zM9 16C3 17 0 21 0 26c3-4 6-5 11-4z' fill='url(#g)' ${o}/><circle cx='20' cy='20' r='11' fill='url(#g)' ${o}/><circle cx='20' cy='20' r='7.6' fill='#251406' stroke='#f3d28a' stroke-opacity='.55' stroke-width='.8'/><path d='M20 13.5l5.5 6.5-5.5 6.5-5.5-6.5z' fill='url(#r)' stroke='#170c04' stroke-width='.8'/><circle cx='31' cy='31' r='2.2' fill='url(#g)' ${o}/></svg>`;
+ const BL=`<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'>${gold}<path d='M16 11h44v9H21v40h-9V16a5 5 0 0 1 4-5z' fill='url(#g)' ${o}/><path d='M32 12c2-5 7-7 10-4-2 0-4 1-4 4M12 32c-5 2-7 7-4 10 0-2 1-4 4-4' fill='url(#g)' ${o}/><path d='M11 11C7 6 3 5 1 6c4 1 5 4 6 8zM11 11C6 7 5 3 6 1c1 4 4 5 8 6z' fill='url(#g)' ${o}/><circle cx='15' cy='15' r='8' fill='url(#g)' ${o}/><circle cx='15' cy='15' r='4.8' fill='url(#r)' stroke='#170c04' stroke-width='.8'/></svg>`;
+ const flip=(s,sx,sy,w)=>s.replace(/<svg ([^>]*)>/,(m,a)=>`<svg ${a}><g transform='translate(${sx<0?w:0} ${sy<0?w:0}) scale(${sx} ${sy})'>`).replace(/<\/svg>$/,'</g></svg>');
+ const u=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;const r=document.documentElement.style;
+ r.setProperty('--tl',u(TL));r.setProperty('--tr',u(flip(TL,-1,1,84)));r.setProperty('--bl',u(flip(BL,1,-1,60)));r.setProperty('--br',u(flip(BL,-1,-1,60)));})();
+// sürüm notu ve sunucu durumu (oyunun kullandığı dosyalardan)
+(async()=>{try{const s=await fetch('surum.json?'+Date.now()).then(r=>r.json());document.getElementById('sv').textContent=s.surum;document.getElementById('nv').textContent='Sürüm '+s.surum;
+  document.getElementById('nn').textContent=s.notlar||'';document.getElementById('nd').textContent=new Date(s.tarih).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});}catch(e){document.getElementById('nn').textContent='Güncelleme notları şu an alınamadı.';}})();
+(async()=>{const el=document.getElementById('srv'),t=el.querySelector('span');try{const s=await fetch('sunucu.json?'+Date.now()).then(r=>r.json());const u=(s.ws||s.url||'').replace(/^ws/,'http');if(!u)throw 0;
+  const t0=performance.now();await fetch(u.replace(/\/ws.*$/,'')+'/',{mode:'no-cors'});const ms=Math.round(performance.now()-t0);t.textContent='Sunucu çevrimiçi · '+ms+' ms';el.classList.add('on');
+  document.getElementById('st1').textContent='Açık';document.getElementById('st2').textContent=ms+' ms';}
+ catch(e){t.textContent='Sunucuya ulaşılamadı · tek oyunculu oynanabilir';document.getElementById('st1').textContent='Kapalı';}})();
+// menü vurgusu
+(()=>{const ls=[...document.querySelectorAll('nav.top a[href^="#"]')];const ob=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){ls.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}},{rootMargin:'-40% 0px -55% 0px'});
+ ['ana','haberler','siniflar','rehber','oyun'].forEach(id=>{const e=document.getElementById(id);e&&ob.observe(e);});})();
+</script>
+</body>
+</html>
