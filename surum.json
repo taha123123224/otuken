@@ -1,7 +1,7 @@
 {
- "surum": "10.35.5",
- "tarih": "2026-12-10T20:45:39.000Z",
- "notlar": "Yeni ana tema: Ötüken - Bozkırın Huzuru (menü, köy, bozkır, vadi, orman)",
+ "surum": "10.35.6",
+ "tarih": "2026-12-10T20:57:21.000Z",
+ "notlar": "Müzik: her yerde yalnızca Ötüken - Bozkırın Huzuru çalar; iki parçanın üst üste çalması düzeltildi; eski sentez müziği kaldırıldı",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
@@ -12,8 +12,8 @@
   },
   {
    "yol": "oyna.html",
-   "boyut": 1842744,
-   "sha256": "3294c6dff8200ae59eec3e9257f22aac2a7acadf5d4df23829213ae4c16466cb"
+   "boyut": 1842930,
+   "sha256": "6a08a3450702e0ad465dbc9e42ac11fe6dc0ce591cc155419eb5d224ec26938d"
   },
   {
    "yol": "site/bg.webp",
