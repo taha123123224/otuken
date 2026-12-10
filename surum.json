@@ -1,7 +1,7 @@
 {
- "surum": "10.35.8",
- "tarih": "2026-12-10T21:23:13.000Z",
- "notlar": "Kılıç tutuşu düzeltildi: yürürken/dururken orta yükseklikte, öne eğik (önceki sürümdeki hata giderildi)",
+ "surum": "10.35.9",
+ "tarih": "2026-12-10T21:34:56.000Z",
+ "notlar": "Kılıç tutuşu referanstaki gibi: el kalça yanında, kılıç yukarı-dışa açık",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
@@ -12,8 +12,8 @@
   },
   {
    "yol": "oyna.html",
-   "boyut": 1843199,
-   "sha256": "80b1b7559302fa729d2e6dbe9824c6a21b192732fae0f423ae55d3d9c24e879b"
+   "boyut": 1843200,
+   "sha256": "3e36170dfbbe4132926a08634b79775ff43b2f1ab050cb32b162c54a487d9f77"
   },
   {
    "yol": "site/bg.webp",
