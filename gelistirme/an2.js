@@ -14,8 +14,8 @@ function a2Dir(R,x,y,z,out){return out.set(x,y,z).normalize().applyQuaternion(R.
 function a2Ride(R,st,isMe){const b=R.bones;if(!b||!b.LeftUpLeg||!b.Hips)return;R.root.updateMatrixWorld(true);
   // binici yüksekliği: kalça eyerin hemen üstünde
   if(isMe){const H=typeof HORSEK!=='undefined'&&LIVE.get(HORSEK);const sd=H&&H.R&&H.R.saddle;if(sd){sd.getWorldPosition(_a2v);b.Hips.getWorldPosition(_a2v2);
-      const ly=_a2v.y+.17-_a2v2.y;R.root.worldToLocal(_a2v);const hl=R.root.worldToLocal(_a2d);A2.seatDy+=(ly-A2.seatDy)*.5;A2.seatDx=clamp(_a2v.x-hl.x+.04,-.5,.5);}}
-  R.pose.position.y+=A2.seatDy;R.pose.position.x+=A2.seatDx;R.root.updateMatrixWorld(true);
+      const ly=_a2v.y+.17-_a2v2.y;R.root.worldToLocal(_a2v);const hl=R.root.worldToLocal(_a2v2.clone());A2.seatDy+=(ly-A2.seatDy)*.5;A2.seatDx+=(clamp(_a2v.x-hl.x+.04,-.9,.9)-A2.seatDx)*.5;A2.seatDz=(A2.seatDz||0)+(clamp(_a2v.z-hl.z,-.4,.4)-(A2.seatDz||0))*.5;}}
+  R.pose.position.y+=A2.seatDy;R.pose.position.x+=A2.seatDx;R.pose.position.z+=(A2.seatDz||0);R.root.updateMatrixWorld(true);
   const lz=(bn)=>{bn.getWorldPosition(_a2v);R.root.worldToLocal(_a2v);return _a2v.z>=0?1:-1;};const sL=lz(b.LeftUpLeg),sR=-sL;
   const bob=st.moving?Math.sin((st.walk||0)*1.1)*.05:0;
   for(const [u,l,f,s] of [[b.LeftUpLeg,b.LeftLeg,b.LeftFoot,sL],[b.RightUpLeg,b.RightLeg,b.RightFoot,sR]]){

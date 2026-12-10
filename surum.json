@@ -1,14 +1,14 @@
 {
- "surum": "10.30.1",
- "tarih": "2026-12-10T13:15:57.000Z",
- "notlar": "WebGL açılamazsa daha hafif ayarlarla yeniden denenir; olmazsa Türkçe çözüm penceresi",
+ "surum": "10.30.2",
+ "tarih": "2026-12-10T13:28:12.000Z",
+ "notlar": "Binici eyere tam oturuyor (kalça eyerin üstünde ortalanır); pazarda tezgâha ya da satıcıya tıklayınca tezgâh açılır, başkalarının tezgâhından satın alınabilir",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1736893,
-   "sha256": "0730448d1aee2b9daa0e02309ba4bb4fb9cf13a1ac629c01085ac1187fed849c"
+   "boyut": 1738205,
+   "sha256": "caa6b55fb4c8d90c8c9b09524964395e09ec516e16cdb83368d439697c3976e7"
   },
   {
    "yol": "veri/eqv_bas.glb",

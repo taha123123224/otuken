@@ -56,3 +56,9 @@ pzStallMesh=function(col,goods){const G=new THREE.Group();const wood=pzM('w',()=
   for(const [nm,x,y,z,ry,s] of sets[k%3])put(nm,x,y,z,ry||0,s||1);
   put('Barrel',.9,0,-1.3,0,.9);put('Crate_Wooden',.95,0,1.25,.3,.85);if(k%2)put('Barrel_Apples',-.9,0,1.4,0,.9);
   return G;};}
+// 10.30.2: tezgâha (ya da tezgâhın başındaki satıcıya) dünyada tıklayınca tezgâh açılır — kendi tezgâhın yönetim penceresi, başkasınınki satın alma penceresi
+function pzStallAt(){const L=[];if(typeof PZ==='undefined'||!PZ.meshes)return L;for(const [k,m] of PZ.meshes)L.push({id:'pzStall',peer:k,x:m.position.x*T,y:m.position.z*T,name:'Tezgâh'});return L;}
+{const pa=pickAt;pickAt=function(sx,sy){let best=pa(sx,sy);try{if(best&&best.kind==='other'&&best.o&&best.o.pz){return {kind:'npc',o:{id:'pzStall',peer:best.o.peer,x:best.o.x,y:best.o.y,name:'Tezgâh'}};}
+    let bd=1e9,hit=null;for(const s of pzStallAt()){if(!near(s.x,s.y,40))continue;const p=scr(s.x,s.y,1.2);if(!p)continue;const d=hyp(p[0]-sx,p[1]-sy),rp=Math.max(28,1.5*p[2]);if(d<rp&&d<bd){bd=d;hit=s;}}
+    if(hit&&(!best||best.kind==='drop'||best.kind==='npc'&&best.o&&best.o.id!=='pzStall'&&bd<20||!best))return {kind:'npc',o:hit};}catch(e){}return best;};}
+{const on=openNpc;openNpc=function(n){if(n&&n.id==='pzStall'){curNpc=null;P.target=null;P.auto=false;if(n.peer==='me'){PZ.view=null;pzPanel(true);pzRender();}else pzView(n.peer);try{AU.play('open');}catch(e){}return;}return on(n);};}
