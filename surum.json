@@ -1,14 +1,34 @@
 {
- "surum": "10.27.0",
- "tarih": "2026-12-10T09:58:42.000Z",
- "notlar": "Gerçek taranmış zemin dokuları (Poly Haven CC0: taş döşeme ve kaya); yeni kapı takları ve sekizgen köşk; pazar kapılarındaki boşluklar kapandı; zindanlarda yol kesen sütun ve heykeller kalktı; süslü yeni kılıçlar ve 3D kılıç simgeleri; atlıyken kılıç elde, öne doğru taşınır",
+ "surum": "10.28.0",
+ "tarih": "2026-12-10T10:52:24.000Z",
+ "notlar": "Modüler ekipman ve görünüm sistemi: kask/kukuleta, pelerin, kalkan, çizme, eldiven-kolluk, bacak zırhı, kolye, küpe, sadak; KayKit CC0 modelleri; PBR malzemeler; ağ eşitlemesi; Görünüm seçimi",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1686200,
-   "sha256": "cd096f983df0d8e5e3270cbd0d1d0ff10680392dcf32e61706bdc9d8705e75bd"
+   "boyut": 1722275,
+   "sha256": "afb7008d6cf8776e98ba8afdace8143312181753c55ba7b39a10982f29e689ef"
+  },
+  {
+   "yol": "veri/eqv_bas.glb",
+   "boyut": 194528,
+   "sha256": "5cf9be27e7f3c846734bbd187325e4a3d789fe3ebe15c717a289c93f6dc4ec8f"
+  },
+  {
+   "yol": "veri/eqv_kal.glb",
+   "boyut": 101016,
+   "sha256": "903dbcd03e8d8d56eba176a26ca24c446a0c0f814af21638388058d4d8f84d91"
+  },
+  {
+   "yol": "veri/eqv_pel.glb",
+   "boyut": 94456,
+   "sha256": "c66d758a600614352a0cf83a6a825405cc38311b2110c4bb5d0285983287bf94"
+  },
+  {
+   "yol": "veri/eqv_sirt.glb",
+   "boyut": 48424,
+   "sha256": "838b03b4ec3bf34e2347179e78528cb326776413972a1018ddc958912ef2059a"
   },
   {
    "yol": "veri/ha.js",
@@ -167,8 +187,8 @@
   },
   {
    "yol": "LISANSLAR.txt",
-   "boyut": 4972,
-   "sha256": "e836a532b9280a703d1a6f1aa6cb6d4c86620e4e1122fdc5abb9c32e0e43d8a4"
+   "boyut": 6237,
+   "sha256": "0bf4e33000067e256d9f9bcd2ffa75ac0417c8b9cef65d02861be4268a52133d"
   },
   {
    "yol": "fonts/alegreya-sans-latin-400-normal.woff2",

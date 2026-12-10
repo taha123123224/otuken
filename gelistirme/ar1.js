@@ -15,8 +15,8 @@ function arInflate(R,o){const H=R.hc;if(!H)return;const lx=arLook(o);const amt=(
   {const bm=H.skinned.find(k=>/superhero|regular/i.test(k.name))||H.skinned[0];const g=bm.geometry;if(!g.boundingBox)g.computeBoundingBox();const b=g.boundingBox;H.arU=Math.max(b.max.y-b.min.y,b.max.z-b.min.z,b.max.x-b.min.x)/1.75;AR.u=H.arU;}
   for(const k of H.skinned){const mn=k.material&&k.material.name||'';if(/Hair|Eye/i.test(mn))continue;const g=k.geometry;if(!g.attributes.skinIndex)continue;
     if(!g.userData.arInfl){const si=g.attributes.skinIndex,sw=g.attributes.skinWeight,n=si.count,a=new Float32Array(n),bn=k.skeleton.bones.map(b=>AR_BF(b.name));
-      const SI=si.array,SW=sw.array,ns=si.itemSize;for(let i=0;i<n;i++){let v=0;for(let c=0;c<4;c++)v+=SW[i*ns+c]*(bn[SI[i*ns+c]]||0);a[i]=v;}g.setAttribute('aInfl',new THREE.BufferAttribute(a,1));g.userData.arInfl=1;}
-    if(!g.boundingBox)g.computeBoundingBox();const gh=Math.max(g.boundingBox.max.y-g.boundingBox.min.y,g.boundingBox.max.z-g.boundingBox.min.z);const bsc=new THREE.Vector3().setFromMatrixColumn(k.bindMatrix,0).length()*H.holder.getWorldScale(new THREE.Vector3()).x;const m=k.material;m.userData.arAmt=amt/Math.max(1e-6,bsc);const prev=m.onBeforeCompile;
+      for(let i=0;i<n;i++){a[i]=sw.getX(i)*(bn[si.getX(i)]||0)+sw.getY(i)*(bn[si.getY(i)]||0)+sw.getZ(i)*(bn[si.getZ(i)]||0)+sw.getW(i)*(bn[si.getW(i)]||0);}g.setAttribute('aInfl',new THREE.BufferAttribute(a,1));g.userData.arInfl=1;}
+    if(!g.boundingBox)g.computeBoundingBox();const gh=Math.max(g.boundingBox.max.y-g.boundingBox.min.y,g.boundingBox.max.z-g.boundingBox.min.z);const bsc=new THREE.Vector3().setFromMatrixColumn(k.bindMatrix,0).length()*H.holder.getWorldScale(new THREE.Vector3()).x;const m=k.material;const lay=/Superhero|Regular/i.test(mn)?.6:1.12;m.userData.arAmt=amt*lay/Math.max(1e-6,bsc);const prev=m.onBeforeCompile;
     m.onBeforeCompile=(sh,r)=>{if(prev)prev(sh,r);sh.uniforms.uInfl={value:m.userData.arAmt};sh.vertexShader='attribute float aInfl;uniform float uInfl;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n{float nl=length(objectNormal);if(nl>1e-4&&aInfl>0.&&aInfl<1.01)transformed+=objectNormal/nl*aInfl*uInfl;}');};
     const pk=m.customProgramCacheKey?m.customProgramCacheKey.bind(m):()=>'';m.customProgramCacheKey=()=>pk()+'|infl';m.needsUpdate=true;}}
 // ---- zırh renk düzeni
@@ -70,8 +70,8 @@ function arPieces(R,o){const H=R.hc;if(!H||!o.arm)return;const d=ITEMS[o.arm];if
     if(ring)for(const y of [-.5,.5]){const r=new THREE.Mesh(new THREE.TorusGeometry(rad*(y<0?1.02:.92),.006,6,20),trim);r.rotation.x=Math.PI/2;r.position.y=y*L*len;G.add(r);}
     const x=new THREE.Vector3().crossVectors(dir,fwd).normalize(),z=new THREE.Vector3().crossVectors(x,dir).normalize();arAttach(R,b0,G,a.clone().lerp(b,.55),[x,dir,z]);};
   const plate=cls==='war'||cls==='sura';
-  limb(B.lowerarm_l,B.hand_l,.048*sc,.62,plate?steel:lea,t>=2);limb(B.lowerarm_r,B.hand_r,.048*sc,.62,plate?steel:lea,t>=2);
-  if(plate||t>=4){limb(B.calf_l,B.foot_l,.062*sc,.55,plate?steel:lea,t>=3);limb(B.calf_r,B.foot_r,.062*sc,.55,plate?steel:lea,t>=3);}
+  if(!o._noFore){limb(B.lowerarm_l,B.hand_l,.048*sc,.62,plate?steel:lea,t>=2);limb(B.lowerarm_r,B.hand_r,.048*sc,.62,plate?steel:lea,t>=2);}
+  if((plate||t>=4)&&!o._noCalf){limb(B.calf_l,B.foot_l,.062*sc,.55,plate?steel:lea,t>=3);limb(B.calf_r,B.foot_r,.062*sc,.55,plate?steel:lea,t>=3);}
   // göğüs plakası / yaka / kemer etekliği
   if(B.spine_03&&B.pelvis){const ch=W(B.spine_03),pv=W(B.pelvis);
     if(plate&&fam>=1){const G=new THREE.Group();const cp=new THREE.Mesh(arG('chest',()=>new THREE.SphereGeometry(.16,20,12,-Math.PI*.42,Math.PI*.84,Math.PI*.28,Math.PI*.42)),steel);cp.scale.set(1.05*sc,1.25*sc,.62*sc);G.add(cp);
