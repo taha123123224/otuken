@@ -16,6 +16,7 @@ function akCarry(R,st,dt){const b=R.bones;if(!b||!b.RightArm||!b.RightForeArm||!
   {// binekte sol el dizginde; yayan iken sol kol animasyona kalır. Sağ el silahı dik ve önde tutar
     if(mt){aimBone(b.LeftArm,b.LeftForeArm,a2Dir(R,.42,-.88,-sA*.12,_akd),w);aimBone(b.LeftForeArm,b.LeftHand,a2Dir(R,.95,-.25,sA*.12,_akd),w);}
     const M=C?(sub==='big'||sub==='gaxe'?{ua:[.1,-.8,.45],fa:[.2,.95,.15],bl:[-.6,.75,.25]}:sub==='dagger'||sub==='gdag'?{ua:[.12,-.95,.25],fa:[.85,-.1,.12],bl:[.4,-.7,.4]}:{ua:[.12,-.94,.3],fa:[.72,.62,.14],bl:[.12,.97,.12]}):null;
+    if(M&&!mt&&!(sub==='big'||sub==='gaxe'||sub==='dagger'||sub==='gdag'))M={ua:[.06,-.97,.26],fa:[.86,.08,.16],bl:[.72,.56,.32]};// yayan: kılıç aşağıda, öne doğru eğik (yatayımsı) tutulur
     if(!M)return true;const bob=mt?Math.sin(ph*2)*.02:Math.abs(sw)*.035;aimBone(b.RightArm,b.RightForeArm,a2Dir(R,M.ua[0],M.ua[1],sA*M.ua[2],_akd),w);aimBone(b.RightForeArm,b.RightHand,a2Dir(R,M.fa[0],M.fa[1]+bob,sA*M.fa[2],_akd),w);
     if(R.hR&&R.hR.H)R.hR.H.updateMatrixWorld(true);
     if(R.wpn){const sc=R.wpn.scale.x||1;const blade=_akv.set(M.bl[0],M.bl[1],sA*M.bl[2]).normalize();_akq.setFromUnitVectors(_akY,blade);_akq.premultiply(_akq2.setFromAxisAngle(blade,sA*Math.PI/2));R.wpn.quaternion.slerp(_akq,w);
