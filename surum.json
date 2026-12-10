@@ -1,14 +1,14 @@
 {
- "surum": "10.26.0",
- "tarih": "2026-12-10T09:12:26.000Z",
- "notlar": "Köprü uçları yolla aynı seviyede (arazi köprü ucuna göre düzeltildi, taş rampa); pazar tezgâhları gerçek tezgâh modelleriyle; yeni lobi menüsü (süslemeli, modern MMORPG düzeni); Karakterlerim'de karakterlerin gerçek 3D modelleri; donma azaltma (NPC modelleri ve simgeler boşta önceden hazırlanır)",
+ "surum": "10.27.0",
+ "tarih": "2026-12-10T09:58:42.000Z",
+ "notlar": "Gerçek taranmış zemin dokuları (Poly Haven CC0: taş döşeme ve kaya); yeni kapı takları ve sekizgen köşk; pazar kapılarındaki boşluklar kapandı; zindanlarda yol kesen sütun ve heykeller kalktı; süslü yeni kılıçlar ve 3D kılıç simgeleri; atlıyken kılıç elde, öne doğru taşınır",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1672837,
-   "sha256": "1989948097995aa1b933b6fb377a7d8b109a132871f44f87055329e0373c2ecc"
+   "boyut": 1686200,
+   "sha256": "cd096f983df0d8e5e3270cbd0d1d0ff10680392dcf32e61706bdc9d8705e75bd"
   },
   {
    "yol": "veri/ha.js",
@@ -112,13 +112,13 @@
   },
   {
    "yol": "veri/z_kaya_c.webp",
-   "boyut": 283942,
-   "sha256": "1b6dd21c1a95c4b72019c0a5768ad95cb0b08cbbde6c63bd6aeccf82d2d257d4"
+   "boyut": 274602,
+   "sha256": "1ac3fcc340d29805ccb22f4e918c88a26b377aa99b9c45e2373b22527034b2be"
   },
   {
    "yol": "veri/z_kaya_n.webp",
-   "boyut": 561684,
-   "sha256": "fdc5fefab6504609324b8806527e79bfa5775484173f18b72800adfc11265b1e"
+   "boyut": 384814,
+   "sha256": "70d24280b2bcba7f8864c0c874c7e06885fc47c292f1a42887978c67700bb62b"
   },
   {
    "yol": "veri/z_kum_c.webp",
@@ -142,13 +142,13 @@
   },
   {
    "yol": "veri/z_tas_c.webp",
-   "boyut": 68282,
-   "sha256": "7cdf6e99af9beafedc29a17c5849b29eeaadbc316a571a12961805c6a30bb6a5"
+   "boyut": 216358,
+   "sha256": "715a5ec3f91761f8fa2fa8e2226cf8329917abfd58168331fdde48a470a11440"
   },
   {
    "yol": "veri/z_tas_n.webp",
-   "boyut": 212788,
-   "sha256": "dcd0405aa6f1b657e23e31d7d869422f4e19391a2d65a9e21253cbc8d24fa241"
+   "boyut": 328170,
+   "sha256": "12283fcab53e45a6d451bd0d5bd69d065d2a55dbe14fad4665bf5b96d98a6580"
   },
   {
    "yol": "veri/z_toprak_c.webp",

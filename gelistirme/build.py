@@ -23,6 +23,7 @@ open(os.path.join(OUT,'index.html'),'w',encoding='utf-8').write(s)
 shutil.copy(SRC+'/hc.js',os.path.join(OUT,'veri','hc.js'));shutil.copy(SRC+'/koy.js',os.path.join(OUT,'veri','koy.js'));shutil.copy(SRC+'/mon.js',os.path.join(OUT,'veri','mon.js'));shutil.copy(SRC+'/ux.js',os.path.join(OUT,'veri','ux.js'));shutil.copy(SRC+'/mx.js',os.path.join(OUT,'veri','mx.js'));shutil.copy(SRC+'/sfx2.js',os.path.join(OUT,'veri','sfx2.js'))
 import glob as _g
 for _f in _g.glob(SRC+'/model/*.glb'):shutil.copy(_f,os.path.join(OUT,'veri',os.path.basename(_f)))
+for _f in _g.glob(SRC+'/zt/*.webp'):shutil.copy(_f,os.path.join(OUT,'veri',os.path.basename(_f)))
 print('built',V,len(s))
 import subprocess
 for i,x in enumerate(re.findall(r'<script>(.*?)</script>',s,re.S)):

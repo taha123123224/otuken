@@ -63,12 +63,8 @@ wlBuild=function(){if(WL.built||!SC||!WL.stakes)return;WL.built=true;
       const r=new THREE.Mesh(rf,tile);r.position.y=4.85;r.rotation.y=Math.PI/4;r.castShadow=true;G.add(r);}
     SC.add(G);if(typeof glowSprite==='function'){const gs=glowSprite('#ffa040',.9,G,.75);gs.position.set(0,big?4.6:3.9,0);}LIGHTSRC.push({x,y:hAt(x,y)+4,z:y,c:0xff9a40,i:1.2,night:1});}
   // --- kapı takları (paifang): iki kırmızı direk, altın levhalı kiriş, kıvrık kiremit çatı, fener
-  for(const gt of (WL.gates||[])){if(gt.w>12)continue;const x=gt.x+Math.cos(gt.a)*gt.r,y=gt.y+Math.sin(gt.a)*gt.r,W=Math.min(gt.w+.6,9),H=gt.big?5.2:4.2;const G=new THREE.Group();G.position.set(x,hAt(x,y)-.1,y);G.rotation.y=-gt.a;
-    for(const sz of [-W/2,W/2]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.24,.28,H,10),red);c.position.set(0,H/2,sz);c.castShadow=true;G.add(c);const b=new THREE.Mesh(new THREE.BoxGeometry(.8,.5,.8),stoneD);b.position.set(0,.25,sz);G.add(b);}
-    const beam=new THREE.Mesh(new THREE.BoxGeometry(.4,.45,W+.8),red);beam.position.y=H-.4;G.add(beam);const beam2=new THREE.Mesh(new THREE.BoxGeometry(.32,.3,W+.4),red);beam2.position.y=H-1.25;G.add(beam2);
-    const pl=new THREE.Mesh(new THREE.BoxGeometry(.12,.6,Math.min(2.6,W*.45)),gold);pl.position.set(.22,H-.82,0);G.add(pl);
-    const roof=new THREE.Mesh(new THREE.CylinderGeometry(.01,1.15,1,4,1),tile);roof.scale.set(1.1,.9,(W+2.4)/1.6);roof.rotation.y=Math.PI/4;roof.position.y=H+.35;roof.castShadow=true;G.add(roof);
-    for(const sz of [-(W/2+1.1),W/2+1.1]){const tip=new THREE.Mesh(new THREE.ConeGeometry(.12,.5,5),tile);tip.position.set(0,H+.15,sz);tip.rotation.x=sz>0?-.9:.9;G.add(tip);}
-    for(const sz of [-W/2+.6,W/2-.6]){const l=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.45,10),new THREE.MeshBasicMaterial({color:0xc83a1a}));l.position.set(.3,H-1.8,sz);G.add(l);}
+  for(const gt of (WL.gates||[])){if(gt.w>12)continue;const x=gt.x+Math.cos(gt.a)*gt.r,y=gt.y+Math.sin(gt.a)*gt.r,W=Math.min(gt.w+.9,9.5),H=gt.big?5.6:4.6;
+    let txt='ÖTÜKEN';if(!gt.big&&typeof VK!=='undefined'){let bd=1e9;for(const v of VK){const d=Math.hypot(v.x-gt.x,v.y-gt.y);if(d<bd){bd=d;txt=v.n.replace(' Köyü','').replace(' Obası','').toLocaleUpperCase('tr');}}}else txt='YONGAN';
+    const G=gtPaifang(W,H,{big:gt.big,txt});G.position.set(x,hAt(x,y)-.1,y);G.rotation.y=-gt.a;
     SC.add(G);LIGHTSRC.push({x,y:hAt(x,y)+H-1.5,z:y,c:0xff7a3a,i:1.4,night:1});}
 };

@@ -26,10 +26,10 @@ function a2Ride(R,st,isMe){const b=R.bones;if(!b||!b.LeftUpLeg||!b.Hips)return;R
   const sub=R._wsub||(R.wpn&&R.wpn.userData&&R.wpn.userData.sub);const atk=st.swing>0||!!st.anim||st.cast>0;
   R._rw=(R._rw||0)+((atk?0:1)-(R._rw||0))*Math.min(1,(FRAMEDT||.016)*(atk?18:7));const w=R._rw;if(w<.02)return;
   const sA=lz(b.RightArm||b.RightUpLeg)>0?1:-1;
-  aimBone(b.RightArm,b.RightForeArm,a2Dir(R,.25,-.72,sA*.5,_a2d),w);aimBone(b.RightForeArm,b.RightHand,a2Dir(R,.78,.38+bob*.6,sA*.18,_a2d),w);
+  const gph=st.moving?Math.sin((st.walk||0)*1.1):Math.sin(now*1.3)*.3;aimBone(b.RightArm,b.RightForeArm,a2Dir(R,.12,-.9,sA*.42,_a2d),w);aimBone(b.RightForeArm,b.RightHand,a2Dir(R,.8,-.05+gph*.06,sA*.3,_a2d),w);
   aimBone(b.LeftArm,b.LeftForeArm,a2Dir(R,.18,-.85,-sA*.32,_a2d),w);aimBone(b.LeftForeArm,b.LeftHand,a2Dir(R,.9,-.25,sA*.25,_a2d),w);
   if(R.hR&&R.hR.H)R.hR.H.updateMatrixWorld(true);
-  if(R.wpn){const sc=R.wpn.scale.x||1;if(A2_MELEE[sub]){const blade=_a2v.set(.5,.86,sA*.06).normalize();_a2q.setFromUnitVectors(_a2Y,blade);_a2q.premultiply(_a2q3.setFromAxisAngle(blade,sA*Math.PI/2));R.wpn.quaternion.slerp(_a2q,w);}
+  if(R.wpn){const sc=R.wpn.scale.x||1;if(A2_MELEE[sub]){const blade=_a2v.set(.86,.36+(st.moving?Math.sin((st.walk||0)*1.1)*.07:Math.sin(now*1.3)*.02),sA*.2).normalize();_a2q.setFromUnitVectors(_a2Y,blade);_a2q.premultiply(_a2q3.setFromAxisAngle(blade,sA*Math.PI/2));R.wpn.quaternion.slerp(_a2q,w);}
     (R.hR?R.hR.grip:b.RightHand).getWorldPosition(_a2v2);R.root.worldToLocal(_a2v2);const off=_a2o.set(0,(R.wgy||0)*sc,0).applyQuaternion(R.wpn.quaternion);R.wpn.position.copy(_a2v2.sub(off));}
   if(R.wpnL&&R.hL){const sc=R.wpnL.scale.x||1;R.hL.grip.getWorldPosition(_a2v2);R.root.worldToLocal(_a2v2);const off=_a2o.set(0,(R.wgy||0)*sc,0).applyQuaternion(R.wpnL.quaternion);R.wpnL.position.copy(_a2v2.sub(off));}}
 // baltalar: sap ucundan tutulsun (kavrama noktası modelin gerçek sap ucundan hesaplanır)
@@ -39,7 +39,7 @@ function a2Grip(R){const w=R.wpn;if(!w||R._wgK===w.uuid)return;R._wgK=w.uuid;con
   w.traverse(o=>{if(o.isMesh&&o.geometry){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();const b=o.geometry.boundingBox.clone().applyMatrix4(m.multiplyMatrices(inv,o.matrixWorld));bx.union(b);}});
   if(isFinite(bx.min.y))R.wgy=bx.min.y+k*(bx.max.y-bx.min.y)*.5;}
 {const ah=animHero;animHero=function(R,st,dt){const r=ah(R,st,dt);try{if(R.capeG&&R.cls==='war')R.capeG.visible=false;a2Grip(R);
-    if(st&&st.mount&&!st.dead&&R.bones){const L=LIVE.get(P);a2Ride(R,st,!!(L&&L.R===R));}}catch(e){if(!A2.err){A2.err=1;console.warn('an2 ride',e);}}return r;};}
+    if(st&&st.mount&&!st.dead&&R.bones){const L=LIVE.get(P);a2Ride(R,st,!!(L&&L.R===R));if(R.hc&&typeof hcPose==='function')hcPose(R);}}catch(e){if(!A2.err){A2.err=1;console.warn('an2 ride',e);}}return r;};}
 // ---- boşta kendi kendine hareketler (oyuncu ve diğer oyuncular)
 const A2_IDLE={war:['Sword_Idle','Idle_LookAround_Loop','Idle_FoldArms_Loop','Sword_Idle'],nin:['Idle_LookAround_Loop','Sword_Idle','NinjaJump_Idle_Loop'],
   sura:['Idle_LookAround_Loop','Spell_Simple_Enter','Sword_Idle'],sham:['Idle_LookAround_Loop','Spell_Double_Enter','Idle_FoldArms_Loop']};

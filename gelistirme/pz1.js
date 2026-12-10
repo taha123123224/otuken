@@ -34,7 +34,7 @@ function pzGen(){const s=pzSite();if(!s){console.warn('pazar: yer yok');return;}
   // fener direkleri ve kapı takları
   PZR.wall=[];PZR.gates=[];{const RW=r+.4,N=Math.round(TAU*RW/.5);let gopen=[];for(let k=0;k<N;k++){const a=k/N*TAU,x=cx+Math.cos(a)*RW,y=cy+Math.sin(a)*RW,i=Math.floor(y)*MW+Math.floor(x);
     const card=[0,Math.PI/2,Math.PI,-Math.PI/2].some(c=>Math.abs(angDiff(a,c))<2.6/RW);let road=false;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(ground[i+dy*MW+dx]===1)road=true;
-    if(card||road){gopen.push(a);continue;}if(gopen.length){const m=gopen[Math.floor(gopen.length/2)];PZR.gates.push(m);gopen=[];}PZR.wall.push([x,y,a]);blk(x,y);}
+    if(card){gopen.push(a);continue;}if(gopen.length){const m=gopen[Math.floor(gopen.length/2)];PZR.gates.push(m);gopen=[];}PZR.wall.push([x,y,a]);blk(x,y);}
     if(gopen.length)PZR.gates.push(gopen[Math.floor(gopen.length/2)]);}}
 {const gm=genMap;genMap=function(){gm();try{pzGen();}catch(e){console.warn('pazar gen',e);}};}
 
@@ -52,14 +52,7 @@ function pzStallMesh(col,goods){const G=new THREE.Group(),wood=new THREE.MeshLam
 function pzBuild(){if(PZ.built||!SC||!PZR.ok)return;PZ.built=1;const cx=PZR.x,cy=PZR.y,r=PZR.r;
   const red=new THREE.MeshLambertMaterial({color:0x9a2a1e}),tile=new THREE.MeshLambertMaterial({color:0x2e3a40}),stone=new THREE.MeshLambertMaterial({color:0x9a9388}),gold=new THREE.MeshLambertMaterial({color:0xd8a84a,emissive:0x4a3008}),wood=new THREE.MeshLambertMaterial({color:0x5a3a22});
   // köşk: sekizgen taş kaide, 8 kırmızı direk, iki kat kiremit çatı, altın tepe
-  const K=new THREE.Group();K.position.set(cx,hAt(cx,cy),cy);const base=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.8,.5,8),stone);base.position.y=.2;base.receiveShadow=base.castShadow=true;K.add(base);
-  for(let k=0;k<8;k++){const a=k/8*TAU+Math.PI/8,c=new THREE.Mesh(new THREE.CylinderGeometry(.13,.15,3,8),red);c.position.set(Math.cos(a)*2.2,1.95,Math.sin(a)*2.2);c.castShadow=true;K.add(c);}
-  const ring=new THREE.Mesh(new THREE.CylinderGeometry(2.45,2.45,.3,8,1,true),red);ring.position.y=3.35;K.add(ring);
-  const r1=new THREE.Mesh(new THREE.ConeGeometry(3.5,1.3,8),tile);r1.position.y=4.1;r1.castShadow=true;K.add(r1);const mid=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.3,.8,8),red);mid.position.y=4.9;K.add(mid);
-  const r2=new THREE.Mesh(new THREE.ConeGeometry(2.2,1.2,8),tile);r2.position.y=5.8;r2.castShadow=true;K.add(r2);const fin=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),gold);fin.position.y=6.55;K.add(fin);
-  for(let k=0;k<8;k++){const a=k/8*TAU,t=new THREE.Mesh(new THREE.ConeGeometry(.1,.5,5),tile);t.position.set(Math.cos(a)*3.4,3.55,Math.sin(a)*3.4);t.rotation.z=-Math.cos(a)*.9;t.rotation.x=Math.sin(a)*.9;K.add(t);
-    const l=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.34,10),new THREE.MeshBasicMaterial({color:0xc83a1a}));l.position.set(Math.cos(a)*2.9,3.0,Math.sin(a)*2.9);K.add(l);}
-  const pl=new THREE.Mesh(new THREE.BoxGeometry(.1,.9,1.6),gold);pl.position.set(2.5,3.35,0);K.add(pl);K.scale.setScalar(1.7);SC.add(K);
+  const K=gtKosk();K.position.set(cx,hAt(cx,cy),cy);K.scale.setScalar(1.7);SC.add(K);
   for(const p of PZR.pav){const k2=K.clone();k2.scale.setScalar(.85);k2.position.set(p.x,hAt(p.x,p.y),p.y);SC.add(k2);}LIGHTSRC.push({x:cx,y:hAt(cx,cy)+3,z:cy,c:0xff8a3a,i:2,night:1});
   const COLS=['#b8302a','#2a6a9a','#6a3a8a','#2a7a5a','#c87a1a','#8a2a4a','#3a5a8a','#a8402a','#2a8a8a','#7a5a1a'];
   PZR.stalls.forEach((s,k)=>{const m=pzStallMesh(COLS[k]);m.position.set(s.x,hAt(s.x,s.y),s.y);m.rotation.y=-s.a+Math.PI;SC.add(m);if(k%3===0)LIGHTSRC.push({x:s.x,y:hAt(s.x,s.y)+2,z:s.y,c:0xff7a3a,i:1,night:1});});
@@ -70,10 +63,7 @@ function pzBuild(){if(PZ.built||!SC||!PZR.ok)return;PZ.built=1;const cx=PZR.x,cy
       const t=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.4,4.2,16),sm);t.position.y=2.1;t.castShadow=true;G.add(t);const rf=new THREE.Mesh(new THREE.ConeGeometry(1.7,1.4,12),tile);rf.position.y=5;rf.castShadow=true;G.add(rf);
       for(let j=0;j<8;j++){const b=j/8*TAU,m=new THREE.Mesh(new THREE.BoxGeometry(.38,.45,.38),sm);m.position.set(Math.cos(b)*1.25,4.4,Math.sin(b)*1.25);G.add(m);}SC.add(G);}}
   const gates=PZR.gates.map(a=>({a0:a,a1:a}));
-  for(const gt of gates){const a=(gt.a0+gt.a1)/2,x=cx+Math.cos(a)*(r+.4),y=cy+Math.sin(a)*(r+.4),W=5.2,H=5.2,G=new THREE.Group();G.position.set(x,hAt(x,y),y);G.rotation.y=-a;
-    for(const sz of [-W/2,W/2]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.22,.26,H,10),red);c.position.set(0,H/2,sz);c.castShadow=true;G.add(c);}
-    const bm=new THREE.Mesh(new THREE.BoxGeometry(.36,.42,W+.9),red);bm.position.y=H-.35;G.add(bm);const p2=new THREE.Mesh(new THREE.BoxGeometry(.12,.7,2.2),gold);p2.position.set(.22,H-1,0);G.add(p2);
-    const rf=new THREE.Mesh(new THREE.CylinderGeometry(.01,1.1,.9,4,1),tile);rf.scale.set(1.1,.9,(W+2.2)/1.5);rf.rotation.y=Math.PI/4;rf.position.y=H+.35;rf.castShadow=true;G.add(rf);SC.add(G);}
+  for(const gt of gates){const a=(gt.a0+gt.a1)/2,x=cx+Math.cos(a)*(r+.4),y=cy+Math.sin(a)*(r+.4);const G=gtPaifang(5.7,5.4,{txt:'PAZAR'});G.position.set(x,hAt(x,y),y);G.rotation.y=-a;SC.add(G);}
 }
 {const kb=koyBuild;koyBuild=function(lam){const was=KOY.built;kb(lam);if(!was)try{pzBuild();}catch(e){console.warn('pazar build',e);}};}
 
