@@ -1,14 +1,14 @@
 {
- "surum": "10.24.0",
- "tarih": "2026-12-09T23:31:01.000Z",
- "notlar": "Köprüler yolun doğrultusuna oturur, gereksiz köprüler kalktı, köprüde takılma ve batma yok; şehir içinden nehir kalktı; gerçekçi su; daha gerçekçi sur taşı; kalıcı pazar tezgâhı ve yeni tezgâhlar; 6 yoldaş ve pasif güçleri; yeni silahlar ve 4 sınıf takımı; simge zeminleri; pencereler düzgün sıralanır; beceriler penceresi kaymaz; erkek demirci çekiçle döver; takılma azaltma",
+ "surum": "10.25.0",
+ "tarih": "2026-12-10T08:38:29.000Z",
+ "notlar": "Daha dolgun karakter bedenleri (sınıfa göre), her zırhın kendi renk düzeni ve parçaları (omuzluk, göğüs plakası, kolluk, baldırlık, bel etekliği, yaka), karakter oluşturmada yapı (ince/normal/iri) ve yüz boyası; yeni lobi menüsü ve Karakterlerim kartları; güncel Yenilikler",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1638162,
-   "sha256": "d4f96bc1b1f7a27ce13bc4f7f64ea5d66e8c31f9b843826e22c7b45f166ba736"
+   "boyut": 1660934,
+   "sha256": "0e9285f0a04267784e275d37560ad75f411c75edfa4c8585b808a1baef5a1cc2"
   },
   {
    "yol": "veri/ha.js",
