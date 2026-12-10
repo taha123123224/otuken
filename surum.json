@@ -1,7 +1,7 @@
 {
- "surum": "10.35.3",
- "tarih": "2026-12-10T20:32:06.000Z",
- "notlar": "İsim çerçeveleri yeniden tasarlandı: adın altında 8 kademeli süslü ayraç (taşlar, küreler, kanatlı arma, kristaller, canlı ışıltı); Market önizlemesi 'İsimlik'",
+ "surum": "10.35.4",
+ "tarih": "2026-12-10T20:36:15.000Z",
+ "notlar": "Sağ el kılıcı dururken, yürürken ve koşarken de dik tutuyor (binekteki gibi); İsim çerçevesi Market kartları yeni modern arka plan",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
@@ -12,8 +12,8 @@
   },
   {
    "yol": "oyna.html",
-   "boyut": 1840381,
-   "sha256": "ee93bf35dd1d3eeed5cc3cba2ccaa77e2ea76450514df6fbdc31c0d1459aa2fe"
+   "boyut": 1842717,
+   "sha256": "7a2bd37c6c91f9991e3fb825bfde466ec6ac88acea3c61598222866ef0346790"
   },
   {
    "yol": "site/bg.webp",

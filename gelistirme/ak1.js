@@ -8,14 +8,15 @@ const AK_CARRY={sword:{ua:[.12,-.92,.3],fa:[.78,.4,.12],bl:[.5,.84,.18]},saber:{
   dagger:{ua:[.08,-.95,.28],fa:[.8,.15,.15],bl:[.35,-.75,.45]},gdag:{ua:[.08,-.95,.28],fa:[.8,.15,.15],bl:[.35,-.75,.45]}};
 function akCarry(R,st,dt){const b=R.bones;if(!b||!b.RightArm||!b.RightForeArm||!b.RightHand||!b.LeftArm)return false;
   const sub=R._wsub||(R.wpn&&R.wpn.userData&&R.wpn.userData.sub);const C=AK_CARRY[sub];
-  const atk=st.swing>0||!!st.anim||st.cast>0||st.dead;const mt=!!st.mount;const want=(!atk&&mt)?1:0;// yürüyüşte eski (özgün) animasyon kullanılır; yalnızca binekte taşıma pozu
+  const atk=st.swing>0||!!st.anim||st.cast>0||st.dead;const mt=!!st.mount;const want=!atk?1:0;// 10.35.4: dururken, yürürken, koşarken ve binekte sağ el silahı dik tutar (sol kol koşu animasyonuyla sallanır)
   let w=AK.w.get(R)||0;w+=(want-w)*Math.min(1,(dt||.016)*(want?7:12));AK.w.set(R,w);if(w<.02)return false;
   R.root.updateMatrixWorld(true);const lz=bn=>{bn.getWorldPosition(_akv);R.root.worldToLocal(_akv);return _akv.z>=0?1:-1;};const sA=lz(b.RightArm)>0?1:-1;
   const ph=(st.walk||0)*1.1,sw=Math.sin(ph);
-  if(mt){// binekte: sol el dizginde, sağ el silahı dik ve hafif geride tutar
-    aimBone(b.LeftArm,b.LeftForeArm,a2Dir(R,.42,-.88,-sA*.12,_akd),w);aimBone(b.LeftForeArm,b.LeftHand,a2Dir(R,.95,-.25,sA*.12,_akd),w);
+  if(!C&&!mt)return false;
+  {// binekte sol el dizginde; yayan iken sol kol animasyona kalır. Sağ el silahı dik ve önde tutar
+    if(mt){aimBone(b.LeftArm,b.LeftForeArm,a2Dir(R,.42,-.88,-sA*.12,_akd),w);aimBone(b.LeftForeArm,b.LeftHand,a2Dir(R,.95,-.25,sA*.12,_akd),w);}
     const M=C?(sub==='big'||sub==='gaxe'?{ua:[.1,-.8,.45],fa:[.2,.95,.15],bl:[-.6,.75,.25]}:sub==='dagger'||sub==='gdag'?{ua:[.12,-.95,.25],fa:[.85,-.1,.12],bl:[.4,-.7,.4]}:{ua:[.12,-.94,.3],fa:[.72,.62,.14],bl:[.12,.97,.12]}):null;
-    if(!M)return true;const bob=Math.sin(ph*2)*.02;aimBone(b.RightArm,b.RightForeArm,a2Dir(R,M.ua[0],M.ua[1],sA*M.ua[2],_akd),w);aimBone(b.RightForeArm,b.RightHand,a2Dir(R,M.fa[0],M.fa[1]+bob,sA*M.fa[2],_akd),w);
+    if(!M)return true;const bob=mt?Math.sin(ph*2)*.02:Math.abs(sw)*.035;aimBone(b.RightArm,b.RightForeArm,a2Dir(R,M.ua[0],M.ua[1],sA*M.ua[2],_akd),w);aimBone(b.RightForeArm,b.RightHand,a2Dir(R,M.fa[0],M.fa[1]+bob,sA*M.fa[2],_akd),w);
     if(R.hR&&R.hR.H)R.hR.H.updateMatrixWorld(true);
     if(R.wpn){const sc=R.wpn.scale.x||1;const blade=_akv.set(M.bl[0],M.bl[1],sA*M.bl[2]).normalize();_akq.setFromUnitVectors(_akY,blade);_akq.premultiply(_akq2.setFromAxisAngle(blade,sA*Math.PI/2));R.wpn.quaternion.slerp(_akq,w);
       (R.hR?R.hR.grip:b.RightHand).getWorldPosition(_ako);R.root.worldToLocal(_ako);const off=_akd.set(0,(R.wgy||0)*sc,0).applyQuaternion(R.wpn.quaternion);R.wpn.position.copy(_ako.sub(off));}
