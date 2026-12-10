@@ -92,13 +92,7 @@ function ldsDraw(cv,t){const g=cv.getContext('2d'),W=cv.width,H=cv.height;const 
   // tuğlar
   for(const x of [.165,.625]){const X=x*W,Y=hz+H*.14;g.strokeStyle='#120a0c';g.lineWidth=2;g.beginPath();g.moveTo(X,Y);g.lineTo(X,Y-H*.13);g.stroke();g.fillStyle='#120a0c';g.beginPath();g.moveTo(X,Y-H*.135);g.lineTo(X-3,Y-H*.125);g.lineTo(X+3,Y-H*.125);g.closePath();g.fill();
     for(let k=0;k<5;k++){const sw=Math.sin(t*1.6+k)*4;g.strokeStyle='#1c0e10';g.lineWidth=2.2;g.beginPath();g.moveTo(X,Y-H*.122);g.quadraticCurveTo(X+sw+(k-2)*2,Y-H*.09,X+sw*1.6+(k-2)*3,Y-H*.07);g.stroke();}}
-  // kayalık ve bozkurt
-  const kx=W*.84,ky=H*.84;g.fillStyle='#0a0607';g.beginPath();g.moveTo(kx-W*.2,H);g.lineTo(kx-W*.12,ky+H*.02);g.lineTo(kx-W*.05,ky-H*.01);g.lineTo(kx+W*.03,ky-H*.02);g.lineTo(kx+W*.1,ky+H*.015);g.lineTo(kx+W*.22,H);g.closePath();g.fill();
-  g.strokeStyle='rgba(255,150,90,.35)';g.lineWidth=1.5;g.beginPath();g.moveTo(kx-W*.12,ky+H*.02);g.lineTo(kx-W*.05,ky-H*.01);g.lineTo(kx+W*.03,ky-H*.02);g.lineTo(kx+W*.1,ky+H*.015);g.stroke();
-  {const u=H*.0016,x0=kx-W*.01,y0=ky-H*.02;g.save();g.translate(x0,y0);g.scale(u,u);g.fillStyle='#070405';g.beginPath();
-    g.moveTo(-60,0);g.lineTo(-56,-34);g.quadraticCurveTo(-62,-46,-74,-40);g.quadraticCurveTo(-60,-56,-44,-50);g.lineTo(-10,-54);g.quadraticCurveTo(10,-58,22,-72);g.lineTo(30,-100);g.lineTo(34,-118);g.lineTo(40,-128);g.lineTo(42,-114);g.lineTo(52,-122);g.lineTo(50,-104);
-    g.quadraticCurveTo(64,-98,70,-112);g.lineTo(74,-104);g.quadraticCurveTo(66,-90,52,-84);g.quadraticCurveTo(44,-70,42,-50);g.lineTo(46,0);g.lineTo(36,0);g.lineTo(32,-38);g.lineTo(24,0);g.lineTo(14,0);g.lineTo(14,-36);g.lineTo(-30,-34);g.lineTo(-36,0);g.lineTo(-46,0);g.lineTo(-44,-30);g.lineTo(-50,0);g.closePath();g.fill();
-    g.strokeStyle='rgba(255,160,90,.5)';g.lineWidth=3;g.beginPath();g.moveTo(-44,-50);g.lineTo(-10,-54);g.quadraticCurveTo(10,-58,22,-72);g.lineTo(30,-100);g.lineTo(34,-118);g.lineTo(40,-128);g.stroke();g.restore();}
+  // (kayalık ve kurt silueti kaldırıldı)
   // otlar
   for(const [x,y,s,p] of S.grass){const X=x*W,Y=H*(.9+y*.1),h=H*.035*s,sw=Math.sin(t*1.4+p+x*6)*h*.25;g.strokeStyle=`rgba(${20+y*20},${12+y*8},${12},.9)`;g.lineWidth=1.2;g.beginPath();g.moveTo(X,Y);g.quadraticCurveTo(X+sw*.4,Y-h*.6,X+sw,Y-h);g.stroke();}
   // kıvılcımlar

@@ -91,6 +91,18 @@ ${W}#hud .mini .zone,${W}#hud .mini .clock{background:linear-gradient(180deg,#4a
 ${W}#hud .tframe{background:linear-gradient(180deg,#1d1813,#100c09)!important;border:1px solid var(--u10b)!important;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000,inset 0 0 0 2px #3a2c1e!important;border-radius:3px!important}
 ${W}#hud .bar{border:1px solid #000!important;box-shadow:0 0 0 1px #5a4430,inset 0 1px 3px #000!important;border-radius:2px!important;background:#0a0807!important}
 ${W}#hud .chatf,${W}#hud .log{background:linear-gradient(180deg,#14100ccc,#0c0a08dd)!important;border:1px solid #4a3826!important;box-shadow:0 0 0 1px #000!important;border-radius:3px!important}
+/* üst şerit: etkinlik, takvim, hazine, Portal, Market — site/pencere çerçevesi */
+${W}#evRib,${W}#evCmp,${W}#evCalB,${W}#ptBtns button{position:relative;border-radius:2px!important;border:1px solid #826444!important;color:#f0dfb8!important;
+  background:${UI10.noise},linear-gradient(180deg,#2e241c,#17120d 55%,#100c09)!important;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000,inset 0 0 0 2px #3a2c1e,inset 0 1px 0 #ffffff14,0 6px 16px #000a!important;
+  font-family:var(--u10f)!important;letter-spacing:.06em;text-shadow:0 1px 0 #000!important;overflow:visible!important}
+${W}#evRib::after,${W}#evCmp::after,${W}#evCalB::after,${W}#ptBtns button::after{content:""!important;position:absolute!important;inset:-7px!important;pointer-events:none!important;display:block!important;border:0!important;background:${UI10.tl} left top/24px 24px no-repeat,${UI10.tr} right top/24px 24px no-repeat,${UI10.bl} left bottom/16px 16px no-repeat,${UI10.br} right bottom/16px 16px no-repeat!important;filter:drop-shadow(0 1px 1px #000)}
+${W}#evRib{padding-left:18px!important;padding-right:18px!important}
+${W}#ptBtns{gap:14px!important}
+${W}#ptBtns button{height:32px!important;padding:0 14px!important;font-weight:700!important}
+${W}#ptBtns button.mk{background:${UI10.noise},linear-gradient(180deg,#8a3422,#5a1a0e 55%,#3e1008)!important;border-color:#d08a52!important;color:#fff0d0!important}
+${W}#ptBtns button.mk b,${W}#ptBtnTL{color:#ffd870!important;-webkit-text-fill-color:#ffd870!important}
+${W}#ptBtns button:hover,${W}#evCalB:hover{border-color:#e0b070!important;filter:brightness(1.18)!important}
+${W}#evCalB{width:34px!important;height:32px!important}
 /* sohbet */
 ${W}#hud .log{padding:24px 10px 8px!important;border:1px solid #000!important;border-radius:3px!important;background:${UI10.noise},linear-gradient(180deg,#17120ee6,#0c0a08ee)!important;
   box-shadow:0 0 0 1px #5e4830,inset 0 0 0 1px #000,inset 0 0 0 2px #2e2318,0 10px 26px #000a!important;backdrop-filter:blur(3px)}

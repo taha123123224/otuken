@@ -1,24 +1,24 @@
 {
- "surum": "10.33.0",
- "tarih": "2026-12-10T17:44:54.000Z",
- "notlar": "Yeni web sitesi (OYNA ile oyun açılır); karakter penceresi yeniden tasarlandı; sohbet kutusu teması; Tripo kılıçları artık görünen elin avucunda; zemindeki kâğıt gibi çiçek kümeleri kaldırıldı; net (HD) görüntü ve keskin dokular",
+ "surum": "10.34.0",
+ "tarih": "2026-12-10T18:49:42.000Z",
+ "notlar": "Mixamo koşu animasyonu (kollar ve silah adımla sallanır); yükleme ekranında indirme göstergesi ve sınıf karakterleri; çizim kurt kaldırıldı, site arka planı Higgsfield görseli; üst şerit (etkinlik, takvim, Portal, Market) çerçevelendi",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 24279,
-   "sha256": "9658cb1bdec4e22f26c23bb45903c3ec55af70e6120643f6602f1cec17407976"
+   "boyut": 24479,
+   "sha256": "981e055a45633b4cf5a2860851a3f9d57a231c6f640447f1d90443782e86b66e"
   },
   {
    "yol": "oyna.html",
-   "boyut": 1784390,
-   "sha256": "2abd784ca6a207de9dfd507ae7bc34a1ec188a367a43fcf7d9f63bab9bc3773e"
+   "boyut": 1795438,
+   "sha256": "6374aae49613f7007ba2e1b1ba988fbeadfeab7e1e4d686232bc7cd7132cd579"
   },
   {
    "yol": "site/bg.webp",
-   "boyut": 42658,
-   "sha256": "6327914d7aed68fdabec5517cfa4ed53496350912ce3b51e0ed11afd98c9b634"
+   "boyut": 40772,
+   "sha256": "624682362c457cc8625df7aed76a9e1fad7b63296cdca5eede41ecd7f2f99a64"
   },
   {
    "yol": "site/k_nin.webp",
@@ -116,6 +116,26 @@
    "sha256": "d05bcae9d7d251211b350a2be405a16d0014bfdf36767f714201872de8741b0c"
   },
   {
+   "yol": "veri/ks_nin.webp",
+   "boyut": 28852,
+   "sha256": "374e301bfc48def36004e9a4894d14d40bd85c905c3d6d8c9df5c99906c4ee17"
+  },
+  {
+   "yol": "veri/ks_sham.webp",
+   "boyut": 30272,
+   "sha256": "7a958c8c3ce3eaf6d516dce04f594977564b97da461e7e8087d2ef21df2be181"
+  },
+  {
+   "yol": "veri/ks_sura.webp",
+   "boyut": 36630,
+   "sha256": "e053c444510390721d2c4ab8b7d68a43ff84785f22ffc446bd672d6f0faeff80"
+  },
+  {
+   "yol": "veri/ks_war.webp",
+   "boyut": 37552,
+   "sha256": "be7942254a2f2843ac4ef0fe0de7d680632e6ba99d82cf5d16b87f255791c8ca"
+  },
+  {
    "yol": "veri/m_aslan.glb",
    "boyut": 2369268,
    "sha256": "0adc450792a03063c191a64e5e76a24bbba4c6730af60ae3f4236d6278ace39c"
@@ -139,6 +159,11 @@
    "yol": "veri/mx.js",
    "boyut": 724062,
    "sha256": "21895362707095f07b29916f8518523fa7f0904b7984e94a76ba663173a27c06"
+  },
+  {
+   "yol": "veri/mx_kosu.glb",
+   "boyut": 72556,
+   "sha256": "60240b43d13dbb67f5553353f3bb19982d5957cfc7e7ecb587c57876fc28d1bd"
   },
   {
    "yol": "veri/s_buyuk.glb",

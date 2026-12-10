@@ -17,9 +17,9 @@ img{max-width:100%;display:block}
 
 /* ---------- başlık ---------- */
 .hero{position:relative;height:min(78vh,720px);min-height:520px;overflow:hidden;isolation:isolate;border-bottom:1px solid #000;box-shadow:0 1px 0 var(--line)}
-.hero .bg{position:absolute;inset:0;background:url(site/bg.webp) center 62%/cover no-repeat;z-index:-3;transform:scale(1.04);animation:drift 30s ease-in-out infinite alternate}
+.hero .bg{position:absolute;inset:0;background:url("https://d8j0ntlcm91z4.cloudfront.net/user_3L8E0Y3D0JM0NqZpwgaH522GNTe/hf_20261209_152855_5a21e599-30d9-44a2-b43a-128bc3eb3d9b.png") center 55%/cover no-repeat,url(site/bg.webp) center 62%/cover no-repeat;z-index:-3;transform:scale(1.04);animation:drift 30s ease-in-out infinite alternate}
 @keyframes drift{to{transform:scale(1.1) translateY(-1.5%)}}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,#0a080600 40%,#0a0806 100%),radial-gradient(ellipse at 50% 40%,transparent 30%,#0007 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,#0a080633 0%,#0a080600 30%,#0a080655 62%,#0a0806 100%),radial-gradient(ellipse at 50% 42%,#0004 0%,transparent 40%,#0008 100%)}
 .hero .chars{position:absolute;inset:auto 0 0 0;height:100%;pointer-events:none;z-index:-1}
 .hero .grp{position:absolute;bottom:0;display:flex;align-items:flex-end}
 .hero .grp.l{left:max(0px,calc(50% - 720px))}.hero .grp.r{right:max(0px,calc(50% - 720px));flex-direction:row-reverse}
