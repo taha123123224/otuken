@@ -4,13 +4,24 @@
 // kemik kemik onu izler (ch1'deki Quaternius gövdesiyle aynı yöntem). Model yoksa ya da yüklenemezse eski gövde kullanılır.
 // Hazır zırhlı oldukları için eski yordamsal zırh parçaları (ar1) ve eqv'nin çizme/kolluk/bacak parçaları bu gövdelere eklenmez;
 // kask, pelerin, kalkan, kolye ve silahlar eklenir.
-const TK={src:{},busy:{},fail:{},files:{war:'k_war.glb',nin:'k_nin.glb',sura:'k_sura.glb',sham:'k_sham.glb'}};
-function tkLoad(c){if(TK.src[c]||TK.busy[c]||TK.fail[c]||!TK.files[c]||typeof GLTFLoader==='undefined')return;TK.busy[c]=1;
-  new GLTFLoader().load('veri/'+TK.files[c]+'?v='+(window.OTUKEN_SURUM||''),g=>{TK.src[c]=g;TK.busy[c]=0;},undefined,e=>{TK.fail[c]=1;TK.busy[c]=0;console.warn('tripo gövdesi yüklenemedi',c,e);});}
-function tkPreload(){for(const c in TK.files)tkLoad(c);}
-function tkUse(o){return !!(o&&o.pc&&!o.vill&&CFG.tripo!==false&&TK.src[o.cls]&&!/tkoff/.test(location.search));}
+// 10.30: her sınıfa 10 zırh gövdesi (1 = acemi, 10 = efsanevi). 5. sıra 10.29'un HD gövdesi (k_<sınıf>), diğerleri z_<sınıf>_<n>.
+const TK={src:{},busy:{},fail:{},cls:['war','nin','sura','sham'],n:10,gen:0};
+function tkFile(c,i){return i===5?'k_'+c:'z_'+c+'_'+i;}
+function tkIdx(arm){const d=arm&&ITEMS[arm];if(!d)return 1;if(d.cls&&(d.tier|0)>=7)return 10;return Math.max(1,Math.min(10,1+Math.floor(((d.lvl|0)-1)/7)));}
+function tkLoad(f){if(TK.src[f]||TK.busy[f]||TK.fail[f]||typeof GLTFLoader==='undefined')return;TK.busy[f]=1;
+  new GLTFLoader().load('veri/'+f+'.glb?v='+(window.OTUKEN_SURUM||''),g=>{TK.src[f]=g;TK.busy[f]=0;TK.gen++;tkIconsReset('armor');},undefined,e=>{TK.fail[f]=1;TK.busy[f]=0;console.warn('tripo gövdesi yüklenemedi',f,e);});}
+function tkPreload(){for(const c of TK.cls)tkLoad(tkFile(c,5));try{if(P&&P.cls)tkLoad(tkFile(P.cls,tkNear(P.cls,tkIdx(P.eq&&P.eq.armor&&P.eq.armor.id))));}catch(e){}}
+// istenen zırh gövdesi yüklüyse o, değilse yüklenmiş en yakın gövde (yüklenince karakter kendiliğinden yenilenir)
+// elimizdeki gövdeler (kalanlar Tripo kredisi tamamlanınca eklenecek)
+TK.have={war:[1,2,3,4,5,6,7,8,9,10],nin:[1,2,3,4,5,6,7],sura:[5],sham:[5]};
+function tkNear(c,want){const h=TK.have[c]||[5];let b=h[0];for(const i of h)if(Math.abs(i-want)<Math.abs(b-want))b=i;return b;}
+function tkPick(o){if(!o||!o.cls||TK.cls.indexOf(o.cls)<0)return null;const want=tkNear(o.cls,tkIdx(o.arm));const f=tkFile(o.cls,want);if(TK.src[f])return f;tkLoad(f);
+  for(let d=1;d<10;d++)for(const i of [want-d,want+d])if(i>=1&&i<=10&&TK.src[tkFile(o.cls,i)])return tkFile(o.cls,i);return null;}
+function tkUse(o){return !!(o&&o.pc&&!o.vill&&CFG.tripo!==false&&o.tkf&&TK.src[o.tkf]&&!/tkoff/.test(location.search));}
+function tkIconsReset(kind){try{let n=0;for(const k of [...iconCache.keys()]){const id=k.split('|')[0],d=ITEMS[id];if(!d)continue;if(kind==='armor'?(d.slot==='armor'):(d.type==='weapon'&&d.sub===kind)){iconCache.delete(k);if(typeof ICONTEX!=='undefined')ICONTEX.delete(k);n++;}}
+  if(n&&typeof refreshUI==='function'&&typeof P!=='undefined'&&P){clearTimeout(TK.rt);TK.rt=setTimeout(()=>{try{refreshUI();}catch(e){}},400);}}catch(e){}}
 const _tkq=new THREE.Quaternion(),_tkv=new THREE.Vector3();
-function tkAttach(R,o){const src=TK.src[o.cls];const sc=SkeletonUtils.clone(src.scene);const byM={},bones={},mats=[],skinned=[];
+function tkAttach(R,o){const src=TK.src[o.tkf];const sc=SkeletonUtils.clone(src.scene);const byM={},bones={},mats=[],skinned=[];
   sc.traverse(k=>{if(k.isBone)byM[k.name.replace(/^mixamorig[:_]?/i,'')]=k;});
   for(const [u,m] of HC_MAP)if(byM[m])bones[u]=byM[m];
   if(!bones.pelvis||!bones.Head||!bones.upperarm_l||!bones.upperarm_r)throw new Error('tripo iskeleti eksik');
@@ -38,14 +49,17 @@ function tkAttach(R,o){const src=TK.src[o.cls];const sc=SkeletonUtils.clone(src.
   try{if(typeof gxApply==='function')gxApply(R.root);}catch(e){}R.wsc=(R.wsc||1.2)*.72;}
 {const ha=hcAttach;hcAttach=function(R,o){if(tkUse(o)){try{return tkAttach(R,o);}catch(e){console.warn('tripo gövdesi',e);TK.err=(TK.err||'')+e.message+' ';if(R.hc&&R.hc.holder)R.hc.holder.removeFromParent();R.hc=null;}}return ha(R,o);};}
 // modeller hazır olunca karakterler yeniden kurulsun diye imzaya eklenir
-{const ap=appearP;appearP=function(){const o=ap.apply(this,arguments);try{o.tk=TK.src[o.cls]?1:0;}catch(e){}return o;};}
-{const ao=appearO;appearO=function(x){const o=ao(x);try{o.tk=TK.src[o.cls]?1:0;}catch(e){}return o;};}
+{const ap=appearP;appearP=function(){const o=ap.apply(this,arguments);try{o.tkf=tkPick(o);}catch(e){}return o;};}
+{const ao=appearO;appearO=function(x){const o=ao(x);try{o.tkf=tkPick(o);}catch(e){}return o;};}
 {const hi=heroInit;heroInit=function(){const r=hi.apply(this,arguments);try{tkPreload();}catch(e){}return r;};}
 // ---- Tripo silahları: kılıç, iki elli kılıç, hançer, yelpaze (veri/s_*.glb). Yönleri yüklenirken otomatik düzeltilir:
 // en uzun eksen dikeye, kabza aşağı (balçak = en geniş kesit), tutuş noktası balçağın hemen altı.
-const TKW={files:{sword:'s_kilic.glb',big:'s_buyuk.glb',dagger:'s_hancer.glb',fan:'s_yelpaze.glb'},len:{sword:1.25,big:1.75,dagger:.62},src:{},busy:{},fail:{},n:0};
-function tkwLoad(s){if(TKW.src[s]||TKW.busy[s]||TKW.fail[s]||typeof GLTFLoader==='undefined')return;TKW.busy[s]=1;
-  new GLTFLoader().load('veri/'+TKW.files[s]+'?v='+(window.OTUKEN_SURUM||''),g=>{try{TKW.src[s]=tkwPrep(s,g.scene);TKW.n++;}catch(e){TKW.fail[s]=1;console.warn('silah',s,e);}TKW.busy[s]=0;},undefined,e=>{TKW.fail[s]=1;TKW.busy[s]=0;});}
+const TKW={list:{},len:{sword:1.25,big:1.75,dagger:.62},src:{},busy:{},fail:{},n:0};
+TKW.list={sword:['s_kilic'],big:['s_buyuk'],dagger:['s_hancer'],fan:['s_yelpaze']};// seviye başına ayrı silah modelleri kredi gelince eklenecek
+// silah seviyesine göre model (0..8 seviye → listedeki sıra); aynı alt türde her seviye ayrı tasarım
+function tkwFile(sub,tier){const L=TKW.list[sub];if(!L)return null;return L[Math.max(0,Math.min(L.length-1,Math.round((tier|0)/8*(L.length-1))))];}
+function tkwLoad(f,sub){if(!f||TKW.src[f]||TKW.busy[f]||TKW.fail[f]||typeof GLTFLoader==='undefined')return;TKW.busy[f]=1;
+  new GLTFLoader().load('veri/'+f+'.glb?v='+(window.OTUKEN_SURUM||''),g=>{try{TKW.src[f]=tkwPrep(sub,g.scene);TKW.n++;tkIconsReset(sub);}catch(e){TKW.fail[f]=1;console.warn('silah',f,e);}TKW.busy[f]=0;},undefined,e=>{TKW.fail[f]=1;TKW.busy[f]=0;});}
 function tkwPrep(sub,scene){scene.updateMatrixWorld(true);const P=[];const v=new THREE.Vector3();
   scene.traverse(m=>{if(!m.isMesh)return;const pa=m.geometry.attributes.position;const st=Math.max(1,Math.floor(pa.count/4000));for(let i=0;i<pa.count;i+=st){v.fromBufferAttribute(pa,i).applyMatrix4(m.matrixWorld);P.push(v.clone());}m.castShadow=true;});
   const inner=new THREE.Group();inner.add(scene);const outer=new THREE.Group();outer.add(inner);
@@ -62,11 +76,19 @@ function tkwPrep(sub,scene){scene.updateMatrixWorld(true);const P=[];const v=new
   const tGrip=base+(tGuard-base)*.5;const s=(TKW.len[sub]||1.2)/L;
   inner.quaternion.copy(q);inner.scale.setScalar(s);const off=c.clone().add(a.clone().multiplyScalar(tGrip)).applyQuaternion(q).multiplyScalar(s);inner.position.copy(off.negate());
   outer.userData.tipY=(base+L-tGrip)*s;outer.userData.baseY=(tGuard-tGrip)*s;return outer;}
-function tkwBuild(sub,tier,plus){const S=TKW.src[sub];if(!S)return null;const g=SkeletonUtils?S.clone(true):S.clone(true);const col=TIER_COL[tier]||'#c0c6cc';
+function tkwBuild(sub,tier,plus){const f=tkwFile(sub,tier);const S=TKW.src[f];if(!S)tkwLoad(f,sub);if(!S)return null;const g=SkeletonUtils?S.clone(true):S.clone(true);const col=TIER_COL[tier]||'#c0c6cc';
   if((plus|0)>=7){const em=new THREE.Color(col).multiplyScalar(((plus|0)-6)*.12);g.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.emissive=em;}});}
   const tip=new THREE.Object3D(),base=new THREE.Object3D();tip.position.y=S.userData.tipY||(sub==='fan'?.53:1);base.position.y=S.userData.baseY||.12;g.add(tip);g.add(base);g.userData={tip,base,wp3:1,tk:1};
   if((plus|0)>=9&&typeof glowSprite==='function')glowSprite(col,.9,g,.5).position.set(0,(tip.position.y)*.5,0);return g;}
-{const bw=buildWeapon3;buildWeapon3=function(sub,tier,plus){if(TKW.files[sub]&&CFG.tripo!==false){const g=tkwBuild(sub,tier,plus);if(g)return g;tkwLoad(sub);}return bw(sub,tier,plus);};}
+{const bw=buildWeapon3;buildWeapon3=function(sub,tier,plus){if(TKW.list[sub]&&CFG.tripo!==false){const g=tkwBuild(sub,tier,plus);if(g)return g;}return bw(sub,tier,plus);};}
 {const ap=appearP;appearP=function(){const o=ap.apply(this,arguments);try{o.tkw=TKW.n;}catch(e){}return o;};}
 {const ao=appearO;appearO=function(x){const o=ao(x);try{o.tkw=TKW.n;}catch(e){}return o;};}
-{const hi=heroInit;heroInit=function(){const r=hi.apply(this,arguments);try{for(const s in TKW.files)tkwLoad(s);}catch(e){}return r;};}
+{const hi=heroInit;heroInit=function(){const r=hi.apply(this,arguments);try{const w=P&&P.eq&&P.eq.weapon&&ITEMS[P.eq.weapon.id];if(w)tkwLoad(tkwFile(w.sub,w.tier),w.sub);}catch(e){}return r;};}
+// simgeler: silahlar kendi 3D Tripo modelinden; zırh simgesi o zırhın Tripo gövdesinden (oyuncunun sınıfına göre)
+{const d0=ic2Draw;ic2Draw=function(g,d){if(d&&d.type==='weapon'&&TKW.list[d.sub])return false;return d0(g,d);};}
+{const io=ico3Obj;ico3Obj=function(d,plus){try{if(d&&d.type==='equip'&&d.slot==='armor'&&CFG.tripo!==false){const c=(typeof P!=='undefined'&&P&&P.cls)||'war';const f=tkFile(c,tkNear(c,tkIdx(d.id)));const src=TK.src[f];
+    if(src){const sc=SkeletonUtils.clone(src.scene);const root=new THREE.Group(),g=new THREE.Group();g.add(sc);sc.updateMatrixWorld(true);
+      let L=null,Rr=null;sc.traverse(b=>{if(b.isBone){if(/LeftArm$/.test(b.name))L=b;if(/RightArm$/.test(b.name))Rr=b;}});
+      if(L&&Rr){const a=L.getWorldPosition(new THREE.Vector3()),b=Rr.getWorldPosition(new THREE.Vector3());const h=b.sub(a);g.rotation.y=Math.PI-Math.atan2(-h.z,h.x);}
+      g.rotation.y+=-.45;root.add(g);return root;}
+    tkLoad(f);}}catch(e){console.warn('zırh simgesi',e);}return io(d,plus);};}

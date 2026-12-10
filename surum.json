@@ -1,14 +1,14 @@
 {
- "surum": "10.29.0",
- "tarih": "2026-12-10T12:47:48.000Z",
- "notlar": "Tripo karakterleri: 4 sınıfa yeni zırhlı gövdeler (savaşçı, ninja, sura, şaman) ve yeni silahlar (kılıç, iki elli kılıç, hançer, yelpaze); tüm animasyonlar korunur",
+ "surum": "10.30.0",
+ "tarih": "2026-12-10T13:13:01.000Z",
+ "notlar": "Zırh seviyesine göre değişen Tripo gövdeleri: savaşçıda 10, ninjada 7 farklı zırh tasarımı; zırh simgeleri artık zırhın kendi 3D modelinden",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1731822,
-   "sha256": "e42b025ffa69815081b47d55ba849f869c2e8dfa0a21121661569818bf62c27d"
+   "boyut": 1734900,
+   "sha256": "b68e810e94d73d86701ee65b194a72b44f86f04a4261933d6b53259474507fc6"
   },
   {
    "yol": "veri/eqv_bas.glb",
@@ -191,6 +191,36 @@
    "sha256": "5ee88eddb5d7c29eb7a5fbf9671ffe52756c41a8162127b0e696309db830ac8c"
   },
   {
+   "yol": "veri/z_nin_1.glb",
+   "boyut": 729132,
+   "sha256": "dbb9a57fdfb4cc85f7cb2cfe0c16b3a7b37c98b41ef330d30df8b3068967a85f"
+  },
+  {
+   "yol": "veri/z_nin_2.glb",
+   "boyut": 725824,
+   "sha256": "30184985dd940ac6c6aca2e08bcc80dab246607234043a66222588fb488b5de2"
+  },
+  {
+   "yol": "veri/z_nin_3.glb",
+   "boyut": 744216,
+   "sha256": "696fe8121cdb3c541c8185f48dff70644dead78edebaf95472b25494a780c4b6"
+  },
+  {
+   "yol": "veri/z_nin_4.glb",
+   "boyut": 759776,
+   "sha256": "b96b42cb7dd31444ffe59ceea0a7c02a3c0aa68e95eff4236433d9c5e8cf4a43"
+  },
+  {
+   "yol": "veri/z_nin_6.glb",
+   "boyut": 754320,
+   "sha256": "24bfef08d199c6d03940c6d0cdb2b195f7331a9e928ee490c524f56850719a04"
+  },
+  {
+   "yol": "veri/z_nin_7.glb",
+   "boyut": 817204,
+   "sha256": "1e2fd6ef273d7333e1ed79e7ed2802cf74fc77293a262db63edf7bc2ee078e9f"
+  },
+  {
    "yol": "veri/z_orman_c.webp",
    "boyut": 284424,
    "sha256": "9b5e73b247ebeed5cac7ee8262a62d19028d96128993fcf35a7fe121b3cbdc76"
@@ -221,14 +251,59 @@
    "sha256": "c229dd115b13ca661f61fdf6429b8990d38f6387520d30a424a29908fc794df1"
   },
   {
+   "yol": "veri/z_war_1.glb",
+   "boyut": 754092,
+   "sha256": "a3894cfa88b02901dbbec8ca3fd99674d16b0cf1c70acbfa963dd71222ceed38"
+  },
+  {
+   "yol": "veri/z_war_10.glb",
+   "boyut": 792488,
+   "sha256": "f65721fcbe6983556ef3901da474f5bdc3b61773a0d022adcb710279e756719f"
+  },
+  {
+   "yol": "veri/z_war_2.glb",
+   "boyut": 691820,
+   "sha256": "47240ceddfe5e50609c00ebc0a5b420a76855efbcd8b8f4ac418022ef5aef2c7"
+  },
+  {
+   "yol": "veri/z_war_3.glb",
+   "boyut": 802548,
+   "sha256": "d123dc9d54b3e247459e156b27a8de5afc0eaec91c9c4b32eff3d26a34a5e3ae"
+  },
+  {
+   "yol": "veri/z_war_4.glb",
+   "boyut": 729444,
+   "sha256": "5584420876bec645ed258b2bd4605a6f4deeea5fff41da362eb7909e5e50e168"
+  },
+  {
+   "yol": "veri/z_war_6.glb",
+   "boyut": 724464,
+   "sha256": "08c75f5dc9689cd9d7e1b70e3a4894bc326cac06af956df865fe838ac075512b"
+  },
+  {
+   "yol": "veri/z_war_7.glb",
+   "boyut": 862652,
+   "sha256": "0779961356c941005c44216c3d18b60f5d4773f4b1e11e88f725c97a4753801d"
+  },
+  {
+   "yol": "veri/z_war_8.glb",
+   "boyut": 480708,
+   "sha256": "33f55f9af28b66751984b5da8ff607aa136fd77d5efd67fcce648e840a9bfa71"
+  },
+  {
+   "yol": "veri/z_war_9.glb",
+   "boyut": 460064,
+   "sha256": "12980783d3daa84fb732893d22d0263f86f6333cd4a6637a7999b1d5377845ad"
+  },
+  {
    "yol": "three.min.js",
    "boyut": 651651,
    "sha256": "3b3a1c97de3ce65ec5b28c28d9f2805a738e9651622691ba771aa95c79d41d51"
   },
   {
    "yol": "LISANSLAR.txt",
-   "boyut": 6740,
-   "sha256": "7af717042d1cbe118d514cc1d6704f85b0958adb9bcfc532208b6197a502d74d"
+   "boyut": 6803,
+   "sha256": "e14d6bb63dc1960013d080a533d64f7d680e33af4c53cf424a9746cfb3d69f5e"
   },
   {
    "yol": "fonts/alegreya-sans-latin-400-normal.woff2",

@@ -84,7 +84,7 @@ Mixamo animasyonları (veri/mx.js)
 - 10.15.0 yazı tipleri: Cinzel Decorative (Natanael Gama), Alegreya Sans ve Alegreya Sans SC (Huerta Tipográfica) — SIL Open Font License 1.1
 
 TRIPO AI İLE ÜRETİLEN MODELLER (10.29.0)
-- Oyuncu karakter gövdeleri (veri/k_war, k_nin, k_sura, k_sham) ve silahlar (veri/s_kilic, s_buyuk, s_hancer, s_yelpaze)
+- Oyuncu karakter gövdeleri (veri/k_war, k_nin, k_sura, k_sham; 10.30: zırh seviyesi gövdeleri veri/z_war_1..10, z_nin_1..7) ve silahlar (veri/s_kilic, s_buyuk, s_hancer, s_yelpaze)
   Tripo Studio (tripo3d.ai) ile özgün metin tariflerinden üretildi, Tripo Mixamo iskeletiyle riglendi.
   NOT: Ücretsiz planda üretilen çıktılar Tripo koşullarına göre ticari kullanıma açık değildir. Oyun ticari olarak
   yayınlanmadan önce bu modeller ücretli (Pro) planda yeniden üretilmeli/dışa aktarılmalıdır.
