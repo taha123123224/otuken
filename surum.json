@@ -1,14 +1,14 @@
 {
- "surum": "10.30.0",
- "tarih": "2026-12-10T13:13:01.000Z",
- "notlar": "Zırh seviyesine göre değişen Tripo gövdeleri: savaşçıda 10, ninjada 7 farklı zırh tasarımı; zırh simgeleri artık zırhın kendi 3D modelinden",
+ "surum": "10.30.1",
+ "tarih": "2026-12-10T13:15:57.000Z",
+ "notlar": "WebGL açılamazsa daha hafif ayarlarla yeniden denenir; olmazsa Türkçe çözüm penceresi",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1734900,
-   "sha256": "b68e810e94d73d86701ee65b194a72b44f86f04a4261933d6b53259474507fc6"
+   "boyut": 1736893,
+   "sha256": "0730448d1aee2b9daa0e02309ba4bb4fb9cf13a1ac629c01085ac1187fed849c"
   },
   {
    "yol": "veri/eqv_bas.glb",
