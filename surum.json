@@ -1,14 +1,14 @@
 {
- "surum": "10.30.3",
- "tarih": "2026-12-10T13:47:24.000Z",
- "notlar": "Yürürken silah taşıma ve kol duruşu yeniden yazıldı: kılıç öne-yukarı tutuluyor, büyük kılıç omuz hizasında, hançer önde; kollar gövdeye yakın sallanıyor",
+ "surum": "10.31.0",
+ "tarih": "2026-12-10T13:57:48.000Z",
+ "notlar": "Yeni Oyun ekranı, lobi vitrini ve sınıf portreleri yeni Tripo karakterlerini gösteriyor",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1741255,
-   "sha256": "9060f68d91848b9ded007e2e445101a361009fe98a6cd3b7aa96c90353442afc"
+   "boyut": 1742827,
+   "sha256": "d0686b37da473b4e14555746be30c451ec19d917ae86d92dffce0c457f555943"
   },
   {
    "yol": "veri/eqv_bas.glb",
