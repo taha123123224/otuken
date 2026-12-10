@@ -4,7 +4,7 @@
 // tekrar gizleme (yüksek ve üstü), normal haritası (orta ve üstü), boyanmış eski doku yalnızca bölge renk tonu olarak kalır.
 // Kış örtüsü artık arazide kar katmanıyla yapılır: yollar çiğnenmiş, taşlar ve ot uçları kardan seçilir.
 const ZM={names:['cayir','orman','toprak','tas','kaya','kum','kar','bozkir'],
-  avg:[[.426,.532,.193],[.3,.238,.111],[.38,.301,.206],[.663,.586,.504],[.371,.34,.303],[.677,.521,.345],[.853,.881,.911],[.538,.485,.237]],
+  avg:[[.426,.532,.193],[.3,.238,.111],[.38,.301,.206],[.399,.318,.135],[.371,.34,.303],[.677,.521,.345],[.853,.881,.911],[.538,.485,.237]],
   C:null,N:null,W0:null,W1:null,ready:null,ok:false};
 function zmQ(){const q=CFG.quality;return q==='dusuk'?0:q==='orta'?1:q==='yuksek'?2:3;}
 function zmLoad(){if(ZM.ready)return ZM.ready;
@@ -25,7 +25,7 @@ function zmSplat(){const n=MW*MH,L=8,w=new Float32Array(n*L);
   for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const i=y*MW+x,o=i*L,gd=ground[i],z=ZT[i],s=solid[i],nn=nz[i],h=hash(x*3+1,y*5+2);
     const set=(k,v)=>{w[o+k]+=v;};
     if(gd===1){set(2,1);if(z===4)set(6,.6);}
-    else if(gd===2||gd===5){set(3,.42);set(0,.58);}
+    else if(gd===2||gd===5){set(3,.85);set(0,.15);}
     else if(gd===6){set(4,.55);set(2,.45);}
     else if(gd===3){set(5,.6);set(2,.4);}
     else if(gd===4){set(6,1);}

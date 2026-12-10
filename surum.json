@@ -1,7 +1,7 @@
 {
- "surum": "10.34.0",
- "tarih": "2026-12-10T18:49:42.000Z",
- "notlar": "Mixamo koşu animasyonu (kollar ve silah adımla sallanır); yükleme ekranında indirme göstergesi ve sınıf karakterleri; çizim kurt kaldırıldı, site arka planı Higgsfield görseli; üst şerit (etkinlik, takvim, Portal, Market) çerçevelendi",
+ "surum": "10.35.0",
+ "tarih": "2026-12-10T19:38:05.000Z",
+ "notlar": "Pazar tezgâhları sunucuda 24 saat açık (çevrimdışı satış, kasa); tezgâh tabelası sabit boy; uzaktaki NPC/karakter titremesi giderildi; koldaki kalkan kaldırıldı; tüm ekipmanda yükseltme parıltısı; yeni isim plakaları ve Market'te 11 isim çerçevesi; donanım hızlandırma rehberi ve denetimi; doğal taş-çimen zemini, 3B çim kaldırıldı; daha doğal ışık",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
@@ -12,8 +12,8 @@
   },
   {
    "yol": "oyna.html",
-   "boyut": 1795438,
-   "sha256": "6374aae49613f7007ba2e1b1ba988fbeadfeab7e1e4d686232bc7cd7132cd579"
+   "boyut": 1829735,
+   "sha256": "f78a5ded532a945d1d97347f2c66c08156fb88f656d92142953e30bd0f3fddcc"
   },
   {
    "yol": "site/bg.webp",
@@ -292,13 +292,13 @@
   },
   {
    "yol": "veri/z_tas_c.webp",
-   "boyut": 195632,
-   "sha256": "f84f07843cee52ba2c19224c859e12ec7078f4dbdae110ea0d38dd39e29ecd00"
+   "boyut": 487434,
+   "sha256": "dda6edd5ee2546a9a7abd7f5098bbcb058dbb58819346903bf9fea771447b120"
   },
   {
    "yol": "veri/z_tas_n.webp",
-   "boyut": 328170,
-   "sha256": "12283fcab53e45a6d451bd0d5bd69d065d2a55dbe14fad4665bf5b96d98a6580"
+   "boyut": 534444,
+   "sha256": "15fdf4cdfff298700c0bb059cfad180210ae0a13da4b132c57a5a4c12ea1b973"
   },
   {
    "yol": "veri/z_toprak_c.webp",
@@ -362,8 +362,8 @@
   },
   {
    "yol": "LISANSLAR.txt",
-   "boyut": 6803,
-   "sha256": "e14d6bb63dc1960013d080a533d64f7d680e33af4c53cf424a9746cfb3d69f5e"
+   "boyut": 6895,
+   "sha256": "e40f29f681a2dfe9cedfeb0756cd4dcbeddbbeeb6a8e9bb20d4aadfb5cd42225"
   },
   {
    "yol": "fonts/alegreya-sans-latin-400-normal.woff2",

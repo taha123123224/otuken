@@ -186,7 +186,62 @@ export class Dunya {
       case 'unsub': { delete st.subs[String(m.id)]; this.save(c); return; }
       case 'set': case 'update': case 'delete': return this.write(c, m);
       case 'nabiz': return this.nabiz(c, m);
+      case 'pzAc': return this.pzAc(c, m);
+      case 'pzKapat': return this.pzKapat(c, m);
+      case 'pzListe': return this.pzListe(c, m);
+      case 'pzAl': return this.pzAl(c, m);
+      case 'pzTahsil': return this.pzTahsil(c, m);
     }
+  }
+
+  // ---------- Büyük Pazar: 24 saat açık kalan çevrimdışı tezgâhlar ----------
+  // Tezgâh açılınca eşyalar satıcının çantasından çıkıp burada emanette durur. Alıcı sunucudan satın alır; Yang satıcının
+  // kasasında birikir, satıcı oyuna girince kasasını tahsil eder (Yang + 24 saat dolunca ya da kapatınca satılmayan eşyalar).
+  async pzAll() {
+    if (!this.pzc) { this.pzc = new Map(); const l = await this.ctx.storage.list({ prefix: 'pz:' }); for (const [k, v] of l) this.pzc.set(k.slice(3), v); }
+    const now = Date.now(); for (const [u, s] of [...this.pzc]) if (!(s.exp > now)) await this.pzBitir(u, s);
+    return this.pzc;
+  }
+  async pzKasa(u) { return (await this.ctx.storage.get('pzk:' + u)) || { g: 0, iade: [], satis: [] }; }
+  async pzBitir(u, s) {
+    const ks = await this.pzKasa(u); for (const e of s.items || []) ks.iade.push(e.it); if (ks.iade.length > 200) ks.iade = ks.iade.slice(-200);
+    await this.ctx.storage.put('pzk:' + u, ks); await this.ctx.storage.delete('pz:' + u); this.pzc.delete(u);
+    this.bcast(s.r, { t: 'pzD', uid: u }); this.pzHaber(u);
+  }
+  pzPub(s) { return { uid: s.uid, n: s.n, ti: s.ti, x: s.x, y: s.y, a: s.a, r: s.r, exp: s.exp, items: s.items.map(e => ({ u: e.u, it: e.it, price: e.price })) }; }
+  pzHaber(u) { for (const c of this.conns.values()) if (c.st.uid === u) this.send(c.ws, { t: 'pzHaber' }); }
+  async pzAc(c, m) {
+    const st = c.st, a = m.st, all = await this.pzAll();
+    const no = code => this.send(c.ws, { t: 'pzRed', code });
+    if (!a || typeof a !== 'object' || !Array.isArray(a.items) || !a.items.length || a.items.length > 24) return no('gecersiz');
+    const r = String(m.r || ''); if (!ROOMS.has(r) || r === 'lobby' || st.rooms[r] === undefined) return no('kanal');
+    if (all.has(st.uid)) return no('zaten');
+    const items = []; for (const e of a.items) {
+      const price = Math.floor(+e.price); if (!(price > 0 && price < 1e12) || !e.it || typeof e.it !== 'object') return no('gecersiz');
+      const it = { id: String(e.it.id || '').slice(0, 40), plus: Math.max(0, Math.min(15, e.it.plus | 0)), count: Math.max(1, Math.min(999, e.it.count | 0 || 1)), bonus: Array.isArray(e.it.bonus) ? e.it.bonus.slice(0, 8) : [] };
+      if (!it.id || JSON.stringify(it).length > 600) return no('gecersiz'); items.push({ u: items.length + 1, it, price });
+    }
+    const s = { uid: st.uid, n: String(a.n || '').slice(0, 20), ti: String(a.ti || '').slice(0, 32), x: +a.x || 0, y: +a.y || 0, a: +a.a || 0, r, exp: Date.now() + 86400000, items };
+    await this.ctx.storage.put('pz:' + st.uid, s); all.set(st.uid, s);
+    this.send(c.ws, { t: 'pzAcildi', s: this.pzPub(s) }); this.bcast(r, { t: 'pzS', s: this.pzPub(s) }, st.peer);
+  }
+  async pzKapat(c, m) { const all = await this.pzAll(), s = all.get(c.st.uid); if (s) await this.pzBitir(c.st.uid, s); return this.pzTahsil(c, m); }
+  async pzListe(c, m) { const r = String(m.r || ''), all = await this.pzAll(); this.send(c.ws, { t: 'pzL', r, l: [...all.values()].filter(s => s.r === r).map(s => this.pzPub(s)) }); }
+  async pzAl(c, m) {
+    const all = await this.pzAll(), o = String(m.o || ''), s = all.get(o), u = m.u | 0, price = Math.floor(+m.price);
+    if (!s || o === c.st.uid) return this.send(c.ws, { t: 'pzNo', o, u });
+    const k = s.items.findIndex(e => e.u === u && e.price === price); if (k < 0) return this.send(c.ws, { t: 'pzNo', o, u });
+    const [e] = s.items.splice(k, 1); const ks = await this.pzKasa(o); ks.g = (ks.g || 0) + e.price; ks.satis.push({ id: e.it.id, plus: e.it.plus, count: e.it.count, price: e.price, kime: String(c.st.name || m.n || '').slice(0, 20), t: Date.now() }); if (ks.satis.length > 100) ks.satis = ks.satis.slice(-100);
+    await this.ctx.storage.put('pzk:' + o, ks);
+    if (s.items.length) { await this.ctx.storage.put('pz:' + o, s); this.bcast(s.r, { t: 'pzS', s: this.pzPub(s) }); }
+    else { await this.ctx.storage.delete('pz:' + o); all.delete(o); this.bcast(s.r, { t: 'pzD', uid: o }); }
+    this.send(c.ws, { t: 'pzOk', o, it: e.it, price: e.price }); this.pzHaber(o);
+  }
+  async pzTahsil(c, m) {
+    await this.pzAll(); const u = c.st.uid, ks = await this.ctx.storage.get('pzk:' + u);
+    const mine = this.pzc.get(u);
+    this.send(c.ws, { t: 'pzKasa', g: ks ? ks.g || 0 : 0, iade: ks ? ks.iade || [] : [], satis: ks ? ks.satis || [] : [], acik: mine ? this.pzPub(mine) : null });
+    if (ks) await this.ctx.storage.delete('pzk:' + u);
   }
 
   // heartbeat for the admin panel, relayed to Supabase (the desktop app runs from file:// where direct calls can be blocked)

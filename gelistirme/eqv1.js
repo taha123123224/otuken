@@ -187,7 +187,7 @@ function eqvBack(R,o,gor,E,F){if(gor.back<0)return;if(!(o.cls==='nin'||gor.back>
 // ---- ana uygulama
 function eqvApply(R,o){if(!R||!R.hc||!o||!o.pc)return;const H=R.hc;const B=H.bones;if(!B.upperarm_l||!B.upperarm_r)return;
   const E=R.eqv={parts:[],detail:[],helm:null,cape:null,lod:1,t:0};const gor=eqvGor(o);const F=eqvFrame(R);
-  for(const f of (H.tk?[eqvHelmet,eqvCape,eqvShield,eqvNeck]:[eqvHelmet,eqvCape,eqvShield,eqvShoes,eqvBrace,eqvLegs,eqvNeck,eqvEar,eqvBack]))try{f(R,o,gor,E,F);}catch(e){console.warn('ekipman',f.name,e);EQV.err=(EQV.err||'')+f.name+':'+e.message+' ';}
+  for(const f of (H.tk?[eqvHelmet,eqvCape,eqvNeck]:[eqvHelmet,eqvCape,eqvShield,eqvShoes,eqvBrace,eqvLegs,eqvNeck,eqvEar,eqvBack]))try{f(R,o,gor,E,F);}catch(e){console.warn('ekipman',f.name,e);EQV.err=(EQV.err||'')+f.name+':'+e.message+' ';}
   for(const p of E.parts)p.traverse(k=>{if(k.isMesh){k.castShadow=true;k.frustumCulled=false;}});}
 // her kare: pelerin hareketi, uzaklığa göre ayrıntı (LOD)
 const _eqvP=new THREE.Vector3();
