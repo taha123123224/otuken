@@ -1,7 +1,7 @@
 {
- "surum": "10.35.4",
- "tarih": "2026-12-10T20:36:15.000Z",
- "notlar": "Sağ el kılıcı dururken, yürürken ve koşarken de dik tutuyor (binekteki gibi); İsim çerçevesi Market kartları yeni modern arka plan",
+ "surum": "10.35.5",
+ "tarih": "2026-12-10T20:45:39.000Z",
+ "notlar": "Yeni ana tema: Ötüken - Bozkırın Huzuru (menü, köy, bozkır, vadi, orman)",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
@@ -12,8 +12,8 @@
   },
   {
    "yol": "oyna.html",
-   "boyut": 1842717,
-   "sha256": "7a2bd37c6c91f9991e3fb825bfde466ec6ac88acea3c61598222866ef0346790"
+   "boyut": 1842744,
+   "sha256": "3294c6dff8200ae59eec3e9257f22aac2a7acadf5d4df23829213ae4c16466cb"
   },
   {
    "yol": "site/bg.webp",
@@ -524,6 +524,11 @@
    "yol": "ses/boss2.ogg",
    "boyut": 1591919,
    "sha256": "0f1f9bd3a008e36ee3b0331cd331eafef584da27ae45408b4e1434b7b2fc54f2"
+  },
+  {
+   "yol": "ses/bozkir1.ogg",
+   "boyut": 3475623,
+   "sha256": "c6b492947f454522a0a17e402bfac599e90bf2bf156551c1a1db0806f0f4fe17"
   },
   {
    "yol": "ses/deep1.ogg",
