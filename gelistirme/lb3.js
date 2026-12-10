@@ -62,7 +62,7 @@ setInterval(()=>{const nb=document.querySelector('#mainmenu .lb-news');if(!nb||n
   const h=nb.querySelector('header');const html=N.map((x,i)=>`<article class="${i?'':'hot'}"><b>${x[0]}</b><p>${x[1]}</p></article>`).join('');if(h)h.insertAdjacentHTML('afterend',html);else nb.insertAdjacentHTML('afterbegin',html);},1500);
 // Karakterlerim: her kayıt için karakterin gerçek 3D modeli (kuşandığı silah ve zırh, yüz/saç/ten seçimleriyle) tam boy çizilir
 const LB3P={cache:new Map()};
-function lb3Shot(sv,cv){if(typeof HERO==='undefined'||!HERO.ready||!HC.ready)return false;const key=JSON.stringify([sv.p.cls,sv.p.look,sv.p.eq&&Object.values(sv.p.eq).map(x=>x&&x.id+(x.plus|0))]);
+function lb3Shot(sv,cv){if(typeof HERO==='undefined'||!HERO.ready||!HC.ready)return false;const key=JSON.stringify([sv.p.cls,sv.p.look,sv.p.eq&&Object.values(sv.p.eq).map(x=>x&&x.id+(x.plus|0)),typeof TK!=='undefined'?TK.gen:0,typeof TKW!=='undefined'?TKW.n:0]);
   const draw=img=>{cv.width=240;cv.height=300;const g=cv.getContext('2d');g.clearRect(0,0,240,300);g.drawImage(img,0,0);};if(LB3P.cache.has(key)){draw(LB3P.cache.get(key));return true;}
   const P0=P;let R=null;try{P=sv.p;P.eq=P.eq||{};const ap=Object.assign({},appearP(),{pc:1,aura:null,lk:hcLookStr(sv.p.look||{})});P=P0;
     const PS=new THREE.Scene();PS.background=new THREE.Color('#110c08');PS.add(new THREE.HemisphereLight(0xfff0dc,0x2a2018,1.25));const k=new THREE.DirectionalLight(0xfff2e0,2.8);k.position.set(1.4,2.6,3);PS.add(k);

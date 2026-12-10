@@ -1,14 +1,14 @@
 {
- "surum": "10.32.0",
- "tarih": "2026-12-10T15:05:05.000Z",
- "notlar": "Yeni pencere teması (bronz köşe süsleri, başlık çubuğu, küçült/kapat), 73 yeni 3B eşya simgesi, açık ve canlı çimen/zemin, daha aydınlık dünya, at üstünde ve yürürken silah tutuşu düzeltildi, sırttaki kalkan kaldırıldı",
+ "surum": "10.32.1",
+ "tarih": "2026-12-10T15:20:57.000Z",
+ "notlar": "Pencere kapat düğmesi ve köşe süsleri tüm pencerelerde düzgün; Karakterlerim kartları yeni karakter gövdesini gösteriyor",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1767198,
-   "sha256": "8c9da94bf771daf95dbd7c78c4e6a01c5237e0a94107fdaf91883bc8b47d1ebd"
+   "boyut": 1768152,
+   "sha256": "5d49bfe45f4cf06c2c5b39b46785c266f6dbac61e861fe90e385956b50c3cde6"
   },
   {
    "yol": "veri/eqv_bas.glb",

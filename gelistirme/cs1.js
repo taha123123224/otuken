@@ -11,3 +11,6 @@ function cs1Load(){if(typeof tkLoad!=='function'||typeof TK==='undefined')return
 {const gc=goCreate;goCreate=function(){cs1Load();return gc.apply(this,arguments);};}
 {const r0=render;render=function(dt){try{if(cs1Show()){if(CS1.g<0)cs1Load();if(typeof PORT!=='undefined'&&state==='create'){
     const n=TK.cls.filter(c=>TK.src['k_'+c]).length;if(n!==CS1.g){CS1.g=n;if(PORT.done&&!PORT.busy){PORT.done=false;PORT.img={};document.querySelectorAll('#clist [data-prev]').forEach(c=>c._port=null);}}}}}catch(e){}return r0.apply(this,arguments);};}
+
+// Karakterlerim açıkken Tripo gövdesi/silahı yüklendikçe kart portreleri yenilenir
+{const r0=render;render=function(dt){try{const m=document.getElementById('charsM');if(m&&!m.hidden&&typeof TK!=='undefined'){const g=TK.gen+'/'+(typeof TKW!=='undefined'?TKW.n:0);if(CS1.cg!==g){CS1.cg=g;if(typeof renderChars==='function')renderChars();}}}catch(e){}return r0.apply(this,arguments);};}
