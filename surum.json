@@ -1,6 +1,6 @@
 {
  "surum": "10.35.3",
- "tarih": "2026-12-10T20:31:56.000Z",
+ "tarih": "2026-12-10T20:32:06.000Z",
  "notlar": "İsim çerçeveleri yeniden tasarlandı: adın altında 8 kademeli süslü ayraç (taşlar, küreler, kanatlı arma, kristaller, canlı ışıltı); Market önizlemesi 'İsimlik'",
  "minUygulama": "9.0.0",
  "indir": "",
@@ -12,8 +12,8 @@
   },
   {
    "yol": "oyna.html",
-   "boyut": 1836877,
-   "sha256": "79fffe2eb3f44e4c8394df3aa3b7c4c87ae21b82d7d6c06eef68e9f9f6a6d507"
+   "boyut": 1840381,
+   "sha256": "ee93bf35dd1d3eeed5cc3cba2ccaa77e2ea76450514df6fbdc31c0d1459aa2fe"
   },
   {
    "yol": "site/bg.webp",
