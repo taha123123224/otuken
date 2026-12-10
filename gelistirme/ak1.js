@@ -8,7 +8,7 @@ const AK_CARRY={sword:{ua:[.12,-.92,.3],fa:[.78,.4,.12],bl:[.5,.84,.18]},saber:{
   dagger:{ua:[.08,-.95,.28],fa:[.8,.15,.15],bl:[.35,-.75,.45]},gdag:{ua:[.08,-.95,.28],fa:[.8,.15,.15],bl:[.35,-.75,.45]}};
 function akCarry(R,st,dt){const b=R.bones;if(!b||!b.RightArm||!b.RightForeArm||!b.RightHand||!b.LeftArm)return false;
   const sub=R._wsub||(R.wpn&&R.wpn.userData&&R.wpn.userData.sub);const C=AK_CARRY[sub];
-  const atk=st.swing>0||!!st.anim||st.cast>0||st.dead;const mt=!!st.mount;const want=(!atk&&(st.moving||mt))?1:0;
+  const atk=st.swing>0||!!st.anim||st.cast>0||st.dead;const mt=!!st.mount;const want=(!atk&&mt)?1:0;// yürüyüşte eski (özgün) animasyon kullanılır; yalnızca binekte taşıma pozu
   let w=AK.w.get(R)||0;w+=(want-w)*Math.min(1,(dt||.016)*(want?7:12));AK.w.set(R,w);if(w<.02)return false;
   R.root.updateMatrixWorld(true);const lz=bn=>{bn.getWorldPosition(_akv);R.root.worldToLocal(_akv);return _akv.z>=0?1:-1;};const sA=lz(b.RightArm)>0?1:-1;
   const ph=(st.walk||0)*1.1,sw=Math.sin(ph);

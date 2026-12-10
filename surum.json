@@ -1,14 +1,14 @@
 {
- "surum": "10.32.1",
- "tarih": "2026-12-10T15:20:57.000Z",
- "notlar": "Pencere kapat düğmesi ve köşe süsleri tüm pencerelerde düzgün; Karakterlerim kartları yeni karakter gövdesini gösteriyor",
+ "surum": "10.32.2",
+ "tarih": "2026-12-10T15:26:09.000Z",
+ "notlar": "Yürüme animasyonu eski hâline döndü (binekteki silah duruşu korunuyor)",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1768152,
-   "sha256": "5d49bfe45f4cf06c2c5b39b46785c266f6dbac61e861fe90e385956b50c3cde6"
+   "boyut": 1768226,
+   "sha256": "cb2d0d726d9200767c0b922ac677868ff8c6066a8a29a48c0546734d81b63c74"
   },
   {
    "yol": "veri/eqv_bas.glb",
