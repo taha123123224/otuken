@@ -1,14 +1,14 @@
 {
- "surum": "10.31.0",
- "tarih": "2026-12-10T13:57:48.000Z",
- "notlar": "Yeni Oyun ekranı, lobi vitrini ve sınıf portreleri yeni Tripo karakterlerini gösteriyor",
+ "surum": "10.32.0",
+ "tarih": "2026-12-10T15:05:05.000Z",
+ "notlar": "Yeni pencere teması (bronz köşe süsleri, başlık çubuğu, küçült/kapat), 73 yeni 3B eşya simgesi, açık ve canlı çimen/zemin, daha aydınlık dünya, at üstünde ve yürürken silah tutuşu düzeltildi, sırttaki kalkan kaldırıldı",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1742827,
-   "sha256": "d0686b37da473b4e14555746be30c451ec19d917ae86d92dffce0c457f555943"
+   "boyut": 1767198,
+   "sha256": "8c9da94bf771daf95dbd7c78c4e6a01c5237e0a94107fdaf91883bc8b47d1ebd"
   },
   {
    "yol": "veri/eqv_bas.glb",
@@ -54,6 +54,11 @@
    "yol": "veri/hu.js",
    "boyut": 1075482,
    "sha256": "115bec8c75f1da37153684aa4208a0227259f90b82487c6892f533e14eee7dd9"
+  },
+  {
+   "yol": "veri/ikon4.webp",
+   "boyut": 328620,
+   "sha256": "de1363509bb74efde192cfe48ac1c54de305508a38eaa64080923cd3960527be"
   },
   {
    "yol": "veri/k_nin.glb",
@@ -142,8 +147,8 @@
   },
   {
    "yol": "veri/z_bozkir_c.webp",
-   "boyut": 473870,
-   "sha256": "f07faf6c1e34bb2891c5e44513b3e293d18bcfb4c4b4cbde8888b713c40bec95"
+   "boyut": 514186,
+   "sha256": "b4e2f6e90311bc12c06d126592374137b53facbe4a0b25717a76949a8fef4850"
   },
   {
    "yol": "veri/z_bozkir_n.webp",
@@ -152,8 +157,8 @@
   },
   {
    "yol": "veri/z_cayir_c.webp",
-   "boyut": 505350,
-   "sha256": "c17c10eb5f22f791739c43eb7447034c5ce723bf49c88f0b2cf97477cfdd567f"
+   "boyut": 514824,
+   "sha256": "62dee7f8ec5c096a552d076ec908951f39cf40a8a36b2721ee308e161c2cdde0"
   },
   {
    "yol": "veri/z_cayir_n.webp",
@@ -232,8 +237,8 @@
   },
   {
    "yol": "veri/z_tas_c.webp",
-   "boyut": 216358,
-   "sha256": "715a5ec3f91761f8fa2fa8e2226cf8329917abfd58168331fdde48a470a11440"
+   "boyut": 195632,
+   "sha256": "f84f07843cee52ba2c19224c859e12ec7078f4dbdae110ea0d38dd39e29ecd00"
   },
   {
    "yol": "veri/z_tas_n.webp",

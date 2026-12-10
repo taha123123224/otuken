@@ -130,6 +130,7 @@ function eqvShield(R,o,gor,E,F){const id=o.shd;if(!id||gor.shield<0)return;const
   // kalkan göbeği ve efsanevi amblem
   const boss=new THREE.Mesh(eqvG('boss',()=>new THREE.SphereGeometry(.05,16,10,0,Math.PI*2,0,Math.PI/2)),eqvMat('trim',sc.trim,{glow:sc.leg?sc.glow:null}));boss.rotation.x=Math.PI/2;boss.position.z=.2*S;boss.scale.setScalar(F.sc*(sc.t>=3?1.2:.9));G.add(boss);E.detail.push(boss);
   const two=new Set(['big','gaxe']).has(o.wsub);
+  if((two||o.mounted)&&R.hc.tk)return;// Tripo gövdesinde sırta asılı kalkan gösterilmez
   if(two||o.mounted){const ch=_eqW(B.spine_03);G.rotation.z=.25;arAttach(R,B.spine_03,G,ch.clone().add(F.fwd.clone().multiplyScalar(-.2*F.sc)).add(F.up.clone().multiplyScalar(-.02)),[F.latL.clone().negate(),F.up,F.fwd.clone().negate()]);}
   else{if(!B.lowerarm_l||!B.hand_l)return;const a=_eqW(B.lowerarm_l),b=_eqW(B.hand_l);const dir=b.clone().sub(a).normalize();const y=dir.clone().negate();
     let z=F.up.clone().sub(dir.clone().multiplyScalar(F.up.dot(dir)));if(z.lengthSq()<1e-4)z=F.latL.clone();z.normalize();const x=new THREE.Vector3().crossVectors(y,z).normalize();
@@ -186,7 +187,7 @@ function eqvBack(R,o,gor,E,F){if(gor.back<0)return;if(!(o.cls==='nin'||gor.back>
 // ---- ana uygulama
 function eqvApply(R,o){if(!R||!R.hc||!o||!o.pc)return;const H=R.hc;const B=H.bones;if(!B.upperarm_l||!B.upperarm_r)return;
   const E=R.eqv={parts:[],detail:[],helm:null,cape:null,lod:1,t:0};const gor=eqvGor(o);const F=eqvFrame(R);
-  for(const f of (H.tk?[eqvHelmet,eqvCape,eqvShield,eqvNeck,eqvBack]:[eqvHelmet,eqvCape,eqvShield,eqvShoes,eqvBrace,eqvLegs,eqvNeck,eqvEar,eqvBack]))try{f(R,o,gor,E,F);}catch(e){console.warn('ekipman',f.name,e);EQV.err=(EQV.err||'')+f.name+':'+e.message+' ';}
+  for(const f of (H.tk?[eqvHelmet,eqvCape,eqvShield,eqvNeck]:[eqvHelmet,eqvCape,eqvShield,eqvShoes,eqvBrace,eqvLegs,eqvNeck,eqvEar,eqvBack]))try{f(R,o,gor,E,F);}catch(e){console.warn('ekipman',f.name,e);EQV.err=(EQV.err||'')+f.name+':'+e.message+' ';}
   for(const p of E.parts)p.traverse(k=>{if(k.isMesh){k.castShadow=true;k.frustumCulled=false;}});}
 // her kare: pelerin hareketi, uzaklığa göre ayrıntı (LOD)
 const _eqvP=new THREE.Vector3();
@@ -224,8 +225,8 @@ function eqvSlotItem(k){const e=P.eq||{};return k==='cape'||k==='legs'?e.armor:k
 {const hi=heroInit;heroInit=function(){const r=hi.apply(this,arguments);try{eqvPreload();}catch(e){}return r;};}
 // geliştirici denetimi (?dbg): oyuncunun ekipmanlı modelini yakın plan ayrı bir tuvale çizer
 function eqvDbgShot(face,camY,dist,lookY,ap2){try{const ap=Object.assign({},appearP(),{aura:null},ap2||{});if(ap2&&typeof tkPick==='function')ap.tkf=tkPick(ap);const PS=new THREE.Scene();PS.background=new THREE.Color('#1a1410');PS.add(new THREE.HemisphereLight(0xfff0dc,0x2a2018,1.3));const k=new THREE.DirectionalLight(0xfff2e0,2.6);k.position.set(1.4,2.6,3);PS.add(k);const k2=new THREE.DirectionalLight(0xbfd0ff,1.4);k2.position.set(-2,1.5,-2.5);PS.add(k2);
-  const R=buildHuman(ap);PS.add(R.root);const wk=ap2&&ap2._walk;for(let f=0;f<(wk?wk:6);f++){animHuman(R,{face:face,walk:wk?f*.25:0,moving:!!wk,swing:0,combo:0,cast:0,seed:1},.016);if(R.hc)hcPose(R);}R.root.updateMatrixWorld(true);
-  const W=600,H=700,cam=new THREE.PerspectiveCamera(30,W/H,.05,50);const hb=R.hc&&R.hc.bones.Head;const hy=hb?hb.getWorldPosition(new THREE.Vector3()).y:1.6;const md={full:[.62,2.55,.5],head:[1.07,1.05,1.03],torso:[.75,1.25,.7],legs:[.35,1.25,.3]}[camY]||[.62,2.55,.5];cam.position.set(Math.sin(dist||0)*hy*md[1],hy*md[0],Math.cos(dist||0)*hy*md[1]);cam.lookAt(0,hy*md[2],0);
+  const R=buildHuman(ap);PS.add(R.root);if(camY==='hand')R.root.position.copy(CAM3.position).add(new THREE.Vector3(0,-1,0));const wk=ap2&&ap2._walk;for(let f=0;f<(wk?wk:6);f++){animHuman(R,{face:face,walk:wk?f*.25:0,moving:!!wk,swing:0,combo:0,cast:0,seed:1},.016);if(R.hc)hcPose(R);}R.root.updateMatrixWorld(true);
+  const W=600,H=700,cam=new THREE.PerspectiveCamera(30,W/H,.05,50);const hb=R.hc&&R.hc.bones.Head;const hy=hb?hb.getWorldPosition(new THREE.Vector3()).y:1.6;const md={full:[.62,2.55,.5],head:[1.07,1.05,1.03],torso:[.75,1.25,.7],legs:[.35,1.25,.3]}[camY]||[.62,2.55,.5];cam.position.set(Math.sin(dist||0)*hy*md[1],hy*md[0],Math.cos(dist||0)*hy*md[1]);cam.lookAt(0,hy*md[2],0);if(camY==='hand'&&R.hR&&R.hR.H){const hp=R.hR.H.getWorldPosition(new THREE.Vector3());cam.position.set(hp.x+Math.sin(dist||0)*.75,hp.y+.15,hp.z+Math.cos(dist||0)*.75);cam.lookAt(hp);}
   const vp=new THREE.Vector4(),sc=new THREE.Vector4();R3.getViewport(vp);R3.getScissor(sc);const st=R3.getScissorTest(),rt=R3.getRenderTarget(),pr=R3.getPixelRatio();R3.setRenderTarget(null);R3.setViewport(0,0,W/pr,H/pr);R3.setScissor(0,0,W/pr,H/pr);R3.setScissorTest(true);R3.render(PS,cam);
   let c=document.getElementById('eqvDbg');if(!c){c=document.createElement('canvas');c.id='eqvDbg';c.style.cssText='position:fixed;left:0;top:0;z-index:999999;border:2px solid #c9a24a';document.body.appendChild(c);}c.width=W;c.height=H;c.getContext('2d').drawImage(R3.domElement,0,R3.domElement.height-H,W,H,0,0,W,H);
   R3.setScissorTest(st);R3.setViewport(vp);R3.setScissor(sc);R3.setRenderTarget(rt);PS.remove(R.root);return 'ok '+(R.eqv?R.eqv.parts.length+' '+R.eqv.helm:'-');}catch(e){return 'ERR '+e.message+' '+e.stack.slice(0,300);}}

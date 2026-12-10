@@ -92,3 +92,6 @@ function tkwBuild(sub,tier,plus){const f=tkwFile(sub,tier);const S=TKW.src[f];if
       if(L&&Rr){const a=L.getWorldPosition(new THREE.Vector3()),b=Rr.getWorldPosition(new THREE.Vector3());const h=b.sub(a);g.rotation.y=Math.PI-Math.atan2(-h.z,h.x);}
       g.rotation.y+=-.45;root.add(g);return root;}
     tkLoad(f);}}catch(e){console.warn('zırh simgesi',e);}return io(d,plus);};}
+
+// Tripo silahının merkezi kabzanın ortasıdır: eski modeller için yapılan tutuş kaydırması uygulanmaz
+{const bh=buildHuman;buildHuman=function(o){const R=bh.apply(this,arguments);try{if(R&&R.wpn&&R.wpn.userData&&R.wpn.userData.tk){R.wgy=0;R._tkw=1;}}catch(e){}return R;};}
