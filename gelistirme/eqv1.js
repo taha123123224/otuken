@@ -93,7 +93,7 @@ function eqvFrame(R){const B=R.hc.bones;R.root.updateMatrixWorld(true);const pL=
 // baş kutusu (headG uzayında, saç ayrı) — her beden/saç için bir kez ölçülür
 function eqvHeadBox(R,lk){const H=R.hc,g=H.headG;if(!g)return null;const key=H.sx+'|'+String(lk||'').split('.').slice(0,2).join('.');if(EQV.head[key])return EQV.head[key];
   R.root.updateMatrixWorld(true);const box=new THREE.Box3(),hb=new THREE.Box3(),v=new THREE.Vector3();
-  for(const m of H.skinned){const mn=(m.material&&m.material.name)||'';if(/Eye/i.test(mn)||!m.skeleton)continue;const bi=m.skeleton.bones.findIndex(b=>b.name==='Head');if(bi<0)continue;
+  for(const m of H.skinned){const mn=(m.material&&m.material.name)||'';if(/Eye/i.test(mn)||!m.skeleton)continue;const bi=m.skeleton.bones.findIndex(b=>b.name==='Head'||/mixamorig:?Head$/.test(b.name));if(bi<0)continue;
     const G=m.geometry,si=G.attributes.skinIndex,sw=G.attributes.skinWeight;if(!si)continue;const n=si.count,hair=/Hair/i.test(mn)||/hair/i.test(m.name);
     const step=n>8000?2:1;for(let i=0;i<n;i+=step){let w=0;if(si.getX(i)===bi)w+=sw.getX(i);if(si.getY(i)===bi)w+=sw.getY(i);if(si.getZ(i)===bi)w+=sw.getZ(i);if(si.getW(i)===bi)w+=sw.getW(i);if(w<.55)continue;
       v.fromBufferAttribute(G.attributes.position,i);m.applyBoneTransform(i,v);v.applyMatrix4(m.matrixWorld);g.worldToLocal(v);(hair?hb:box).expandByPoint(v);}}
@@ -116,7 +116,7 @@ function eqvHelmet(R,o,gor,E){const id=o.hel;if(!id||gor.helmet<0)return;const p
   if(EQV_HIDEHAIR[nm])for(const m of R.hc.skinned){if(/Hair/i.test((m.material&&m.material.name)||'')||/hair/i.test(m.name)){if(!/beard/i.test(m.name))m.visible=false;}}
   if(o.cls==='nin')for(const m of R.hc.skinned)if(/hood/i.test(m.name))m.visible=false;}
 function eqvCape(R,o,gor,E,F){const id=o.arm;if(!id||gor.cape<0)return;const d=ITEMS[id]||{};const sc=eqvScheme(id,o.aplus);
-  if(gor.cape===0&&sc.t<2)return;// pelerin ikinci seviye zırhla gelir (istenirse görünümden açılır)
+  if(gor.cape===0&&(sc.t<2||R.hc.tk))return;// pelerin ikinci seviye zırhla gelir (istenirse görünümden açılır)
   const nm=eqvPick(EQV_CAPE,id,gor.cape);const mesh=eqvKMesh(nm,{met:sc.met,trim:sc.trim,cloth:sc.cloth,brown:sc.cloth,dark:sc.dark,all:1});if(!mesh)return;
   const B=R.hc.bones;if(!B.spine_03||!B.calf_l)return;const ch=_eqW(B.spine_03),kn=_eqW(B.calf_l),nk0=B.neck_01?_eqW(B.neck_01):ch;const L=Math.max(.5,nk0.y-kn.y);
   const sx=F.shw*1.3/2.29,sy=L/2.69,sz=sx*.55;const G=new THREE.Group(),piv=new THREE.Group();G.add(piv);
@@ -186,7 +186,7 @@ function eqvBack(R,o,gor,E,F){if(gor.back<0)return;if(!(o.cls==='nin'||gor.back>
 // ---- ana uygulama
 function eqvApply(R,o){if(!R||!R.hc||!o||!o.pc)return;const H=R.hc;const B=H.bones;if(!B.upperarm_l||!B.upperarm_r)return;
   const E=R.eqv={parts:[],detail:[],helm:null,cape:null,lod:1,t:0};const gor=eqvGor(o);const F=eqvFrame(R);
-  for(const f of [eqvHelmet,eqvCape,eqvShield,eqvShoes,eqvBrace,eqvLegs,eqvNeck,eqvEar,eqvBack])try{f(R,o,gor,E,F);}catch(e){console.warn('ekipman',f.name,e);EQV.err=(EQV.err||'')+f.name+':'+e.message+' ';}
+  for(const f of (H.tk?[eqvHelmet,eqvCape,eqvShield,eqvNeck,eqvBack]:[eqvHelmet,eqvCape,eqvShield,eqvShoes,eqvBrace,eqvLegs,eqvNeck,eqvEar,eqvBack]))try{f(R,o,gor,E,F);}catch(e){console.warn('ekipman',f.name,e);EQV.err=(EQV.err||'')+f.name+':'+e.message+' ';}
   for(const p of E.parts)p.traverse(k=>{if(k.isMesh){k.castShadow=true;k.frustumCulled=false;}});}
 // her kare: pelerin hareketi, uzaklığa göre ayrıntı (LOD)
 const _eqvP=new THREE.Vector3();

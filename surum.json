@@ -1,14 +1,14 @@
 {
- "surum": "10.28.0",
- "tarih": "2026-12-10T10:52:24.000Z",
- "notlar": "Modüler ekipman ve görünüm sistemi: kask/kukuleta, pelerin, kalkan, çizme, eldiven-kolluk, bacak zırhı, kolye, küpe, sadak; KayKit CC0 modelleri; PBR malzemeler; ağ eşitlemesi; Görünüm seçimi",
+ "surum": "10.29.0",
+ "tarih": "2026-12-10T12:47:48.000Z",
+ "notlar": "Tripo karakterleri: 4 sınıfa yeni zırhlı gövdeler (savaşçı, ninja, sura, şaman) ve yeni silahlar (kılıç, iki elli kılıç, hançer, yelpaze); tüm animasyonlar korunur",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
   {
    "yol": "index.html",
-   "boyut": 1722275,
-   "sha256": "afb7008d6cf8776e98ba8afdace8143312181753c55ba7b39a10982f29e689ef"
+   "boyut": 1731822,
+   "sha256": "e42b025ffa69815081b47d55ba849f869c2e8dfa0a21121661569818bf62c27d"
   },
   {
    "yol": "veri/eqv_bas.glb",
@@ -56,6 +56,26 @@
    "sha256": "115bec8c75f1da37153684aa4208a0227259f90b82487c6892f533e14eee7dd9"
   },
   {
+   "yol": "veri/k_nin.glb",
+   "boyut": 941728,
+   "sha256": "44a5c8ca595bfde363bf53b4479ab1d43df51548285d10d1a2ed1adba1c124ea"
+  },
+  {
+   "yol": "veri/k_sham.glb",
+   "boyut": 1010448,
+   "sha256": "26ed637794eef4911e4f399be8c53dbebcfb94729c871f53a8ec88c8921d4bc1"
+  },
+  {
+   "yol": "veri/k_sura.glb",
+   "boyut": 1078452,
+   "sha256": "0d68bbef9ca72ccac07c23e53b82e1dab786a2a10f34656af71709cb223f03d3"
+  },
+  {
+   "yol": "veri/k_war.glb",
+   "boyut": 1057508,
+   "sha256": "7b6144ccaaded2dc92784dcc7274c8049d138c60be0bc981f3ba64f438df1e77"
+  },
+  {
    "yol": "veri/koy.js",
    "boyut": 3294897,
    "sha256": "d05bcae9d7d251211b350a2be405a16d0014bfdf36767f714201872de8741b0c"
@@ -84,6 +104,26 @@
    "yol": "veri/mx.js",
    "boyut": 724062,
    "sha256": "21895362707095f07b29916f8518523fa7f0904b7984e94a76ba663173a27c06"
+  },
+  {
+   "yol": "veri/s_buyuk.glb",
+   "boyut": 496924,
+   "sha256": "e75b9bffec0a18784d663a4b5edfa32148408b5e5e84820dd3f0351530aa5e31"
+  },
+  {
+   "yol": "veri/s_hancer.glb",
+   "boyut": 433348,
+   "sha256": "b4f024c5757639308ef53fd7a0a620259099d829071ad7d1e118af31edac1758"
+  },
+  {
+   "yol": "veri/s_kilic.glb",
+   "boyut": 466004,
+   "sha256": "0d7ee24adbac2d750edde74c2a8b6c66f9c3ce8bda2420664d47a8733189f1b1"
+  },
+  {
+   "yol": "veri/s_yelpaze.glb",
+   "boyut": 372204,
+   "sha256": "dabe3692456680b4f05a1b9388451d31c40d4f20b7afa9a90ad011cb96c30062"
   },
   {
    "yol": "veri/sfx2.js",
@@ -187,8 +227,8 @@
   },
   {
    "yol": "LISANSLAR.txt",
-   "boyut": 6237,
-   "sha256": "0bf4e33000067e256d9f9bcd2ffa75ac0417c8b9cef65d02861be4268a52133d"
+   "boyut": 6740,
+   "sha256": "7af717042d1cbe118d514cc1d6704f85b0958adb9bcfc532208b6197a502d74d"
   },
   {
    "yol": "fonts/alegreya-sans-latin-400-normal.woff2",

@@ -86,7 +86,7 @@ function arPaint(R,o){const lx=arLook(o);if(!lx.paint||!R.hc||!R.hc.headG)return
   const add=(w,h,x,y,z,ry,rz)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);p.position.set(x,y,z);p.rotation.set(0,ry,rz);G.add(p);};
   if(lx.paint===1){for(const s of [-1,1])for(let i=0;i<2;i++)add(.04,.007,s*.045,.075-i*.014,.094,s*.45,s*.15);}
   else if(lx.paint===2){add(.11,.016,0,.098,.098,0,0);}else{const c=new THREE.Mesh(new THREE.RingGeometry(.012,.018,16,1,0,Math.PI),m);c.position.set(0,.14,.1);G.add(c);}}
-{const bh=buildHero;buildHero=function(o){const R=bh(o);try{if(R&&R.hc&&o&&(o.pc||o.cls)){for(const f of [arInflate,arRecolor,arPieces,arPaint])try{f(R,o);}catch(e){console.warn('zırh',f.name,e);AR.err=(AR.err||'')+f.name+':'+e.message+' ';}}else if(R&&R.hc&&o&&o.vill){arInflate(R,Object.assign({},o,{cls:o.helm?'war':'sham'}));}}catch(e){console.warn('zırh',e);}return R;};}
+{const bh=buildHero;buildHero=function(o){const R=bh(o);try{if(R&&R.hc&&R.hc.tk){}else if(R&&R.hc&&o&&(o.pc||o.cls)){for(const f of [arInflate,arRecolor,arPieces,arPaint])try{f(R,o);}catch(e){console.warn('zırh',f.name,e);AR.err=(AR.err||'')+f.name+':'+e.message+' ';}}else if(R&&R.hc&&o&&o.vill){arInflate(R,Object.assign({},o,{cls:o.helm?'war':'sham'}));}}catch(e){console.warn('zırh',e);}return R;};}
 // oyuncunun görünümüne zırh kimliği ve beden/boya seçimleri
 {const ap=appearP;appearP=function(){const o=ap.apply(this,arguments);try{o.arm=P.eq.armor?P.eq.armor.id:null;}catch(e){}return o;};}
 
