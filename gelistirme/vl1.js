@@ -45,10 +45,11 @@ function koyHouseList(name){const H=KOY_HOUSE[name],W=H.W,D=H.D,L=[];const FH=3.
   if(H.chim)L.push(['Prop_Chimney2',H.chim[0],top-.6,H.chim[1],0]);
   return L;}
 function koyPrefab(name){if(KOY.pre[name])return KOY.pre[name];const L=KOY_HOUSE[name]?koyHouseList(name):[[name,0,0,0,0]];return KOY.pre[name]=koyGeo(L);}
-// instanced draw: items [{x,z,y,r,s}] in tiles
-function koyInst(pre,items,opt){opt=opt||{};const out=[];const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),p=new THREE.Vector3(),s=new THREE.Vector3();
-  for(const k in pre){const {g,m}=pre[k];const im=new THREE.InstancedMesh(g,m,items.length);items.forEach((it,i)=>{e.set(0,it.r||0,0);q.setFromEuler(e);s.setScalar((it.s||1)*KOY_S);m4.compose(p.set(it.x,it.y,it.z),q,s);im.setMatrixAt(i,m4);});
-    im.instanceMatrix.needsUpdate=true;im.castShadow=opt.cast!==false;im.receiveShadow=true;im.computeBoundingSphere&&im.computeBoundingSphere();out.push(im);}return out;}
+// instanced draw: items [{x,z,y,r,s}] in tiles — bucketed into 48x48 spatial regions & registered in PROPS so distant villages cull cleanly!
+function koyInst(pre,items,opt){opt=opt||{};if(!items||!items.length)return [];const out=[];const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),p=new THREE.Vector3(),s=new THREE.Vector3();
+  const buckets=new Map();for(const it of items){const bk=Math.floor(it.x/48)+','+Math.floor(it.z/48);let L=buckets.get(bk);if(!L){L=[];buckets.set(bk,L);}L.push(it);}
+  for(const list of buckets.values())for(const k in pre){const {g,m}=pre[k];const im=new THREE.InstancedMesh(g,m,list.length);list.forEach((it,i)=>{e.set(0,it.r||0,0);q.setFromEuler(e);s.setScalar((it.s||1)*KOY_S);m4.compose(p.set(it.x,it.y,it.z),q,s);im.setMatrixAt(i,m4);});
+    im.instanceMatrix.needsUpdate=true;im.castShadow=opt.cast!==false;im.receiveShadow=true;if(im.computeBoundingSphere)im.computeBoundingSphere();if(typeof PROPS!=='undefined')PROPS.push(im);out.push(im);}return out;}
 // ---- village layout (tile offsets from the village centre; houses face the square)
 const KOY_HL=[['han',-68,19.6],['konak',-112,18.9],['ev',-25,18.6],['ev',-46,18.6],['ev',-155,18.6],['kulube',-134,17.8],['kulube',25,17.8],['ev',47,18.6],['konak',68,18.9],['konak',112,18.9],['ev',134,18.6],['ahir',155,18.6]];
 // props: [piece, x, y, faceCentre(1) | ryDeg, solid?, scale?]

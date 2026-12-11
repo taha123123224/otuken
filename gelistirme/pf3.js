@@ -13,8 +13,8 @@
 // 4) The resolution scaler reacts later (it reallocates render targets, which costs a frame) and moves in larger, rarer steps.
 (function pf3Presets(){try{PRESETS.ultra.scale=1;PRESETS.sinematik.scale=1;if(CFG.quality==='ultra'||CFG.quality==='sinematik')CFG.scale=Math.min(CFG.scale||1,1);}catch(e){}})();
 {const aq=applyQuality;applyQuality=function(){aq();try{if(CFG.quality==='sinematik'&&SUN.shadow.mapSize.x>2048){SUN.shadow.mapSize.set(2048,2048);if(SUN.shadow.map){SUN.shadow.map.dispose();SUN.shadow.map=null;}}}catch(e){}};}
-// MSAA sample count for the main post-processing target: 4 on Sinematik, 2 on Yüksek/Ultra (true UHD smooth anti-aliased edges!)
-{const ps=ppSize;ppSize=function(){const had=PP.rt;ps();try{if(PP.rt&&PP.rt!==had){const want=isTouch?0:CFG.quality==='sinematik'?4:(CFG.quality==='ultra'||CFG.quality==='yuksek')?2:0;if(PP.rt.samples!==want){PP.rt.samples=want;}}}catch(e){}};}
+// MSAA sample count for the main post-processing target: 2 on Ultra/Sinematik, 0 below (crisp CAS + 2x MSAA without HalfFloat bandwidth choke)
+{const ps=ppSize;ppSize=function(){const had=PP.rt;ps();try{if(PP.rt&&PP.rt!==had){const want=isTouch?0:(CFG.quality==='sinematik'||CFG.quality==='ultra')?2:0;if(PP.rt.samples!==want){PP.rt.samples=want;}}}catch(e){}};}
 // ---- adaptive governor: NEVER secretly disable Bloom/SSAO or drop resolution on Yüksek/Ultra/Sinematik! ----
 const GOV={lvl:0,acc:0,n:0,worst:0,good:0,bad:0,cool:0,flips:0,shown:false,base:null,ft:[]};
 const GOV_STEPS=[

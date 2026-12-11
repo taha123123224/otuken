@@ -199,7 +199,9 @@ h2.sec::before,h2.sec::after{content:"";flex:1;height:1px;background:linear-grad
 (async()=>{try{const s=await fetch('surum.json?'+Date.now()).then(r=>r.json());document.getElementById('sv').textContent=s.surum;document.getElementById('nv').textContent='Sürüm '+s.surum;
   document.getElementById('nn').textContent=s.notlar||'';document.getElementById('nd').textContent=new Date(s.tarih).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});}catch(e){document.getElementById('nn').textContent='Güncelleme notları şu an alınamadı.';}})();
 (async()=>{const el=document.getElementById('srv'),t=el.querySelector('span');try{const s=await fetch('sunucu.json?'+Date.now()).then(r=>r.json());const u=(s.ws||s.url||'').replace(/^ws/,'http');if(!u)throw 0;
-  const t0=performance.now();await fetch(u.replace(/\/ws.*$/,'')+'/',{mode:'no-cors'});const ms=Math.round(performance.now()-t0);t.textContent='Sunucu çevrimiçi · '+ms+' ms';el.classList.add('on');
+  const base=u.replace(/\/ws.*$/,'');await fetch(base+'/ping',{mode:'no-cors',cache:'no-store'});
+  let best=1e9;for(let i=0;i<2;i++){const t0=performance.now();await fetch(base+'/ping?t='+i+'_'+Date.now(),{mode:'no-cors',cache:'no-store'});best=Math.min(best,performance.now()-t0);}
+  const ms=Math.max(1,Math.round(best));t.textContent='Sunucu çevrimiçi · '+ms+' ms';el.classList.add('on');
   document.getElementById('st1').textContent='Açık';document.getElementById('st2').textContent=ms+' ms';}
  catch(e){t.textContent='Sunucuya ulaşılamadı · tek oyunculu oynanabilir';document.getElementById('st1').textContent='Kapalı';}})();
 // menü vurgusu

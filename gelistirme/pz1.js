@@ -52,22 +52,22 @@ function pzStallMesh(col,goods){const G=new THREE.Group(),wood=new THREE.MeshLam
 function pzBuild(){if(PZ.built||!SC||!PZR.ok)return;PZ.built=1;const cx=PZR.x,cy=PZR.y,r=PZR.r;
   const red=new THREE.MeshLambertMaterial({color:0x9a2a1e}),tile=new THREE.MeshLambertMaterial({color:0x2e3a40}),stone=new THREE.MeshLambertMaterial({color:0x9a9388}),gold=new THREE.MeshLambertMaterial({color:0xd8a84a,emissive:0x4a3008}),wood=new THREE.MeshLambertMaterial({color:0x5a3a22});
   // köşk: sekizgen taş kaide, 8 kırmızı direk, iki kat kiremit çatı, altın tepe
-  const K=gtKosk();K.position.set(cx,hAt(cx,cy),cy);K.scale.setScalar(1.7);SC.add(K);
-  for(const p of PZR.pav){const k2=K.clone();k2.scale.setScalar(.85);k2.position.set(p.x,hAt(p.x,p.y),p.y);SC.add(k2);}LIGHTSRC.push({x:cx,y:hAt(cx,cy)+3,z:cy,c:0xff8a3a,i:2,night:1});
+  const K=gtKosk();K.position.set(cx,hAt(cx,cy),cy);K.scale.setScalar(1.7);SC.add(K);if(typeof pfRegGroup==='function')pfRegGroup(K,12);
+  for(const p of PZR.pav){const k2=gtKosk();k2.scale.setScalar(.85);k2.position.set(p.x,hAt(p.x,p.y),p.y);SC.add(k2);if(typeof pfRegGroup==='function')pfRegGroup(k2,8);}LIGHTSRC.push({x:cx,y:hAt(cx,cy)+3,z:cy,c:0xff8a3a,i:2,night:1});
   const COLS=['#b8302a','#2a6a9a','#6a3a8a','#2a7a5a','#c87a1a','#8a2a4a','#3a5a8a','#a8402a','#2a8a8a','#7a5a1a'];
-  PZR.stalls.forEach((s,k)=>{const m=pzStallMesh(COLS[k]);m.position.set(s.x,hAt(s.x,s.y),s.y);m.rotation.y=-s.a+Math.PI;SC.add(m);if(k%3===0)LIGHTSRC.push({x:s.x,y:hAt(s.x,s.y)+2,z:s.y,c:0xff7a3a,i:1,night:1});});
+  PZR.stalls.forEach((s,k)=>{const m=pzStallMesh(COLS[k]);m.position.set(s.x,hAt(s.x,s.y),s.y);m.rotation.y=-s.a+Math.PI;SC.add(m);if(typeof pfRegGroup==='function')pfRegGroup(m,5);if(k%3===0)LIGHTSRC.push({x:s.x,y:hAt(s.x,s.y)+2,z:s.y,c:0xff7a3a,i:1,night:1});});
   {const sm=wlStone('#a49b8b',cx,cy,0),sd=wlStone('#857d70',cx,cy,1),blk=new THREE.BoxGeometry(.56,2.6,.9);blk.translate(0,1.1,0);const mer=new THREE.BoxGeometry(.34,.5,.8);mer.translate(0,2.62,0);const cap=new THREE.BoxGeometry(.6,.14,1.1);cap.translate(0,2.38,0);
     const L=PZR.wall,B=new THREE.InstancedMesh(blk,sm,L.length),C=new THREE.InstancedMesh(cap,sd,L.length),Mm=new THREE.InstancedMesh(mer,sm,Math.ceil(L.length/2)+1),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),p=new THREE.Vector3(),sc=new THREE.Vector3(1,1,1);let mi=0;
-    L.forEach(([x,y,a],i)=>{q.setFromEuler(e.set(0,-a,0));p.set(x,hAt(x,y)-.3,y);m4.compose(p,q,sc);B.setMatrixAt(i,m4);C.setMatrixAt(i,m4);if(i%2===0)Mm.setMatrixAt(mi++,m4);});Mm.count=mi;for(const I of [B,C,Mm]){I.castShadow=I.receiveShadow=true;SC.add(I);}
+    L.forEach(([x,y,a],i)=>{q.setFromEuler(e.set(0,-a,0));p.set(x,hAt(x,y)-.3,y);m4.compose(p,q,sc);B.setMatrixAt(i,m4);C.setMatrixAt(i,m4);if(i%2===0)Mm.setMatrixAt(mi++,m4);});Mm.count=mi;for(const I of [B,C,Mm]){I.castShadow=I.receiveShadow=true;I.computeBoundingSphere();if(typeof PROPS!=='undefined')PROPS.push(I);SC.add(I);}
     for(let k=0;k<8;k++){const a=k/8*TAU+Math.PI/8;if(PZR.gates.some(g=>Math.abs(angDiff(g,a))<.2))continue;const x=cx+Math.cos(a)*(r+.4),y=cy+Math.sin(a)*(r+.4),G=new THREE.Group();G.position.set(x,hAt(x,y)-.3,y);
       const TM=typeof wlTowerMats==='function'?wlTowerMats():null;
       const t=new THREE.Mesh(new THREE.CylinderGeometry(1.22,1.42,4.2,16),TM?TM.tStone:sm);t.position.y=2.1;t.castShadow=t.receiveShadow=true;G.add(t);
       const tc=new THREE.Mesh(new THREE.CylinderGeometry(1.48,1.3,.24,16),TM?TM.tStoneD:sd);tc.position.y=4.22;G.add(tc);
       const rf=new THREE.Mesh(new THREE.ConeGeometry(1.82,1.45,14),TM?TM.tRoof:tile);rf.position.y=5.12;rf.castShadow=true;G.add(rf);
       if(TM){const fg=new THREE.Mesh(new THREE.SphereGeometry(.11,8,6),TM.tGold);fg.position.y=5.88;G.add(fg);}
-      for(let j=0;j<8;j++){const b=j/8*TAU,m=new THREE.Mesh(new THREE.BoxGeometry(.38,.45,.38),TM?TM.tStone:sm);m.position.set(Math.cos(b)*1.25,4.48,Math.sin(b)*1.25);G.add(m);}SC.add(G);}}
+      for(let j=0;j<8;j++){const b=j/8*TAU,m=new THREE.Mesh(new THREE.BoxGeometry(.38,.45,.38),TM?TM.tStone:sm);m.position.set(Math.cos(b)*1.25,4.48,Math.sin(b)*1.25);G.add(m);}SC.add(G);if(typeof pfRegGroup==='function')pfRegGroup(G,6);}}
   const gates=PZR.gates.map(a=>({a0:a,a1:a}));
-  for(const gt of gates){const a=(gt.a0+gt.a1)/2,x=cx+Math.cos(a)*(r+.4),y=cy+Math.sin(a)*(r+.4);const G=gtPaifang(5.7,5.4,{txt:'PAZAR'});G.position.set(x,hAt(x,y),y);G.rotation.y=-a;SC.add(G);}
+  for(const gt of gates){const a=(gt.a0+gt.a1)/2,x=cx+Math.cos(a)*(r+.4),y=cy+Math.sin(a)*(r+.4);const G=gtPaifang(5.7,5.4,{txt:'PAZAR'});G.position.set(x,hAt(x,y),y);G.rotation.y=-a;SC.add(G);if(typeof pfRegGroup==='function')pfRegGroup(G,10);}
 }
 {const kb=koyBuild;koyBuild=function(lam){const was=KOY.built;kb(lam);if(!was)try{pzBuild();}catch(e){console.warn('pazar build',e);}};}
 

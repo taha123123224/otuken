@@ -1,12 +1,10 @@
-// ================= GR1 v10.44: Gerçek UHD Netlik (2× Üst-Örnekleme + 4× MSAA), Sıfır Pembe Kenar ve Kayıpsız FPS Hızlandırma =================
-// · Çözünürlük düşüren FSR kaldırıldı; Yüksek (1.15–1.35× + 2× MSAA), Ultra (1.30–1.65× + 2× MSAA) ve Sinematik (1.45–2.0× + 4× MSAA) tam UHD netlikte çalışır.
-// · Eski otomatik kısıcının (GOV/DYN) bozduğu Bloom/SSAO/çözünürlük ayarları başlangıçta otomatik onarılır.
-// · Dağ ve çatı kenarlarındaki pembe renk halkası (kanal-bazlı HDR CAS hatası) tamamen giderildi; kar bölgesi parlaması %50 dengelendi.
+// ================= GR1 v10.45: Sıfır Donma + Doğal 1:1 Netlik (Aşırı Üst-Örnekleme ve RTGI Yükü Kaldırıldı) =================
 if(CFG.vivid===undefined)CFG.vivid=true;
-if(CFG.rtgi===undefined)CFG.rtgi=CFG.quality==='yuksek'||CFG.quality==='ultra'||CFG.quality==='sinematik';
-// Önceki sürümde GOV veya FSR'nin düşürdüğü ayarları yüksek/ultra/sinematik profillerde hemen UHD tam kaliteye onar
-try{delete CFG.fsr;if(CFG._uhdFix!==1){CFG._uhdFix=1;DYN=1;
-  if(CFG.quality==='sinematik'||CFG.quality==='ultra'||CFG.quality==='yuksek'){CFG.bloom=true;CFG.ssao=true;CFG.rtgi=true;CFG.autoRes=false;if((CFG.scale||1)<1)CFG.scale=1;}
+if(CFG.rtgi===undefined)CFG.rtgi=false;
+// Önceki sürümde zorla açılan ağır RTGI / aşırı çözünürlük çarpanlarını tek seferlik hafif ve net profile geçir
+try{delete CFG.fsr;if(CFG._perfFix!==1){CFG._perfFix=1;CFG._uhdFix=1;DYN=1;CFG.rtgi=false;
+  if(CFG.quality==='yuksek')CFG.ssao=false;
+  if(CFG.quality==='sinematik'||CFG.quality==='ultra'||CFG.quality==='yuksek'){CFG.bloom=true;CFG.scale=1;}
   if(typeof saveCfg==='function')saveCfg();}}catch(e){}
 const GR1={
   sun:new THREE.Color(1.0,.92,.79),
@@ -14,11 +12,11 @@ const GR1={
   gnd:new THREE.Color(.34,.32,.22),
   fog:new THREE.Color(.75,.83,.90),
   tiers:{
-    dusuk:    {exp:1.00,sun:1.04,hemi:1.05,amb:.19,uIn:.06,bloom:0,  ao:0,  rtgi:0,  rays:0,  sharp:.06,vig:.07,aniso:4, shStep:4},
-    orta:     {exp:1.01,sun:1.08,hemi:1.06,amb:.19,uIn:.12,bloom:.15,ao:0,  rtgi:0,  rays:.18,sharp:.08,vig:.08,aniso:4, shStep:3},
-    yuksek:   {exp:1.02,sun:1.12,hemi:1.08,amb:.19,uIn:.18,bloom:.22,ao:.38,rtgi:.52,rays:.42,sharp:.10,vig:.09,aniso:8, shStep:3},
-    ultra:    {exp:1.03,sun:1.15,hemi:1.09,amb:.19,uIn:.22,bloom:.25,ao:.48,rtgi:.68,rays:.55,sharp:.11,vig:.10,aniso:16,shStep:2},
-    sinematik:{exp:1.04,sun:1.18,hemi:1.10,amb:.20,uIn:.26,bloom:.28,ao:.56,rtgi:.80,rays:.65,sharp:.12,vig:.11,aniso:16,shStep:2}
+    dusuk:    {exp:1.00,sun:1.04,hemi:1.05,amb:.19,uIn:.06,bloom:0,  ao:0,  rtgi:0,  rays:0,  sharp:.06,vig:.07,aniso:2, shStep:4},
+    orta:     {exp:1.01,sun:1.08,hemi:1.06,amb:.19,uIn:.12,bloom:.14,ao:0,  rtgi:0,  rays:.16,sharp:.08,vig:.08,aniso:4, shStep:4},
+    yuksek:   {exp:1.02,sun:1.12,hemi:1.08,amb:.19,uIn:.18,bloom:.20,ao:.36,rtgi:.45,rays:.38,sharp:.10,vig:.09,aniso:8, shStep:3},
+    ultra:    {exp:1.03,sun:1.15,hemi:1.09,amb:.19,uIn:.22,bloom:.23,ao:.45,rtgi:.60,rays:.48,sharp:.11,vig:.10,aniso:8, shStep:3},
+    sinematik:{exp:1.04,sun:1.18,hemi:1.10,amb:.20,uIn:.25,bloom:.26,ao:.52,rtgi:.70,rays:.58,sharp:.12,vig:.11,aniso:16,shStep:2}
   },
   hw:null,snowK:0
 };
@@ -78,15 +76,11 @@ function grApplyComp(u,env,outdoor,ri){try{
   u.uVig.value=T.vig;
   u.uGr.value=CFG.grade===false?0:1;
 }catch(e){}}
-// ---- karakter ve bineklere zarif kenar ışığı + dengeli PBR metal yansıması ----
-function grRimMat(m,boost){if(!m||m.userData.grRim||!(m.isMeshStandardMaterial||m.isMeshLambertMaterial))return;m.userData.grRim=1;
-  if(m.isMeshStandardMaterial&&typeof ENVMAP!=='undefined'&&ENVMAP){
+// ---- karakter ve bineklere dengeli PBR metal yansıması (ek gölgelendirici derlemesi olmadan sıfır takılma) ----
+function grRimMat(m){if(!m||m.userData.grRim||!m.isMeshStandardMaterial)return;m.userData.grRim=1;
+  if(typeof ENVMAP!=='undefined'&&ENVMAP){
     if(!m.envMap)m.envMap=ENVMAP;
-    m.envMapIntensity=Math.min(m.envMapIntensity||.5,(m.metalness||0)>.35?.72:.34);}
-  const ob=m.onBeforeCompile;m.onBeforeCompile=function(sh,r){if(ob)ob.call(this,sh,r);
-    sh.fragmentShader=sh.fragmentShader.replace('#include <opaque_fragment>',
-      '{float rim=pow(1.0-clamp(dot(normalize(normal),normalize(vViewPosition)),0.0,1.0),3.6);outgoingLight+=vec3(.13,.11,.07)*rim*('+(boost?'.85':'.45')+');}\n#include <opaque_fragment>');};
-  m.customProgramCacheKey=()=>'grRim2'+(boost?'1':'0')+(m.type||'');m.needsUpdate=true;}
+    m.envMapIntensity=Math.min(m.envMapIntensity||.5,(m.metalness||0)>.35?.70:.32);}}
 function grPatchEntity(root,boost){if(!root)return;try{root.traverse(o=>{if(!o.isMesh||!o.material)return;
   const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms)grRimMat(m,boost);});}catch(e){}}
 if(typeof buildHero==='function'){const _bh=buildHero;buildHero=function(){const R=_bh.apply(this,arguments);if(R&&R.root)grPatchEntity(R.root,true);return R;};}

@@ -786,8 +786,8 @@ const isTouch=(()=>{try{return matchMedia('(pointer:coarse)').matches||'ontouchs
 // ================= CONFIG =================
 const CFG_KEY='ejder-diyari-cfg', SAVE_KEY='ejder-diyari-v1';
 const PRESETS={dusuk:{scale:.55,lighting:true,shadows:false,particles:.4,weather:false,bloom:false,ssao:false,rtgi:false,grade:true,grass:false,clouds:false,rays:false},orta:{scale:.8,lighting:true,shadows:true,particles:.75,weather:true,bloom:true,ssao:false,rtgi:false,grade:true,grass:true,clouds:true,rays:false},
-  yuksek:{scale:1,lighting:true,shadows:true,particles:1.05,weather:true,bloom:true,ssao:true,rtgi:true,grade:true,grass:true,clouds:true,rays:true},ultra:{scale:1.1,lighting:true,shadows:true,particles:1.4,weather:true,bloom:true,ssao:true,rtgi:true,grade:true,grass:true,clouds:true,rays:true},
-  sinematik:{scale:1.2,lighting:true,shadows:true,particles:1.7,weather:true,bloom:true,ssao:true,rtgi:true,grade:true,grass:true,clouds:true,rays:true}};
+  yuksek:{scale:1,lighting:true,shadows:true,particles:1,weather:true,bloom:true,ssao:false,rtgi:false,grade:true,grass:true,clouds:true,rays:true},ultra:{scale:1,lighting:true,shadows:true,particles:1.2,weather:true,bloom:true,ssao:true,rtgi:false,grade:true,grass:true,clouds:true,rays:true},
+  sinematik:{scale:1,lighting:true,shadows:true,particles:1.35,weather:true,bloom:true,ssao:true,rtgi:false,grade:true,grass:true,clouds:true,rays:true}};
 const DEF_CFG=Object.assign({heroes:true,quality:isTouch?'orta':'yuksek',daynight:true,dmg:true,shake:true,fps:false,zoom:1,pitch:.62,autoRes:true,tilt:.7,haze:true,names:true,autopick:true,others:true,bubbles:true,partyInv:true,grass:true,clouds:true,rays:true,master:.8,music:.55,sfx:.8,amb:.5},PRESETS[isTouch?'orta':'yuksek']);
 let CFG=Object.assign({},DEF_CFG);
 try{const c=store&&JSON.parse(store.getItem(CFG_KEY));if(c)Object.assign(CFG,c);}catch(e){}
@@ -2514,9 +2514,9 @@ function applyEnv(env,tx,tz){const DE=DGENV[env.z];if(DE){SC.fog.color.copy(DE.f
 function applyQuality(){const sh=CFG.shadows&&CFG.lighting;const st=CFG.quality==='sinematik'||CFG.quality==='ultra'?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;if(R3.shadowMap.type!==st){R3.shadowMap.type=st;R3.shadowMap.needsUpdate=true;}R3.shadowMap.enabled=sh;SUN.castShadow=sh;const ms=CFG.quality==='sinematik'?4096:CFG.quality==='ultra'?2048:CFG.quality==='yuksek'?2048:1024;
   if(SUN.shadow.mapSize.x!==ms){SUN.shadow.mapSize.set(ms,ms);if(SUN.shadow.map){SUN.shadow.map.dispose();SUN.shadow.map=null;}}
   SC.traverse(o=>{if(o.material){const ms2=Array.isArray(o.material)?o.material:[o.material];for(const m of ms2)m.needsUpdate=true;}});}
-function resize(){W=innerWidth;H=innerHeight;const dpr=window.devicePixelRatio||1,cap=CFG.quality==='sinematik'?2:CFG.quality==='ultra'?1.65:CFG.quality==='yuksek'?1.35:CFG.quality==='orta'?1.05:.85;
-  const minQ=CFG.quality==='sinematik'?1.45:CFG.quality==='ultra'?1.3:CFG.quality==='yuksek'?1.15:1;
-  DPR=clamp(Math.max(Math.min(cap,dpr),minQ)*Math.min(CFG.scale||1,1.25)*(CFG.autoRes===true&&CFG.quality!=='sinematik'&&CFG.quality!=='ultra'?DYN:1),.65,2);
+function resize(){W=innerWidth;H=innerHeight;const dpr=window.devicePixelRatio||1,cap=CFG.quality==='sinematik'?1.25:CFG.quality==='ultra'?1.15:CFG.quality==='yuksek'?1.05:CFG.quality==='orta'?1:.85;
+  const minQ=CFG.quality==='dusuk'?.85:1;
+  DPR=clamp(Math.max(Math.min(cap,dpr),minQ)*Math.min(CFG.scale||1,1.15)*(CFG.autoRes===true&&CFG.quality!=='sinematik'&&CFG.quality!=='ultra'?DYN:1),.75,1.35);
   R3.setPixelRatio(DPR);R3.setSize(W,H,false);GL.style.width=W+'px';GL.style.height=H+'px';
   OVR=Math.min(1.5,dpr);cv.width=Math.round(W*OVR);cv.height=Math.round(H*OVR);CAM3.aspect=W/H;CAM3.updateProjectionMatrix();ZBASE=1;}
 // adaptive resolution: keep the frame rate high by trading render scale (tracked over ~1s windows)
@@ -2589,25 +2589,25 @@ function trunkParts(c,h=2.45,bend=0){const L=[part(CY(.11,.28,h,10),c,M(0,h/2,0,
 function broadleafProto(cols,trunkCol,seed,shape='oak',lod=0){const F=_fol();for(const p of trunkParts(trunkCol))folAddPart(F,p);
   const blobs=shape==='sakura'?[[0,3.1,0,1.22],[.88,2.78,.36,.92],[-.82,2.82,-.32,.96],[.2,3.68,-.2,.88],[-.32,2.58,.78,.82],[.58,2.62,-.72,.78],[-.55,3.2,.55,.72]]
     :[[0,3.22,0,1.28],[.85,2.7,.42,.98],[-.76,2.78,-.38,1.02],[.18,3.92,-.15,.9],[-.34,2.5,.74,.85],[.55,2.55,-.68,.82],[-.5,3.35,.48,.76]];
-  // inner core tucked deep inside (.54 radius, smooth det=2) so solid polygon balls NEVER poke out even at distance!
-  const crown=[0,3.1,0,1.32];blobs.forEach((b,i)=>folShell(F,b[0],b[1],b[2],b[3]*.54,cols[i%3],crown,seed+i*3.1,.88,2));
-  blobs.forEach((b,i)=>folCards(F,b[0],b[1],b[2],b[3],cols[(i+1)%3],crown,Math.round((lod?15:26)*b[3]),(shape==='sakura'?1.22:1.34)*(lod?1.22:1),seed*7+i,false));
+  // inner core tucked deep inside (.50 radius, light det=1) so solid balls NEVER poke out while saving 1,700 tris/tree!
+  const crown=[0,3.1,0,1.32];blobs.forEach((b,i)=>folShell(F,b[0],b[1],b[2],b[3]*.50,cols[i%3],crown,seed+i*3.1,.88,1));
+  blobs.forEach((b,i)=>folCards(F,b[0],b[1],b[2],b[3],cols[(i+1)%3],crown,Math.round((lod?8:18)*b[3]),(shape==='sakura'?1.26:1.38)*(lod?1.34:1),seed*7+i,false));
   return _geo(F);}
 function pineProto(cols,snow,seed,lod=0){const F=_fol();
-  folAddPart(F,part(CY(.09,.24,2.6,10),'#4e3524',M(0,1.3,0)));
+  folAddPart(F,part(CY(.09,.24,2.6,8),'#4e3524',M(0,1.3,0)));
   for(let k=0;k<4;k++){const a=k*1.57+.5;folAddPart(F,part(CO(.11,.48,5),'#452e1e',M(Math.cos(a)*.18,.12,Math.sin(a)*.18,1,1,1,0,Math.sin(a)*1.15,-Math.cos(a)*1.15)));}
   const crown=[0,3.1,0,2.1];const rr=mulberry(seed);
-  // 6 sweeping, drooping evergreen bough tiers (no stiff geometric cone look)
-  [[1.78,1.35,1.45],[1.52,1.30,2.15],[1.26,1.22,2.82],[1.00,1.12,3.45],[.74,1.00,4.02],[.46,.85,4.52]].forEach(([r,h,y],li)=>{
-    const g=new THREE.ConeGeometry(r*.58,h,lod?8:14,2,true).toNonIndexed(),p=g.attributes.position;const base=new THREE.Color(cols[li%3]);
+  // 5 sweeping, drooping evergreen bough tiers (natural silhouette, lightweight vertex count)
+  [[1.76,1.42,1.48],[1.44,1.34,2.24],[1.14,1.24,2.98],[.84,1.10,3.68],[.50,.92,4.34]].forEach(([r,h,y],li)=>{
+    const g=new THREE.ConeGeometry(r*.58,h,lod?6:10,2,true).toNonIndexed(),p=g.attributes.position;const base=new THREE.Color(cols[li%3]);
     for(let i=0;i<p.count;i++){let x=p.getX(i),yy=p.getY(i),z=p.getZ(i);const a=Math.atan2(z,x),bot=yy<-h/2+.02;
       const flute=1+.22*Math.sin(a*7+li*1.3)+(rr()-.5)*.08;
       if(bot){x*=flute;z*=flute;yy-=.16*(.45+.55*Math.sin(a*7+li*1.3));}else if(yy<h*.15){x*=1+.08*Math.sin(a*7+li*1.3);z*=1+.08*Math.sin(a*7+li*1.3);}
       const wy=y+yy,rad=Math.hypot(x,z)||1;const n=[x/rad*.82,.58,z/rad*.82],nl=Math.hypot(...n);const ht=clamp((yy+h/2)/h,0,1);
       _tc.copy(base).multiplyScalar(.52+.56*ht+(bot?-.12:0));if(snow&&n[1]/nl>.48&&ht>.22)_tc.lerp(_tc2.setRGB(.90,.94,.98),.78*ht);
       _push(F,[x,wy,z],[n[0]/nl,n[1]/nl,n[2]/nl],_tc,UV_SOLID);}
-    for(let ring=0;ring<(lod?1:2);ring++){const nb=lod?5:li<3?11:li<5?8:6;for(let k=0;k<nb;k++){const a=(k+ring*.5)/nb*TAU+(rr()-.5)*.32;
-      folNeedle(F,a,.06,y-h/2+.22+ring*h*.34,r*(1.24-ring*.26),snow&&ring===0?'#e6eef4':cols[(li+k+ring)%3],crown,rr);}}});
+    for(let ring=0;ring<(lod?1:2);ring++){const nb=lod?4:li<2?8:li<4?6:5;for(let k=0;k<nb;k++){const a=(k+ring*.5)/nb*TAU+(rr()-.5)*.32;
+      folNeedle(F,a,.06,y-h/2+.22+ring*h*.34,r*(1.26-ring*.26),snow&&ring===0?'#e6eef4':cols[(li+k+ring)%3],crown,rr);}}});
   return _geo(F);}
 function folNeedle(F,a,rad,y,s,col,crown,rr){const base=new THREE.Color(col);const o=[Math.cos(a),-.42,Math.sin(a)],ol=Math.hypot(...o);const t1=o.map(v=>v/ol),t2=[-Math.sin(a),0,Math.cos(a)];
   const c=[Math.cos(a)*rad+t1[0]*s*.42,y+t1[1]*s*.42,Math.sin(a)*rad+t1[2]*s*.42];const tw=(rr()-.5)*.5;
@@ -3790,8 +3790,8 @@ function pickAt(sx,sy){let best=null,bd=1e9;const test=(o,x,y,h,r,kind)=>{const 
   for(const d of drops)if(near(d.x,d.y,30))test(d,d.x,d.y,.3,.42,'drop');
   return best;}
 function propCull(){const cx=CAM3.position.x,cz=CAM3.position.z,far=SC.fog.far+12;for(const im of PROPS){const s=im.boundingSphere;if(!s)continue;const tuft=im.geometry===PROTO.tuft;
-  const d=Math.hypot(s.center.x-cx,s.center.z-cz)-s.radius;im.visible=tuft?(CFG.grass&&d<(CFG.quality==='sinematik'?36:CFG.quality==='ultra'?30:24)):d<far;
-  const ud=im.geometry.userData;if(ud.lod&&im.visible){const g=d>(CFG.quality==='sinematik'?68:CFG.quality==='ultra'?54:CFG.quality==='yuksek'?42:CFG.quality==='orta'?28:18)?ud.lod:ud.hi;if(im.geometry!==g)im.geometry=g;}}}
+  const d=Math.hypot(s.center.x-cx,s.center.z-cz)-s.radius;im.visible=tuft?(CFG.grass&&d<(CFG.quality==='sinematik'?32:CFG.quality==='ultra'?26:20)):d<far;
+  const ud=im.geometry.userData;if(ud.lod&&im.visible){const g=d>(CFG.quality==='sinematik'?44:CFG.quality==='ultra'?36:CFG.quality==='yuksek'?28:CFG.quality==='orta'?20:14)?ud.lod:ud.hi;if(im.geometry!==g)im.geometry=g;}}}
 function updateCamera(dt){let tx,ty,th,dist,pitch,yaw;
   if(CINE.on&&(P||CINE.menu)){const c=cineCam();tx=c.tx;ty=c.ty;th=hAt(tx,ty)+1.2;yaw=c.yaw;pitch=c.pitch;dist=c.dist;cam.x=tx*T;cam.y=ty*T;CAMS.yaw=yaw%(TAU);CAMS.yawT=CAMS.yaw;CAM3.clearViewOffset();}
   else if(inPlay()){const kf=Math.min(1,dt*9);cam.x+=(P.x-cam.x)*kf;cam.y+=(P.y-cam.y)*kf;if(!dt||hyp(P.x-cam.x,P.y-cam.y)>480){cam.x=P.x;cam.y=P.y;camH=hW(P.x,P.y);}
@@ -3934,16 +3934,16 @@ const SSAO=SM({tD:{value:null},uPI:{value:new THREE.Matrix4()},uP11:{value:1},uR
   float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
   void main(){float d=texture2D(tD,vUv).x;if(d>=.99999){gl_FragColor=vec4(1.);return;}vec3 p=vpos(vUv);vec3 n=normalize(cross(dFdx(p),dFdy(p)));if(dot(n,p)>0.)n=-n;
     float rpx=uRad*uP11*.5*uRes.y/max(.3,-p.z);rpx=clamp(rpx,3.,uRes.y*.12);float a0=ign(gl_FragCoord.xy+uT)*6.2832,occ=0.;
-    for(int i=0;i<10;i++){float fi=float(i)+.5;float a=a0+fi*2.39996;float r=sqrt(fi/10.)*rpx;vec2 uv=vUv+vec2(cos(a),sin(a))*r/uRes;vec3 s=vpos(uv);vec3 v=s-p;float l=length(v);
+    for(int i=0;i<6;i++){float fi=float(i)+.5;float a=a0+fi*2.39996;float r=sqrt(fi/6.)*rpx;vec2 uv=vUv+vec2(cos(a),sin(a))*r/uRes;vec3 s=vpos(uv);vec3 v=s-p;float l=length(v);
       occ+=max(0.,dot(n,v/max(l,1e-4))-.08)*(1.-smoothstep(uRad*.6,uRad*1.6,l));}
-    float ao=clamp(1.-occ/10.*uInt,0.,1.);gl_FragColor=vec4(ao,ao,ao,1.);}`);
+    float ao=clamp(1.-occ/6.*uInt,0.,1.);gl_FragColor=vec4(ao,ao,ao,1.);}`);
 const AOBLUR=SM({t:{value:null},tD:{value:null},uPI:{value:new THREE.Matrix4()},d:{value:new THREE.Vector2()}},DEPTHFN+`uniform sampler2D t;uniform vec2 d;varying vec2 vUv;
-  void main(){float z0=vpos(vUv).z,s=0.,w=0.;for(int i=-3;i<=3;i++){vec2 uv=vUv+d*float(i);float z=vpos(uv).z;float k=exp(-abs(z-z0)*1.6)*(1.-abs(float(i))/4.);s+=texture2D(t,uv).r*k;w+=k;}float a=s/max(w,1e-4);gl_FragColor=vec4(a,a,a,1.);}`);
+  void main(){float z0=vpos(vUv).z,s=0.,w=0.;for(int i=-2;i<=2;i++){vec2 uv=vUv+d*float(i);float z=vpos(uv).z;float k=exp(-abs(z-z0)*1.6)*(1.-abs(float(i))/3.);s+=texture2D(t,uv).r*k;w+=k;}float a=s/max(w,1e-4);gl_FragColor=vec4(a,a,a,1.);}`);
 // sun shafts: radial blur of sky-visible pixels toward the sun's screen position
 const RAYS=SM({tM:{value:null},tD:{value:null},uSun:{value:new THREE.Vector2(.5,.5)},uI:{value:0}},`uniform sampler2D tM,tD;uniform vec2 uSun;uniform float uI;varying vec2 vUv;
   float m(vec2 uv){if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)return 0.;float d=texture2D(tD,uv).x;return step(.99995,d)*min(1.5,dot(texture2D(tM,uv).rgb,vec3(.33)));}
-  void main(){if(uI<=0.){gl_FragColor=vec4(0.);return;}vec2 dl=(uSun-vUv)/36.;vec2 uv=vUv;float s=0.,dec=1.;for(int i=0;i<36;i++){s+=m(uv)*dec;dec*=.955;uv+=dl;}
-    float f=s/36.*uI*(1.-smoothstep(.25,1.1,length(uSun-vUv)));gl_FragColor=vec4(vec3(f),1.);}`);
+  void main(){if(uI<=0.){gl_FragColor=vec4(0.);return;}vec2 dl=(uSun-vUv)/20.;vec2 uv=vUv;float s=0.,dec=1.;for(int i=0;i<20;i++){s+=m(uv)*dec;dec*=.925;uv+=dl;}
+    float f=s/20.*uI*(1.-smoothstep(.25,1.1,length(uSun-vUv)));gl_FragColor=vec4(vec3(f),1.);}`);
 const RTGI=SM({tM:{value:null},tD:{value:null},uPI:{value:new THREE.Matrix4()},uP:{value:new THREE.Matrix4()},uRes:{value:new THREE.Vector2()},uT:{value:0}},
   DEPTHFN+`uniform sampler2D tM;uniform mat4 uP;uniform vec2 uRes;uniform float uT;varying vec2 vUv;
   float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
@@ -3996,13 +3996,13 @@ const COMP=SM({tM:{value:null},tB1:{value:null},tB2:{value:null},tAO:{value:null
     float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,mix(1.,.90,uGr));c=srgb(c);float v=smoothstep(1.18,.38,length((vUv-.5)*vec2(1.22,1.)));c*=mix(1.,v,uVig);
     c+=(fract(sin(dot(vUv*1000.,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;gl_FragColor=vec4(c,1.);}`);
 const postOn=()=>CFG.bloom||CFG.ssao||CFG.rays||CFG.rtgi;
-function ppSize(){const w=Math.max(2,Math.round(W*DPR)),h=Math.max(2,Math.round(H*DPR));if(PP.rt&&PP.w===w&&PP.h===h)return;PP.w=w;PP.h=h;
+function ppSize(){const w=Math.max(2,Math.round(W*DPR)),h=Math.max(2,Math.round(H*DPR)),wantGi=!!CFG.rtgi;if(PP.rt&&PP.w===w&&PP.h===h&&!!PP.gi===wantGi)return;PP.w=w;PP.h=h;
   const mk=(a,b,o={})=>new THREE.WebGLRenderTarget(a,b,Object.assign({type:THREE.HalfFloatType,depthBuffer:false},o));
-  for(const k of ['rt','h1','h2','q1','q2','ao','ao2','gr','gi','gi2'])if(PP[k])PP[k].dispose();
+  for(const k of ['rt','h1','h2','q1','q2','ao','ao2','gr','gi','gi2'])if(PP[k]){PP[k].dispose();PP[k]=null;}
   const dt=new THREE.DepthTexture(w,h);dt.type=THREE.UnsignedIntType;
-  const msaa=isTouch?0:(CFG.quality==='sinematik'?4:CFG.quality==='ultra'||CFG.quality==='yuksek'?2:0);
-  PP.rt=mk(w,h,{depthBuffer:true,depthTexture:dt,samples:msaa});const hw=Math.max(2,w>>1),hh=Math.max(2,h>>1),qw=Math.max(2,w>>2),qh=Math.max(2,h>>2),gw=Math.max(2,Math.round(w*.4)),gh=Math.max(2,Math.round(h*.4));
-  PP.h1=mk(qw,qh);PP.h2=mk(qw,qh);PP.q1=mk(qw,qh);PP.q2=mk(qw,qh);PP.ao=mk(gw,gh,{type:THREE.UnsignedByteType});PP.ao2=mk(gw,gh,{type:THREE.UnsignedByteType});PP.gr=mk(qw,qh,{type:THREE.UnsignedByteType});PP.gi=mk(gw,gh);PP.gi2=mk(gw,gh);}
+  const msaa=isTouch?0:(CFG.quality==='sinematik'||CFG.quality==='ultra'?2:0);
+  PP.rt=mk(w,h,{depthBuffer:true,depthTexture:dt,samples:msaa});const qw=Math.max(2,w>>2),qh=Math.max(2,h>>2),gw=Math.max(2,Math.round(w*.32)),gh=Math.max(2,Math.round(h*.32));
+  PP.h1=mk(qw,qh);PP.h2=mk(qw,qh);PP.q1=mk(qw,qh);PP.q2=mk(qw,qh);PP.ao=mk(qw,qh,{type:THREE.UnsignedByteType});PP.ao2=mk(qw,qh,{type:THREE.UnsignedByteType});PP.gr=mk(qw,qh,{type:THREE.UnsignedByteType});if(wantGi){PP.gi=mk(gw,gh);PP.gi2=mk(gw,gh);}}
 function pass(mat,target){FSQ.material=mat;R3.setRenderTarget(target);R3.render(FSC,FCAM);}
 const _sv=new THREE.Vector3();let _lastRI=0;
 function renderFinal(env){if(!postOn()||!PP.ok){R3.setRenderTarget(null);R3.render(SC,CAM3);return;}
@@ -4234,7 +4234,7 @@ function natRockTex(){if(_RKTX)return _RKTX;const S=512,c=document.createElement
   const nrm=new THREE.CanvasTexture(n);nrm.wrapS=nrm.wrapT=THREE.RepeatWrapping;nrm.repeat.set(2,2);nrm.anisotropy=8;
   return _RKTX={map,nrm};}
 function natMat(src,objName){const isRock=/Rock/i.test(objName||'');const key=src.uuid+(isRock?'_rk':'');let m=_NATM.get(key);if(m)return m;const leaf=src.alphaTest>0||src.transparent||/leav|fern|bush/i.test(src.name||'');
-  if(isRock){const rt=natRockTex();m=new THREE.MeshStandardMaterial({map:rt.map,normalMap:rt.nrm,normalScale:new THREE.Vector2(.9,.9),color:0xc8c4ba,roughness:.76,metalness:.05,envMap:typeof ENVMAP!=='undefined'?ENVMAP:null,envMapIntensity:.55});
+  if(isRock){const rt=natRockTex();m=new THREE.MeshLambertMaterial({map:rt.map,color:0xc8c4ba});
     m.onBeforeCompile=sh=>{sh.vertexShader='varying vec3 rWN;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nrWN=normalize(mat3(modelMatrix)*normal);');
       sh.fragmentShader='varying vec3 rWN;\n'+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n{float ms=smoothstep(.58,.86,rWN.y);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.34,.18),ms*.42);}');};
     m.customProgramCacheKey=()=>'natrock';_NATM.set(key,m);return m;}
@@ -4743,8 +4743,8 @@ function socPeers(ch){for(const pe of ch.left)SOC.others.delete(pe.peer);
     o.k=typeof p.k==='string'?p.k:null;const cl=o.k&&SOC.clans.get(o.k);o.kn=cl?cleanName(cl.name,20):null;o.kc=cl?okColor(cl.color):null;o.show=true;}
   SOC.peersN=ch.peers.filter(p=>p.kind==='viewer').length;renderParty();renderNet();if(isOpen('social'))renderSocial();}
 // ---- network indicator & channel picker
-function renderNet(){const el=$('#net');if(!el)return;const on=!!(SOC.room&&SOC.roomOk);const n=[...SOC.others.values()].filter(o=>o.show).length+1;
-  el.innerHTML=on&&SOC.ch?`<i class="on"></i>CH${SOC.ch} · ${n} çevrim içi`:on?'<i class="on"></i>Bağlı':'<i></i>Çevrim dışı';}
+function renderNet(){const el=$('#net');if(!el)return;const on=!!(SOC.room&&SOC.roomOk);const n=[...SOC.others.values()].filter(o=>o.show).length+1,ms=typeof NET!=='undefined'&&NET.ping>0?` · ${NET.ping} ms`:'';
+  el.innerHTML=on&&SOC.ch?`<i class="on"></i>CH${SOC.ch} · ${n} çevrim içi${ms}`:on?`<i class="on"></i>Bağlı${ms}`:'<i></i>Çevrim dışı';}
 let chanAfter=null;
 function openChannels(after){chanAfter=after||null;if(!SOC.room){if(after)after();return;}$('#chanM').hidden=false;renderChan();}
 function renderChan(){const b=$('#chanBody');if(!b)return;let h=`<p class="muted" style="margin:0;font-size:13px">Arkadaşlarınla aynı kanalı seç; yalnızca aynı kanaldaki oyuncuları görürsün.</p><div class="chanlist">`;
@@ -4836,7 +4836,7 @@ function socTick(dt){if(SOC.tpT>0)SOC.tpT-=dt;if(P&&P.sayT>0)P.sayT-=dt;
   if(socRT){socRT=0;socRecalc();}
   flushAcc+=dt;if(flushAcc>1){flushAcc=0;socFlush();}
   SOC.pxpT+=dt;if(SOC.pxpT>1.5){SOC.pxpT=0;if(SOC.pxpAcc>0&&SOC.party&&CR()){CR().emit('pxp',{pid:SOC.party.id,xp:SOC.pxpAcc,x:Math.round(SOC.pxpX),y:Math.round(SOC.pxpY)}).catch(()=>{});}SOC.pxpAcc=0;if(SOC.party)renderParty();}
-  if(!SOC.room||state!=='play')return;presAcc+=dt;if(presAcc<.16)return;presAcc=0;
+  if(!SOC.room||state!=='play')return;presAcc+=dt;if(presAcc<.20)return;presAcc=0;
   const w=P.eq.weapon?ITEMS[P.eq.weapon.id]:null,a=P.eq.armor?ITEMS[P.eq.armor.id]:null;
   const pr={u:SOC.uid,n:P.name,c:P.cls,l:P.lvl,x:Math.round(P.x),y:Math.round(P.y),f:Math.round(P.face*100)/100,m:P.moving?1:0,mt:P.mounted?1:0,sw:P.swingN||0,an:P.anim?P.anim.k+':'+(P.animN||0):null,d:P.dead?1:0,
     w:w?[w.sub,w.tier,P.eq.weapon.plus,a?a.tier:0]:null,k:P.clan&&!P.clan.local?P.clan.id:null,pt:SOC.party?SOC.party.id:null,hp:Math.round(P.hp/S.maxHp*100)};
@@ -5218,7 +5218,7 @@ try{GL.addEventListener('webglcontextlost',e=>{e.preventDefault();try{if(state==
 // friends all work in the web and desktop builds. The server address comes from sunucu.json (written by the deploy job).
 // Connection drops are healed automatically: the client reconnects, rejoins its rooms and re-sends presence/subscriptions.
 const NET={url:null,ws:null,on:false,ready:false,peer:null,uid:null,key:null,rooms:new Map(),subs:new Map(),acks:new Map(),q:[],seq:0,tries:0,warned:false,
-  waiters:[],lastMsg:0,dropT:0};
+  waiters:[],lastMsg:0,dropT:0,ping:0,pingAt:0};
 if(window.OTUKEN_SURUM&&!window.claude){
   try{NET.uid=localStorage.getItem('otk_uid');NET.key=localStorage.getItem('otk_key');}catch(e){}
   const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return [...a].map(b=>b.toString(36).padStart(2,'0')).join('').slice(0,n*2);};
@@ -5229,12 +5229,13 @@ if(window.OTUKEN_SURUM&&!window.claude){
     for(const b of bases){try{const r=await fetch(b+'sunucu.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&typeof j.ws==='string'&&/^wss?:\/\//.test(j.ws))return j.ws;}}catch(e){}}
     return null;})();
   const send=o=>{if(NET.ws&&NET.ready&&NET.ws.readyState===1){try{NET.ws.send(JSON.stringify(o));}catch(e){}}};
+  const sendPing=()=>{if(NET.ws&&NET.ws.readyState===1){NET.pingAt=performance.now();try{NET.ws.send('{"t":"ping"}');}catch(e){}}};
   NET.send=send;
   // panel heartbeat through the game server (works from the desktop app's file:// page too)
   NET.nabiz=b=>new Promise(res=>{if(!NET.ready)return res(undefined);NET.nbw=res;send({t:'nabiz',b});setTimeout(()=>{if(NET.nbw===res){NET.nbw=null;res(undefined);}},9000);});
   function connect(){if(!NET.url||(NET.ws&&NET.ws.readyState<2))return;let ws;try{ws=new WebSocket(NET.url.replace(/\/$/,'')+'/ws');}catch(e){return retry();}NET.ws=ws;NET.ready=false;
-    ws.onopen=()=>{ws.send(JSON.stringify({t:'hello',uid:NET.uid,key:NET.key}));};
-    ws.onmessage=e=>{NET.lastMsg=Date.now();let m;try{m=JSON.parse(e.data);}catch(_){return;}handle(m);};
+    ws.onopen=()=>{ws.send(JSON.stringify({t:'hello',uid:NET.uid,key:NET.key}));setTimeout(sendPing,2200);};
+    ws.onmessage=e=>{NET.lastMsg=Date.now();if(e.data==='{"t":"pong"}'){if(NET.pingAt>0){const ms=Math.max(1,Math.round(performance.now()-NET.pingAt));NET.pingAt=0;NET.ping=NET.ping?Math.round(NET.ping*.4+ms*.6):ms;const lb=document.getElementById('lbSrv');if(lb&&lb.parentNode&&lb.parentNode.classList.contains('on'))lb.textContent='Sunucu çevrimiçi · '+NET.ping+' ms';if(typeof renderNet==='function')renderNet();}return;}let m;try{m=JSON.parse(e.data);}catch(_){return;}handle(m);};
     ws.onclose=()=>{if(NET.ws!==ws)return;const was=NET.ready;NET.ready=false;NET.ws=null;
       for(const r of NET.rooms.values()){const left=[...r.peers.keys()];r.peers.clear();r.fire({peers:[],left:left.map(p=>({peer:p}))});}
       if(was&&state==='play')try{log('Sunucu bağlantısı koptu, yeniden bağlanılıyor…','sys');}catch(_){}
@@ -5286,8 +5287,8 @@ if(window.OTUKEN_SURUM&&!window.claude){
     if(kind==='user')return {id:async()=>NET.uid,can:async()=>true};
     if(kind==='db')return {collection:colRef,doc:docRef};
     if(kind==='room')return lobby;return null;}};
-  // keep the connection warm and detect silent drops (sleeping laptop, Wi-Fi change)
-  setInterval(()=>{if(NET.ws&&NET.ready){try{NET.ws.send('{"t":"ping"}');}catch(e){}if(!document.hidden&&Date.now()-NET.lastMsg>75000){try{NET.ws.close();}catch(e){}}}},20000);
+  // keep the connection warm, measure live WebSocket RTT and detect silent drops
+  setInterval(()=>{if(NET.ws&&NET.ready){sendPing();if(!document.hidden&&Date.now()-NET.lastMsg>75000){try{NET.ws.close();}catch(e){}}}},12000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)NET.lastMsg=Date.now();});
   addEventListener('online',()=>{if(NET.on&&!NET.ws)connect();});
 }
@@ -5328,12 +5329,13 @@ function mpNew(d){if(!d||typeof d.i!=='string'||MOB.byId.has(d.i))return;let m;c
     else{if(!MD[d.t])return;m=mkMob(d.t,x,y,{temp:!!d.tp});m.elite=!!d.e;m.size=+d.sz||m.size;if(Array.isArray(d.a))m.atk=d.a.slice(0,2);}}catch(e){return;}
   Object.assign(m,{nid:d.i,sx:+d.sx||x,sy:+d.sy||y,lvl:d.l|0||m.lvl,hp:+d.hp,maxHp:+d.mh||m.maxHp,exp:+d.ex||m.exp,def:+d.df||m.def,nx:x,ny:y,mirror:1,spawnT:.4});
   if(d.dd){m.dead=true;m.deadT=0;m.hp=0;}MOB.byId.set(d.i,m);mobs.push(m);}
-// ---- stream (host -> others): [id,x,y,hp,face*100,flags,swingCount]
-function mpStreamSend(dt){MOB.sendT-=dt;MOB.fullT-=dt;if(MOB.sendT>0)return;MOB.sendT=.2;const full=MOB.fullT<=0;if(full)MOB.fullT=2;
+// ---- stream (host -> others): [id,x,y,hp,face*100,flags,swingCount] (zero string/array allocation for idle mobs)
+function mpStreamSend(dt){MOB.sendT-=dt;MOB.fullT-=dt;if(MOB.sendT>0)return;MOB.sendT=.22;const full=MOB.fullT<=0;if(full)MOB.fullT=2.2;
   const TL=mpTargets();if(!TL.length)return;const out=[];
   for(const m of mobs){let near=false;for(const t of TL)if(Math.abs(t.x-m.x)<MP_R&&Math.abs(t.y-m.y)<MP_R){near=true;break;}if(!near)continue;
-    const id=mobNid(m),fl=(m.dead?1:0)|(m.aggro?2:0)|(m.moving?4:0)|(m.cast?8:0);const e=[id,Math.round(m.x),Math.round(m.y),Math.max(0,Math.round(m.hp)),Math.round((m.face||0)*100),fl,m._swN||0];
-    const sg=e.join(',');if(!full&&MOB.sig.get(id)===sg)continue;MOB.sig.set(id,sg);out.push(e);}
+    const rx=Math.round(m.x),ry=Math.round(m.y),rh=Math.max(0,Math.round(m.hp)),rf=Math.round((m.face||0)*100),fl=(m.dead?1:0)|(m.aggro?2:0)|(m.moving?4:0)|(m.cast?8:0),sw=m._swN||0;
+    if(!full&&m._s0===rx&&m._s1===ry&&m._s2===rh&&m._s3===rf&&m._s4===fl&&m._s5===sw)continue;
+    m._s0=rx;m._s1=ry;m._s2=rh;m._s3=rf;m._s4=fl;m._s5=sw;out.push([mobNid(m),rx,ry,rh,rf,fl,sw]);}
   for(let i=0;i<out.length;i+=120)mpEmit('ms',{e:out.slice(i,i+120)});}
 function mpStream(d){if(!d||!Array.isArray(d.e))return;for(const e of d.e){if(!Array.isArray(e)||e.length<7)continue;const id=String(e[0]);const m=MOB.byId.get(id);
   if(!m){MOB.want.add(id);continue;}m.nx=+e[1];m.ny=+e[2];const hp=+e[3];if(!m.dead)m.hp=m._myHitT!=null&&now-m._myHitT<.7?Math.min(m.hp,hp):hp;m.face=(+e[4])/100;const fl=e[5]|0;m.aggro=!!(fl&2);m.netMove=!!(fl&4);
@@ -5353,22 +5355,28 @@ function killFx(m,host){m.dead=true;m.hp=0;m.deadT=.7;m.dieFl=Math.cos(m.face||0
   else if(m.metin){burst(m.x,m.y-30,METIN_COL[m.zone],46,280,1,3.8);if(P&&hyp(P.x-m.x,P.y-m.y)<600)shake(.35);sfxAt('break',m.x,m.y);if(host)pendingMetins.push({z:m.zone,t:45});fx.push({k:'ring',x:m.x,y:m.y-10,r:170,t:.7,max:.7,col:METIN_COL[m.zone]});}
   else{burst(m.x,m.y-10,'#cbbfa5',10,90,.6);if(!m.temp)m.respawn=m.boss?150:12;}
   if(m.boss){toast(`${m.d.n} yenildi!`,m._myHitT!=null&&now-m._myHitT<20?'Ganimetler yerde seni bekliyor.':'');sfxAt('break',m.x,m.y);}}
-// ---- hits
-{const hm0=hurtMob;hurtMob=function(m,d,crit,pen,o={}){if(m.dead)return;m._myHitT=now;
+// ---- hits (AoE-throttled SFX/particles + microtask-batched WebSocket hit packets so multi-hit skills never stutter online)
+{const hm0=hurtMob;let _mpF=-1,_mpN=0,_mhQ=[],_mhFl=false;
+  const flushMh=()=>{_mhFl=false;if(!_mhQ.length)return;const q=_mhQ.splice(0);if(q.length===1)mpEmit('mh',q[0]);else mpEmit('mh',{b:q});};
+  hurtMob=function(m,d,crit,pen,o={}){if(m.dead)return;m._myHitT=now;
     if(MOB.active&&!MOB.host&&m.nid){            // mirrored monster: show the hit now, the host applies it
+      if(FRAME!==_mpF){_mpF=FRAME;_mpN=0;}const hn=++_mpN;
       P.combatT=4;const hy=m.y-(m.metin?50:m.size*1.6);m.hitF=.14;m.hp=Math.max(0,m.hp-d);
-      ftext(m.x,hy,d,crit?'#ffb43a':'#ffffff',crit?24:15,{crit});if(pen)ftext(m.x,hy-18,'DELİCİ','#ff9a5a',11);
-      burst(m.x,m.y-m.size*.7,m.metin?METIN_COL[m.zone]:crit?'#ffd38a':'#ffe8c0',crit?12:5,crit?180:110,.35,2.4);
-      if(!o.silent){if(m.metin)sfxAt(m.ore?'mine':'stone',m.x,m.y);else if(crit)sfxAt('crit',m.x,m.y);else sfxAt('hit',m.x,m.y,{v:.8});}
-      if(crit){shake(.08);CAMK.k=Math.max(CAMK.k,.25);}if(S.steal>0)P.hp=Math.min(S.maxHp,P.hp+d*S.steal/100*.3);
-      if(m.metin)m.shake=.25;else{m.squash=1;const a=Math.atan2(m.y-P.y,m.x-P.x);fx.push({k:'spark',x:m.x,y:m.y-m.size*.8,a,t:crit?.26:.18,max:crit?.26:.18,crit,col:crit?'#ffd38a':'#ffffff'});}
-      mpEmit('mh',{id:m.nid,d:Math.round(d),c:crit?1:0});return;}
+      ftext(m.x,hy,d,crit?'#ffb43a':'#ffffff',crit?24:15,{crit});if(pen&&hn<=4)ftext(m.x,hy-18,'DELİCİ','#ff9a5a',11);
+      if(hn<=4)burst(m.x,m.y-m.size*.7,m.metin?METIN_COL[m.zone]:crit?'#ffd38a':'#ffe8c0',hn>2?3:(crit?10:5),crit?180:110,.35,2.4);
+      if(!o.silent&&hn<=2){if(m.metin)sfxAt(m.ore?'mine':'stone',m.x,m.y);else if(crit)sfxAt('crit',m.x,m.y);else sfxAt('hit',m.x,m.y,{v:.8});}
+      if(crit&&hn===1)CAMK.k=Math.max(CAMK.k,.22);if(S.steal>0)P.hp=Math.min(S.maxHp,P.hp+d*S.steal/100*.3);
+      if(m.metin)m.shake=.25;else{m.squash=1;if(hn<=3){const a=Math.atan2(m.y-P.y,m.x-P.x);fx.push({k:'spark',x:m.x,y:m.y-m.size*.8,a,t:crit?.26:.18,max:crit?.26:.18,crit,col:crit?'#ffd38a':'#ffffff'});}}
+      _mhQ.push({id:m.nid,d:Math.round(d),c:crit?1:0});if(!_mhFl){_mhFl=true;queueMicrotask(flushMh);}return;}
     if(MOB.active&&MOB.host&&!m.tgt)m.tgt=NET.peer;hm0(m,d,crit,pen,o);};}
 {const km0=killMob;killMob=function(m){if(MOB.active&&MOB.host&&!(m._myHitT!=null&&now-m._myHitT<20)){killFx(m,true);if(isOpen('quest'))renderQuest();return;}km0(m);};}
-function mpRemoteHit(d,peer){const m=MOB.byId.get(String(d.id));if(!m||m.dead)return;const dmg=clamp(d.d|0,0,5e6);if(!dmg)return;
-  m.hp-=dmg;m.hitF=.14;const hy=m.y-(m.metin?50:m.size*1.6);ftext(m.x,hy,dmg,d.c?'#ffcf8a':'#d8d8d8',d.c?18:13);burst(m.x,m.y-m.size*.7,m.metin?METIN_COL[m.zone]:'#ffe8c0',4,100,.3,2.2);
-  if(m.metin){m.shake=.25;while(m.waves&&m.waves.length&&m.hp/m.maxHp<m.waves[0]){m.waves.shift();const t=waveType(m);
-      for(let k=0;k<3;k++){const [x,y]=freeSpotNear(m.x,m.y,90);const s=mkMob(t,x,y,{temp:1,aggro:1});s.tgt=peer;mobs.push(s);burst(x,y-10,METIN_COL[m.zone],8,90,.5);}sfxAt('whoosh',m.x,m.y);}}
+let _rhF=-1,_rhN=0;
+function mpRemoteHit(d,peer){if(d&&Array.isArray(d.b)){for(let i=0;i<d.b.length&&i<32;i++)mpRemoteHit(d.b[i],peer);return;}
+  const m=MOB.byId.get(String(d.id));if(!m||m.dead)return;const dmg=clamp(d.d|0,0,5e6);if(!dmg)return;
+  if(FRAME!==_rhF){_rhF=FRAME;_rhN=0;}const rn=++_rhN;
+  m.hp-=dmg;m.hitF=.14;const hy=m.y-(m.metin?50:m.size*1.6);if(rn<=6)ftext(m.x,hy,dmg,d.c?'#ffcf8a':'#d8d8d8',d.c?18:13);if(rn<=3)burst(m.x,m.y-m.size*.7,m.metin?METIN_COL[m.zone]:'#ffe8c0',3,100,.3,2.2);
+  if(m.metin){m.shake=.25;while(m.waves&&m.waves.length&&m.hp/m.maxHp<m.waves[0]){m.waves.shift();const t=waveType(m),mx0=m.x,my0=m.y,mz0=m.zone;
+      for(let k=0;k<3;k++)later(k*.09,()=>{const [x,y]=freeSpotNear(mx0,my0,90);const s=mkMob(t,x,y,{temp:1,aggro:1});s.tgt=peer;mobs.push(s);burst(x,y-10,METIN_COL[mz0],6,90,.45);});sfxAt('whoosh',m.x,m.y);}}
   else{m.aggro=true;m.ret=false;if(!m.tgt||R()<.35)m.tgt=peer;m.squash=1;
     if(!m.boss)for(const q of mobs)if(!q.dead&&!q.metin&&!q.aggro&&q.group&&q.group===m.group&&hyp(q.x-m.x,q.y-m.y)<260){q.aggro=true;q.tgt=peer;}}
   if(m.hp<=0)killMob(m);}

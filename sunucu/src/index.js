@@ -10,22 +10,24 @@ const RATE = 60, BURST = 160;      // messages per second per connection
 const UID_RE = /^[A-Za-z0-9_-]{8,48}$/;
 const COLS = { players: 300, clans: 300 };
 
+const getDunya = env => env.DUNYA.get(env.DUNYA.idFromName('dunya-eu'), { locationHint: 'eeur' });
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (url.pathname === '/ping') {
+      return new Response('ok', { headers: { 'content-type': 'text/plain', 'access-control-allow-origin': '*', 'cache-control': 'no-store' } });
+    }
     if (url.pathname === '/' || url.pathname === '/durum') {
-      const id = env.DUNYA.idFromName('dunya');
-      const r = await env.DUNYA.get(id).fetch('https://dunya/durum');
+      const r = await getDunya(env).fetch('https://dunya/durum');
       return new Response(await r.text(), { headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*' } });
     }
     if (url.pathname.startsWith('/hesap/')) {
-      const id = env.DUNYA.idFromName('dunya');
-      return env.DUNYA.get(id).fetch(req);
+      return getDunya(env).fetch(req);
     }
     if (url.pathname === '/ws') {
       if (req.headers.get('Upgrade') !== 'websocket') return new Response('WebSocket bekleniyor', { status: 426 });
-      const id = env.DUNYA.idFromName('dunya');
-      return env.DUNYA.get(id).fetch(req);
+      return getDunya(env).fetch(req);
     }
     return new Response('Ötüken sunucusu', { status: 404 });
   }
@@ -45,14 +47,47 @@ export class Dunya {
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('{"t":"ping"}', '{"t":"pong"}'));
   }
 
+  async ensureMigrated() {
+    if (this._migOk) return;
+    if (this._migP) return this._migP;
+    this._migP = (async () => {
+      if (await this.ctx.storage.get('_eu_mig_v1')) { this._migOk = true; return; }
+      try {
+        const old = this.env.DUNYA.get(this.env.DUNYA.idFromName('dunya'));
+        let after = '';
+        for (let page = 0; page < 5000; page++) {
+          const r = await old.fetch('https://ic/__export?after=' + encodeURIComponent(after));
+          if (!r.ok) break;
+          const { entries, done } = await r.json();
+          if (!entries || !entries.length) break;
+          for (let i = 0; i < entries.length; i += 64) {
+            const batch = {};
+            for (const [k, v] of entries.slice(i, i + 64)) batch[k] = v;
+            await this.ctx.storage.put(batch);
+          }
+          after = entries[entries.length - 1][0];
+          if (done) break;
+        }
+        await this.ctx.storage.put('_eu_mig_v1', Date.now());
+        this._migOk = true;
+      } catch (e) { this._migP = null; }
+    })();
+    return this._migP;
+  }
+
   async fetch(req) {
     const url = new URL(req.url);
+    if (url.pathname === '/__export') {
+      const after = url.searchParams.get('after') || '';
+      const l = await this.ctx.storage.list(after ? { startAfter: after, limit: 200 } : { limit: 200 });
+      return new Response(JSON.stringify({ entries: [...l.entries()], done: l.size < 200 }), { headers: { 'content-type': 'application/json' } });
+    }
     if (url.pathname === '/durum') {
       const ch = { lobby: 0, ch1: 0, ch2: 0, ch3: 0, ch4: 0 };
       for (const { st } of this.conns.values()) for (const r in st.rooms) ch[r] = (ch[r] || 0) + 1;
       return new Response(JSON.stringify({ ok: true, ad: 'Ötüken', baglanti: this.conns.size, kanallar: ch }));
     }
-    if (url.pathname.startsWith('/hesap/')) return this.hesap(req, url);
+    if (url.pathname.startsWith('/hesap/')) { await this.ensureMigrated(); return this.hesap(req, url); }
     const pair = new WebSocketPair(); const [client, server] = Object.values(pair);
     const st = { peer: rid(), uid: null, name: '', rooms: {}, subs: {}, tk: BURST, tt: Date.now() };
     this.ctx.acceptWebSocket(server);
@@ -146,6 +181,7 @@ export class Dunya {
   async handle(c, m) {
     const st = c.st;
     if (m.t === 'hello') {
+      await this.ensureMigrated();
       const uid = String(m.uid || ''), key = String(m.key || '');
       if (!UID_RE.test(uid) || key.length < 16 || key.length > 128) return this.send(c.ws, { t: 'err', code: 'bad_hello' });
       const h = await sha(key), k = 'a:' + uid, old = await this.ctx.storage.get(k);
@@ -169,12 +205,19 @@ export class Dunya {
       case 'pres': {
         const r = String(m.r); if (st.rooms[r] === undefined || !m.pr || typeof m.pr !== 'object') return;
         const cur = st.rooms[r]; for (const k in m.pr) { if (m.pr[k] === null) delete cur[k]; else cur[k] = m.pr[k]; }
-        this.save(c); this.bcast(r, { t: 'pp', r, peer: st.peer, by: st.uid, pr: cur }, st.peer);
+        const tNow = Date.now(); if (tNow - (st._sv || 0) > 10000) { st._sv = tNow; this.save(c); }
+        this.bcast(r, { t: 'pp', r, peer: st.peer, by: st.uid, pr: cur }, st.peer);
         return;
       }
       case 'emit': {
         const r = String(m.r), ev = String(m.ev || '').slice(0, 24); if (st.rooms[r] === undefined || !ev) return;
-        this.bcast(r, { t: 'ev', r, ev, d: m.d, peer: st.peer, by: st.uid });
+        if (ev === 'ph' && m.d && m.d.to) {
+          const tc = this.conns.get(String(m.d.to));
+          if (tc && tc.st.rooms[r] !== undefined) this.send(tc.ws, { t: 'ev', r, ev, d: m.d, peer: st.peer, by: st.uid });
+          return;
+        }
+        const noSelf = ev === 'ms' || ev === 'mn' || ev === 'mq' || ev === 'mx' || ev === 'mh' || ev === 'mc' || ev === 'chat';
+        this.bcast(r, { t: 'ev', r, ev, d: m.d, peer: st.peer, by: st.uid }, noSelf ? st.peer : undefined);
         return;
       }
       case 'sub': {
