@@ -1,5 +1,5 @@
 {
-  "surum": "10.41.0",
+  "surum": "10.42.0",
   "tarih": "2026-12-11T10:19:28.000Z",
   "notlar": "Tüm oyun menüleri (Beceriler, Demirci, Dükkânlar, Pazar, Envanter, Topluluk, Görevler, Ayarlar) ortak Karakter tasarım standardında birleştirildi",
   "minUygulama": "9.0.0",
@@ -7,13 +7,13 @@
   "dosyalar": [
     {
       "yol": "index.html",
-      "boyut": 24479,
-      "sha256": "981e055a45633b4cf5a2860851a3f9d57a231c6f640447f1d90443782e86b66e"
+      "boyut": 24519,
+      "sha256": "9592d25cf03477f67a80d6786a5ca029937471be9a3a570bc1b83838cb377e6a"
     },
     {
       "yol": "oyna.html",
-      "boyut": 1895856,
-      "sha256": "3708307c8bc6e861129cabb62e598cb739458cec5d8829d215458f2078c78319"
+      "boyut": 1903510,
+      "sha256": "18eae69bbe5dbf5bb0db5d5fb6b627965c7bc4bd9e8c43e3883c811708e37b14"
     },
     {
       "yol": "site/bg.webp",
@@ -22,23 +22,23 @@
     },
     {
       "yol": "site/k_nin.webp",
-      "boyut": 29586,
-      "sha256": "10ef2e053eb861932edbe257015c0d8d5e32c3f4ccbea8718c6c08558709261f"
+      "boyut": 124570,
+      "sha256": "eba19f8e366422f7124f2a5cdb8d0536e13ed6f51094279d5ea1cf3418ff22db"
     },
     {
       "yol": "site/k_sham.webp",
-      "boyut": 30878,
-      "sha256": "f25cf7e51368096e8e1f488b519de8bccc1399f5f57b444362e56f757e57dfbd"
+      "boyut": 178864,
+      "sha256": "ca414df18c4ea224e25d5dcc18e860475cb40303f5710e126e0858b135f40af2"
     },
     {
       "yol": "site/k_sura.webp",
-      "boyut": 37352,
-      "sha256": "f5f4c768674df89a6b96cefd6bd4e9d2550fcbcabd59ab491f48a2492457322a"
+      "boyut": 140538,
+      "sha256": "ee1e7be47ba7400a40dc55600cbd1970a2b67d343cb74d6409aa8d15262f7dd3"
     },
     {
       "yol": "site/k_war.webp",
-      "boyut": 37958,
-      "sha256": "d23e5666f6f6019ab42c7913d70b1e610b7c67670f6ab21e471a4ed119ee8452"
+      "boyut": 151758,
+      "sha256": "2132f4a6bc9468c1efe0a307dc5ac54f8756555f6ba627f81c2001d11b340f7e"
     },
     {
       "yol": "veri/eqv_bas.glb",
@@ -596,5 +596,5 @@
       "sha256": "ce3671075f7d8f1a5eb1695e459d0abfd785df9c152db2f6fef06ec59da64690"
     }
   ],
-  "not": "Yenilenen ağaç, çam, PBR kaya ve yılbaşı ağacı tasarımları; her sisteme dengeli grafik kademeleri ve otomatik donanım algılama"
+  "not": "Yontma taş ve kiremit çatılı kuleler, sıfır takılma yetenek/GPU akıcılık motoru ve UHD açılış sitesi kahramanları"
 }

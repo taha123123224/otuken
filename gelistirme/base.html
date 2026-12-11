@@ -3945,16 +3945,16 @@ const RTGI=SM({tM:{value:null},tD:{value:null},uPI:{value:new THREE.Matrix4()},u
     vec3 p=vpos(vUv);vec3 n=normalize(cross(dFdx(p),dFdy(p)));if(dot(n,p)>0.)n=-n;
     vec3 t1=normalize(abs(n.y)<.9?cross(n,vec3(0.,1.,0.)):cross(n,vec3(1.,0.,0.)));vec3 t2=cross(n,t1);
     float a0=ign(gl_FragCoord.xy+uT)*6.2832;vec3 gi=vec3(0.);float occ=0.;
-    for(int i=0;i<6;i++){float fi=float(i);float ang=a0+fi*2.39996;float elev=.32+.52*fract(fi*.618+a0*.17);
+    for(int i=0;i<4;i++){float fi=float(i);float ang=a0+fi*2.39996;float elev=.34+.50*fract(fi*.618+a0*.17);
       vec3 dir=normalize(t1*cos(ang)*sqrt(1.-elev*elev)+t2*sin(ang)*sqrt(1.-elev*elev)+n*elev);
-      for(int s=1;s<=4;s++){float dist=(.35+float(s)*.72)*(1.+min(-p.z*.025,1.2));vec3 sp=p+dir*dist;
+      for(int s=1;s<=3;s++){float dist=(.42+float(s)*.95)*(1.+min(-p.z*.025,1.2));vec3 sp=p+dir*dist;
         vec4 clip=uP*vec4(sp,1.);if(clip.w<=.01)break;vec2 suv=clip.xy/clip.w*.5+.5;
         if(suv.x<.01||suv.x>.99||suv.y<.01||suv.y>.99)break;
         float sd=texture2D(tD,suv).x;if(sd>=.99995)continue;
         vec3 hp=vpos(suv);float dz=sp.z-hp.z;
         if(dz>-.06&&dz<1.35){vec3 rad=min(texture2D(tM,suv).rgb,vec3(2.8));float att=1./(1.+dist*dist*.32);
           gi+=rad*att*max(dot(n,dir),.1);occ+=att*(1.-smoothstep(.35,2.6,dist));break;}}}
-    gl_FragColor=vec4(gi/6.,clamp(1.-occ*.16,0.,1.));}`);
+    gl_FragColor=vec4(gi/4.,clamp(1.-occ*.22,0.,1.));}`);
 const GIBLUR=SM({t:{value:null},tD:{value:null},uPI:{value:new THREE.Matrix4()},d:{value:new THREE.Vector2()}},
   DEPTHFN+`uniform sampler2D t;uniform vec2 d;varying vec2 vUv;
   void main(){float z0=vpos(vUv).z;vec4 s=vec4(0.);float w=0.;
@@ -3991,8 +3991,9 @@ function ppSize(){const w=Math.max(2,Math.round(W*DPR)),h=Math.max(2,Math.round(
   const mk=(a,b,o={})=>new THREE.WebGLRenderTarget(a,b,Object.assign({type:THREE.HalfFloatType,depthBuffer:false},o));
   for(const k of ['rt','h1','h2','q1','q2','ao','ao2','gr','gi','gi2'])if(PP[k])PP[k].dispose();
   const dt=new THREE.DepthTexture(w,h);dt.type=THREE.UnsignedIntType;
-  PP.rt=mk(w,h,{depthBuffer:true,depthTexture:dt,samples:isTouch?0:4});const hw=w>>1,hh=h>>1,qw=w>>2,qh=h>>2;
-  PP.h1=mk(hw,hh);PP.h2=mk(hw,hh);PP.q1=mk(qw,qh);PP.q2=mk(qw,qh);PP.ao=mk(hw,hh,{type:THREE.UnsignedByteType});PP.ao2=mk(hw,hh,{type:THREE.UnsignedByteType});PP.gr=mk(qw,qh,{type:THREE.UnsignedByteType});PP.gi=mk(hw,hh);PP.gi2=mk(hw,hh);}
+  const msaa=(isTouch||CFG.quality==='dusuk'||CFG.quality==='orta'||CFG.quality==='yuksek')?0:2;
+  PP.rt=mk(w,h,{depthBuffer:true,depthTexture:dt,samples:msaa});const hw=w>>1,hh=h>>1,qw=w>>2,qh=h>>2,gw=Math.max(2,Math.round(w*.4)),gh=Math.max(2,Math.round(h*.4));
+  PP.h1=mk(hw,hh);PP.h2=mk(hw,hh);PP.q1=mk(qw,qh);PP.q2=mk(qw,qh);PP.ao=mk(hw,hh,{type:THREE.UnsignedByteType});PP.ao2=mk(hw,hh,{type:THREE.UnsignedByteType});PP.gr=mk(qw,qh,{type:THREE.UnsignedByteType});PP.gi=mk(gw,gh);PP.gi2=mk(gw,gh);}
 function pass(mat,target){FSQ.material=mat;R3.setRenderTarget(target);R3.render(FSC,FCAM);}
 const _sv=new THREE.Vector3();
 function renderFinal(env){if(!postOn()||!PP.ok){R3.setRenderTarget(null);R3.render(SC,CAM3);return;}

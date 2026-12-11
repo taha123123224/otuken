@@ -83,8 +83,9 @@ function grPatchEntity(root,boost){if(!root)return;try{root.traverse(o=>{if(!o.i
   const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms)grRimMat(m,boost);});}catch(e){}}
 if(typeof buildHero==='function'){const _bh=buildHero;buildHero=function(){const R=_bh.apply(this,arguments);if(R&&R.root)grPatchEntity(R.root,true);return R;};}
 if(typeof buildMount==='function'){const _bm=buildMount;buildMount=function(){const R=_bm.apply(this,arguments);if(R&&R.root)grPatchEntity(R.root,true);return R;};}
-// ---- anizotropik doku süzme + tüm PBR yapı/zırh malzemelerine ENVMAP bağlama ----
-{const GA={seen:new WeakSet(),last:0};function grAniso(){try{if(typeof R3==='undefined'||!R3.capabilities)return;
+// ---- sıfır takılma: açılışta yetenek efektleri ve gölgelendiricileri ön-ısıt + periyodik tam sahne taraması yerine tek seferlik anizotropik geçiş ----
+{const GA={seen:new WeakSet(),last:0,warm:0};
+function grAniso(){try{if(typeof R3==='undefined'||!R3.capabilities)return;
   const mx=Math.min(grTier().aniso,R3.capabilities.getMaxAnisotropy()||1);if(mx<=1)return;
   if(GA.last!==mx){GA.seen=new WeakSet();GA.last=mx;}
   SC.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):null;if(!ms)return;for(const m of ms){if(!m||GA.seen.has(m))continue;GA.seen.add(m);
@@ -92,4 +93,12 @@ if(typeof buildMount==='function'){const _bm=buildMount;buildMount=function(){co
     for(const k of ['map','normalMap','roughnessMap','aoMap','emissiveMap']){const t=m[k];if(t&&t.isTexture&&!t.isDataTexture&&t.anisotropy!==mx){t.anisotropy=mx;t.needsUpdate=true;}}}});
   if(typeof FOL!=='undefined'&&FOL.atlas&&FOL.atlas.anisotropy!==mx){FOL.atlas.anisotropy=mx;FOL.atlas.needsUpdate=true;}
 }catch(e){}}
-setInterval(()=>{if(state==='play')grAniso();},3500);}
+function grPrewarm(){if(GA.warm)return;GA.warm=1;try{
+  if(typeof fx2Init==='function')fx2Init();
+  if(typeof fx3ShieldTex==='function')fx3ShieldTex();
+  if(typeof glowTex==='function')glowTex();
+  grAniso();
+  if(typeof R3!=='undefined'&&R3.compile&&typeof SC!=='undefined'&&typeof CAM3!=='undefined')R3.compile(SC,CAM3);
+}catch(e){}}
+if(typeof applyQuality==='function'){const _aq2=applyQuality;applyQuality=function(){_aq2.apply(this,arguments);setTimeout(grAniso,120);};}
+const _wt=setInterval(()=>{if(state==='play'&&typeof P!=='undefined'&&P){clearInterval(_wt);setTimeout(grPrewarm,450);}},600);}

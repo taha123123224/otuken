@@ -27,9 +27,52 @@ function wlStone(col,cx,cy,dark){const m=new THREE.MeshStandardMaterial({color:c
        diffuseColor.rgb*=tone*(.72+.28*bev);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.22,.2,.18),mortar*.85);
        diffuseColor.rgb*=1.-.12*uD;}`);};
   m.customProgramCacheKey=()=>'wlstone'+(dark?1:0)+cx.toFixed(1)+cy.toFixed(1);return m;}
+// kule taş örgüsü ve kiremit çatı için yüksek çözünürlüklü PBR dokular (tüm burç ve kapı kulelerinde kesintisiz çalışır)
+let _WLTEX=null;
+function wlTowerMats(){if(_WLTEX)return _WLTEX;
+  // 1) 512x512 yontma kesme taş duvar dokusu + kabartma normal haritası
+  const S=512,c=document.createElement('canvas'),n=document.createElement('canvas');c.width=c.height=n.width=n.height=S;
+  const g=c.getContext('2d'),ng=n.getContext('2d'),rr=mulberry(907);
+  g.fillStyle='#3a342c';g.fillRect(0,0,S,S);ng.fillStyle='#6060ff';ng.fillRect(0,0,S,S);
+  const rows=10,rh=S/rows;
+  for(let r=0;r<rows;r++){let x=-(r%2)*32;
+    while(x<S){const bw=58+rr()*46,y=r*rh,v=145+rr()*42|0,warm=rr()*14|0;
+      g.fillStyle=`rgb(${v+warm},${v+warm*.55|0},${v-8})`;g.fillRect(x+2,y+2,bw-4,rh-4);
+      // taş içi damar ve hafif gölge
+      const gr=g.createLinearGradient(x,y,x,y+rh);gr.addColorStop(0,'rgba(255,248,232,.14)');gr.addColorStop(.5,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(20,16,12,.22)');
+      g.fillStyle=gr;g.fillRect(x+2,y+2,bw-4,rh-4);
+      for(let k=0;k<8;k++){g.fillStyle=`rgba(${rr()<.5?40:230},${rr()<.5?36:220},${rr()<.5?30:200},.09)`;g.fillRect(x+4+rr()*(bw-10),y+4+rr()*(rh-8),4+rr()*12,2+rr()*4);}
+      // normal haritası (kenar pahları + düz yüz)
+      ng.fillStyle='#8080ff';ng.fillRect(x+4,y+4,bw-8,rh-8);
+      ng.fillStyle='#80b8ff';ng.fillRect(x+3,y+2,bw-6,3);ng.fillStyle='#8048ff';ng.fillRect(x+3,y+rh-5,bw-6,3);
+      ng.fillStyle='#b880ff';ng.fillRect(x+2,y+3,3,rh-6);ng.fillStyle='#4880ff';ng.fillRect(x+bw-5,y+3,3,rh-6);
+      x+=bw;}}
+  // alt kısımda hafif yosun/toprak eskitmesi
+  const mg=g.createLinearGradient(0,S*.72,0,S);mg.addColorStop(0,'rgba(52,58,28,0)');mg.addColorStop(1,'rgba(48,54,26,.34)');g.fillStyle=mg;g.fillRect(0,S*.72,S,S*.28);
+  const sMap=new THREE.CanvasTexture(c);sMap.colorSpace=THREE.SRGBColorSpace;sMap.wrapS=sMap.wrapT=THREE.RepeatWrapping;sMap.repeat.set(2.5,2.2);sMap.anisotropy=8;
+  const sNrm=new THREE.CanvasTexture(n);sNrm.wrapS=sNrm.wrapT=THREE.RepeatWrapping;sNrm.repeat.set(2.5,2.2);sNrm.anisotropy=8;
+  const tStone=new THREE.MeshStandardMaterial({map:sMap,normalMap:sNrm,normalScale:new THREE.Vector2(.85,.85),color:0xd8d0c2,roughness:.82,metalness:.04,envMap:typeof ENVMAP!=='undefined'?ENVMAP:null,envMapIntensity:.55});
+  const tStoneD=new THREE.MeshStandardMaterial({map:sMap,normalMap:sNrm,normalScale:new THREE.Vector2(.7,.7),color:0xa89f90,roughness:.86,metalness:.04,envMap:typeof ENVMAP!=='undefined'?ENVMAP:null,envMapIntensity:.45});
+  // 2) 512x512 sırlı kiremit çatı dokusu + normal haritası (düz siyah koni yerine gerçekçi kiremit çatı)
+  const rc=document.createElement('canvas'),rn=document.createElement('canvas');rc.width=rc.height=rn.width=rn.height=S;
+  const rg=rc.getContext('2d'),rng2=rn.getContext('2d');
+  rg.fillStyle='#1c262c';rg.fillRect(0,0,S,S);rng2.fillStyle='#8080ff';rng2.fillRect(0,0,S,S);
+  const tw=32,th=32;
+  for(let y=0;y<S;y+=th)for(let x=0;x<S;x+=tw){const ox=((y/th)&1)?tw/2:0,xx=(x+ox)%S;
+    const gr=rg.createLinearGradient(xx,y,xx+tw,y);gr.addColorStop(0,'#1d2930');gr.addColorStop(.42,'#465c66');gr.addColorStop(.62,'#364952');gr.addColorStop(1,'#182228');
+    rg.fillStyle=gr;rg.beginPath();rg.moveTo(xx+1,y+th);rg.lineTo(xx+1,y+5);rg.quadraticCurveTo(xx+tw/2,y-2,xx+tw-1,y+5);rg.lineTo(xx+tw-1,y+th);rg.fill();
+    rg.fillStyle='rgba(0,0,0,.48)';rg.fillRect(xx,y+th-5,tw,5);rg.fillStyle='rgba(200,225,235,.14)';rg.fillRect(xx+8,y+4,12,3);
+    rng2.fillStyle='#9a88ff';rng2.fillRect(xx+2,y+3,tw/2-2,th-6);rng2.fillStyle='#6688ff';rng2.fillRect(xx+tw/2,y+3,tw/2-2,th-6);rng2.fillStyle='#8048ff';rng2.fillRect(xx,y+th-5,tw,5);}
+  const rMap=new THREE.CanvasTexture(rc);rMap.colorSpace=THREE.SRGBColorSpace;rMap.wrapS=rMap.wrapT=THREE.RepeatWrapping;rMap.repeat.set(3.5,2.2);rMap.anisotropy=8;
+  const rNrm=new THREE.CanvasTexture(rn);rNrm.wrapS=rNrm.wrapT=THREE.RepeatWrapping;rNrm.repeat.set(3.5,2.2);rNrm.anisotropy=8;
+  const tRoof=new THREE.MeshStandardMaterial({map:rMap,normalMap:rNrm,normalScale:new THREE.Vector2(.9,.9),color:0xccd8de,roughness:.56,metalness:.14,envMap:typeof ENVMAP!=='undefined'?ENVMAP:null,envMapIntensity:.85});
+  const tRed=new THREE.MeshStandardMaterial({color:0x8a241a,roughness:.62,metalness:.06,envMap:typeof ENVMAP!=='undefined'?ENVMAP:null,envMapIntensity:.45});
+  const tGold=new THREE.MeshStandardMaterial({color:0xdfb254,emissive:0x3a2606,emissiveIntensity:.35,metalness:.82,roughness:.24,envMap:typeof ENVMAP!=='undefined'?ENVMAP:null,envMapIntensity:1.3});
+  const tSlit=new THREE.MeshBasicMaterial({color:0x14110e});
+  return _WLTEX={tStone,tStoneD,tRoof,tRed,tGold,tSlit};}
 wlBuild=function(){if(WL.built||!SC||!WL.stakes)return;WL.built=true;
-  const Y0=WL.rings[0],stone=wlStone('#9a9284',Y0.x,Y0.y,0),stoneD=wlStone('#7a7368',Y0.x,Y0.y,1),wood=new THREE.MeshLambertMaterial({color:0x6a4a2c}),dark=new THREE.MeshLambertMaterial({color:0x3a281a}),
-    red=new THREE.MeshLambertMaterial({color:0x9a2a1e}),tile=new THREE.MeshLambertMaterial({color:0x2e3a40}),gold=new THREE.MeshLambertMaterial({color:0xd2a84a,emissive:0x3a2a08});
+  const Y0=WL.rings[0],stone=wlStone('#9a9284',Y0.x,Y0.y,0),stoneD=wlStone('#7a7368',Y0.x,Y0.y,1),TM=wlTowerMats(),wood=new THREE.MeshLambertMaterial({color:0x6a4a2c}),dark=new THREE.MeshLambertMaterial({color:0x3a281a}),
+    red=TM.tRed,tile=TM.tRoof,gold=TM.tGold;
   const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),p=new THREE.Vector3(),s=new THREE.Vector3(),col=new THREE.Color();
   const Ys=WL.stakes.filter(t=>t[3]),Ps=WL.stakes.filter(t=>!t[3]);
   // --- Yongan taş suru: her kazık noktasında bir blok (kesintisiz), üstte sırayla mazgal dişleri
@@ -37,12 +80,20 @@ wlBuild=function(){if(WL.built||!SC||!WL.stakes)return;WL.built=true;
     const B=new THREE.InstancedMesh(blk,stone,Ys.length),C=new THREE.InstancedMesh(cap,stoneD,Ys.length),M=new THREE.InstancedMesh(mer,stone,Math.ceil(Ys.length/2)+1);let mi=0;
     Ys.forEach(([x,y,a],i)=>{q.setFromEuler(e.set(0,-a,0));p.set(x,hAt(x,y)-.35,y);s.set(1,1,1);m4.compose(p,q,s);B.setMatrixAt(i,m4);C.setMatrixAt(i,m4);const h=hash(x*13|0,y*7|0);col.setHSL(.08,.06,.5+h*.12);B.setColorAt(i,col);if(i%2===0&&mi<M.count){M.setMatrixAt(mi++,m4);}});
     M.count=mi;for(const I of [B,C,M]){I.castShadow=true;I.receiveShadow=true;SC.add(I);}}
-  // yuvarlak burçlar: Yongan surunda eşit aralıklarla, kiremit külahlı ve fenerli
-  {const tileM=new THREE.MeshLambertMaterial({color:0x2e3a40}),redM=new THREE.MeshLambertMaterial({color:0x9a2a1e});let last=-1e9;Ys.forEach(([x,y,a],i)=>{if(i-last<34)return;if((WL.gates||[]).some(g=>g.big&&Math.abs(angDiff(g.a,a))<.16))return;last=i;
-    const G=new THREE.Group();G.position.set(x,hAt(x,y)-.3,y);const b=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.6,5.2,18),stone);b.position.y=2.6;b.castShadow=b.receiveShadow=true;G.add(b);
-    const c=new THREE.Mesh(new THREE.CylinderGeometry(1.62,1.5,.25,18),stoneD);c.position.y=5.25;G.add(c);for(let k=0;k<10;k++){const q=k/10*TAU,m=new THREE.Mesh(new THREE.BoxGeometry(.42,.55,.42),stone);m.position.set(Math.cos(q)*1.45,5.65,Math.sin(q)*1.45);m.rotation.y=-q;G.add(m);}
-    for(let k=0;k<6;k++){const q=k/6*TAU,p=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,1.2,6),redM);p.position.set(Math.cos(q)*1.05,6.0,Math.sin(q)*1.05);G.add(p);}
-    const r=new THREE.Mesh(new THREE.ConeGeometry(1.9,1.5,12),tileM);r.position.y=7.2;r.castShadow=true;G.add(r);const f=new THREE.Mesh(new THREE.SphereGeometry(.14,8,6),new THREE.MeshLambertMaterial({color:0xd8a84a}));f.position.y=8.0;G.add(f);
+  // yuvarlak burçlar: yontma taş gövde, taş korniş halkaları, ok mazgalları, sırlı kiremit külah ve altın alem
+  {let last=-1e9;Ys.forEach(([x,y,a],i)=>{if(i-last<34)return;if((WL.gates||[]).some(g=>g.big&&Math.abs(angDiff(g.a,a))<.16))return;last=i;
+    const G=new THREE.Group();G.position.set(x,hAt(x,y)-.3,y);
+    const base=new THREE.Mesh(new THREE.CylinderGeometry(1.66,1.82,.65,18),TM.tStoneD);base.position.y=.32;base.castShadow=base.receiveShadow=true;G.add(base);
+    const b=new THREE.Mesh(new THREE.CylinderGeometry(1.42,1.62,4.85,18),TM.tStone);b.position.y=2.85;b.castShadow=b.receiveShadow=true;G.add(b);
+    const mid=new THREE.Mesh(new THREE.CylinderGeometry(1.56,1.58,.18,18),TM.tStoneD);mid.position.y=2.95;G.add(mid);
+    const c=new THREE.Mesh(new THREE.CylinderGeometry(1.70,1.52,.32,18),TM.tStoneD);c.position.y=5.32;c.castShadow=true;G.add(c);
+    for(let k=0;k<4;k++){const q=k*Math.PI/2+.4,sl=new THREE.Mesh(new THREE.BoxGeometry(.16,.68,.12),TM.tSlit);sl.position.set(Math.cos(q)*1.50,3.85,Math.sin(q)*1.50);sl.rotation.y=-q;G.add(sl);}
+    for(let k=0;k<10;k++){const q=k/10*TAU,m=new THREE.Mesh(new THREE.BoxGeometry(.44,.56,.44),TM.tStone);m.position.set(Math.cos(q)*1.48,5.72,Math.sin(q)*1.48);m.rotation.y=-q;m.castShadow=true;G.add(m);}
+    for(let k=0;k<6;k++){const q=k/6*TAU,p=new THREE.Mesh(new THREE.CylinderGeometry(.085,.09,1.25,8),red);p.position.set(Math.cos(q)*1.08,6.05,Math.sin(q)*1.08);G.add(p);}
+    const eave=new THREE.Mesh(new THREE.ConeGeometry(2.12,.38,16),tile);eave.position.y=6.62;eave.castShadow=true;G.add(eave);
+    const r=new THREE.Mesh(new THREE.ConeGeometry(1.88,1.55,16),tile);r.position.y=7.38;r.castShadow=true;G.add(r);
+    const f=new THREE.Mesh(new THREE.SphereGeometry(.14,10,8),gold);f.position.y=8.18;G.add(f);
+    const sp=new THREE.Mesh(new THREE.ConeGeometry(.07,.38,8),gold);sp.position.y=8.44;G.add(sp);
     SC.add(G);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const k=(Math.floor(y)+dy)*MW+Math.floor(x)+dx;if(!solid[k])solid[k]=7;}LIGHTSRC.push({x,y:hAt(x,y)+5.5,z:y,c:0xff9a40,i:1,night:1});});}
   // --- oba palisatı: taş temel + sivri kazık + iki kuşak
   {const base=new THREE.BoxGeometry(.6,.6,.85);base.translate(0,.2,0);const body=new THREE.CylinderGeometry(.14,.16,2.4,6);body.translate(0,1.4,0);const tip=new THREE.ConeGeometry(.14,.4,6);tip.translate(0,2.8,0);
@@ -51,13 +102,19 @@ wlBuild=function(){if(WL.built||!SC||!WL.stakes)return;WL.built=true;
     for(const I of [Bb,Bd,Bt]){I.castShadow=true;I.receiveShadow=true;SC.add(I);}
     const rail=new THREE.BoxGeometry(.08,.12,1);const ri=[];for(let i=0;i<Ps.length-1;i++){const A=Ps[i],Bq=Ps[i+1];const d=Math.hypot(Bq[0]-A[0],Bq[1]-A[1]);if(d>.9)continue;for(const yy of [.95,1.9])ri.push([(A[0]+Bq[0])/2,(A[1]+Bq[1])/2,yy,Math.atan2(Bq[0]-A[0],Bq[1]-A[1]),d]);}
     const rm=new THREE.InstancedMesh(rail,dark,Math.max(1,ri.length));ri.forEach(([x,z,yy,r,d],i)=>{q.setFromEuler(e.set(0,r,0));p.set(x,hAt(x,z)+yy,z);s.set(1,1,d+.05);m4.compose(p,q,s);rm.setMatrixAt(i,m4);});rm.count=ri.length;rm.castShadow=true;SC.add(rm);}
-  // --- kuleler: Yongan'da taş burç, obalarda ahşap gözetleme kulesi
+  // --- kuleler: Yongan'da yontma taş burç + kiremit çatı, obalarda ahşap gözetleme kulesi
   const post=new THREE.CylinderGeometry(.12,.14,4.2,6);post.translate(0,2.1,0);const plat=new THREE.BoxGeometry(1.9,.18,1.9);const rf=new THREE.ConeGeometry(1.45,1.3,4);
   const Yr=WL.rings[0];
   for(const [x,y,a] of WL.towers){const G=new THREE.Group();G.position.set(x,hAt(x,y)-.1,y);G.rotation.y=-a+Math.PI/4;const big=Math.abs(Math.hypot(x-Yr.x,y-Yr.y)-Yr.r)<1;
-    if(big){const t=new THREE.Mesh(new THREE.BoxGeometry(2.2,4.4,2.2),stone);t.position.y=1.9;t.castShadow=true;G.add(t);const c=new THREE.Mesh(new THREE.BoxGeometry(2.5,.2,2.5),stoneD);c.position.y=4.15;G.add(c);
-      for(const [ox,oz] of [[-1,-1],[1,-1],[-1,1],[1,1],[0,-1.1],[0,1.1],[-1.1,0],[1.1,0]]){const m=new THREE.Mesh(new THREE.BoxGeometry(.4,.5,.4),stone);m.position.set(ox,4.5,oz);G.add(m);}
-      const r=new THREE.Mesh(new THREE.ConeGeometry(1.9,1.4,4),tile);r.position.y=5.6;r.rotation.y=Math.PI/4;r.castShadow=true;G.add(r);for(const [ox,oz] of [[-.9,-.9],[.9,-.9],[-.9,.9],[.9,.9]]){const c2=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,1.1,6),red);c2.position.set(ox,4.75,oz);G.add(c2);}}
+    if(big){const bs=new THREE.Mesh(new THREE.BoxGeometry(2.48,.58,2.48),TM.tStoneD);bs.position.y=.22;bs.castShadow=bs.receiveShadow=true;G.add(bs);
+      const t=new THREE.Mesh(new THREE.BoxGeometry(2.22,4.15,2.22),TM.tStone);t.position.y=2.25;t.castShadow=t.receiveShadow=true;G.add(t);
+      const mid=new THREE.Mesh(new THREE.BoxGeometry(2.38,.16,2.38),TM.tStoneD);mid.position.y=2.45;G.add(mid);
+      const c=new THREE.Mesh(new THREE.BoxGeometry(2.58,.24,2.58),TM.tStoneD);c.position.y=4.35;c.castShadow=true;G.add(c);
+      for(const [ox,oz,ry] of [[0,1.12,0],[0,-1.12,0],[1.12,0,Math.PI/2],[-1.12,0,Math.PI/2]]){const sl=new THREE.Mesh(new THREE.BoxGeometry(.18,.62,.08),TM.tSlit);sl.position.set(ox,3.3,oz);sl.rotation.y=ry;G.add(sl);}
+      for(const [ox,oz] of [[-1,-1],[1,-1],[-1,1],[1,1],[0,-1.12],[0,1.12],[-1.12,0],[1.12,0]]){const m=new THREE.Mesh(new THREE.BoxGeometry(.42,.52,.42),TM.tStone);m.position.set(ox,4.68,oz);m.castShadow=true;G.add(m);}
+      const r=new THREE.Mesh(new THREE.ConeGeometry(2.05,1.45,4),tile);r.position.y=5.75;r.rotation.y=Math.PI/4;r.castShadow=true;G.add(r);
+      const f=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),gold);f.position.y=6.5;G.add(f);
+      for(const [ox,oz] of [[-.9,-.9],[.9,-.9],[-.9,.9],[.9,.9]]){const c2=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,1.15,8),red);c2.position.set(ox,4.9,oz);G.add(c2);}}
     else{for(const [ox,oz] of [[-.75,-.75],[.75,-.75],[-.75,.75],[.75,.75]]){const m=new THREE.Mesh(post,wood);m.position.set(ox,0,oz);m.castShadow=true;G.add(m);}
       const pl=new THREE.Mesh(plat,dark);pl.position.y=3.3;pl.castShadow=true;G.add(pl);for(const [ox,oz,w,dd] of [[0,-.9,1.9,.08],[0,.9,1.9,.08],[-.9,0,.08,1.9],[.9,0,.08,1.9]]){const b=new THREE.Mesh(new THREE.BoxGeometry(w,.5,dd),wood);b.position.set(ox,3.65,oz);G.add(b);}
       const r=new THREE.Mesh(rf,tile);r.position.y=4.85;r.rotation.y=Math.PI/4;r.castShadow=true;G.add(r);}

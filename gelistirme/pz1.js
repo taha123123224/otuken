@@ -60,8 +60,12 @@ function pzBuild(){if(PZ.built||!SC||!PZR.ok)return;PZ.built=1;const cx=PZR.x,cy
     const L=PZR.wall,B=new THREE.InstancedMesh(blk,sm,L.length),C=new THREE.InstancedMesh(cap,sd,L.length),Mm=new THREE.InstancedMesh(mer,sm,Math.ceil(L.length/2)+1),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),p=new THREE.Vector3(),sc=new THREE.Vector3(1,1,1);let mi=0;
     L.forEach(([x,y,a],i)=>{q.setFromEuler(e.set(0,-a,0));p.set(x,hAt(x,y)-.3,y);m4.compose(p,q,sc);B.setMatrixAt(i,m4);C.setMatrixAt(i,m4);if(i%2===0)Mm.setMatrixAt(mi++,m4);});Mm.count=mi;for(const I of [B,C,Mm]){I.castShadow=I.receiveShadow=true;SC.add(I);}
     for(let k=0;k<8;k++){const a=k/8*TAU+Math.PI/8;if(PZR.gates.some(g=>Math.abs(angDiff(g,a))<.2))continue;const x=cx+Math.cos(a)*(r+.4),y=cy+Math.sin(a)*(r+.4),G=new THREE.Group();G.position.set(x,hAt(x,y)-.3,y);
-      const t=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.4,4.2,16),sm);t.position.y=2.1;t.castShadow=true;G.add(t);const rf=new THREE.Mesh(new THREE.ConeGeometry(1.7,1.4,12),tile);rf.position.y=5;rf.castShadow=true;G.add(rf);
-      for(let j=0;j<8;j++){const b=j/8*TAU,m=new THREE.Mesh(new THREE.BoxGeometry(.38,.45,.38),sm);m.position.set(Math.cos(b)*1.25,4.4,Math.sin(b)*1.25);G.add(m);}SC.add(G);}}
+      const TM=typeof wlTowerMats==='function'?wlTowerMats():null;
+      const t=new THREE.Mesh(new THREE.CylinderGeometry(1.22,1.42,4.2,16),TM?TM.tStone:sm);t.position.y=2.1;t.castShadow=t.receiveShadow=true;G.add(t);
+      const tc=new THREE.Mesh(new THREE.CylinderGeometry(1.48,1.3,.24,16),TM?TM.tStoneD:sd);tc.position.y=4.22;G.add(tc);
+      const rf=new THREE.Mesh(new THREE.ConeGeometry(1.82,1.45,14),TM?TM.tRoof:tile);rf.position.y=5.12;rf.castShadow=true;G.add(rf);
+      if(TM){const fg=new THREE.Mesh(new THREE.SphereGeometry(.11,8,6),TM.tGold);fg.position.y=5.88;G.add(fg);}
+      for(let j=0;j<8;j++){const b=j/8*TAU,m=new THREE.Mesh(new THREE.BoxGeometry(.38,.45,.38),TM?TM.tStone:sm);m.position.set(Math.cos(b)*1.25,4.48,Math.sin(b)*1.25);G.add(m);}SC.add(G);}}
   const gates=PZR.gates.map(a=>({a0:a,a1:a}));
   for(const gt of gates){const a=(gt.a0+gt.a1)/2,x=cx+Math.cos(a)*(r+.4),y=cy+Math.sin(a)*(r+.4);const G=gtPaifang(5.7,5.4,{txt:'PAZAR'});G.position.set(x,hAt(x,y),y);G.rotation.y=-a;SC.add(G);}
 }
