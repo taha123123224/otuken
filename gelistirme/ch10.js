@@ -43,9 +43,9 @@ renderChar=function(){const c=CLS[P.cls],need=expNeed(P.lvl),pc=Math.min(100,P.e
 .c10-ring{width:96px;height:96px;border-radius:50%;overflow:hidden;background:#000;
   box-shadow:0 0 0 2px #000,0 0 0 4px #d6a95e,0 0 0 5px #000,0 0 0 7px color-mix(in srgb,var(--cc) 70%,#000),0 0 0 8px #000,0 0 22px color-mix(in srgb,var(--cc) 60%,transparent)}
 .c10-ring img,.c10-ring canvas{width:100%;height:100%;object-fit:cover;display:block}
-.c10-lv{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);width:44px;height:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);background:linear-gradient(180deg,#7a2a18,#3a1008);filter:drop-shadow(0 0 1px #000)}
-.c10-lv::before{content:"";position:absolute;inset:1px;clip-path:inherit;background:linear-gradient(180deg,#a8442a,#4a160c);z-index:-1}
+.c10-lv{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);width:46px;height:31px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 31'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fbe7b0'/%3E%3Cstop offset='.5' stop-color='%23c99548'/%3E%3Cstop offset='1' stop-color='%235a3614'/%3E%3C/linearGradient%3E%3ClinearGradient id='r' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%239a321c'/%3E%3Cstop offset='1' stop-color='%23340c05'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='2,1.5 44,1.5 44,19 23,29.5 2,19' fill='url(%23g)' stroke='%230c0603' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='4.2,3.6 41.8,3.6 41.8,17.8 23,27.1 4.2,17.8' fill='url(%23r)' stroke='%231c0803' stroke-width='.9'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 2px 4px #000c)}
+.c10-lv::before{display:none}
 .c10-lv span{font:700 7px 'Alegreya SC',serif;letter-spacing:.2em;color:#f0c890;margin-top:-4px}.c10-lv b{font:800 14px/1 'Alegreya Sans',sans-serif;color:#fff4dc;text-shadow:0 1px 2px #000}
 .c10-id{min-width:0;display:flex;flex-direction:column;gap:5px}
 .c10-nm{font:700 23px/1.05 'Alegreya SC','Cinzel',serif;color:#ffe9b8;letter-spacing:.04em;text-shadow:0 2px 6px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

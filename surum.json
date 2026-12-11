@@ -1,7 +1,7 @@
 {
- "surum": "10.36.2",
- "tarih": "2026-12-11T09:42:44.000Z",
- "notlar": "Sol üst karakter profil madalyonu, dövme bronz çerçeve ve gömme üçlü metal durum çubukları",
+ "surum": "10.37.0",
+ "tarih": "2026-12-11T10:19:28.000Z",
+ "notlar": "Tüm oyun menüleri (Beceriler, Demirci, Dükkânlar, Pazar, Envanter, Topluluk, Görevler, Ayarlar) ortak Karakter tasarım standardında birleştirildi",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
@@ -12,8 +12,8 @@
   },
   {
    "yol": "oyna.html",
-   "boyut": 1853689,
-   "sha256": "add33456c59e5cb503bdd07cef02a9162cb2e8fb02f25d1c43e9eb36c821b095"
+   "boyut": 1877693,
+   "sha256": "04f0e8366afa0d3e17b7e7a5c003dcdd099a869a02ebc6ea08359c947c8e9307"
   },
   {
    "yol": "site/bg.webp",

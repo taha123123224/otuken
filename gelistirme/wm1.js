@@ -4,7 +4,7 @@
 // genişletildi ve yatay kaydırma kaldırıldı (satırlar pencereye sığar).
 const WM={order:[],moved:new Set()};
 function wmPlace(){if(innerWidth<760)return;const vis=WM.order.filter(p=>!p.hidden&&p.offsetParent!==null);if(!vis.length)return;
-  const top=78,bottom=innerHeight-150,gap=12;const ws=vis.map(p=>p.getBoundingClientRect().width||360);const tot=ws.reduce((a,b)=>a+b,0)+gap*(vis.length-1);
+  const top=116,bottom=innerHeight-128,gap=34;const ws=vis.map(p=>p.getBoundingClientRect().width||360);const tot=ws.reduce((a,b)=>a+b,0)+gap*(vis.length-1);
   let x=Math.max(10,(innerWidth-tot)/2);const fit=tot<=innerWidth-20;
   vis.forEach((p,i)=>{if(WM.moved.has(p))return;const h=Math.min(p.getBoundingClientRect().height||400,bottom-top);p.style.maxHeight=(bottom-top)+'px';
     let L,Tp;if(fit){L=x;x+=ws[i]+gap;Tp=Math.max(top,Math.min(top+20,bottom-h));}else{L=Math.min(innerWidth-ws[i]-10,40+i*46);Tp=Math.min(top+i*34,bottom-h);}

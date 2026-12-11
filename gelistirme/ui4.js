@@ -57,7 +57,7 @@ renderSmith=function(){const list=upgradables();if(smithSel&&!getRef(smithSel))s
 // 4) Skill book: big icon tiles, level badge, three-stage mastery bar (normal 1–17 · M1–M10 · G1–G10)
 {const rs=renderSkills;renderSkills=function(){if(skTab!=='active'){rs();return;}const sks=SKILLS[P.cls],bk=countItem('b_skill'),so=countItem('b_soul');
   let h=`<div class="tabs"><button data-sktab="active" class="on">Aktif</button><button data-sktab="passive">Pasif</button><button data-sktab="ride">Binicilik</button></div>
-    <div class="sk-head"><div class="sk-pts"><b>${P.skillPts}</b><span>beceri puanı</span></div><div class="sk-inv"><span><img src="${iconUrl('b_skill',0)}" alt="">${bk}</span><span><img src="${iconUrl('b_soul',0)}" alt="">${so}</span></div></div>
+    <div class="sk-head ${P.skillPts>0?'on':''}"><div class="sk-pts"><span>Dağıtılabilir beceri puanı</span><b>${P.skillPts}</b></div><div class="sk-inv"><span title="Beceri Kitabı"><img src="${iconUrl('b_skill',0)}" alt="">${bk}</span><span title="Ruh Taşı"><img src="${iconUrl('b_soul',0)}" alt="">${so}</span></div></div>
     <p class="sk-tip">Puanla 17'ye kadar · Beceri Kitabı ile M1–M10 · Ruh Taşı ile G1–G10</p>`;
   sks.forEach((sk,i)=>{const lv=P.skills[i],lab=skLabel(lv),st=lv<17?'n':lv<27?'m':'g';let btn;
     if(lv<17)btn=`<button class="btn pri" data-skup="${i}" ${P.skillPts>0?'':'disabled'}>+1</button>`;else if(lv<27)btn=`<button class="btn" data-book="${i}" ${bk?'':'disabled'}><img src="${iconUrl('b_skill',0)}" alt="">Oku</button>`;
