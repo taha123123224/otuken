@@ -1,9 +1,9 @@
 def R1(a,b):
     global s
     assert a in s,('hd',a[:40]);s=s.replace(a,b,1)
-# FSR FPS yükseltme ile uyumlu net (HD) ölçekleme (zoraki 1.35x üst-örnekleme darboğazı kaldırıldı; RCAS keskinlik korur)
-R1("CFG.quality==='yuksek'?.96:CFG.quality==='orta'?.88:.76;","CFG.quality==='yuksek'?.96:CFG.quality==='orta'?.88:.76;")
-R1("DPR=clamp(Math.min(cap,dpr)*","DPR=clamp(Math.min(cap,dpr)*")
+# Gerçek UHD/HD çözünürlük: yüksek ve üstünde 1× ekranlarda da üst-örnekleme — kenarlar tırtıklı/pikselli görünmez
+R1("CFG.quality==='yuksek'?1.35:CFG.quality==='orta'?1.05:.85;","CFG.quality==='yuksek'?1.35:CFG.quality==='orta'?1.05:.85;")
+R1("DPR=clamp(Math.max(Math.min(cap,dpr),minQ)*","DPR=clamp(Math.max(Math.min(cap,dpr),minQ)*")
 # zeminde kâğıt parçası gibi görünen düşük çözünürlüklü çiçek kümeleri kaldırıldı
 R1("instGroup('flowers',PROTO.tuft,fm,FT,{recv:false});","")
 # ot kümesi dokuları 3× çözünürlükte (pikselli görünmez)

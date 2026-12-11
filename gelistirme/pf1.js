@@ -5,7 +5,7 @@
 const PF={mat:null,gpu:'',soft:false};
 function pfMat(){if(PF.mat)return PF.mat;PF.mat=new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true});if(typeof xmPatch==='function'&&typeof XM!=='undefined'&&XM.on)xmPatch(PF.mat);return PF.mat;}
 function pfProxy(geo){return null;}
-const PF_LOD={dusuk:45,orta:65,yuksek:90,ultra:120,sinematik:160},PF_FAR={dusuk:115,orta:145,yuksek:185,ultra:220,sinematik:260};
+const PF_LOD={dusuk:38,orta:55,yuksek:75,ultra:95,sinematik:120},PF_FAR={dusuk:85,orta:110,yuksek:135,ultra:155,sinematik:175};
 {const pc=propCull;propCull=function(){pc();const cx=CAM3.position.x,cz=CAM3.position.z,q=CFG.quality,far=Math.max(SC.fog.far+18,(PF_FAR[q]||185));
   for(const im of PROPS){const s=im.boundingSphere;if(!s)continue;const tuft=typeof PROTO!=='undefined'&&im.geometry===PROTO.tuft;if(tuft)continue;
     const d=Math.hypot(s.center.x-cx,s.center.z-cz)-s.radius;im.visible=d<=far;if(!im.visible)continue;
