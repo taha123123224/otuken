@@ -1,6 +1,6 @@
 {
- "surum": "10.36.1",
- "tarih": "2026-12-11T09:40:05.000Z",
+ "surum": "10.36.2",
+ "tarih": "2026-12-11T09:42:44.000Z",
  "notlar": "Sol üst karakter profil madalyonu, dövme bronz çerçeve ve gömme üçlü metal durum çubukları",
  "minUygulama": "9.0.0",
  "indir": "",
@@ -12,8 +12,8 @@
   },
   {
    "yol": "oyna.html",
-   "boyut": 0,
-   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   "boyut": 1853689,
+   "sha256": "add33456c59e5cb503bdd07cef02a9162cb2e8fb02f25d1c43e9eb36c821b095"
   },
   {
    "yol": "site/bg.webp",
