@@ -1,5 +1,5 @@
 {
-  "surum": "10.42.0",
+  "surum": "10.43.1",
   "tarih": "2026-12-11T10:19:28.000Z",
   "notlar": "Tüm oyun menüleri (Beceriler, Demirci, Dükkânlar, Pazar, Envanter, Topluluk, Görevler, Ayarlar) ortak Karakter tasarım standardında birleştirildi",
   "minUygulama": "9.0.0",
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 1903510,
-      "sha256": "18eae69bbe5dbf5bb0db5d5fb6b627965c7bc4bd9e8c43e3883c811708e37b14"
+      "boyut": 1902885,
+      "sha256": "152ec5554ba69c14830c915c5c18b48785d02b3887f67b35ad4798eed694f249"
     },
     {
       "yol": "site/bg.webp",
@@ -596,5 +596,5 @@
       "sha256": "ce3671075f7d8f1a5eb1695e459d0abfd785df9c152db2f6fef06ec59da64690"
     }
   ],
-  "not": "Yontma taş ve kiremit çatılı kuleler, sıfır takılma yetenek/GPU akıcılık motoru ve UHD açılış sitesi kahramanları"
+  "not": "Uzak balon ağaçlar tamamen kaldırıldı (260m tam net manzara), parlama/yansıma ve kar bölgesi ışığı %50 dengelendi, 100-120+ FPS FSR motoru eklendi"
 }
