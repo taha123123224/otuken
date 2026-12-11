@@ -4009,7 +4009,7 @@ function renderFinal(env){if(!postOn()||!PP.ok){R3.setRenderTarget(null);R3.rend
     c.uExp.value=R3.toneMappingExposure;c.uPx.value.set(1/PP.w,1/PP.h);c.uSh.value=CFG.sharp===false?0:CFG.quality==='sinematik'||CFG.quality==='ultra'?.2:CFG.quality==='yuksek'?.15:.1;c.uStr.value=CFG.bloom?(inPlay()?.55:.7):0;c.uAO.value=CFG.ssao?(env&&env.z>=5?.7:.5):0;c.uR.value=ri>0?.85:0;
     if(env)c.uRC.value.setRGB(1,.86-env.golden*.2,.66-env.golden*.3);
     const outdoor=env&&OUTZ(env.z),su=SKY.material.uniforms;c.tD.value=dtex;c.uPI.value.copy(CAM3.projectionMatrixInverse);c.uCR.value.setFromMatrix4(CAM3.matrixWorld);c.uSD.value.copy(su.sunDir.value);c.uSC.value.copy(su.sunCol.value);c.uHz.value.copy(SC.fog.color);
-    const hi=CFG.quality==='sinematik'||CFG.quality==='ultra';c.uIn.value=outdoor&&CFG.lighting?(hi?1:.7)*(1-weather.k*.5):0;c.uFl.value=ri>0&&hi?ri*.9:0;c.uSun.value.copy(RAYS.uniforms.uSun.value);c.uAsp.value=PP.w/PP.h;c.uCA.value=CFG.quality==='sinematik'?.004:0;c.uGr.value=1;
+    const hi=CFG.quality==='sinematik'||CFG.quality==='ultra';c.uIn.value=outdoor&&CFG.lighting?(hi?1:.7)*(1-weather.k*.5):0;c.uFl.value=ri>0&&hi?ri*.9:0;c.uSun.value.copy(RAYS.uniforms.uSun.value);c.uAsp.value=PP.w/PP.h;c.uCA.value=0;c.uGr.value=1;
     if(typeof grApplyComp==='function')grApplyComp(c,env,outdoor,ri);
     pass(COMP,null);}
   catch(e){console.warn('post disabled',e);PP.ok=false;R3.setRenderTarget(null);R3.render(SC,CAM3);}}
