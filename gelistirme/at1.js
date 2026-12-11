@@ -19,10 +19,11 @@ if(typeof xmUI==='function')xmUI=function(){};
 {for(const h of KOY_HL)h[2]*=1.35;const T2=['ev','kulube','ev','konak','ev','kulube'];let k=0;
   for(let s=0;s<8;s++)for(const o of [-11,11]){KOY_HL.push([T2[k++%T2.length],s*45+22.5+o,36]);}
   for(let s=0;s<8;s++)for(const o of [-14,0,14]){KOY_HL.push([T2[k++%T2.length],s*45+22.5+o,46]);}}
-// ---- süs ve ağaç seyreltme, sur içinde canavar doğmasın
-const AT_DROP=new Set(['crystal','icecrys','grave','deadbush','statue','pillar','lava']);
+// ---- süs ve ağaç seyreltme, sur içinde canavar doğmasın, odunlar ve dağınık taş fenerler kaldırılır, uçuşan dikdörtgen kelebek/kağıt parçaları kapatılır
+const AT_DROP=new Set(['crystal','icecrys','grave','deadbush','statue','pillar','lava','log']);
+{const ul=updLife;updLife=function(env){ul.apply(this,arguments);if(typeof LIFE!=='undefined'&&LIFE.bfly)LIFE.bfly.visible=false;};}
 {const gm=genMap;genMap=function(){gm();try{
-  for(let k=decos.length-1;k>=0;k--){const d=decos[k];if(!AT_DROP.has(d.type)||d.dg)continue;const i=d.ty*MW+d.tx;if(solid[i]===7)solid[i]=0;decos.splice(k,1);}
+  for(let k=decos.length-1;k>=0;k--){const d=decos[k];const dropLantern=d.type==='slantern'&&!d.wd;if((!AT_DROP.has(d.type)&&!dropLantern)||d.dg)continue;const i=d.ty*MW+d.tx;if(solid[i]===7)solid[i]=0;decos.splice(k,1);}
   decoB.clear();for(const d of decos){const k=Math.floor(d.tx/CH)+','+Math.floor(d.ty/CH);if(!decoB.has(k))decoB.set(k,[]);decoB.get(k).push(d);}
   for(let i=0;i<MW*MH;i++)if(solid[i]===1&&hash(i%MW*17,(i/MW|0)*29)<.42)solid[i]=0;
   const Y=WL&&WL.rings&&WL.rings[0];if(Y)for(const z in spawnPts){const L=spawnPts[z];for(let k=L.length-1;k>=0;k--){const p=L[k];if(Math.hypot(p.tx+.5-Y.x,p.ty+.5-Y.y)<Y.r+4)L.splice(k,1);}}

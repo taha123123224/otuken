@@ -10,7 +10,7 @@ R1("function motesInit(){if(MOTES.pts)return;const N=70","function motesInit(){i
 R1("z<=2&&!night?2:0","0")
 R1("color:0x1f5f7a,specular:0xb8d8e8,shininess:110,transparent:true,opacity:.84","color:0x52b8e0,specular:0xe0f2ff,shininess:140,transparent:true,opacity:.8")
 R1("outgoingLight=mix(outgoingLight,vec3(.92,.96,.97)*(.35+uDay*.65),foam*.85);diffuseColor.a=max(diffuseColor.a,foam*.95);","outgoingLight=mix(outgoingLight,vec3(.92,.97,1.)*(.35+uDay*.65),foam*.3);diffuseColor.a=max(diffuseColor.a,foam*.4);")
-R1("c*=i==0?vec3(1.12,1.2,1.0)","if(i==0||i==1||i==7){c=mix(zAvg[i]*vec3(1.02,1.06,.96),c,.26);}c*=i==0?vec3(1.12,1.2,1.0)")
+R1("c*=i==0?vec3(1.0,1.0,1.0)","if(i==1||i==7){c=mix(zAvg[i]*vec3(1.02,1.06,.96),c,.26);}c*=i==0?vec3(1.0,1.0,1.0)")
 R1("A[y*N+x]=d>R0-2.5?1:r()<.43?1:0","A[y*N+x]=d>R0-2.5?1:r()<.34?1:0")
 R1("[44,160,220,320]","[68,160,220,320]")
 R1("const am=new THREE.Mesh(archMk(g.dg,g.kind==='out'),lam);","const am=(typeof gtModel==='function'&&gtModel(g))||new THREE.Mesh(archMk(g.dg,g.kind==='out'),lam);")

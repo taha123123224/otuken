@@ -4,7 +4,7 @@
 // tekrar gizleme (yüksek ve üstü), normal haritası (orta ve üstü), boyanmış eski doku yalnızca bölge renk tonu olarak kalır.
 // Kış örtüsü artık arazide kar katmanıyla yapılır: yollar çiğnenmiş, taşlar ve ot uçları kardan seçilir.
 const ZM={names:['cayir','orman','toprak','tas','kaya','kum','kar','bozkir'],
-  avg:[[.426,.532,.193],[.3,.238,.111],[.38,.301,.206],[.663,.586,.504],[.371,.34,.303],[.677,.521,.345],[.853,.881,.911],[.538,.485,.237]],
+  avg:[[.4,.367,.199],[.3,.238,.111],[.38,.301,.206],[.663,.586,.504],[.371,.34,.303],[.677,.521,.345],[.853,.881,.911],[.538,.485,.237]],
   C:null,N:null,W0:null,W1:null,ready:null,ok:false};
 function zmQ(){const q=CFG.quality;return q==='dusuk'?0:q==='orta'?1:q==='yuksek'?2:3;}
 function zmLoad(){if(ZM.ready)return ZM.ready;
@@ -75,11 +75,11 @@ vec2 zNrm=vec2(0.);
  for(int i=0;i<8;i++){sc[i]=-9.;if(w[i]<.015)continue;
    vec3 c=texture(zC,vec3(uv,float(i))).rgb;${Q>=1?'vec3 nn=texture(zN,vec3(uv,float(i))).rgb;':'vec3 nn=vec3(.5,.5,.5);'}
    ${Q>=2?'if(am>.01){vec3 c2=texture(zC,vec3(uv2,float(i))).rgb;vec3 n2=texture(zN,vec3(uv2,float(i))).rgb;c=mix(c,c2,am);nn=mix(nn,n2,am);}':''}
-   c*=i==0?vec3(1.12,1.2,1.0):i==7?vec3(1.08,1.06,1.):i==1?vec3(1.05,1.05,1.):vec3(1.);cs[i]=c;ns[i]=nn;sc[i]=w[i]+nn.b*${Q>=1?'.55':'0.'};mx=max(mx,sc[i]);}
+   c*=i==0?vec3(1.0,1.0,1.0):i==7?vec3(1.08,1.06,1.):i==1?vec3(1.05,1.05,1.):vec3(1.);cs[i]=c;ns[i]=nn;sc[i]=w[i]+nn.b*${Q>=1?'.55':'0.'};mx=max(mx,sc[i]);}
  vec3 col=vec3(0.),ref=vec3(0.);vec2 nr=vec2(0.);float tw=0.;
  for(int i=0;i<8;i++){float f=max(sc[i]-mx+.2,0.);if(f<=0.)continue;col+=cs[i]*f;nr+=(ns[i].rg*2.-1.)*f;ref+=zAvg[i]*f;tw+=f;}
  col/=tw;nr/=tw;ref/=tw;
- vec3 tint=clamp(macro/max(ref,vec3(.03)),vec3(.55),vec3(1.6));col*=mix(vec3(1.),tint,.38)*(.9+.2*dn);
+ float cg=clamp(w[0],0.,1.);vec3 tint=clamp(macro/max(ref,vec3(.03)),vec3(.55),vec3(1.6));col*=mix(vec3(1.),tint,mix(.38,.08,cg))*mix(.9+.2*dn,.96+.08*dn,cg);
  diffuseColor.rgb=col;zNrm=nr;}
 if(uCS>0.){vec2 wxz=zWP.xz;float cn=texture2D(detailMap,wxz*.0042+uCT*vec2(.0016,.0007)).r*.6+texture2D(detailMap,wxz*.0105+uCT*vec2(.0021,.0011)).r*.4;diffuseColor.rgb*=1.-smoothstep(.5,.68,cn)*uCS;}`)
      .replace('#include <normal_fragment_maps>',Q>=1?`#include <normal_fragment_maps>
