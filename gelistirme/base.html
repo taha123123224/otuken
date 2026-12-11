@@ -2579,23 +2579,29 @@ function folCards(F,cx,cy,cz,r,col,crown,n,size,seed,needle){const rr=mulberry(s
       const dx=p[0]-crown[0],dy=(p[1]-crown[1])*1.2,dz=p[2]-crown[2],l=Math.hypot(dx,dy,dz)||1;const ht=clamp((p[1]-(crown[1]-crown[3]))/(crown[3]*2),0,1);
       _tc.copy(base).multiplyScalar(.62+.62*Math.pow(ht,.7)*(.85+rr()*.3));return {p,n:[dx/l,dy/l+.2,dz/l],c:_tc.clone(),uv:[u,v]};});
     for(const k of [0,1,2,0,2,3]){const q=vs[k];const nl=Math.hypot(...q.n);_push(F,q.p,[q.n[0]/nl,q.n[1]/nl,q.n[2]/nl],q.c,q.uv);}}}
-function trunkParts(c,h=2.4,bend=0){const L=[part(CY(.12,.26,h,9),c,M(0,h/2,0,1,1,1,0,0,bend)),part(CY(.06,.11,1.2,6),c,M(.36,h*.86,.1,1,1,1,0,0,-.75)),part(CY(.06,.11,1.1,6),c,M(-.32,h*.9,-.12,1,1,1,0,.1,.72)),
-  part(CY(.05,.09,.9,6),c,M(.05,h*.95,.38,1,1,1,0,.75,0))];for(let k=0;k<4;k++){const a=k*1.57+.4;L.push(part(CO(.12,.5,5),c,M(Math.cos(a)*.2,.14,Math.sin(a)*.2,1,1,1,0,Math.sin(a)*1.2,-Math.cos(a)*1.2)));}return L;}
+function trunkParts(c,h=2.45,bend=0){const L=[part(CY(.11,.28,h,10),c,M(0,h/2,0,1,1,1,0,0,bend)),part(CY(.06,.12,1.25,7),c,M(.38,h*.84,.12,1,1,1,0,0,-.72)),part(CY(.06,.12,1.15,7),c,M(-.34,h*.88,-.14,1,1,1,0,.1,.70)),
+  part(CY(.05,.10,.95,7),c,M(.06,h*.92,.40,1,1,1,0,.72,0)),part(CY(.05,.09,.9,6),c,M(-.08,h*.90,-.36,1,1,1,0,-.68,0))];for(let k=0;k<5;k++){const a=k*1.2566+.3;L.push(part(CO(.13,.58,6),c,M(Math.cos(a)*.22,.15,Math.sin(a)*.22,1,1,1,0,Math.sin(a)*1.18,-Math.cos(a)*1.18)));}return L;}
 function broadleafProto(cols,trunkCol,seed,shape='oak',lod=0){const F=_fol();for(const p of trunkParts(trunkCol))folAddPart(F,p);
-  const blobs=shape==='sakura'?[[0,3.05,0,1.2],[.85,2.75,.35,.9],[-.8,2.8,-.3,.95],[.2,3.6,-.2,.85],[-.3,2.55,.75,.8],[.55,2.6,-.7,.75]]
-    :[[0,3.15,0,1.25],[.8,2.65,.4,.95],[-.7,2.75,-.35,1],[.15,3.85,-.15,.85],[-.3,2.45,.7,.82],[.5,2.5,-.65,.78]];
-  const crown=[0,3.0,0,1.25];blobs.forEach((b,i)=>folShell(F,b[0],b[1],b[2],b[3]*.82,cols[i%3],crown,seed+i*3.1,.92));
-  blobs.forEach((b,i)=>folCards(F,b[0],b[1],b[2],b[3],cols[(i+1)%3],crown,Math.round((lod?6:20)*b[3]),(shape==='sakura'?1.15:1.25)*(lod?1.5:1),seed*7+i,false));
+  const blobs=shape==='sakura'?[[0,3.1,0,1.22],[.88,2.78,.36,.92],[-.82,2.82,-.32,.96],[.2,3.68,-.2,.88],[-.32,2.58,.78,.82],[.58,2.62,-.72,.78],[-.55,3.2,.55,.72]]
+    :[[0,3.22,0,1.28],[.85,2.7,.42,.98],[-.76,2.78,-.38,1.02],[.18,3.92,-.15,.9],[-.34,2.5,.74,.85],[.55,2.55,-.68,.82],[-.5,3.35,.48,.76]];
+  const crown=[0,3.1,0,1.32];blobs.forEach((b,i)=>folShell(F,b[0],b[1],b[2],b[3]*.80,cols[i%3],crown,seed+i*3.1,.90,lod?1:2));
+  blobs.forEach((b,i)=>folCards(F,b[0],b[1],b[2],b[3],cols[(i+1)%3],crown,Math.round((lod?7:24)*b[3]),(shape==='sakura'?1.18:1.28)*(lod?1.45:1),seed*7+i,false));
   return _geo(F);}
-function pineProto(cols,snow,seed,lod=0){const F=_fol();folAddPart(F,part(CY(.11,.22,2.2,8),'#4a3424',M(0,1.1,0)));const crown=[0,2.8,0,1.6];const rr=mulberry(seed);
-  [[1.6,1.9,1.6],[1.28,1.7,2.55],[.95,1.5,3.45],[.6,1.2,4.25]].forEach(([r,h,y],li)=>{const g=new THREE.ConeGeometry(r*.62,h,10,2,true).toNonIndexed(),p=g.attributes.position;const base=new THREE.Color(cols[li%3]);
-    for(let i=0;i<p.count;i++){let x=p.getX(i),yy=p.getY(i),z=p.getZ(i);const a=Math.atan2(z,x),bot=yy<-h/2+.01;if(bot){const j=1+.18*Math.sin(a*6+li)+(rr()-.5)*.12;x*=j;z*=j;yy-=.12*(.5+.5*Math.sin(a*6+li+1.5));}
-      const wy=y+yy,rad=Math.hypot(x,z)||1;const n=[x/rad*.8,.6,z/rad*.8],nl=Math.hypot(...n);const ht=clamp((yy+h/2)/h,0,1);
-      _tc.copy(base).multiplyScalar(.55+.5*ht+(bot?-.1:0));if(snow&&n[1]/nl>.5&&ht>.25)_tc.lerp(_tc2.setRGB(.92,.95,.98),.75*ht);
+function pineProto(cols,snow,seed,lod=0){const F=_fol();
+  folAddPart(F,part(CY(.09,.24,2.6,10),'#4e3524',M(0,1.3,0)));
+  for(let k=0;k<4;k++){const a=k*1.57+.5;folAddPart(F,part(CO(.11,.48,5),'#452e1e',M(Math.cos(a)*.18,.12,Math.sin(a)*.18,1,1,1,0,Math.sin(a)*1.15,-Math.cos(a)*1.15)));}
+  const crown=[0,3.1,0,2.1];const rr=mulberry(seed);
+  // 6 sweeping, drooping evergreen bough tiers (no stiff geometric cone look)
+  [[1.78,1.35,1.45],[1.52,1.30,2.15],[1.26,1.22,2.82],[1.00,1.12,3.45],[.74,1.00,4.02],[.46,.85,4.52]].forEach(([r,h,y],li)=>{
+    const g=new THREE.ConeGeometry(r*.58,h,lod?8:14,2,true).toNonIndexed(),p=g.attributes.position;const base=new THREE.Color(cols[li%3]);
+    for(let i=0;i<p.count;i++){let x=p.getX(i),yy=p.getY(i),z=p.getZ(i);const a=Math.atan2(z,x),bot=yy<-h/2+.02;
+      const flute=1+.22*Math.sin(a*7+li*1.3)+(rr()-.5)*.08;
+      if(bot){x*=flute;z*=flute;yy-=.16*(.45+.55*Math.sin(a*7+li*1.3));}else if(yy<h*.15){x*=1+.08*Math.sin(a*7+li*1.3);z*=1+.08*Math.sin(a*7+li*1.3);}
+      const wy=y+yy,rad=Math.hypot(x,z)||1;const n=[x/rad*.82,.58,z/rad*.82],nl=Math.hypot(...n);const ht=clamp((yy+h/2)/h,0,1);
+      _tc.copy(base).multiplyScalar(.52+.56*ht+(bot?-.12:0));if(snow&&n[1]/nl>.48&&ht>.22)_tc.lerp(_tc2.setRGB(.90,.94,.98),.78*ht);
       _push(F,[x,wy,z],[n[0]/nl,n[1]/nl,n[2]/nl],_tc,UV_SOLID);}
-    // boughs radiating from the trunk, two staggered rings per tier
-    for(let ring=0;ring<(lod?1:2);ring++){const nb=lod?6:li<3?10:7;for(let k=0;k<nb;k++){const a=(k+ring*.5)/nb*TAU+(rr()-.5)*.3;
-      folNeedle(F,a,.05,y-h/2+.25+ring*h*.32,r*(1.18-ring*.28),snow&&ring===0?'#e8eef2':cols[(li+k+ring)%3],crown,rr);}}});
+    for(let ring=0;ring<(lod?1:2);ring++){const nb=lod?5:li<3?11:li<5?8:6;for(let k=0;k<nb;k++){const a=(k+ring*.5)/nb*TAU+(rr()-.5)*.32;
+      folNeedle(F,a,.06,y-h/2+.22+ring*h*.34,r*(1.24-ring*.26),snow&&ring===0?'#e6eef4':cols[(li+k+ring)%3],crown,rr);}}});
   return _geo(F);}
 function folNeedle(F,a,rad,y,s,col,crown,rr){const base=new THREE.Color(col);const o=[Math.cos(a),-.42,Math.sin(a)],ol=Math.hypot(...o);const t1=o.map(v=>v/ol),t2=[-Math.sin(a),0,Math.cos(a)];
   const c=[Math.cos(a)*rad+t1[0]*s*.42,y+t1[1]*s*.42,Math.sin(a)*rad+t1[2]*s*.42];const tw=(rr()-.5)*.5;
@@ -4207,18 +4213,34 @@ const NAT_H={TwistedTree_1:4.6,TwistedTree_3:4.4,DeadTree_1:4.2,DeadTree_3:4.0,R
 function natDeq(geo){const g=new THREE.BufferGeometry();for(const k of ['position','normal','uv']){const a=geo.attributes[k];if(!a)continue;const n=a.count,s=a.itemSize,arr=new Float32Array(n*s);
     for(let i=0;i<n;i++){arr[i*s]=a.getX(i);if(s>1)arr[i*s+1]=a.getY(i);if(s>2)arr[i*s+2]=a.getZ(i);}g.setAttribute(k,new THREE.BufferAttribute(arr,s));}
   if(geo.index)g.setIndex(geo.index.clone());return g;}
-const _NATM=new Map();
-function natMat(src){const key=src.uuid;let m=_NATM.get(key);if(m)return m;const leaf=src.alphaTest>0||src.transparent||/leav|fern|bush/i.test(src.name||'');
+const _NATM=new Map();let _RKTX=null;
+function natRockTex(){if(_RKTX)return _RKTX;const S=512,c=document.createElement('canvas'),n=document.createElement('canvas');c.width=c.height=n.width=n.height=S;
+  const g=c.getContext('2d'),ng=n.getContext('2d'),rr=mulberry(311);
+  g.fillStyle='#6e6c66';g.fillRect(0,0,S,S);ng.fillStyle='#8080ff';ng.fillRect(0,0,S,S);
+  for(let i=0;i<900;i++){const x=rr()*S,y=rr()*S,rx=8+rr()*36,ry=6+rr()*26,a=rr()*TAU,v=78+rr()*62|0;
+    g.save();g.translate(x,y);g.rotate(a);g.fillStyle=`rgba(${v},${v-2},${v-6},.32)`;g.beginPath();g.ellipse(0,0,rx,ry,0,0,TAU);g.fill();g.restore();
+    ng.save();ng.translate(x,y);ng.rotate(a);const nx=96+rr()*64|0,ny=96+rr()*64|0;ng.fillStyle=`rgba(${nx},${ny},235,.28)`;ng.beginPath();ng.ellipse(0,0,rx,ry,0,0,TAU);ng.fill();ng.restore();}
+  for(let i=0;i<160;i++){const x=rr()*S,y=rr()*S,a=rr()*TAU,L=20+rr()*75;
+    g.strokeStyle='rgba(32,30,28,.45)';g.lineWidth=1+rr()*2;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*L,y+Math.sin(a)*L);g.stroke();
+    ng.strokeStyle='rgba(60,60,210,.55)';ng.lineWidth=1.5+rr()*2;ng.beginPath();ng.moveTo(x,y);ng.lineTo(x+Math.cos(a)*L,y+Math.sin(a)*L);ng.stroke();}
+  const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;map.wrapS=map.wrapT=THREE.RepeatWrapping;map.repeat.set(2,2);map.anisotropy=8;
+  const nrm=new THREE.CanvasTexture(n);nrm.wrapS=nrm.wrapT=THREE.RepeatWrapping;nrm.repeat.set(2,2);nrm.anisotropy=8;
+  return _RKTX={map,nrm};}
+function natMat(src,objName){const isRock=/Rock/i.test(objName||'');const key=src.uuid+(isRock?'_rk':'');let m=_NATM.get(key);if(m)return m;const leaf=src.alphaTest>0||src.transparent||/leav|fern|bush/i.test(src.name||'');
+  if(isRock){const rt=natRockTex();m=new THREE.MeshStandardMaterial({map:rt.map,normalMap:rt.nrm,normalScale:new THREE.Vector2(.9,.9),color:0xc8c4ba,roughness:.76,metalness:.05,envMap:typeof ENVMAP!=='undefined'?ENVMAP:null,envMapIntensity:.55});
+    m.onBeforeCompile=sh=>{sh.vertexShader='varying vec3 rWN;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nrWN=normalize(mat3(modelMatrix)*normal);');
+      sh.fragmentShader='varying vec3 rWN;\n'+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n{float ms=smoothstep(.58,.86,rWN.y);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.34,.18),ms*.42);}');};
+    m.customProgramCacheKey=()=>'natrock';_NATM.set(key,m);return m;}
   m=new THREE.MeshLambertMaterial({map:src.map||null,color:src.color?src.color.clone():0xffffff,alphaTest:leaf?.45:0,side:leaf?THREE.DoubleSide:THREE.FrontSide});
-  if(m.map){m.map.colorSpace=THREE.SRGBColorSpace;m.map.anisotropy=4;}
+  if(m.map){m.map.colorSpace=THREE.SRGBColorSpace;m.map.anisotropy=8;}
   if(leaf){m.onBeforeCompile=sh=>{sh.uniforms.uWT=WINDU;sh.vertexShader='uniform float uWT;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
       vec4 ip=instanceMatrix*vec4(0.,0.,0.,1.);float hw=max(0.,position.y-.6);float sw=sin(uWT*1.3+ip.x*.37+ip.z*.29)*.05+sin(uWT*3.1+ip.x*1.3+position.y)*.02;transformed.x+=sw*hw;transformed.z+=sw*.6*hw;`);};m.customProgramCacheKey=()=>'natleaf';}
   _NATM.set(key,m);return m;}
 function natInit(){return new Promise(res=>{if(typeof HERO_NAT==='undefined'||typeof GLTFLoader==='undefined')return res();let done=false;const fin=()=>{if(!done){done=true;res();}};setTimeout(fin,6000);
   try{new GLTFLoader().parse(b64buf(HERO_NAT),'',g=>{try{g.scene.updateMatrixWorld(true);
       for(const c of g.scene.children){const name=c.name;if(!NAT_H[name])continue;const parts=[];const box=new THREE.Box3();
-        c.traverse(o=>{if(!o.isMesh)return;const geo=natDeq(o.geometry);geo.applyMatrix4(o.matrixWorld);geo.computeBoundingBox();box.union(geo.boundingBox);let mt=natMat(o.material);
-          if(mt.alphaTest>0&&NAT_TINT[name]){mt=mt.clone();mt.color.set(NAT_TINT[name]);mt.onBeforeCompile=natMat(o.material).onBeforeCompile;mt.customProgramCacheKey=()=>'natleaf';}parts.push({geo,mat:mt});});
+        c.traverse(o=>{if(!o.isMesh)return;const geo=natDeq(o.geometry);geo.applyMatrix4(o.matrixWorld);geo.computeBoundingBox();box.union(geo.boundingBox);let mt=natMat(o.material,name);
+          if(mt.alphaTest>0&&NAT_TINT[name]){mt=mt.clone();mt.color.set(NAT_TINT[name]);mt.onBeforeCompile=natMat(o.material,name).onBeforeCompile;mt.customProgramCacheKey=()=>'natleaf';}parts.push({geo,mat:mt});});
         // normalise: base on the ground, centred, scaled to its target height
         const sz=box.getSize(new THREE.Vector3()),cx=(box.min.x+box.max.x)/2,cz=(box.min.z+box.max.z)/2,k=NAT_H[name]/Math.max(.01,sz.y);
         for(const p of parts){p.geo.translate(-cx,-box.min.y,-cz);p.geo.scale(k,k,k);if(!p.geo.attributes.normal)p.geo.computeVertexNormals();p.geo.computeBoundingSphere();}
@@ -5517,7 +5539,9 @@ function tog(k,label,sub){return `<div class="srow"><div class="lbl">${label}${s
 function rng(k,label,min,max,step,fmtv){return `<div class="srow"><div class="lbl">${label}</div><div class="rng"><input type="range" data-cfg="${k}" min="${min}" max="${max}" step="${step}" value="${CFG[k]}" aria-label="${label}"><output>${fmtv(CFG[k])}</output></div></div>`;}
 const pctF=v=>Math.round(v*100)+'%';
 function renderSettings(){let h=`<div class="tabs">${[['graphics','Grafik'],['audio','Ses'],['game','Oyun'],['online','Çevrim İçi'],['keys','Kontroller']].map(([k,n])=>`<button data-settab="${k}" class="${setTab===k?'on':''}">${n}</button>`).join('')}</div><div>`;
-  if(setTab==='graphics'){h+=`<div class="srow"><div class="lbl">Grafik kalitesi<small>${QD[CFG.quality]||'Çözünürlük, ışık, gölge ve doku kalitesini birlikte ayarlar'}</small></div><div class="seg">${Object.keys(PRESETS).map(q=>`<button data-quality="${q}" class="${CFG.quality===q?'on':''}">${QN[q]}</button>`).join('')}</div></div>`;
+  if(setTab==='graphics'){const hw=typeof grHWInfo==='function'?grHWInfo():null;
+    if(hw)h+=`<div class="hwcard" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(210,168,90,.07);border:1px solid rgba(210,168,90,.28);border-radius:6px;padding:9px 12px;margin-bottom:10px"><div class="lbl" style="font:700 13.5px var(--body);color:#efe3c4">Algılanan Sistem<small style="display:block;color:#a89878;font-weight:400;margin-top:2px">${esc(hw.gpu)} · ${hw.cores} Çekirdek${hw.ram?' · '+hw.ram+' GB RAM':''} · Önerilen: <b style="color:#e8c474">${QN[hw.rec]||hw.rec}</b></small></div><button class="btn pri" data-act="hwauto" style="white-space:nowrap;flex:none">Otomatik Ayarla</button></div>`;
+    h+=`<div class="srow"><div class="lbl">Grafik kalitesi<small>${QD[CFG.quality]||'Çözünürlük, ışık, gölge ve doku kalitesini birlikte ayarlar'}</small></div><div class="seg">${Object.keys(PRESETS).map(q=>`<button data-quality="${q}" class="${CFG.quality===q?'on':''}">${QN[q]}</button>`).join('')}</div></div>`;
     h+=rng('scale','Çözünürlük ölçeği',.5,1.25,.05,pctF)+tog('lighting','Dinamik ışıklandırma','Gece karanlığı, fenerler, Metin ve büyü parıltıları')+tog('shadows','Gerçek zamanlı gölgeler','Ağaçlar, evler ve karakterler güneşe göre gölge düşürür')+tog('weather','Hava durumu','Yağmur, sis ve şimşek')
       +tog('heroes','Gerçekçi karakterler','Taranmış yüzler ve hareket yakalama animasyonları. Zayıf bilgisayarda kapatılırsa eski karakterler kullanılır')+rng('particles','Parçacık yoğunluğu',.2,2,.05,pctF)+rng('pitch','Kamera açısı',.12,1.25,.01,v=>Math.round(v*57.3)+'°')+rng('zoom','Kamera yakınlığı',.6,1.8,.05,pctF)
       +tog('autoRes','Uyarlanır çözünürlük','FPS 50\'nin altına düşünce çözünürlüğü kısa süreliğine azaltır; akıcılığı korur')+tog('rtgi','Işın izleme aydınlatması (RTGI)','Gerçek zamanlı ekran alanı küresel ışık sıçraması ve temas gölgeleri')+tog('bloom','HDR ışıma ve sinematik renk','Fenerler, büyüler ve metal parıltıları etrafına ışık saçar')+tog('ssao','Ortam gölgeleri (SSAO)','Nesnelerin birbirine ve zemine değdiği yerlerde yumuşak gölge; derinlik katar')+tog('rays','Güneş hüzmeleri','Ağaçların arasından süzülen ışık demetleri')+tog('clouds','Bulutlu gökyüzü','Hareketli bulutlar ve gece yıldızları')+tog('grass','3D çimen ve çiçekler','Rüzgârda sallanan çimen tutamları')+tog('fps','FPS göstergesi')
