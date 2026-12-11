@@ -1,5 +1,5 @@
 {
-  "surum": "10.37.1",
+  "surum": "10.38.0",
   "tarih": "2026-12-11T10:19:28.000Z",
   "notlar": "Tüm oyun menüleri (Beceriler, Demirci, Dükkânlar, Pazar, Envanter, Topluluk, Görevler, Ayarlar) ortak Karakter tasarım standardında birleştirildi",
   "minUygulama": "9.0.0",
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 1878082,
-      "sha256": "c0640a8bc0beffdadadfa3017b7638e05b0fed786658b6fd8733c0ebc451939c"
+      "boyut": 1881191,
+      "sha256": "210878b2ed28e976e3d9a3d8abb29a71ea5fae8a4a4ef7f3b4f93fdbf3f9d8f9"
     },
     {
       "yol": "site/bg.webp",
@@ -596,5 +596,5 @@
       "sha256": "ce3671075f7d8f1a5eb1695e459d0abfd785df9c152db2f6fef06ec59da64690"
     }
   ],
-  "not": "Doğal Metin2 çayır zemin dokusu, odun parçaları ve uçuşan dikdörtgen parçacıklar kaldırıldı, taş fenerler seyreltildi"
+  "not": "Modern AAA grafik güncellemesi: 4 kat yüksek çözünürlüklü ağaç/yaprak dokuları, doğal güneş ışığı ve serin gökyüzü gölgeleri, filmik renk tonlaması ve gelişmiş 5 kademeli kalite ayarları"
 }

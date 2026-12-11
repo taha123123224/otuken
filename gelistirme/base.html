@@ -785,8 +785,8 @@ const isTouch=(()=>{try{return matchMedia('(pointer:coarse)').matches||'ontouchs
 
 // ================= CONFIG =================
 const CFG_KEY='ejder-diyari-cfg', SAVE_KEY='ejder-diyari-v1';
-const PRESETS={dusuk:{scale:.55,lighting:false,shadows:false,particles:.35,weather:false,bloom:false,ssao:false,grade:false,grass:false,clouds:false,rays:false},orta:{scale:.8,lighting:true,shadows:false,particles:.7,weather:true,bloom:false,ssao:false,grade:true,grass:true,clouds:true,rays:false},
-  yuksek:{scale:1,lighting:true,shadows:true,particles:1,weather:true,bloom:true,ssao:false,grade:true,grass:true,clouds:true,rays:true},ultra:{scale:1.1,lighting:true,shadows:true,particles:1.4,weather:true,bloom:true,ssao:true,grade:true,grass:true,clouds:true,rays:true},
+const PRESETS={dusuk:{scale:.55,lighting:true,shadows:false,particles:.4,weather:false,bloom:false,ssao:false,grade:true,grass:false,clouds:false,rays:false},orta:{scale:.8,lighting:true,shadows:true,particles:.75,weather:true,bloom:true,ssao:false,grade:true,grass:true,clouds:true,rays:false},
+  yuksek:{scale:1,lighting:true,shadows:true,particles:1.05,weather:true,bloom:true,ssao:true,grade:true,grass:true,clouds:true,rays:true},ultra:{scale:1.1,lighting:true,shadows:true,particles:1.4,weather:true,bloom:true,ssao:true,grade:true,grass:true,clouds:true,rays:true},
   sinematik:{scale:1.2,lighting:true,shadows:true,particles:1.7,weather:true,bloom:true,ssao:true,grade:true,grass:true,clouds:true,rays:true}};
 const DEF_CFG=Object.assign({heroes:true,quality:isTouch?'orta':'yuksek',daynight:true,dmg:true,shake:true,fps:false,zoom:1,pitch:.62,autoRes:true,tilt:.7,haze:true,names:true,autopick:true,others:true,bubbles:true,partyInv:true,grass:true,clouds:true,rays:true,master:.8,music:.55,sfx:.8,amb:.5},PRESETS[isTouch?'orta':'yuksek']);
 let CFG=Object.assign({},DEF_CFG);
@@ -2529,19 +2529,25 @@ const ENVMAP=(()=>{try{const sc=new THREE.Scene();const m=new THREE.ShaderMateri
 // Leaf cards break the silhouette; their texture lives in the same atlas as a solid white patch used by trunks/shells.
 const FOL={atlas:null};
 const UV_SOLID=[.75,.08];
-function leafAtlas(){if(FOL.atlas)return FOL.atlas;const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d'),rr=mulberry(77);
-  // broadleaf cluster (left half)
-  for(let i=0;i<150;i++){const a=rr()*TAU,d=Math.pow(rr(),.6)*54,x=64+Math.cos(a)*d,y=64+Math.sin(a)*d*.92,ang=a+(rr()-.5)*1.4,L=6+rr()*6,Wd=L*(.38+rr()*.14),v=140+rr()*115|0;
-    g.save();g.translate(x,y);g.rotate(ang);const gr=g.createLinearGradient(0,-Wd,0,Wd);gr.addColorStop(0,`rgb(${v},${v},${v})`);gr.addColorStop(1,`rgb(${v*.78|0},${v*.78|0},${v*.78|0})`);g.fillStyle=gr;
-    g.beginPath();g.moveTo(-L,0);g.quadraticCurveTo(-L*.1,-Wd*1.5,L,0);g.quadraticCurveTo(-L*.1,Wd*1.5,-L,0);g.fill();g.strokeStyle='rgba(40,40,40,.35)';g.lineWidth=.8;g.beginPath();g.moveTo(-L*.9,0);g.lineTo(L*.85,0);g.stroke();g.restore();}
-  // conifer branch (right half, top 3/4): one feathery bough, wide at the base and tapering to the tip
-  g.save();g.translate(132,48);g.lineCap='round';
-  for(let k=0;k<64;k++){const t=k/64,x=4+t*114,y=t*t*6,len=(1-t)*30+5,v=130+rr()*120|0;g.strokeStyle=`rgb(${v},${v},${v})`;g.lineWidth=2.2+(1-t)*1.4;
-    for(const s of [-1,1]){const jx=(rr()-.5)*3;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+len*.25+jx,y+s*len*.5,x+len*.55+jx,y+s*len*.95+len*.15);g.stroke();}}
-  g.strokeStyle='rgb(110,95,80)';g.lineWidth=2.4;g.beginPath();g.moveTo(2,0);g.quadraticCurveTo(60,1,120,6);g.stroke();g.restore();
-  // solid patch for opaque parts
-  g.fillStyle='#fff';g.fillRect(132,102,124,26);
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return FOL.atlas=t;}
+function leafAtlas(){if(FOL.atlas)return FOL.atlas;const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d'),rr=mulberry(77);
+  // broadleaf cluster (left half 512x512): crisp multi-layered botanical leaves with midribs & organic tonal depth
+  for(let i=0;i<520;i++){const a=rr()*TAU,d=Math.pow(rr(),.62)*214,x=256+Math.cos(a)*d,y=256+Math.sin(a)*d*.92,ang=a+(rr()-.5)*1.5,L=18+rr()*22,Wd=L*(.36+rr()*.16);
+    const v=148+rr()*104|0,v2=Math.max(80,v*.74|0),v3=Math.min(255,v*1.08|0);
+    g.save();g.translate(x,y);g.rotate(ang);
+    const gr=g.createLinearGradient(-L,-Wd,L,Wd);gr.addColorStop(0,`rgb(${v2},${v2},${v2})`);gr.addColorStop(.55,`rgb(${v},${v},${v})`);gr.addColorStop(1,`rgb(${v3},${v3},${v3})`);
+    g.fillStyle=gr;g.beginPath();g.moveTo(-L,0);g.bezierCurveTo(-L*.35,-Wd*1.35,L*.35,-Wd*1.15,L,0);g.bezierCurveTo(L*.35,Wd*1.15,-L*.35,Wd*1.35,-L,0);g.fill();
+    g.strokeStyle='rgba(36,34,28,.28)';g.lineWidth=1.1;g.beginPath();g.moveTo(-L*.88,0);g.lineTo(L*.82,0);g.stroke();
+    if(L>26){g.strokeStyle='rgba(36,34,28,.16)';g.lineWidth=.8;for(const s of [-1,1])for(const t of [-.35,.05,.4]){g.beginPath();g.moveTo(L*t,0);g.lineTo(L*(t+.22),s*Wd*.58);g.stroke();}}
+    g.restore();}
+  // conifer branch (right half top 3/4): detailed feathered pine bough with fine needles
+  g.save();g.translate(528,192);g.lineCap='round';
+  for(let k=0;k<160;k++){const t=k/160,x=14+t*456,y=t*t*24,len=(1-t)*118+18,v=135+rr()*115|0;g.strokeStyle=`rgb(${v},${v},${v})`;g.lineWidth=3.2+(1-t)*2.6;
+    for(const s of [-1,1]){const jx=(rr()-.5)*12;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+len*.25+jx,y+s*len*.5,x+len*.55+jx,y+s*len*.95+len*.15);g.stroke();}}
+  g.strokeStyle='rgb(112,96,80)';g.lineWidth=7;g.beginPath();g.moveTo(8,0);g.quadraticCurveTo(240,4,480,24);g.stroke();g.restore();
+  // solid patch with subtle organic bark/foliage grain for opaque parts (trunks & inner crown shells)
+  g.fillStyle='#f4f2ec';g.fillRect(528,408,496,104);
+  for(let i=0;i<600;i++){const v=220+rr()*35|0;g.fillStyle=`rgba(${v},${v},${v},.25)`;g.fillRect(528+rr()*496,408+rr()*104,4+rr()*18,2+rr()*6);}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=8;return FOL.atlas=t;}
 function _fol(){return {P:[],N:[],C:[],UV:[]};}
 function _push(F,p,n,c,uv){F.P.push(p[0],p[1],p[2]);F.N.push(n[0],n[1],n[2]);F.C.push(c.r,c.g,c.b);F.UV.push(uv[0],uv[1]);}
 function _geo(F){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(F.P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(F.N,3));
@@ -2591,27 +2597,27 @@ function folNeedle(F,a,rad,y,s,col,crown,rr){const base=new THREE.Color(col);con
   const vs=[[-1,-1,.53,.25],[1,-1,.97,.25],[1,1,.97,1],[-1,1,.53,1]].map(([a1,a2,u,v])=>{const p=[c[0]+t1[0]*a1*s*.5+t2[0]*a2*s*.42,c[1]+t1[1]*a1*s*.5+a2*tw*s*.3,c[2]+t1[2]*a1*s*.5+t2[2]*a2*s*.42];
     const n=[Math.cos(a)*.7,.7,Math.sin(a)*.7];_tc.copy(base).multiplyScalar(.75+.25*(a1+1)*.5);return {p,n,c:_tc.clone(),uv:[u,v]};});
   for(const k of [0,1,2,0,2,3]){const q=vs[k];const nl=Math.hypot(...q.n);_push(F,q.p,[q.n[0]/nl,q.n[1]/nl,q.n[2]/nl],q.c,q.uv);}}
-function mkFoliageMat(){const m=new THREE.MeshLambertMaterial({vertexColors:true,map:leafAtlas(),alphaTest:.42,side:THREE.DoubleSide});m.userData.k='w2';
+function mkFoliageMat(){const m=new THREE.MeshLambertMaterial({vertexColors:true,map:leafAtlas(),alphaTest:.38,side:THREE.DoubleSide});m.userData.k='w2';
   m.userData.hook=sh=>{sh.uniforms.uWT=WINDU;sh.vertexShader='uniform float uWT;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
-    vec4 ip=instanceMatrix*vec4(0.,0.,0.,1.);float hw=max(0.,position.y-1.2);float sw=sin(uWT*1.25+ip.x*.37+ip.z*.29)*.05+sin(uWT*2.9+ip.x*1.3)*.016;transformed.x+=sw*hw;transformed.z+=sw*.55*hw;transformed.y-=abs(sw)*hw*.15;
-    if(uv.y>.2){float fl=sin(uWT*6.+position.x*7.+position.z*5.+ip.x)*.035;transformed+=normal*fl;}`);
-    // soft wrap lighting + sun translucency for leaves
-    sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(vNormal);').replace('#include <opaque_fragment>','outgoingLight+=diffuseColor.rgb*.06;\n#include <opaque_fragment>');};
+    vec4 ip=instanceMatrix*vec4(0.,0.,0.,1.);float hw=max(0.,position.y-1.2);float sw=sin(uWT*1.25+ip.x*.37+ip.z*.29)*.045+sin(uWT*2.9+ip.x*1.3)*.014;transformed.x+=sw*hw;transformed.z+=sw*.55*hw;transformed.y-=abs(sw)*hw*.12;
+    if(uv.y>.2){float fl=sin(uWT*5.5+position.x*6.+position.z*5.+ip.x)*.028;transformed+=normal*fl;}`);
+    // soft wrap lighting + warm sunlit translucency + cool sky bounce on shaded leaves
+    sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(vNormal);').replace('#include <opaque_fragment>','outgoingLight+=diffuseColor.rgb*vec3(.11,.10,.06)+vec3(.02,.035,.055)*diffuseColor.rgb;\n#include <opaque_fragment>');};
   m.onBeforeCompile=m.userData.hook;m.customProgramCacheKey=()=>'w2';return m;}
 function bushProto(cols,snow){const F=_fol();const crown=[0,.5,0,.6];const bl=[[-.35,.42,0,.5],[.35,.4,.1,.46],[0,.62,-.1,.5],[.05,.38,.38,.4]];
   bl.forEach((b,i)=>folShell(F,b[0],b[1],b[2],b[3]*.8,cols[i%3],crown,i*5+1,.9));bl.forEach((b,i)=>folCards(F,b[0],b[1],b[2],b[3],cols[(i+1)%3],crown,10,.62,i*17+3,false));
-  if(snow)folShell(F,0,.72,0,.55,'#f4f8fb',crown,9,.45);else for(const p of [[.3,.7,.35],[-.35,.55,.4],[.1,.82,.1],[-.1,.5,-.45]])folAddPart(F,part(SP(.055,5,4),'#d8384a',M(...p)));
+  if(snow)folShell(F,0,.72,0,.55,'#e8eef2',crown,9,.45);else for(const p of [[.3,.7,.35],[-.35,.55,.4],[.1,.82,.1],[-.1,.5,-.45]])folAddPart(F,part(SP(.05,5,4),'#9a343c',M(...p)));
   return _geo(F);}
 function folMat(){return FOL.mat||(FOL.mat=mkFoliageMat());}
 function buildFoliageProtos(){
-  PROTO.oak=broadleafProto(['#5f9a3e','#3f6e2a','#86bc54'],'#5a3e28',3);
-  PROTO.sakura=broadleafProto(['#f0a0c0','#d47aa0','#ffd0e0'],'#4a3026',5,'sakura');
-  PROTO.redoak=broadleafProto(['#8a3444','#5a1e2e','#b04e60'],'#2e1e1c',7);
-  PROTO.bush=bushProto(['#4a8a3a','#2f6426','#6aa84a']);PROTO.snowbush=bushProto(['#24484a','#2a5254','#356060'],true);
-  PROTO.pine=pineProto(['#1f4a2c','#275a34','#336c40'],false,11);PROTO.snowpine=pineProto(['#1d3c3e','#24484a','#2e5656'],true,13);
+  PROTO.oak=broadleafProto(['#4c5e31','#394825','#65763f'],'#4c3a2b',3);
+  PROTO.sakura=broadleafProto(['#d89cb2','#be8098','#e8c2d0'],'#46332a',5,'sakura');
+  PROTO.redoak=broadleafProto(['#7a3b42','#56262e','#965058'],'#322320',7);
+  PROTO.bush=bushProto(['#44562c','#324121','#5a6b3a']);PROTO.snowbush=bushProto(['#2b494b','#315355','#3c6060'],true);
+  PROTO.pine=pineProto(['#263c2a','#2f4933','#3d593e'],false,11);PROTO.snowpine=pineProto(['#233e40','#2a494b','#355656'],true,13);
   // far LODs: same silhouettes with a fraction of the cards (swapped per region by distance in propCull)
-  PROTO.oak.userData.lod=broadleafProto(['#5f9a3e','#3f6e2a','#86bc54'],'#5a3e28',3,'oak',1);PROTO.sakura.userData.lod=broadleafProto(['#f0a0c0','#d47aa0','#ffd0e0'],'#4a3026',5,'sakura',1);
-  PROTO.redoak.userData.lod=broadleafProto(['#8a3444','#5a1e2e','#b04e60'],'#2e1e1c',7,'oak',1);PROTO.pine.userData.lod=pineProto(['#1f4a2c','#275a34','#336c40'],false,11,1);PROTO.snowpine.userData.lod=pineProto(['#1d3c3e','#24484a','#2e5656'],true,13,1);
+  PROTO.oak.userData.lod=broadleafProto(['#4c5e31','#394825','#65763f'],'#4c3a2b',3,'oak',1);PROTO.sakura.userData.lod=broadleafProto(['#d89cb2','#be8098','#e8c2d0'],'#46332a',5,'sakura',1);
+  PROTO.redoak.userData.lod=broadleafProto(['#7a3b42','#56262e','#965058'],'#322320',7,'oak',1);PROTO.pine.userData.lod=pineProto(['#263c2a','#2f4933','#3d593e'],false,11,1);PROTO.snowpine.userData.lod=pineProto(['#233e40','#2a494b','#355656'],true,13,1);
   for(const k of ['oak','sakura','redoak','pine','snowpine']){PROTO[k].userData.hi=PROTO[k];PROTO[k].userData.lod.userData.hi=PROTO[k];PROTO[k].userData.lod.userData.lod=PROTO[k].userData.lod;}}
 
 // ================= VILLAGE v2: timber-framed houses with curved tiled roofs, porches, props and chimney smoke =================
@@ -3890,10 +3896,10 @@ function setupFade(){const skip=new Set([TMESH,WATER,SKY,SKIRT]);const mats=new 
   for(const m of mats){const prev=m.userData.hook;m.onBeforeCompile=sh=>{if(prev)prev(sh);Object.assign(sh.uniforms,FADEU);
       sh.vertexShader='varying vec3 vFW;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvec4 fw=vec4(transformed,1.0);\n#ifdef USE_INSTANCING\nfw=instanceMatrix*fw;\n#endif\nvFW=(modelMatrix*fw).xyz;');
       sh.fragmentShader='varying vec3 vFW;uniform vec3 uCP;uniform vec3 uTP;uniform float uFO;\nfloat bay2(vec2 a){a=floor(a);return fract(a.x/2.+a.y*a.y*.75);}\nfloat bay4(vec2 a){return bay2(.5*a)*.25+bay2(a);}\n'+sh.fragmentShader.replace('void main() {',`void main() {
-  if(uFO>.5){vec3 ab=uTP-uCP;float t=clamp(dot(vFW-uCP,ab)/dot(ab,ab),0.,1.);float d=length(vFW-(uCP+ab*t));float r=mix(1.6,3.1,t);float fd=t<.94?1.-smoothstep(r*.5,r,d):0.;
-    vec2 hp=vFW.xz-uTP.xz;float hd=length(hp);vec2 cd=normalize(uCP.xz-uTP.xz+vec2(1e-4));float up=smoothstep(uTP.y+.1,uTP.y+1.1,vFW.y);
-    fd=max(fd,(1.-smoothstep(4.5,7.5,hd))*up*smoothstep(-3.5,0.,dot(hp,cd))*.9);
-    if(fd>0.&&bay4(gl_FragCoord.xy)<fd*1.7-.35)discard;}`);};
+  if(uFO>.5){vec3 ab=uTP-uCP;float t=clamp(dot(vFW-uCP,ab)/dot(ab,ab),0.,1.);float d=length(vFW-(uCP+ab*t));float r=mix(1.0,1.9,t);float fd=t<.92?1.-smoothstep(r*.45,r,d):0.;
+    vec2 hp=vFW.xz-uTP.xz;float hd=length(hp);vec2 cd=normalize(uCP.xz-uTP.xz+vec2(1e-4));float up=smoothstep(uTP.y+.4,uTP.y+1.4,vFW.y);
+    fd=max(fd,(1.-smoothstep(2.0,3.8,hd))*up*smoothstep(.2,1.2,dot(hp,cd))*.75);
+    if(fd>0.&&bay4(gl_FragCoord.xy)<fd*1.35-.3)discard;}`);};
     m.customProgramCacheKey=()=>'fade2'+(m.userData.k||'');m.needsUpdate=true;}}
 
 // ================= POST: HDR · half-res SSAO · screen-space sun shafts · bloom · filmic grade =================
@@ -3940,9 +3946,10 @@ const COMP=SM({tM:{value:null},tB1:{value:null},tB2:{value:null},tAO:{value:null
       float hk=1.-exp(-max(0.,dist-14.)*.018);c=mix(c,uHz,hk*.32*uIn);c+=uSC*(pow(mu,6.)*.55+pow(mu,40.)*.6)*hk*uIn;}
     if(uFl>0.)c+=flare(vUv)*uFl;
     c=aces(c);
-    // grade: teal shadows / warm highlights, gentle filmic S-curve
-    float lg=dot(c,vec3(.2126,.7152,.0722));c*=mix(vec3(.94,1.01,1.05),vec3(1.05,1.0,.93),smoothstep(.15,.75,lg))*uGr+vec3(1.-uGr);c=mix(c,c*c*(3.-2.*c),.22*uGr);
-    float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,1.1);c=srgb(c);float v=smoothstep(1.15,.35,length((vUv-.5)*vec2(1.25,1.)));c*=mix(1.,v,uVig);
+    // modern AAA filmic grade: slightly desaturated natural palette, cool-sky lifted shadows, warm sunlit highlights, smooth roll-off
+    float lg=dot(c,vec3(.2126,.7152,.0722));c=mix(c,c+vec3(.012,.016,.022)*(1.-smoothstep(0.,.28,lg)),uGr);
+    c*=mix(vec3(.95,.99,1.04),vec3(1.05,1.01,.94),smoothstep(.18,.78,lg))*uGr+vec3(1.-uGr);c=mix(c,c*c*(3.-2.*c),.13*uGr);
+    float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,mix(1.,.90,uGr));c=srgb(c);float v=smoothstep(1.18,.38,length((vUv-.5)*vec2(1.22,1.)));c*=mix(1.,v,uVig);
     c+=(fract(sin(dot(vUv*1000.,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;gl_FragColor=vec4(c,1.);}`);
 const postOn=()=>CFG.bloom||CFG.ssao||CFG.rays;
 function ppSize(){const w=Math.max(2,Math.round(W*DPR)),h=Math.max(2,Math.round(H*DPR));if(PP.rt&&PP.w===w&&PP.h===h)return;PP.w=w;PP.h=h;
@@ -3970,7 +3977,8 @@ function renderFinal(env){if(!postOn()||!PP.ok){R3.setRenderTarget(null);R3.rend
     c.uExp.value=R3.toneMappingExposure;c.uPx.value.set(1/PP.w,1/PP.h);c.uSh.value=CFG.sharp===false?0:CFG.quality==='sinematik'||CFG.quality==='ultra'?.2:CFG.quality==='yuksek'?.15:.1;c.uStr.value=CFG.bloom?(inPlay()?.55:.7):0;c.uAO.value=CFG.ssao?(env&&env.z>=5?.7:.5):0;c.uR.value=ri>0?.85:0;
     if(env)c.uRC.value.setRGB(1,.86-env.golden*.2,.66-env.golden*.3);
     const outdoor=env&&OUTZ(env.z),su=SKY.material.uniforms;c.tD.value=dtex;c.uPI.value.copy(CAM3.projectionMatrixInverse);c.uCR.value.setFromMatrix4(CAM3.matrixWorld);c.uSD.value.copy(su.sunDir.value);c.uSC.value.copy(su.sunCol.value);c.uHz.value.copy(SC.fog.color);
-    const hi=CFG.quality==='sinematik'||CFG.quality==='ultra';c.uIn.value=outdoor&&CFG.lighting?(hi?1:.7)*(1-weather.k*.5):0;c.uFl.value=ri>0&&hi?ri*.9:0;c.uSun.value.copy(RAYS.uniforms.uSun.value);c.uAsp.value=PP.w/PP.h;c.uCA.value=CFG.quality==='sinematik'?.006:0;c.uGr.value=1;
+    const hi=CFG.quality==='sinematik'||CFG.quality==='ultra';c.uIn.value=outdoor&&CFG.lighting?(hi?1:.7)*(1-weather.k*.5):0;c.uFl.value=ri>0&&hi?ri*.9:0;c.uSun.value.copy(RAYS.uniforms.uSun.value);c.uAsp.value=PP.w/PP.h;c.uCA.value=CFG.quality==='sinematik'?.004:0;c.uGr.value=1;
+    if(typeof grApplyComp==='function')grApplyComp(c,env,outdoor,ri);
     pass(COMP,null);}
   catch(e){console.warn('post disabled',e);PP.ok=false;R3.setRenderTarget(null);R3.render(SC,CAM3);}}
 
@@ -4162,7 +4170,7 @@ function animAnimal(R,st,dt0){const dt=Math.min(.05,Math.max(.001,typeof FRAMEDT
 // Placed through the same instanced, region-culled path as the procedural props. The procedural forest itself is left as it was;
 // these models add new species where the new regions need them and replace the flat-shaded rocks with sculpted ones.
 const NAT={ready:false,parts:{},box:{}};
-const NAT_TINT={TwistedTree_1:'#6a7a3a',TwistedTree_3:'#7a8a40',Bush_Common:'#5a8a34'};
+const NAT_TINT={TwistedTree_1:'#566235',TwistedTree_3:'#626d3b',Bush_Common:'#4d5d32',Fern_1:'#556436'};
 const NAT_H={TwistedTree_1:4.6,TwistedTree_3:4.4,DeadTree_1:4.2,DeadTree_3:4.0,Rock_Big_1:1.25,Rock_Big_2:1.2,Rock_Medium_1:.62,Rock_Medium_2:.55,Fern_1:.55,Bush_Common:.9};
 function natDeq(geo){const g=new THREE.BufferGeometry();for(const k of ['position','normal','uv']){const a=geo.attributes[k];if(!a)continue;const n=a.count,s=a.itemSize,arr=new Float32Array(n*s);
     for(let i=0;i<n;i++){arr[i*s]=a.getX(i);if(s>1)arr[i*s+1]=a.getY(i);if(s>2)arr[i*s+2]=a.getZ(i);}g.setAttribute(k,new THREE.BufferAttribute(arr,s));}
@@ -5472,11 +5480,12 @@ if(ONL.surum)setTimeout(()=>{for(const f of document.querySelectorAll('.mfoot'))
 // ================= SETTINGS / MODALS =================
 let setTab='graphics';
 const QN={dusuk:'Düşük',orta:'Orta',yuksek:'Yüksek',ultra:'Ultra',sinematik:'Sinematik'};
+const QD={dusuk:'Yüksek FPS · gölge ve hacimsel efektler kapalı, 2× doku süzme',orta:'Dengeli · 1024px yumuşak gölge, hafif HDR ışıma, 4× doku süzme',yuksek:'Doğal Gündüz · 2048px yumuşak gölge, SSAO, güneş hüzmeleri, 8× doku süzme',ultra:'Üst Düzey · 3072px yumuşak gölge, tam SSAO, hacimsel güneş ışığı, tam anizotropik',sinematik:'Sinema Kalitesi · 4096px ultra gölge, tam SSAO, sinematik ışık/parlama ve 2× netlik'};
 function tog(k,label,sub){return `<div class="srow"><div class="lbl">${label}${sub?`<small>${sub}</small>`:''}</div><label class="tog"><input type="checkbox" data-cfg="${k}" ${CFG[k]?'checked':''} aria-label="${label}"><span></span></label></div>`;}
 function rng(k,label,min,max,step,fmtv){return `<div class="srow"><div class="lbl">${label}</div><div class="rng"><input type="range" data-cfg="${k}" min="${min}" max="${max}" step="${step}" value="${CFG[k]}" aria-label="${label}"><output>${fmtv(CFG[k])}</output></div></div>`;}
 const pctF=v=>Math.round(v*100)+'%';
 function renderSettings(){let h=`<div class="tabs">${[['graphics','Grafik'],['audio','Ses'],['game','Oyun'],['online','Çevrim İçi'],['keys','Kontroller']].map(([k,n])=>`<button data-settab="${k}" class="${setTab===k?'on':''}">${n}</button>`).join('')}</div><div>`;
-  if(setTab==='graphics'){h+=`<div class="srow"><div class="lbl">Grafik kalitesi<small>Çözünürlük, ışık, gölge ve parçacık yoğunluğunu birlikte ayarlar</small></div><div class="seg">${Object.keys(PRESETS).map(q=>`<button data-quality="${q}" class="${CFG.quality===q?'on':''}">${QN[q]}</button>`).join('')}</div></div>`;
+  if(setTab==='graphics'){h+=`<div class="srow"><div class="lbl">Grafik kalitesi<small>${QD[CFG.quality]||'Çözünürlük, ışık, gölge ve doku kalitesini birlikte ayarlar'}</small></div><div class="seg">${Object.keys(PRESETS).map(q=>`<button data-quality="${q}" class="${CFG.quality===q?'on':''}">${QN[q]}</button>`).join('')}</div></div>`;
     h+=rng('scale','Çözünürlük ölçeği',.5,1.25,.05,pctF)+tog('lighting','Dinamik ışıklandırma','Gece karanlığı, fenerler, Metin ve büyü parıltıları')+tog('shadows','Gerçek zamanlı gölgeler','Ağaçlar, evler ve karakterler güneşe göre gölge düşürür')+tog('weather','Hava durumu','Yağmur, sis ve şimşek')
       +tog('heroes','Gerçekçi karakterler','Taranmış yüzler ve hareket yakalama animasyonları. Zayıf bilgisayarda kapatılırsa eski karakterler kullanılır')+rng('particles','Parçacık yoğunluğu',.2,2,.05,pctF)+rng('pitch','Kamera açısı',.12,1.25,.01,v=>Math.round(v*57.3)+'°')+rng('zoom','Kamera yakınlığı',.6,1.8,.05,pctF)
       +tog('autoRes','Uyarlanır çözünürlük','FPS 50\'nin altına düşünce çözünürlüğü kısa süreliğine azaltır; akıcılığı korur')+tog('bloom','HDR ışıma ve sinematik renk','Fenerler, büyüler ve metal parıltıları etrafına ışık saçar')+tog('ssao','Ortam gölgeleri (SSAO)','Nesnelerin birbirine ve zemine değdiği yerlerde yumuşak gölge; derinlik katar')+tog('rays','Güneş hüzmeleri','Ağaçların arasından süzülen ışık demetleri')+tog('clouds','Bulutlu gökyüzü','Hareketli bulutlar ve gece yıldızları')+tog('grass','3D çimen ve çiçekler','Rüzgârda sallanan çimen tutamları')+tog('fps','FPS göstergesi')

@@ -9,7 +9,7 @@ CFG.daynight=false;
 setInterval(()=>{try{CFG.daynight=false;if(typeof weather!=='undefined'){weather.type='clear';weather.k=0;}if(typeof WX!=='undefined')WX.snow=false;}catch(e){}},500);
 {const ae=applyEnv;applyEnv=function(env,tx,tz){const r=ae.apply(this,arguments);try{const dg=env&&[5,6,8,14,15].includes(env.z);
   if(dg){SC.fog.near=Math.max(SC.fog.near,46);SC.fog.far=Math.max(SC.fog.far,120);}else{SC.fog.near=Math.max(SC.fog.near,92);SC.fog.far=Math.max(SC.fog.far,175);}}catch(e){}return r;};}
-{const rf=renderFinal;renderFinal=function(env){const r=rf.apply(this,arguments);try{if(typeof COMP!=='undefined'){COMP.uniforms.uIn.value=0;COMP.uniforms.uVig.value=Math.min(COMP.uniforms.uVig.value,.14);}}catch(e){}return r;};}
+{const rf=renderFinal;renderFinal=function(env){const r=rf.apply(this,arguments);try{if(typeof COMP!=='undefined'){COMP.uniforms.uVig.value=Math.min(COMP.uniforms.uVig.value,.16);}}catch(e){}return r;};}
 // yılbaşı arayüz süsleri (menü ve alt çubuk)
 if(typeof xmUI==='function')xmUI=function(){};
 {const st=document.createElement('style');st.textContent='.xm-gar,.xm-rib,#xmSnowC{display:none!important}';document.head.appendChild(st);}

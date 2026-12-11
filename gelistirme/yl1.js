@@ -13,7 +13,7 @@ function ylPath(x,y,w,R0){const e=ylNearestRoad(x,y,R0||110);if(!e)return;const 
   for(const g of GATES)if(g.kind==='in')ylPath(g.x/T,g.y/T+3,2.6,160);
   if(typeof NT!=='undefined')for(const s of NT.spots)ylPath(s.x,s.y,1.8,70);
 }catch(e){console.warn('patika',e);}};}
-// ---- grafik: yumuşak ve daha keskin gölgeler, arazi dokularında tam anizotropik süzme
-{const aq=applyQuality;applyQuality=function(){aq.apply(this,arguments);try{const q=CFG.quality;if(q==='yuksek'||q==='ultra'||q==='sinematik'){if(R3.shadowMap.type!==THREE.PCFSoftShadowMap){R3.shadowMap.type=THREE.PCFSoftShadowMap;R3.shadowMap.needsUpdate=true;}
-    const ms=q==='yuksek'?3072:4096;if(SUN.shadow.mapSize.x!==ms){SUN.shadow.mapSize.set(ms,ms);if(SUN.shadow.map){SUN.shadow.map.dispose();SUN.shadow.map=null;}}SUN.shadow.radius=3;}}catch(e){}};}
+// ---- grafik: 5 kademeli yumuşak gölge haritası ve arazi dokularında tam anizotropik süzme
+{const aq=applyQuality;applyQuality=function(){aq.apply(this,arguments);try{const q=CFG.quality;if(q!=='dusuk'){if(R3.shadowMap.type!==THREE.PCFSoftShadowMap){R3.shadowMap.type=THREE.PCFSoftShadowMap;R3.shadowMap.needsUpdate=true;}
+    const ms=q==='sinematik'?4096:q==='ultra'?3072:q==='yuksek'?2048:1024;if(SUN.shadow.mapSize.x!==ms){SUN.shadow.mapSize.set(ms,ms);if(SUN.shadow.map){SUN.shadow.map.dispose();SUN.shadow.map=null;}}SUN.shadow.radius=q==='sinematik'?3.6:q==='ultra'?3.2:2.6;}}catch(e){}};}
 setInterval(()=>{try{if(typeof ZM!=='undefined'&&ZM.ok&&!ZM._an&&ZM.C){const a=R3.capabilities.getMaxAnisotropy();for(const t of [ZM.C,ZM.N])if(t){t.anisotropy=a;t.needsUpdate=true;}ZM._an=1;}}catch(e){}},2000);

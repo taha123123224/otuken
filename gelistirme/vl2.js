@@ -18,6 +18,7 @@ let _volT=0;
 function volPass(env,dtex){if(CFG.volLight===false||CFG.quality==='dusuk'||!env||!OUTZ(env.z)||env.dark>.6||!SUN.castShadow||!SUN.shadow.map)return 0;
   const day=clamp(1-env.dark*1.7,0,1);const k=day*(1-weather.k*.8)*(env.z===2||env.z===1||env.z===11?1.25:1)*(.75+(env.golden||0)*.9);if(k<.02)return 0;
   const u=VOL.uniforms;u.tD.value=dtex;u.tS.value=SUN.shadow.map.texture;u.uPI.value.copy(CAM3.projectionMatrixInverse);u.uCW.value.copy(CAM3.matrixWorld);u.uSM.value.copy(SUN.shadow.matrix);
-  CAM3.getWorldPosition(u.uCP.value);u.uSD.value.copy(SUN.position).sub(SUN.target.position).normalize();u.uI.value=k*10*(CFG.volDbg||1);u.uT.value=(_volT=(_volT+1)%64);u.uY.value=typeof tgX!=='undefined'?hW(tgX/U,tgZ/U):0;
+  const qm=CFG.quality==='sinematik'?1.3:CFG.quality==='ultra'?1.05:CFG.quality==='yuksek'?.78:.4;
+  CAM3.getWorldPosition(u.uCP.value);u.uSD.value.copy(SUN.position).sub(SUN.target.position).normalize();u.uI.value=k*10.5*qm*(CFG.volDbg||1);u.uT.value=(_volT=(_volT+1)%64);u.uY.value=typeof tgX!=='undefined'?hW(tgX/U,tgZ/U):0;
   pass(VOL,PP.gr);const qw=PP.gr.width,qh=PP.gr.height;BLUR.uniforms.t.value=PP.gr.texture;BLUR.uniforms.d.value.set(1.5/qw,0);pass(BLUR,PP.q2);BLUR.uniforms.t.value=PP.q2.texture;BLUR.uniforms.d.value.set(0,1.5/qh);pass(BLUR,PP.gr);
   return .9;}
