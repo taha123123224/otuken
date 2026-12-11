@@ -1,7 +1,7 @@
 {
- "surum": "10.36.0",
- "tarih": "2026-12-11T09:16:35.000Z",
- "notlar": "Yeni kılıçlı koşu animasyonu ve koşuda dinamik kılıç tutuşu",
+ "surum": "10.36.1",
+ "tarih": "2026-12-11T09:40:05.000Z",
+ "notlar": "Sol üst karakter profil madalyonu, dövme bronz çerçeve ve gömme üçlü metal durum çubukları",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
@@ -12,8 +12,8 @@
   },
   {
    "yol": "oyna.html",
-   "boyut": 1843211,
-   "sha256": "c5e428b26428c519e882e0cdc90793ad31a9e77045d16a42944aef37db1b330d"
+   "boyut": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
    "yol": "site/bg.webp",
