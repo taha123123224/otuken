@@ -105,6 +105,22 @@ function grPrewarm(){if(GA.warm)return;GA.warm=1;try{
   if(typeof fx2Init==='function')fx2Init();
   if(typeof fx3ShieldTex==='function')fx3ShieldTex();
   if(typeof glowTex==='function')glowTex();
+  if(typeof skTex==='function'){skTex('rune');skTex('crack');}
+  // Tüm yetenek gölgelendiricilerini (waveMat, skDecal, fx2Ring, fx2Flash, fx2Sparks, fx2Pillar) aktif sahnede (PP.rt) zorla ön-derle!
+  if(typeof SC!=='undefined'&&typeof CAM3!=='undefined'&&typeof pfCompile==='function'){
+    const dummy=new THREE.Group();
+    if(typeof waveMat==='function'&&typeof skWaveGeo==='function'){const wm=waveMat('#ffffff',1.9,false),m=new THREE.Mesh(skWaveGeo(1.9),wm);m.frustumCulled=false;dummy.add(m);}
+    if(typeof skDecal==='function'&&typeof skTex==='function'){const d1=skDecal(skTex('rune'),'#ffffff',true),d2=skDecal(skTex('crack'),'#1a120a',false);d1.frustumCulled=d2.frustumCulled=false;dummy.add(d1,d2);}
+    if(typeof FX2!=='undefined'&&FX2.ringG){
+      const r1=new THREE.Mesh(FX2.ringG,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));
+      const p1=new THREE.Mesh(FX2.cylG,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,map:FX2.pt}));
+      const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:FX2.tex,color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+      const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(9),3));
+      const pt=new THREE.Points(bg,new THREE.PointsMaterial({map:FX2.tex,color:0xffffff,size:.22,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true}));
+      r1.frustumCulled=p1.frustumCulled=sp.frustumCulled=pt.frustumCulled=false;dummy.add(r1,p1,sp,pt);
+    }
+    pfCompile(dummy);
+  }
   grAniso();
   if(typeof R3!=='undefined'&&R3.compile&&typeof SC!=='undefined'&&typeof CAM3!=='undefined')R3.compile(SC,CAM3);
 }catch(e){}}
