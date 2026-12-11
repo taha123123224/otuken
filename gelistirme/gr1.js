@@ -1,19 +1,20 @@
-// ================= GR1 v10.38: modern doğal güneş ışığı, sinematik renk tonlaması ve 5 kademeli grafik kalitesi =================
-// · Aşırı doygun plastik renkler yerine modern AAA oyunlardaki soluk-doğal ama ışıklı renk dengesi (ACES + hafif filmik desatürasyon).
-// · Güçlü sıcak güneş ışığı + serin gökyüzü dolgu ışığı (gölgeler simsiyah boşluk olmaz, doğal atmosferik derinlik taşır).
-// · Düşük / Orta / Yüksek / Ultra / Sinematik ayarlarına göre gölge çözünürlüğü, SSAO, hacimsel güneş ışığı, atmosferik pus ve anizotropik doku süzme.
+// ================= GR1 v10.39: gerçek zamanlı ışın izleme aydınlatması (RTGI), zengin doğal güneş ışığı ve 5 kademeli kalite =================
+// · Ekran alanı ışın izleme (RTGI): yüzeylerden sıçrayan sıcak/doğal dolaylı ışık ve ince temas gölgeleri.
+// · Zengin doğal renk dengesi (ne soluk ne aşırı yapay): güçlü sıcak güneş + dengeli serin gökyüzü dolgu ışığı + akıllı canlılık (vibrance).
+// · Düşük / Orta / Yüksek / Ultra / Sinematik ayarlarına göre RTGI, gölge çözünürlüğü, SSAO, hacimsel güneş ışığı ve anizotropik doku.
 if(CFG.vivid===undefined)CFG.vivid=true;
+if(CFG.rtgi===undefined)CFG.rtgi=CFG.quality==='yuksek'||CFG.quality==='ultra'||CFG.quality==='sinematik';
 const GR1={
-  sun:new THREE.Color(1.0,.93,.80),
-  sky:new THREE.Color(.58,.74,.93),
-  gnd:new THREE.Color(.38,.36,.24),
-  fog:new THREE.Color(.76,.83,.90),
+  sun:new THREE.Color(1.0,.91,.76),
+  sky:new THREE.Color(.52,.70,.94),
+  gnd:new THREE.Color(.34,.32,.21),
+  fog:new THREE.Color(.74,.82,.90),
   tiers:{
-    dusuk:    {exp:1.02,sun:1.05,hemi:1.22,amb:.26,uIn:0,  bloom:0,  ao:0,  rays:0,  sharp:0,  vig:.06,aniso:2},
-    orta:     {exp:1.05,sun:1.12,hemi:1.26,amb:.25,uIn:.18,bloom:.28,ao:0,  rays:.25,sharp:.08,vig:.09,aniso:4},
-    yuksek:   {exp:1.07,sun:1.18,hemi:1.30,amb:.25,uIn:.30,bloom:.42,ao:.38,rays:.72,sharp:.14,vig:.11,aniso:8},
-    ultra:    {exp:1.09,sun:1.24,hemi:1.34,amb:.26,uIn:.42,bloom:.52,ao:.54,rays:1.0,sharp:.18,vig:.13,aniso:16},
-    sinematik:{exp:1.11,sun:1.30,hemi:1.38,amb:.27,uIn:.52,bloom:.62,ao:.66,rays:1.2,sharp:.22,vig:.16,aniso:16}
+    dusuk:    {exp:1.03,sun:1.10,hemi:1.05,amb:.19,uIn:0,  bloom:0,  ao:0,  rtgi:0,  rays:0,  sharp:0,  vig:.08,aniso:2},
+    orta:     {exp:1.06,sun:1.18,hemi:1.08,amb:.19,uIn:.14,bloom:.32,ao:0,  rtgi:0,  rays:.30,sharp:.09,vig:.10,aniso:4},
+    yuksek:   {exp:1.09,sun:1.26,hemi:1.10,amb:.19,uIn:.24,bloom:.48,ao:.42,rtgi:.68,rays:.78,sharp:.15,vig:.12,aniso:8},
+    ultra:    {exp:1.11,sun:1.34,hemi:1.12,amb:.20,uIn:.34,bloom:.58,ao:.56,rtgi:.92,rays:1.05,sharp:.19,vig:.14,aniso:16},
+    sinematik:{exp:1.13,sun:1.42,hemi:1.15,amb:.20,uIn:.42,bloom:.68,ao:.68,rtgi:1.15,rays:1.25,sharp:.23,vig:.17,aniso:16}
   }
 };
 function grTier(){return GR1.tiers[CFG.quality]||GR1.tiers.yuksek;}
@@ -21,19 +22,20 @@ function grTier(){return GR1.tiers[CFG.quality]||GR1.tiers.yuksek;}
   if(!env||env.menu||(typeof DGENV!=='undefined'&&DGENV[env.z]))return;
   const day=clamp(1-(env.dark||0)*1.6,0,1);if(day<=0)return;
   const T=grTier();
-  // doğal güneş ışığı + serin gökyüzü dolgu ışığı (gölgeler yumuşak ve okunaklı kalır)
+  // güçlü sıcak güneş + dengeli serin gökyüzü dolgu ışığı (canlı kontrast, okunaklı derin gölgeler)
   R3.toneMappingExposure*=lerp(1,T.exp,day);
-  SUN.intensity*=lerp(1,T.sun,day);SUN.color.lerp(GR1.sun,.42*day);
-  HEMI.intensity*=lerp(1,T.hemi,day);HEMI.color.lerp(GR1.sky,.45*day);HEMI.groundColor.lerp(GR1.gnd,.48*day);
-  if(typeof AMB!=='undefined'&&AMB)AMB.intensity=Math.max(AMB.intensity,T.amb);
-  SC.fog.near*=1+.45*day;SC.fog.far*=1+.35*day;SC.fog.color.lerp(GR1.fog,.32*day);
+  SUN.intensity*=lerp(1,T.sun,day);SUN.color.lerp(GR1.sun,.48*day);
+  HEMI.intensity*=lerp(1,T.hemi,day);HEMI.color.lerp(GR1.sky,.42*day);HEMI.groundColor.lerp(GR1.gnd,.45*day);
+  if(typeof AMB!=='undefined'&&AMB)AMB.intensity=Math.min(Math.max(AMB.intensity,T.amb),.22);
+  SC.fog.near*=1+.5*day;SC.fog.far*=1+.4*day;SC.fog.color.lerp(GR1.fog,.28*day);
 }catch(e){}};}
 // post-işleme katmanını kalite kademesine göre ince ayarla (pass(COMP,null) öncesi çağrılır)
 function grApplyComp(u,env,outdoor,ri){try{
   const T=grTier(),dg=env&&typeof DGENV!=='undefined'&&DGENV[env.z];
   u.uIn.value=outdoor&&!dg&&CFG.lighting!==false?T.uIn*(1-(weather.k||0)*.5):0;
   u.uStr.value=CFG.bloom?T.bloom:0;
-  u.uAO.value=CFG.ssao?(env&&env.z>=5?Math.max(T.ao,.6):T.ao):0;
+  u.uAO.value=CFG.ssao?(env&&env.z>=5?Math.max(T.ao,.62):T.ao):0;
+  if(u.uGI)u.uGI.value=CFG.rtgi&&typeof PP!=='undefined'&&PP.gi?(T.rtgi||.65):0;
   u.uR.value=ri>0?T.rays:0;
   u.uFl.value=ri>0&&(CFG.quality==='ultra'||CFG.quality==='sinematik')?ri*(CFG.quality==='sinematik'?.95:.55):0;
   u.uSh.value=CFG.sharp===false?0:T.sharp;

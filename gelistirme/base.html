@@ -785,9 +785,9 @@ const isTouch=(()=>{try{return matchMedia('(pointer:coarse)').matches||'ontouchs
 
 // ================= CONFIG =================
 const CFG_KEY='ejder-diyari-cfg', SAVE_KEY='ejder-diyari-v1';
-const PRESETS={dusuk:{scale:.55,lighting:true,shadows:false,particles:.4,weather:false,bloom:false,ssao:false,grade:true,grass:false,clouds:false,rays:false},orta:{scale:.8,lighting:true,shadows:true,particles:.75,weather:true,bloom:true,ssao:false,grade:true,grass:true,clouds:true,rays:false},
-  yuksek:{scale:1,lighting:true,shadows:true,particles:1.05,weather:true,bloom:true,ssao:true,grade:true,grass:true,clouds:true,rays:true},ultra:{scale:1.1,lighting:true,shadows:true,particles:1.4,weather:true,bloom:true,ssao:true,grade:true,grass:true,clouds:true,rays:true},
-  sinematik:{scale:1.2,lighting:true,shadows:true,particles:1.7,weather:true,bloom:true,ssao:true,grade:true,grass:true,clouds:true,rays:true}};
+const PRESETS={dusuk:{scale:.55,lighting:true,shadows:false,particles:.4,weather:false,bloom:false,ssao:false,rtgi:false,grade:true,grass:false,clouds:false,rays:false},orta:{scale:.8,lighting:true,shadows:true,particles:.75,weather:true,bloom:true,ssao:false,rtgi:false,grade:true,grass:true,clouds:true,rays:false},
+  yuksek:{scale:1,lighting:true,shadows:true,particles:1.05,weather:true,bloom:true,ssao:true,rtgi:true,grade:true,grass:true,clouds:true,rays:true},ultra:{scale:1.1,lighting:true,shadows:true,particles:1.4,weather:true,bloom:true,ssao:true,rtgi:true,grade:true,grass:true,clouds:true,rays:true},
+  sinematik:{scale:1.2,lighting:true,shadows:true,particles:1.7,weather:true,bloom:true,ssao:true,rtgi:true,grade:true,grass:true,clouds:true,rays:true}};
 const DEF_CFG=Object.assign({heroes:true,quality:isTouch?'orta':'yuksek',daynight:true,dmg:true,shake:true,fps:false,zoom:1,pitch:.62,autoRes:true,tilt:.7,haze:true,names:true,autopick:true,others:true,bubbles:true,partyInv:true,grass:true,clouds:true,rays:true,master:.8,music:.55,sfx:.8,amb:.5},PRESETS[isTouch?'orta':'yuksek']);
 let CFG=Object.assign({},DEF_CFG);
 try{const c=store&&JSON.parse(store.getItem(CFG_KEY));if(c)Object.assign(CFG,c);}catch(e){}
@@ -2521,7 +2521,7 @@ function perfTick(dt){if(CFG.autoRes===false||state==='loading')return;PERF.acc+
 
 // ---- environment map for reflective metals (generated once)
 const ENVMAP=(()=>{try{const sc=new THREE.Scene();const m=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,vertexShader:'varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-    fragmentShader:'varying vec3 vD;void main(){float y=vD.y;vec3 c=mix(vec3(.18,.16,.14),vec3(.95,.9,.8),smoothstep(-.15,.1,y));c=mix(c,vec3(.55,.7,.95),smoothstep(.1,.8,y));c+=vec3(2.6,2.4,2.1)*pow(max(0.,dot(normalize(vD),normalize(vec3(.4,.7,.5)))),40.);c+=vec3(.9)*pow(max(0.,dot(normalize(vD),normalize(vec3(-.6,.3,-.4)))),12.);gl_FragColor=vec4(c,1.);}'});
+    fragmentShader:'varying vec3 vD;void main(){float y=vD.y;vec3 c=mix(vec3(.22,.20,.16),vec3(.96,.91,.80),smoothstep(-.15,.12,y));c=mix(c,vec3(.48,.68,.96),smoothstep(.1,.8,y));c+=vec3(3.8,3.3,2.5)*pow(max(0.,dot(normalize(vD),normalize(vec3(.4,.7,.5)))),36.);c+=vec3(1.1,1.15,1.25)*pow(max(0.,dot(normalize(vD),normalize(vec3(-.6,.35,-.4)))),10.);gl_FragColor=vec4(c,1.);}'});
   sc.add(new THREE.Mesh(new THREE.SphereGeometry(10,32,16),m));const pm=new THREE.PMREMGenerator(R3);const t=pm.fromScene(sc,.02).texture;pm.dispose();return t;}catch(e){return null;}})();
 
 // ================= FOLIAGE v2: soft volumetric canopies + alpha-tested leaf cards (one atlas, one material) =================
@@ -2610,14 +2610,14 @@ function bushProto(cols,snow){const F=_fol();const crown=[0,.5,0,.6];const bl=[[
   return _geo(F);}
 function folMat(){return FOL.mat||(FOL.mat=mkFoliageMat());}
 function buildFoliageProtos(){
-  PROTO.oak=broadleafProto(['#4c5e31','#394825','#65763f'],'#4c3a2b',3);
-  PROTO.sakura=broadleafProto(['#d89cb2','#be8098','#e8c2d0'],'#46332a',5,'sakura');
-  PROTO.redoak=broadleafProto(['#7a3b42','#56262e','#965058'],'#322320',7);
-  PROTO.bush=bushProto(['#44562c','#324121','#5a6b3a']);PROTO.snowbush=bushProto(['#2b494b','#315355','#3c6060'],true);
-  PROTO.pine=pineProto(['#263c2a','#2f4933','#3d593e'],false,11);PROTO.snowpine=pineProto(['#233e40','#2a494b','#355656'],true,13);
+  PROTO.oak=broadleafProto(['#506d32','#374e22','#6d8b42'],'#4e3a29',3);
+  PROTO.sakura=broadleafProto(['#de9cb4','#c27e98','#eec6d4'],'#46332a',5,'sakura');
+  PROTO.redoak=broadleafProto(['#843c44','#5d2730','#a3525b'],'#322320',7);
+  PROTO.bush=bushProto(['#46622c','#30471f','#607f3b']);PROTO.snowbush=bushProto(['#2b4a4c','#325558','#3d6464'],true);
+  PROTO.pine=pineProto(['#26442c','#305435','#3f6742'],false,11);PROTO.snowpine=pineProto(['#233f42','#2b4b4d','#365959'],true,13);
   // far LODs: same silhouettes with a fraction of the cards (swapped per region by distance in propCull)
-  PROTO.oak.userData.lod=broadleafProto(['#4c5e31','#394825','#65763f'],'#4c3a2b',3,'oak',1);PROTO.sakura.userData.lod=broadleafProto(['#d89cb2','#be8098','#e8c2d0'],'#46332a',5,'sakura',1);
-  PROTO.redoak.userData.lod=broadleafProto(['#7a3b42','#56262e','#965058'],'#322320',7,'oak',1);PROTO.pine.userData.lod=pineProto(['#263c2a','#2f4933','#3d593e'],false,11,1);PROTO.snowpine.userData.lod=pineProto(['#233e40','#2a494b','#355656'],true,13,1);
+  PROTO.oak.userData.lod=broadleafProto(['#506d32','#374e22','#6d8b42'],'#4e3a29',3,'oak',1);PROTO.sakura.userData.lod=broadleafProto(['#de9cb4','#c27e98','#eec6d4'],'#46332a',5,'sakura',1);
+  PROTO.redoak.userData.lod=broadleafProto(['#843c44','#5d2730','#a3525b'],'#322320',7,'oak',1);PROTO.pine.userData.lod=pineProto(['#26442c','#305435','#3f6742'],false,11,1);PROTO.snowpine.userData.lod=pineProto(['#233f42','#2b4b4d','#365959'],true,13,1);
   for(const k of ['oak','sakura','redoak','pine','snowpine']){PROTO[k].userData.hi=PROTO[k];PROTO[k].userData.lod.userData.hi=PROTO[k];PROTO[k].userData.lod.userData.lod=PROTO[k].userData.lod;}}
 
 // ================= VILLAGE v2: timber-framed houses with curved tiled roofs, porches, props and chimney smoke =================
@@ -3927,8 +3927,30 @@ const RAYS=SM({tM:{value:null},tD:{value:null},uSun:{value:new THREE.Vector2(.5,
   float m(vec2 uv){if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)return 0.;float d=texture2D(tD,uv).x;return step(.99995,d)*min(1.5,dot(texture2D(tM,uv).rgb,vec3(.33)));}
   void main(){if(uI<=0.){gl_FragColor=vec4(0.);return;}vec2 dl=(uSun-vUv)/36.;vec2 uv=vUv;float s=0.,dec=1.;for(int i=0;i<36;i++){s+=m(uv)*dec;dec*=.955;uv+=dl;}
     float f=s/36.*uI*(1.-smoothstep(.25,1.1,length(uSun-vUv)));gl_FragColor=vec4(vec3(f),1.);}`);
-const COMP=SM({tM:{value:null},tB1:{value:null},tB2:{value:null},tAO:{value:null},tR:{value:null},uExp:{value:1},uStr:{value:.6},uVig:{value:.3},uAO:{value:0},uR:{value:0},uRC:{value:new THREE.Color(1,.9,.7)},uPx:{value:new THREE.Vector2()},uSh:{value:0},tD:{value:null},uPI:{value:new THREE.Matrix4()},uCR:{value:new THREE.Matrix3()},uSD:{value:new THREE.Vector3(0,1,0)},uSC:{value:new THREE.Color()},uHz:{value:new THREE.Color()},uIn:{value:0},uSun:{value:new THREE.Vector2(.5,.5)},uFl:{value:0},uAsp:{value:1},uCA:{value:0},uGr:{value:1}},
-  DEPTHFN+`uniform sampler2D tM,tB1,tB2,tAO,tR;uniform float uExp,uStr,uVig,uAO,uR,uSh,uIn,uFl,uAsp,uCA,uGr;uniform vec3 uRC,uSD,uSC,uHz;uniform vec2 uPx,uSun;uniform mat3 uCR;varying vec2 vUv;
+const RTGI=SM({tM:{value:null},tD:{value:null},uPI:{value:new THREE.Matrix4()},uP:{value:new THREE.Matrix4()},uRes:{value:new THREE.Vector2()},uT:{value:0}},
+  DEPTHFN+`uniform sampler2D tM;uniform mat4 uP;uniform vec2 uRes;uniform float uT;varying vec2 vUv;
+  float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
+  void main(){float d=texture2D(tD,vUv).x;if(d>=.99995){gl_FragColor=vec4(0.,0.,0.,1.);return;}
+    vec3 p=vpos(vUv);vec3 n=normalize(cross(dFdx(p),dFdy(p)));if(dot(n,p)>0.)n=-n;
+    vec3 t1=normalize(abs(n.y)<.9?cross(n,vec3(0.,1.,0.)):cross(n,vec3(1.,0.,0.)));vec3 t2=cross(n,t1);
+    float a0=ign(gl_FragCoord.xy+uT)*6.2832;vec3 gi=vec3(0.);float occ=0.;
+    for(int i=0;i<6;i++){float fi=float(i);float ang=a0+fi*2.39996;float elev=.32+.52*fract(fi*.618+a0*.17);
+      vec3 dir=normalize(t1*cos(ang)*sqrt(1.-elev*elev)+t2*sin(ang)*sqrt(1.-elev*elev)+n*elev);
+      for(int s=1;s<=4;s++){float dist=(.35+float(s)*.72)*(1.+min(-p.z*.025,1.2));vec3 sp=p+dir*dist;
+        vec4 clip=uP*vec4(sp,1.);if(clip.w<=.01)break;vec2 suv=clip.xy/clip.w*.5+.5;
+        if(suv.x<.01||suv.x>.99||suv.y<.01||suv.y>.99)break;
+        float sd=texture2D(tD,suv).x;if(sd>=.99995)continue;
+        vec3 hp=vpos(suv);float dz=sp.z-hp.z;
+        if(dz>-.06&&dz<1.35){vec3 rad=min(texture2D(tM,suv).rgb,vec3(2.8));float att=1./(1.+dist*dist*.32);
+          gi+=rad*att*max(dot(n,dir),.1);occ+=att*(1.-smoothstep(.35,2.6,dist));break;}}}
+    gl_FragColor=vec4(gi/6.,clamp(1.-occ*.16,0.,1.));}`);
+const GIBLUR=SM({t:{value:null},tD:{value:null},uPI:{value:new THREE.Matrix4()},d:{value:new THREE.Vector2()}},
+  DEPTHFN+`uniform sampler2D t;uniform vec2 d;varying vec2 vUv;
+  void main(){float z0=vpos(vUv).z;vec4 s=vec4(0.);float w=0.;
+    for(int i=-2;i<=2;i++){vec2 uv=vUv+d*float(i)*1.35;float z=vpos(uv).z;float k=exp(-abs(z-z0)*1.6)*(1.-abs(float(i))*.15);s+=texture2D(t,uv)*k;w+=k;}
+    gl_FragColor=s/max(w,1e-4);}`);
+const COMP=SM({tM:{value:null},tB1:{value:null},tB2:{value:null},tAO:{value:null},tR:{value:null},tGI:{value:null},uGI:{value:0},uExp:{value:1},uStr:{value:.6},uVig:{value:.3},uAO:{value:0},uR:{value:0},uRC:{value:new THREE.Color(1,.9,.7)},uPx:{value:new THREE.Vector2()},uSh:{value:0},tD:{value:null},uPI:{value:new THREE.Matrix4()},uCR:{value:new THREE.Matrix3()},uSD:{value:new THREE.Vector3(0,1,0)},uSC:{value:new THREE.Color()},uHz:{value:new THREE.Color()},uIn:{value:0},uSun:{value:new THREE.Vector2(.5,.5)},uFl:{value:0},uAsp:{value:1},uCA:{value:0},uGr:{value:1}},
+  DEPTHFN+`uniform sampler2D tM,tB1,tB2,tAO,tR,tGI;uniform float uGI,uExp,uStr,uVig,uAO,uR,uSh,uIn,uFl,uAsp,uCA,uGr;uniform vec3 uRC,uSD,uSC,uHz;uniform vec2 uPx,uSun;uniform mat3 uCR;varying vec2 vUv;
   vec3 fit(vec3 v){vec3 a=v*(v+.0245786)-.000090537;vec3 b=v*(.983729*v+.4329510)+.238081;return a/b;}
   vec3 aces(vec3 c){const mat3 I=mat3(vec3(.59719,.07600,.02840),vec3(.35458,.90834,.13383),vec3(.04823,.01566,.83777));const mat3 O=mat3(vec3(1.60475,-.10208,-.00327),vec3(-.53108,1.10813,-.07276),vec3(-.07367,-.00605,1.07602));c*=uExp/.6;return clamp(O*fit(I*c),0.,1.);}
   vec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}
@@ -3940,6 +3962,7 @@ const COMP=SM({tM:{value:null},tB1:{value:null},tB2:{value:null},tAO:{value:null
     if(uSh>0.){vec3 n=texture2D(tM,vUv+vec2(0.,uPx.y)).rgb,s2=texture2D(tM,vUv-vec2(0.,uPx.y)).rgb,e=texture2D(tM,vUv+vec2(uPx.x,0.)).rgb,w=texture2D(tM,vUv-vec2(uPx.x,0.)).rgb;
       vec3 mn=min(c,min(min(n,s2),min(e,w))),mx=max(c,max(max(n,s2),max(e,w)));vec3 amp=sqrt(clamp(min(mn,max(vec3(0.),2.-mx))/max(mx,vec3(1e-4)),0.,1.));vec3 wg=-amp*uSh;c=max(vec3(0.),(c+(n+s2+e+w)*wg)/(1.+4.*wg));}
     if(uAO>0.){float a=texture2D(tAO,vUv).r;c*=mix(1.,a,uAO);}
+    if(uGI>0.){vec4 gi=texture2D(tGI,vUv);c=c*mix(1.,gi.a,uGI*.6)+gi.rgb*uGI*(.28+c*.72);}
     c+=(texture2D(tB1,vUv).rgb*.55+texture2D(tB2,vUv).rgb*.75)*uStr;if(uR>0.)c+=uRC*texture2D(tR,vUv).r*uR;
     // aerial perspective: sun-coloured in-scattering and cool distance haze, from the depth buffer
     if(uIn>0.){float dd=texture2D(tD,vUv).x;vec3 vp=vpos(vUv);float dist=dd>=.99999?200.:length(vp);vec3 wd=normalize(uCR*vp);float mu=max(dot(wd,uSD),0.);
@@ -3951,13 +3974,13 @@ const COMP=SM({tM:{value:null},tB1:{value:null},tB2:{value:null},tAO:{value:null
     c*=mix(vec3(.95,.99,1.04),vec3(1.05,1.01,.94),smoothstep(.18,.78,lg))*uGr+vec3(1.-uGr);c=mix(c,c*c*(3.-2.*c),.13*uGr);
     float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,mix(1.,.90,uGr));c=srgb(c);float v=smoothstep(1.18,.38,length((vUv-.5)*vec2(1.22,1.)));c*=mix(1.,v,uVig);
     c+=(fract(sin(dot(vUv*1000.,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;gl_FragColor=vec4(c,1.);}`);
-const postOn=()=>CFG.bloom||CFG.ssao||CFG.rays;
+const postOn=()=>CFG.bloom||CFG.ssao||CFG.rays||CFG.rtgi;
 function ppSize(){const w=Math.max(2,Math.round(W*DPR)),h=Math.max(2,Math.round(H*DPR));if(PP.rt&&PP.w===w&&PP.h===h)return;PP.w=w;PP.h=h;
   const mk=(a,b,o={})=>new THREE.WebGLRenderTarget(a,b,Object.assign({type:THREE.HalfFloatType,depthBuffer:false},o));
-  for(const k of ['rt','h1','h2','q1','q2','ao','ao2','gr'])if(PP[k])PP[k].dispose();
+  for(const k of ['rt','h1','h2','q1','q2','ao','ao2','gr','gi','gi2'])if(PP[k])PP[k].dispose();
   const dt=new THREE.DepthTexture(w,h);dt.type=THREE.UnsignedIntType;
   PP.rt=mk(w,h,{depthBuffer:true,depthTexture:dt,samples:isTouch?0:4});const hw=w>>1,hh=h>>1,qw=w>>2,qh=h>>2;
-  PP.h1=mk(hw,hh);PP.h2=mk(hw,hh);PP.q1=mk(qw,qh);PP.q2=mk(qw,qh);PP.ao=mk(hw,hh,{type:THREE.UnsignedByteType});PP.ao2=mk(hw,hh,{type:THREE.UnsignedByteType});PP.gr=mk(qw,qh,{type:THREE.UnsignedByteType});}
+  PP.h1=mk(hw,hh);PP.h2=mk(hw,hh);PP.q1=mk(qw,qh);PP.q2=mk(qw,qh);PP.ao=mk(hw,hh,{type:THREE.UnsignedByteType});PP.ao2=mk(hw,hh,{type:THREE.UnsignedByteType});PP.gr=mk(qw,qh,{type:THREE.UnsignedByteType});PP.gi=mk(hw,hh);PP.gi2=mk(hw,hh);}
 function pass(mat,target){FSQ.material=mat;R3.setRenderTarget(target);R3.render(FSC,FCAM);}
 const _sv=new THREE.Vector3();
 function renderFinal(env){if(!postOn()||!PP.ok){R3.setRenderTarget(null);R3.render(SC,CAM3);return;}
@@ -3969,11 +3992,14 @@ function renderFinal(env){if(!postOn()||!PP.ok){R3.setRenderTarget(null);R3.rend
     // ambient occlusion
     if(CFG.ssao){const u=SSAO.uniforms;u.tD.value=dtex;u.uPI.value.copy(CAM3.projectionMatrixInverse);u.uP11.value=CAM3.projectionMatrix.elements[5];u.uRes.value.set(PP.ao.width,PP.ao.height);u.uT.value=(FRAME%8)*7.3;pass(SSAO,PP.ao);
       const b=AOBLUR.uniforms;b.tD.value=dtex;b.uPI.value.copy(CAM3.projectionMatrixInverse);b.t.value=PP.ao.texture;b.d.value.set(1/PP.ao.width,0);pass(AOBLUR,PP.ao2);b.t.value=PP.ao2.texture;b.d.value.set(0,1/PP.ao.height);pass(AOBLUR,PP.ao);}
+    // screen-space ray-traced global illumination & micro-contact shadows (RTGI)
+    if(CFG.rtgi&&PP.gi){const g=RTGI.uniforms;g.tM.value=PP.rt.texture;g.tD.value=dtex;g.uPI.value.copy(CAM3.projectionMatrixInverse);g.uP.value.copy(CAM3.projectionMatrix);g.uRes.value.set(PP.gi.width,PP.gi.height);g.uT.value=(FRAME%8)*7.3;pass(RTGI,PP.gi);
+      const gb=GIBLUR.uniforms;gb.tD.value=dtex;gb.uPI.value.copy(CAM3.projectionMatrixInverse);gb.t.value=PP.gi.texture;gb.d.value.set(1/PP.gi.width,0);pass(GIBLUR,PP.gi2);gb.t.value=PP.gi2.texture;gb.d.value.set(0,1/PP.gi.height);pass(GIBLUR,PP.gi);}
     // sun shafts (daylight, outdoors, sun in front of the camera)
     let ri=0;if(CFG.rays&&env&&OUTZ(env.z)&&env.dark<.45){_sv.copy(SKY.material.uniforms.sunDir.value).multiplyScalar(100).add(CAM3.position).project(CAM3);
       if(_sv.z<1&&Math.abs(_sv.x)<1.6&&Math.abs(_sv.y)<1.6){ri=(1-env.dark*2)*(.55+env.golden*.6)*(1-weather.k*.7);RAYS.uniforms.uSun.value.set(_sv.x*.5+.5,_sv.y*.5+.5);}}
     if(ri>0){RAYS.uniforms.tM.value=PP.rt.texture;RAYS.uniforms.tD.value=dtex;RAYS.uniforms.uI.value=ri;pass(RAYS,PP.gr);}
-    const c=COMP.uniforms;c.tM.value=PP.rt.texture;c.tB1.value=PP.h1.texture;c.tB2.value=PP.q1.texture;c.tAO.value=PP.ao.texture;c.tR.value=PP.gr.texture;
+    const c=COMP.uniforms;c.tM.value=PP.rt.texture;c.tB1.value=PP.h1.texture;c.tB2.value=PP.q1.texture;c.tAO.value=PP.ao.texture;c.tR.value=PP.gr.texture;c.tGI.value=PP.gi?PP.gi.texture:null;c.uGI.value=CFG.rtgi&&PP.gi?.7:0;
     c.uExp.value=R3.toneMappingExposure;c.uPx.value.set(1/PP.w,1/PP.h);c.uSh.value=CFG.sharp===false?0:CFG.quality==='sinematik'||CFG.quality==='ultra'?.2:CFG.quality==='yuksek'?.15:.1;c.uStr.value=CFG.bloom?(inPlay()?.55:.7):0;c.uAO.value=CFG.ssao?(env&&env.z>=5?.7:.5):0;c.uR.value=ri>0?.85:0;
     if(env)c.uRC.value.setRGB(1,.86-env.golden*.2,.66-env.golden*.3);
     const outdoor=env&&OUTZ(env.z),su=SKY.material.uniforms;c.tD.value=dtex;c.uPI.value.copy(CAM3.projectionMatrixInverse);c.uCR.value.setFromMatrix4(CAM3.matrixWorld);c.uSD.value.copy(su.sunDir.value);c.uSC.value.copy(su.sunCol.value);c.uHz.value.copy(SC.fog.color);
@@ -4170,7 +4196,7 @@ function animAnimal(R,st,dt0){const dt=Math.min(.05,Math.max(.001,typeof FRAMEDT
 // Placed through the same instanced, region-culled path as the procedural props. The procedural forest itself is left as it was;
 // these models add new species where the new regions need them and replace the flat-shaded rocks with sculpted ones.
 const NAT={ready:false,parts:{},box:{}};
-const NAT_TINT={TwistedTree_1:'#566235',TwistedTree_3:'#626d3b',Bush_Common:'#4d5d32',Fern_1:'#556436'};
+const NAT_TINT={TwistedTree_1:'#596e36',TwistedTree_3:'#677d3e',Bush_Common:'#4f6932',Fern_1:'#587136'};
 const NAT_H={TwistedTree_1:4.6,TwistedTree_3:4.4,DeadTree_1:4.2,DeadTree_3:4.0,Rock_Big_1:1.25,Rock_Big_2:1.2,Rock_Medium_1:.62,Rock_Medium_2:.55,Fern_1:.55,Bush_Common:.9};
 function natDeq(geo){const g=new THREE.BufferGeometry();for(const k of ['position','normal','uv']){const a=geo.attributes[k];if(!a)continue;const n=a.count,s=a.itemSize,arr=new Float32Array(n*s);
     for(let i=0;i<n;i++){arr[i*s]=a.getX(i);if(s>1)arr[i*s+1]=a.getY(i);if(s>2)arr[i*s+2]=a.getZ(i);}g.setAttribute(k,new THREE.BufferAttribute(arr,s));}
@@ -5480,7 +5506,7 @@ if(ONL.surum)setTimeout(()=>{for(const f of document.querySelectorAll('.mfoot'))
 // ================= SETTINGS / MODALS =================
 let setTab='graphics';
 const QN={dusuk:'Düşük',orta:'Orta',yuksek:'Yüksek',ultra:'Ultra',sinematik:'Sinematik'};
-const QD={dusuk:'Yüksek FPS · gölge ve hacimsel efektler kapalı, 2× doku süzme',orta:'Dengeli · 1024px yumuşak gölge, hafif HDR ışıma, 4× doku süzme',yuksek:'Doğal Gündüz · 2048px yumuşak gölge, SSAO, güneş hüzmeleri, 8× doku süzme',ultra:'Üst Düzey · 3072px yumuşak gölge, tam SSAO, hacimsel güneş ışığı, tam anizotropik',sinematik:'Sinema Kalitesi · 4096px ultra gölge, tam SSAO, sinematik ışık/parlama ve 2× netlik'};
+const QD={dusuk:'Yüksek FPS · gölge ve ışın izleme kapalı, 2× doku süzme',orta:'Dengeli · 1024px yumuşak gölge, hafif HDR ışıma, 4× doku süzme',yuksek:'Doğal Gündüz · 2048px yumuşak gölge, RTGI ışın izleme, SSAO, güneş hüzmeleri, 8× doku',ultra:'Üst Düzey · 3072px yumuşak gölge, güçlü RTGI ışın izleme, tam SSAO, hacimsel güneş ışığı',sinematik:'Sinema Kalitesi · 4096px ultra gölge, tam RTGI ışın izleme, sinematik güneş parlaması ve 2× netlik'};
 function tog(k,label,sub){return `<div class="srow"><div class="lbl">${label}${sub?`<small>${sub}</small>`:''}</div><label class="tog"><input type="checkbox" data-cfg="${k}" ${CFG[k]?'checked':''} aria-label="${label}"><span></span></label></div>`;}
 function rng(k,label,min,max,step,fmtv){return `<div class="srow"><div class="lbl">${label}</div><div class="rng"><input type="range" data-cfg="${k}" min="${min}" max="${max}" step="${step}" value="${CFG[k]}" aria-label="${label}"><output>${fmtv(CFG[k])}</output></div></div>`;}
 const pctF=v=>Math.round(v*100)+'%';
@@ -5488,7 +5514,7 @@ function renderSettings(){let h=`<div class="tabs">${[['graphics','Grafik'],['au
   if(setTab==='graphics'){h+=`<div class="srow"><div class="lbl">Grafik kalitesi<small>${QD[CFG.quality]||'Çözünürlük, ışık, gölge ve doku kalitesini birlikte ayarlar'}</small></div><div class="seg">${Object.keys(PRESETS).map(q=>`<button data-quality="${q}" class="${CFG.quality===q?'on':''}">${QN[q]}</button>`).join('')}</div></div>`;
     h+=rng('scale','Çözünürlük ölçeği',.5,1.25,.05,pctF)+tog('lighting','Dinamik ışıklandırma','Gece karanlığı, fenerler, Metin ve büyü parıltıları')+tog('shadows','Gerçek zamanlı gölgeler','Ağaçlar, evler ve karakterler güneşe göre gölge düşürür')+tog('weather','Hava durumu','Yağmur, sis ve şimşek')
       +tog('heroes','Gerçekçi karakterler','Taranmış yüzler ve hareket yakalama animasyonları. Zayıf bilgisayarda kapatılırsa eski karakterler kullanılır')+rng('particles','Parçacık yoğunluğu',.2,2,.05,pctF)+rng('pitch','Kamera açısı',.12,1.25,.01,v=>Math.round(v*57.3)+'°')+rng('zoom','Kamera yakınlığı',.6,1.8,.05,pctF)
-      +tog('autoRes','Uyarlanır çözünürlük','FPS 50\'nin altına düşünce çözünürlüğü kısa süreliğine azaltır; akıcılığı korur')+tog('bloom','HDR ışıma ve sinematik renk','Fenerler, büyüler ve metal parıltıları etrafına ışık saçar')+tog('ssao','Ortam gölgeleri (SSAO)','Nesnelerin birbirine ve zemine değdiği yerlerde yumuşak gölge; derinlik katar')+tog('rays','Güneş hüzmeleri','Ağaçların arasından süzülen ışık demetleri')+tog('clouds','Bulutlu gökyüzü','Hareketli bulutlar ve gece yıldızları')+tog('grass','3D çimen ve çiçekler','Rüzgârda sallanan çimen tutamları')+tog('fps','FPS göstergesi')
+      +tog('autoRes','Uyarlanır çözünürlük','FPS 50\'nin altına düşünce çözünürlüğü kısa süreliğine azaltır; akıcılığı korur')+tog('rtgi','Işın izleme aydınlatması (RTGI)','Gerçek zamanlı ekran alanı küresel ışık sıçraması ve temas gölgeleri')+tog('bloom','HDR ışıma ve sinematik renk','Fenerler, büyüler ve metal parıltıları etrafına ışık saçar')+tog('ssao','Ortam gölgeleri (SSAO)','Nesnelerin birbirine ve zemine değdiği yerlerde yumuşak gölge; derinlik katar')+tog('rays','Güneş hüzmeleri','Ağaçların arasından süzülen ışık demetleri')+tog('clouds','Bulutlu gökyüzü','Hareketli bulutlar ve gece yıldızları')+tog('grass','3D çimen ve çiçekler','Rüzgârda sallanan çimen tutamları')+tog('fps','FPS göstergesi')
       +`<p class="muted" style="font-size:12px;margin:10px 0 0;line-height:1.5">Kamerayı döndürmek için farenin sağ tuşuyla sürükle, yakınlaştırmak için tekerleği kullan. Dokunmatik ekranda iki parmakla çevir ve sıkıştır.</p>`;}
   else if(setTab==='online'){const on=!!(SOC.room&&SOC.roomOk);h+=`<div class="srow"><div class="lbl">Bağlantı<small>${on?(SOC.ch?'Kanal '+SOC.ch+' · '+([...SOC.others.values()].filter(o=>o.show).length+1)+' oyuncu':'Bağlı'):(window.OTUKEN_SURUM?'Sunucuya bağlanılıyor…':'Çevrim dışı · oyun claude.ai\'de açıkken bağlanır')}</small></div>${on&&state==='play'?'<button class="btn" data-act="chan">Kanal değiştir</button>':''}</div>`
       +tog('others','Diğer oyuncuları göster')+tog('bubbles','Sohbet balonları','Mesajlar karakterlerin başında görünür')+tog('partyInv','Grup davetlerini kabul et','Kapalıyken davetler otomatik reddedilir')
