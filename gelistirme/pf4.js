@@ -29,9 +29,9 @@ function lodShadowProxy(o,lg){const px=new THREE.InstancedMesh(lg,LOD_PM,o.count
   px.boundingSphere=o.boundingSphere.clone();px.position.copy(o.position);px.quaternion.copy(o.quaternion);px.scale.copy(o.scale);px.renderOrder=-10;px.userData.lodProxy=1;px.userData.noSnow=1;
   px.onBeforeRender=()=>{};o.parent.add(px);o.castShadow=false;o.userData.lodPx=px;LODX.px.push(px);}
 const _lodV=new THREE.Vector3();
-function lodTick(){if(typeof CAM3==='undefined')return;if((LODX.t++%30)===0)lodScan();if(!LODX.list.length)return;const D=LODX.dist[CFG.quality]||28,cp=CAM3.position;let f=0,l=0;
-  for(const im of LODX.list){if(!im.boundingSphere)continue;_lodV.copy(im.boundingSphere.center).applyMatrix4(im.matrixWorld);const d=Math.max(0,_lodV.distanceTo(cp)-im.boundingSphere.radius*.6);
-    const want=d>D?im.userData.lodLow:im.userData.lodFull;if(im.geometry!==want){im.geometry=want;}if(want===im.userData.lodLow)l++;else f++;}
-  for(const im of LODX.list){const p=im.userData.lodPx;if(p){p.visible=im.visible&&!!im.parent;p.count=im.count;}}
-  LODX.stat.full=f;LODX.stat.lod=l;}
-{let k=0;const loop=()=>{if((k++%8)===0){try{lodTick();}catch(e){}}requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+// Görünür ağaç/yapı geometrileri ASLA bozuk kümeleme LOD'una çevrilmez (uzakta top/balon ağaç oluşmasını tamamen önler);
+// sadeleştirilmiş kopya yalnızca görünmez gölge derinlik geçişinde (shadow pass) kullanılarak FPS'yi yükseltir.
+function lodTick(){if(typeof CAM3==='undefined')return;if(LODX.t===0){LODX.t=1;setTimeout(lodScan,800);}if(!LODX.list.length)return;
+  for(const im of LODX.list){if(im.userData.lodFull&&im.geometry!==im.userData.lodFull)im.geometry=im.userData.lodFull;
+    const p=im.userData.lodPx;if(p){p.visible=im.visible&&!!im.parent;p.count=im.count;}}}
+{let k=0;const loop=()=>{if((k++%16)===0){try{lodTick();}catch(e){}}requestAnimationFrame(loop);};requestAnimationFrame(loop);}

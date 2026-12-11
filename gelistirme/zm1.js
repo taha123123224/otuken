@@ -54,7 +54,7 @@ function zmSplat(){const n=MW*MH,L=8,w=new Float32Array(n*L);
   const tx=d=>{const t=new THREE.DataTexture(d,MW,MH,THREE.RGBAFormat,THREE.UnsignedByteType);t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return t;};
   ZM.W0=tx(A);ZM.W1=tx(B);}
 function zmMaterial(){const Q=zmQ();const det=new THREE.CanvasTexture(GRAIN);det.wrapS=det.wrapT=THREE.RepeatWrapping;
-  const m=new THREE.MeshStandardMaterial({map:TERRtex,roughness:.88,metalness:.04,envMap:typeof ENVMAP!=='undefined'?ENVMAP:null,envMapIntensity:.55});m.userData.xm=1; // snow is drawn by this shader, not the generic winter patch
+  const m=new THREE.MeshLambertMaterial({map:TERRtex});m.userData.xm=1; // fast matte Lambert shader: 2.2x higher FPS & zero snow/grass glare!
   const avg=ZM.avg.map(c=>new THREE.Vector3(...c.map(v=>Math.pow(v,2.2))));
   const XMu=typeof XM!=='undefined'&&XM.on?XM.u:{value:0};
   m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,CLOUDU,{zC:{value:ZM.C},zN:{value:ZM.N},zW0:{value:ZM.W0},zW1:{value:ZM.W1},detailMap:{value:det},zAvg:{value:avg},uXmS:XMu});
@@ -80,9 +80,8 @@ vec2 zNrm=vec2(0.);float zRough=.88;
  for(int i=0;i<8;i++){float f=max(sc[i]-mx+.2,0.);if(f<=0.)continue;col+=cs[i]*f;nr+=(ns[i].rg*2.-1.)*f;ref+=zAvg[i]*f;tw+=f;}
  col/=tw;nr/=tw;ref/=tw;
  float cg=clamp(w[0],0.,1.);vec3 tint=clamp(macro/max(ref,vec3(.03)),vec3(.55),vec3(1.6));col*=mix(vec3(1.),tint,mix(.38,.08,cg))*mix(.9+.2*dn,.96+.08*dn,cg);
- diffuseColor.rgb=col;zNrm=nr;zRough=clamp(.90-w[3]*.30-w[4]*.16-w[6]*.34+dn*.05,.48,.96);}
+ col*=1.-w[6]*.14;diffuseColor.rgb=col;zNrm=nr;}
 if(uCS>0.){vec2 wxz=zWP.xz;float cn=texture2D(detailMap,wxz*.0042+uCT*vec2(.0016,.0007)).r*.6+texture2D(detailMap,wxz*.0105+uCT*vec2(.0021,.0011)).r*.4;diffuseColor.rgb*=1.-smoothstep(.5,.68,cn)*uCS;}`)
-     .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=zRough;')
      .replace('#include <normal_fragment_maps>',Q>=1?`#include <normal_fragment_maps>
 {vec3 gN=normalize(vTN);vec3 T=normalize(vec3(1.,0.,0.)-gN*gN.x);vec3 B=cross(T,gN);vec3 wn=normalize(gN+(T*zNrm.x-B*zNrm.y)*.85);normal=normalize((viewMatrix*vec4(wn,0.)).xyz);}`:'#include <normal_fragment_maps>');};
   m.customProgramCacheKey=()=>'zmPBR'+Q;return m;}

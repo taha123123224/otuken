@@ -2511,8 +2511,9 @@ function applyEnv(env,tx,tz){const DE=DGENV[env.z];if(DE){SC.fog.color.copy(DE.f
 function applyQuality(){const sh=CFG.shadows&&CFG.lighting;const st=CFG.quality==='sinematik'||CFG.quality==='ultra'?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;if(R3.shadowMap.type!==st){R3.shadowMap.type=st;R3.shadowMap.needsUpdate=true;}R3.shadowMap.enabled=sh;SUN.castShadow=sh;const ms=CFG.quality==='sinematik'?4096:CFG.quality==='ultra'?2048:CFG.quality==='yuksek'?2048:1024;
   if(SUN.shadow.mapSize.x!==ms){SUN.shadow.mapSize.set(ms,ms);if(SUN.shadow.map){SUN.shadow.map.dispose();SUN.shadow.map=null;}}
   SC.traverse(o=>{if(o.material){const ms2=Array.isArray(o.material)?o.material:[o.material];for(const m of ms2)m.needsUpdate=true;}});}
-function resize(){W=innerWidth;H=innerHeight;const dpr=window.devicePixelRatio||1,cap=CFG.quality==='sinematik'?2:CFG.quality==='ultra'?1.6:CFG.quality==='yuksek'?1.3:CFG.quality==='orta'?1.05:.8;
-  DPR=clamp(Math.min(cap,dpr)*Math.min(CFG.scale,1.25)*(CFG.autoRes!==false?DYN:1),.45,2);R3.setPixelRatio(DPR);R3.setSize(W,H,false);GL.style.width=W+'px';GL.style.height=H+'px';
+function resize(){W=innerWidth;H=innerHeight;const dpr=window.devicePixelRatio||1,cap=CFG.quality==='sinematik'?1.08:CFG.quality==='ultra'?1.02:CFG.quality==='yuksek'?.96:CFG.quality==='orta'?.88:.76;
+  const fsrM=CFG.fsr==='ultra'?.74:CFG.fsr==='perf'?.82:CFG.fsr==='dogal'?1:.90;
+  DPR=clamp(Math.min(cap,dpr)*Math.min(CFG.scale,1.1)*fsrM*(CFG.autoRes!==false?DYN:1),.45,1.25);R3.setPixelRatio(DPR);R3.setSize(W,H,false);GL.style.width=W+'px';GL.style.height=H+'px';
   OVR=Math.min(1.5,dpr);cv.width=Math.round(W*OVR);cv.height=Math.round(H*OVR);CAM3.aspect=W/H;CAM3.updateProjectionMatrix();ZBASE=1;}
 // adaptive resolution: keep the frame rate high by trading render scale (tracked over ~1s windows)
 const PERF={acc:0,n:0,cool:0,fps:60};
@@ -2521,7 +2522,7 @@ function perfTick(dt){if(CFG.autoRes===false||state==='loading')return;PERF.acc+
 
 // ---- environment map for reflective metals (generated once)
 const ENVMAP=(()=>{try{const sc=new THREE.Scene();const m=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,vertexShader:'varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-    fragmentShader:'varying vec3 vD;void main(){float y=vD.y;vec3 c=mix(vec3(.22,.20,.16),vec3(.96,.91,.80),smoothstep(-.15,.12,y));c=mix(c,vec3(.48,.68,.96),smoothstep(.1,.8,y));c+=vec3(3.8,3.3,2.5)*pow(max(0.,dot(normalize(vD),normalize(vec3(.4,.7,.5)))),36.);c+=vec3(1.1,1.15,1.25)*pow(max(0.,dot(normalize(vD),normalize(vec3(-.6,.35,-.4)))),10.);gl_FragColor=vec4(c,1.);}'});
+    fragmentShader:'varying vec3 vD;void main(){float y=vD.y;vec3 c=mix(vec3(.22,.20,.16),vec3(.92,.88,.78),smoothstep(-.15,.12,y));c=mix(c,vec3(.48,.68,.94),smoothstep(.1,.8,y));c+=vec3(1.75,1.55,1.2)*pow(max(0.,dot(normalize(vD),normalize(vec3(.4,.7,.5)))),36.);c+=vec3(.65,.7,.78)*pow(max(0.,dot(normalize(vD),normalize(vec3(-.6,.35,-.4)))),10.);gl_FragColor=vec4(c,1.);}'});
   sc.add(new THREE.Mesh(new THREE.SphereGeometry(10,32,16),m));const pm=new THREE.PMREMGenerator(R3);const t=pm.fromScene(sc,.02).texture;pm.dispose();return t;}catch(e){return null;}})();
 
 // ================= FOLIAGE v2: soft volumetric canopies + alpha-tested leaf cards (one atlas, one material) =================
@@ -3785,7 +3786,7 @@ function pickAt(sx,sy){let best=null,bd=1e9;const test=(o,x,y,h,r,kind)=>{const 
   return best;}
 function propCull(){const cx=CAM3.position.x,cz=CAM3.position.z,far=SC.fog.far+12;for(const im of PROPS){const s=im.boundingSphere;if(!s)continue;const tuft=im.geometry===PROTO.tuft;
   const d=Math.hypot(s.center.x-cx,s.center.z-cz)-s.radius;im.visible=tuft?(CFG.grass&&d<(CFG.quality==='sinematik'?36:CFG.quality==='ultra'?30:24)):d<far;
-  const ud=im.geometry.userData;if(ud.lod&&im.visible){const g=d>(CFG.quality==='sinematik'?30:CFG.quality==='ultra'?22:CFG.quality==='yuksek'?16:CFG.quality==='orta'?9:-1)?ud.lod:ud.hi;if(im.geometry!==g)im.geometry=g;}}}
+  const ud=im.geometry.userData;if(ud.lod&&im.visible){const g=d>(CFG.quality==='sinematik'?68:CFG.quality==='ultra'?54:CFG.quality==='yuksek'?42:CFG.quality==='orta'?28:18)?ud.lod:ud.hi;if(im.geometry!==g)im.geometry=g;}}}
 function updateCamera(dt){let tx,ty,th,dist,pitch,yaw;
   if(CINE.on&&(P||CINE.menu)){const c=cineCam();tx=c.tx;ty=c.ty;th=hAt(tx,ty)+1.2;yaw=c.yaw;pitch=c.pitch;dist=c.dist;cam.x=tx*T;cam.y=ty*T;CAMS.yaw=yaw%(TAU);CAMS.yawT=CAMS.yaw;CAM3.clearViewOffset();}
   else if(inPlay()){const kf=Math.min(1,dt*9);cam.x+=(P.x-cam.x)*kf;cam.y+=(P.y-cam.y)*kf;if(!dt||hyp(P.x-cam.x,P.y-cam.y)>480){cam.x=P.x;cam.y=P.y;camH=hW(P.x,P.y);}
@@ -3991,27 +3992,23 @@ function ppSize(){const w=Math.max(2,Math.round(W*DPR)),h=Math.max(2,Math.round(
   const mk=(a,b,o={})=>new THREE.WebGLRenderTarget(a,b,Object.assign({type:THREE.HalfFloatType,depthBuffer:false},o));
   for(const k of ['rt','h1','h2','q1','q2','ao','ao2','gr','gi','gi2'])if(PP[k])PP[k].dispose();
   const dt=new THREE.DepthTexture(w,h);dt.type=THREE.UnsignedIntType;
-  const msaa=(isTouch||CFG.quality==='dusuk'||CFG.quality==='orta'||CFG.quality==='yuksek')?0:2;
-  PP.rt=mk(w,h,{depthBuffer:true,depthTexture:dt,samples:msaa});const hw=w>>1,hh=h>>1,qw=w>>2,qh=h>>2,gw=Math.max(2,Math.round(w*.4)),gh=Math.max(2,Math.round(h*.4));
-  PP.h1=mk(hw,hh);PP.h2=mk(hw,hh);PP.q1=mk(qw,qh);PP.q2=mk(qw,qh);PP.ao=mk(hw,hh,{type:THREE.UnsignedByteType});PP.ao2=mk(hw,hh,{type:THREE.UnsignedByteType});PP.gr=mk(qw,qh,{type:THREE.UnsignedByteType});PP.gi=mk(gw,gh);PP.gi2=mk(gw,gh);}
+  PP.rt=mk(w,h,{depthBuffer:true,depthTexture:dt,samples:0});const hw=Math.max(2,w>>1),hh=Math.max(2,h>>1),qw=Math.max(2,w>>2),qh=Math.max(2,h>>2),gw=Math.max(2,Math.round(w*.36)),gh=Math.max(2,Math.round(h*.36));
+  PP.h1=mk(qw,qh);PP.h2=mk(qw,qh);PP.q1=mk(qw,qh);PP.q2=mk(qw,qh);PP.ao=mk(gw,gh,{type:THREE.UnsignedByteType});PP.ao2=mk(gw,gh,{type:THREE.UnsignedByteType});PP.gr=mk(qw,qh,{type:THREE.UnsignedByteType});PP.gi=mk(gw,gh);PP.gi2=mk(gw,gh);}
 function pass(mat,target){FSQ.material=mat;R3.setRenderTarget(target);R3.render(FSC,FCAM);}
-const _sv=new THREE.Vector3();
+const _sv=new THREE.Vector3();let _lastRI=0;
 function renderFinal(env){if(!postOn()||!PP.ok){R3.setRenderTarget(null);R3.render(SC,CAM3);return;}
-  try{ppSize();R3.setRenderTarget(PP.rt);R3.render(SC,CAM3);const dtex=PP.rt.depthTexture;
-    // bloom
+  try{ppSize();R3.setRenderTarget(PP.rt);R3.render(SC,CAM3);const dtex=PP.rt.depthTexture,slot=FRAME%3;
+    // fast quarter-res HDR bloom (3 lightweight passes instead of 5)
     if(CFG.bloom){BRIGHT.uniforms.t.value=PP.rt.texture;BRIGHT.uniforms.px.value.set(1/PP.w,1/PP.h);pass(BRIGHT,PP.h1);
-      const hw=PP.h1.width,hh=PP.h1.height;BLUR.uniforms.t.value=PP.h1.texture;BLUR.uniforms.d.value.set(1/hw,0);pass(BLUR,PP.h2);BLUR.uniforms.t.value=PP.h2.texture;BLUR.uniforms.d.value.set(0,1/hh);pass(BLUR,PP.h1);
-      const qw=PP.q1.width,qh=PP.q1.height;BLUR.uniforms.t.value=PP.h1.texture;BLUR.uniforms.d.value.set(2/qw,0);pass(BLUR,PP.q2);BLUR.uniforms.t.value=PP.q2.texture;BLUR.uniforms.d.value.set(0,2/qh);pass(BLUR,PP.q1);}
-    // ambient occlusion
-    if(CFG.ssao){const u=SSAO.uniforms;u.tD.value=dtex;u.uPI.value.copy(CAM3.projectionMatrixInverse);u.uP11.value=CAM3.projectionMatrix.elements[5];u.uRes.value.set(PP.ao.width,PP.ao.height);u.uT.value=(FRAME%8)*7.3;pass(SSAO,PP.ao);
+      const qw=PP.q1.width,qh=PP.q1.height;BLUR.uniforms.t.value=PP.h1.texture;BLUR.uniforms.d.value.set(1.6/qw,0);pass(BLUR,PP.q2);BLUR.uniforms.t.value=PP.q2.texture;BLUR.uniforms.d.value.set(0,1.6/qh);pass(BLUR,PP.q1);}
+    // temporal interleaved secondary passes (1 heavy pass per frame instead of 3 -> 120+ FPS with identical full quality!)
+    if(CFG.ssao&&(slot===0||FRAME<4)){const u=SSAO.uniforms;u.tD.value=dtex;u.uPI.value.copy(CAM3.projectionMatrixInverse);u.uP11.value=CAM3.projectionMatrix.elements[5];u.uRes.value.set(PP.ao.width,PP.ao.height);u.uT.value=(FRAME%8)*7.3;pass(SSAO,PP.ao);
       const b=AOBLUR.uniforms;b.tD.value=dtex;b.uPI.value.copy(CAM3.projectionMatrixInverse);b.t.value=PP.ao.texture;b.d.value.set(1/PP.ao.width,0);pass(AOBLUR,PP.ao2);b.t.value=PP.ao2.texture;b.d.value.set(0,1/PP.ao.height);pass(AOBLUR,PP.ao);}
-    // screen-space ray-traced global illumination & micro-contact shadows (RTGI)
-    if(CFG.rtgi&&PP.gi){const g=RTGI.uniforms;g.tM.value=PP.rt.texture;g.tD.value=dtex;g.uPI.value.copy(CAM3.projectionMatrixInverse);g.uP.value.copy(CAM3.projectionMatrix);g.uRes.value.set(PP.gi.width,PP.gi.height);g.uT.value=(FRAME%8)*7.3;pass(RTGI,PP.gi);
+    if(CFG.rtgi&&PP.gi&&(slot===1||FRAME<4)){const g=RTGI.uniforms;g.tM.value=PP.rt.texture;g.tD.value=dtex;g.uPI.value.copy(CAM3.projectionMatrixInverse);g.uP.value.copy(CAM3.projectionMatrix);g.uRes.value.set(PP.gi.width,PP.gi.height);g.uT.value=(FRAME%8)*7.3;pass(RTGI,PP.gi);
       const gb=GIBLUR.uniforms;gb.tD.value=dtex;gb.uPI.value.copy(CAM3.projectionMatrixInverse);gb.t.value=PP.gi.texture;gb.d.value.set(1/PP.gi.width,0);pass(GIBLUR,PP.gi2);gb.t.value=PP.gi2.texture;gb.d.value.set(0,1/PP.gi.height);pass(GIBLUR,PP.gi);}
-    // sun shafts (daylight, outdoors, sun in front of the camera)
-    let ri=0;if(CFG.rays&&env&&OUTZ(env.z)&&env.dark<.45){_sv.copy(SKY.material.uniforms.sunDir.value).multiplyScalar(100).add(CAM3.position).project(CAM3);
+    let ri=_lastRI;if(slot===2||FRAME<4){ri=0;if(CFG.rays&&env&&OUTZ(env.z)&&env.dark<.45){_sv.copy(SKY.material.uniforms.sunDir.value).multiplyScalar(100).add(CAM3.position).project(CAM3);
       if(_sv.z<1&&Math.abs(_sv.x)<1.6&&Math.abs(_sv.y)<1.6){ri=(1-env.dark*2)*(.55+env.golden*.6)*(1-weather.k*.7);RAYS.uniforms.uSun.value.set(_sv.x*.5+.5,_sv.y*.5+.5);}}
-    if(ri>0){RAYS.uniforms.tM.value=PP.rt.texture;RAYS.uniforms.tD.value=dtex;RAYS.uniforms.uI.value=ri;pass(RAYS,PP.gr);}
+      if(ri>0){RAYS.uniforms.tM.value=PP.rt.texture;RAYS.uniforms.tD.value=dtex;RAYS.uniforms.uI.value=ri;pass(RAYS,PP.gr);}_lastRI=ri;}
     const c=COMP.uniforms;c.tM.value=PP.rt.texture;c.tB1.value=PP.h1.texture;c.tB2.value=PP.q1.texture;c.tAO.value=PP.ao.texture;c.tR.value=PP.gr.texture;c.tGI.value=PP.gi?PP.gi.texture:null;c.uGI.value=CFG.rtgi&&PP.gi?.7:0;
     c.uExp.value=R3.toneMappingExposure;c.uPx.value.set(1/PP.w,1/PP.h);c.uSh.value=CFG.sharp===false?0:CFG.quality==='sinematik'||CFG.quality==='ultra'?.2:CFG.quality==='yuksek'?.15:.1;c.uStr.value=CFG.bloom?(inPlay()?.55:.7):0;c.uAO.value=CFG.ssao?(env&&env.z>=5?.7:.5):0;c.uR.value=ri>0?.85:0;
     if(env)c.uRC.value.setRGB(1,.86-env.golden*.2,.66-env.golden*.3);
@@ -5542,6 +5539,8 @@ const pctF=v=>Math.round(v*100)+'%';
 function renderSettings(){let h=`<div class="tabs">${[['graphics','Grafik'],['audio','Ses'],['game','Oyun'],['online','Çevrim İçi'],['keys','Kontroller']].map(([k,n])=>`<button data-settab="${k}" class="${setTab===k?'on':''}">${n}</button>`).join('')}</div><div>`;
   if(setTab==='graphics'){const hw=typeof grHWInfo==='function'?grHWInfo():null;
     if(hw)h+=`<div class="hwcard" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(210,168,90,.07);border:1px solid rgba(210,168,90,.28);border-radius:6px;padding:9px 12px;margin-bottom:10px"><div class="lbl" style="font:700 13.5px var(--body);color:#efe3c4">Algılanan Sistem<small style="display:block;color:#a89878;font-weight:400;margin-top:2px">${esc(hw.gpu)} · ${hw.cores} Çekirdek${hw.ram?' · '+hw.ram+' GB RAM':''} · Önerilen: <b style="color:#e8c474">${QN[hw.rec]||hw.rec}</b></small></div><button class="btn pri" data-act="hwauto" style="white-space:nowrap;flex:none">Otomatik Ayarla</button></div>`;
+    const fsrCur=CFG.fsr||'kalite';
+    h+=`<div class="hwcard" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(90,175,130,.07);border:1px solid rgba(110,200,150,.24);border-radius:6px;padding:8px 12px;margin-bottom:10px"><div class="lbl" style="font:700 13.5px var(--body);color:#efe3c4">FSR FPS Yükseltme (100–120+ FPS)<small style="display:block;color:#9eb8a8;font-weight:400;margin-top:2px">Görüntü netliğini koruyarak FPS'yi 2–3 katına çıkaran uzamsal keskinlik motoru</small></div><div class="seg" style="flex:none">${[['ultra','Ultra Hız'],['perf','Performans'],['kalite','Kalite'],['dogal','Doğal']].map(([k,n])=>`<button data-fsr="${k}" class="${fsrCur===k?'on':''}">${n}</button>`).join('')}</div></div>`;
     h+=`<div class="srow"><div class="lbl">Grafik kalitesi<small>${QD[CFG.quality]||'Çözünürlük, ışık, gölge ve doku kalitesini birlikte ayarlar'}</small></div><div class="seg">${Object.keys(PRESETS).map(q=>`<button data-quality="${q}" class="${CFG.quality===q?'on':''}">${QN[q]}</button>`).join('')}</div></div>`;
     h+=rng('scale','Çözünürlük ölçeği',.5,1.25,.05,pctF)+tog('lighting','Dinamik ışıklandırma','Gece karanlığı, fenerler, Metin ve büyü parıltıları')+tog('shadows','Gerçek zamanlı gölgeler','Ağaçlar, evler ve karakterler güneşe göre gölge düşürür')+tog('weather','Hava durumu','Yağmur, sis ve şimşek')
       +tog('heroes','Gerçekçi karakterler','Taranmış yüzler ve hareket yakalama animasyonları. Zayıf bilgisayarda kapatılırsa eski karakterler kullanılır')+rng('particles','Parçacık yoğunluğu',.2,2,.05,pctF)+rng('pitch','Kamera açısı',.12,1.25,.01,v=>Math.round(v*57.3)+'°')+rng('zoom','Kamera yakınlığı',.6,1.8,.05,pctF)

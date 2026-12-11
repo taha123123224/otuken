@@ -4,26 +4,15 @@
 // colours and size, props are culled at a quality-based distance, and the fog closes in a little on lower settings.
 const PF={mat:null,gpu:'',soft:false};
 function pfMat(){if(PF.mat)return PF.mat;PF.mat=new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true});if(typeof xmPatch==='function'&&typeof XM!=='undefined'&&XM.on)xmPatch(PF.mat);return PF.mat;}
-function pfProxy(geo){const ud=geo.userData;if(ud.pfx||ud.lod)return ud.pfx||null;const n=(geo.index?geo.index.count:geo.attributes.position.count)/3;if(n<900)return null;
-  geo.computeBoundingBox();const bb=geo.boundingBox,sx=bb.max.x-bb.min.x,sy=bb.max.y-bb.min.y,sz=bb.max.z-bb.min.z;const P=geo.attributes.position,C=geo.attributes.color;
-  // colours: lower fifth = trunk, the rest = crown (from the model's own vertex colours, or a forest default)
-  const lo=[0,0,0,0],hi=[0,0,0,0];for(let i=0;i<P.count;i+=3){const y=(P.getY(i)-bb.min.y)/Math.max(.001,sy);const a=y<.22?lo:hi;if(C){a[0]+=C.getX(i);a[1]+=C.getY(i);a[2]+=C.getZ(i);}a[3]++;}
-  const avg=(a,d)=>C&&a[3]?[a[0]/a[3],a[1]/a[3],a[2]/a[3]]:d;const ct=avg(lo,[.32,.22,.14]),cc=avg(hi,[.22,.42,.2]);
-  const tall=sy>Math.max(sx,sz)*1.15;const parts=[];
-  const crown=new THREE.IcosahedronGeometry(1,1);crown.scale(sx*.46,(tall?sy*.4:sy*.46),sz*.46);crown.translate((bb.min.x+bb.max.x)/2,tall?bb.min.y+sy*.58:bb.min.y+sy*.52,(bb.min.z+bb.max.z)/2);parts.push([crown,cc]);
-  if(tall){const tr=new THREE.CylinderGeometry(Math.max(sx,sz)*.05,Math.max(sx,sz)*.07,sy*.3,5);tr.translate((bb.min.x+bb.max.x)/2,bb.min.y+sy*.15,(bb.min.z+bb.max.z)/2);parts.push([tr,ct]);}
-  const pos=[],nor=[],col=[];for(const [g0,c] of parts){const g=g0.toNonIndexed();g.computeVertexNormals();const p=g.attributes.position,nn=g.attributes.normal;for(let i=0;i<p.count;i++){pos.push(p.getX(i),p.getY(i),p.getZ(i));nor.push(nn.getX(i),nn.getY(i),nn.getZ(i));
-    const v=.86+((i*7919)%13)/13*.28;col.push(c[0]*v,c[1]*v,c[2]*v);}}
-  const out=new THREE.BufferGeometry();out.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));out.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));out.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
-  out.computeBoundingSphere();ud.pfx=out;return out;}
-const PF_LOD={dusuk:12,orta:20,yuksek:30,ultra:40,sinematik:52},PF_FAR={dusuk:46,orta:58,yuksek:72,ultra:84,sinematik:96};
-{const pc=propCull;propCull=function(){pc();const cx=CAM3.position.x,cz=CAM3.position.z,q=CFG.quality,ld=PF_LOD[q]||30,far=Math.min(SC.fog.far+12,(PF_FAR[q]||72)+10);
-  for(const im of PROPS){const s=im.boundingSphere;if(!s||!im.visible)continue;const d=Math.hypot(s.center.x-cx,s.center.z-cz)-s.radius;if(d>far){im.visible=false;continue;}
-    const U0=im.userData;if(U0.hiG===undefined){U0.hiG=im.geometry.userData.lod?null:im.geometry;U0.hiM=im.material;U0.px=U0.hiG?pfProxy(U0.hiG):null;}
-    if(U0.cs0===undefined)U0.cs0=im.castShadow;if(U0.cs0)im.castShadow=d<(CFG.quality==='sinematik'?44:CFG.quality==='ultra'?36:28);
-    if(!U0.px)continue;const lod=d>ld;const g=lod?U0.px:U0.hiG,m=lod?pfMat():U0.hiM;if(im.geometry!==g){im.geometry=g;im.material=m;}}};}
-// fog / view distance per quality (the far plane follows the fog)
-{const ae=applyEnv;applyEnv=function(env,tx,tz){ae(env,tx,tz);if(DGENV[env.z])return;const f=PF_FAR[CFG.quality];if(f&&SC.fog.far>f){SC.fog.far=f;SC.fog.near=Math.min(SC.fog.near,f*.68);const nf=Math.round(f+10);if(CAM3.far!==nf){CAM3.far=nf;CAM3.updateProjectionMatrix();}}};}
+function pfProxy(geo){return null;}
+const PF_LOD={dusuk:45,orta:65,yuksek:90,ultra:120,sinematik:160},PF_FAR={dusuk:115,orta:145,yuksek:185,ultra:220,sinematik:260};
+{const pc=propCull;propCull=function(){pc();const cx=CAM3.position.x,cz=CAM3.position.z,q=CFG.quality,far=Math.max(SC.fog.far+18,(PF_FAR[q]||185));
+  for(const im of PROPS){const s=im.boundingSphere;if(!s)continue;const tuft=typeof PROTO!=='undefined'&&im.geometry===PROTO.tuft;if(tuft)continue;
+    const d=Math.hypot(s.center.x-cx,s.center.z-cz)-s.radius;im.visible=d<=far;if(!im.visible)continue;
+    const U0=im.userData;if(U0.cs0===undefined)U0.cs0=im.castShadow;if(U0.cs0)im.castShadow=d<(q==='sinematik'?34:q==='ultra'?28:22);}}; }
+// fog / view distance per quality: extended horizon so distant landscapes & buildings load crisply
+{const ae=applyEnv;applyEnv=function(env,tx,tz){ae(env,tx,tz);if(DGENV[env.z])return;const f=PF_FAR[CFG.quality]||185;
+  SC.fog.far=Math.max(SC.fog.far,f);SC.fog.near=Math.max(SC.fog.near,f*.58);const nf=Math.round(f+30);if(CAM3.far!==nf){CAM3.far=nf;CAM3.updateProjectionMatrix();}};}
 // graphics card check: if the browser fell back to software rendering, say so (that alone makes any game crawl)
 try{const c=document.createElement('canvas').getContext('webgl2')||document.createElement('canvas').getContext('webgl');const e=c&&c.getExtension('WEBGL_debug_renderer_info');PF.gpu=e?c.getParameter(e.UNMASKED_RENDERER_WEBGL):'';
   PF.soft=/swiftshader|llvmpipe|software|basic render|microsoft basic/i.test(PF.gpu);}catch(e){}
