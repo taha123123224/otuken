@@ -13,10 +13,11 @@ new=r"""sh.fragmentShader='uniform vec3 uSky;uniform float uWT,uDay,uWL;uniform 
       float th=texture2D(uH,(vWP.xz+.5)/vec2(HWV.0,MH1.0)).r*6.-3.;float dep=max(0.,uWL-th);
       vec3 shallow=vec3(.36,.78,.76),mid=vec3(.13,.52,.66),deep=vec3(.05,.27,.45);
       vec3 body=mix(shallow,mid,smoothstep(.0,.45,dep));body=mix(body,deep,smoothstep(.45,1.4,dep));
-      vec3 R=reflect(-V,N);vec3 sky=mix(vec3(.78,.88,.96),vec3(.36,.6,.9),clamp(R.y*1.4,0.,1.));sky=mix(sky,uSky,.35);
-      vec3 L=normalize(vec3(.42,.78,.3));float sp=pow(max(dot(R,L),0.),260.)*4.+pow(max(dot(R,L),0.),36.)*.25;
-      float ca=pow(texture2D(uFoam,p*.62+o2*1.7).r*texture2D(uFoam,p*.81-o1*1.3).r*2.1,3.5)*(1.-smoothstep(0.,.7,dep));
-      vec3 col=body*(.55+.45*uDay)+ca*vec3(.9,1.,.95)*.35*uDay;col=mix(col,sky*(.4+.6*uDay),fr*.9);col+=vec3(1.,.96,.86)*sp*uDay;
+      vec3 R=reflect(-V,N);vec3 sky=mix(vec3(.84,.88,.86),vec3(.32,.56,.88),clamp(R.y*1.45,0.,1.));sky=mix(sky,uSky,.4);
+      vec3 shoreRefl=mix(vec3(.26,.34,.22),sky,smoothstep(0.,.55,R.y));sky=mix(shoreRefl,sky,smoothstep(.15,.85,dep));
+      vec3 L=normalize(vec3(.42,.78,.3));float sp=pow(max(dot(R,L),0.),320.)*5.5+pow(max(dot(R,L),0.),42.)*.38;
+      float ca=pow(texture2D(uFoam,p*.62+o2*1.7).r*texture2D(uFoam,p*.81-o1*1.3).r*2.1,3.5)*(1.-smoothstep(0.,.75,dep));
+      vec3 col=body*(.58+.42*uDay)+ca*vec3(.92,1.,.94)*.42*uDay;col=mix(col,sky*(.42+.58*uDay),clamp(fr*.94+.08,0.,.94));col+=vec3(1.,.93,.78)*sp*uDay;
       float fn=texture2D(uFoam,p*.55+vec2(t*.035,t*.02)).r*.6+texture2D(uFoam,p*1.3-vec2(t*.05,t*.03)).r*.4;
       float foam=smoothstep(.55,.8,(1.-smoothstep(0.,.28,dep))*(.45+fn*.95)+.12*sin(t*1.6+dep*22.)*(1.-smoothstep(0.,.45,dep)));
       if(fs>.08){float t1=fract(t*.32),t2=fract(t*.32+.5),wA=abs(t1-.5)*2.;float s1=texture2D(uFoam,p*.5-fl*t1*1.8).r,s2=texture2D(uFoam,p*.5-fl*t2*1.8).r;

@@ -2528,7 +2528,7 @@ const ENVMAP=(()=>{try{const sc=new THREE.Scene();const m=new THREE.ShaderMateri
 // Canopy shells get normals pointing away from the crown centre, so light wraps around the tree like a real crown instead of faceted blobs.
 // Leaf cards break the silhouette; their texture lives in the same atlas as a solid white patch used by trunks/shells.
 const FOL={atlas:null};
-const UV_SOLID=[.75,.08];
+const UV_SOLID=[.535,.08];
 function leafAtlas(){if(FOL.atlas)return FOL.atlas;const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d'),rr=mulberry(77);
   // broadleaf cluster (left half 512x512): crisp multi-layered botanical leaves with midribs & organic tonal depth
   for(let i=0;i<520;i++){const a=rr()*TAU,d=Math.pow(rr(),.62)*214,x=256+Math.cos(a)*d,y=256+Math.sin(a)*d*.92,ang=a+(rr()-.5)*1.5,L=18+rr()*22,Wd=L*(.36+rr()*.16);
@@ -2544,16 +2544,21 @@ function leafAtlas(){if(FOL.atlas)return FOL.atlas;const c=document.createElemen
   for(let k=0;k<160;k++){const t=k/160,x=14+t*456,y=t*t*24,len=(1-t)*118+18,v=135+rr()*115|0;g.strokeStyle=`rgb(${v},${v},${v})`;g.lineWidth=3.2+(1-t)*2.6;
     for(const s of [-1,1]){const jx=(rr()-.5)*12;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+len*.25+jx,y+s*len*.5,x+len*.55+jx,y+s*len*.95+len*.15);g.stroke();}}
   g.strokeStyle='rgb(112,96,80)';g.lineWidth=7;g.beginPath();g.moveTo(8,0);g.quadraticCurveTo(240,4,480,24);g.stroke();g.restore();
-  // solid patch with subtle organic bark/foliage grain for opaque parts (trunks & inner crown shells)
-  g.fillStyle='#f4f2ec';g.fillRect(528,408,496,104);
-  for(let i=0;i<600;i++){const v=220+rr()*35|0;g.fillStyle=`rgba(${v},${v},${v},.25)`;g.fillRect(528+rr()*496,408+rr()*104,4+rr()*18,2+rr()*6);}
+  // solid patch (small clean square at left) + realistic vertical bark fissure texture (right strip) for trunks
+  g.fillStyle='#f4f2ec';g.fillRect(528,408,42,104);
+  g.fillStyle='#d8d2c6';g.fillRect(572,408,452,104);
+  for(let i=0;i<240;i++){const x=574+rr()*448,w=2+rr()*7,v=120+rr()*125|0;g.fillStyle=`rgba(${v},${v*.96|0},${v*.9|0},.45)`;g.fillRect(x,408,w,104);}
+  for(let i=0;i<90;i++){const x=574+rr()*448,y=408+rr()*96;g.fillStyle='rgba(38,30,22,.42)';g.fillRect(x,y,1.5+rr()*3,12+rr()*46);}
+  for(let i=0;i<60;i++){const x=574+rr()*440,y=412+rr()*92;g.fillStyle='rgba(255,248,236,.22)';g.fillRect(x,y,6+rr()*18,1.5+rr()*2.5);}
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=8;return FOL.atlas=t;}
 function _fol(){return {P:[],N:[],C:[],UV:[]};}
 function _push(F,p,n,c,uv){F.P.push(p[0],p[1],p[2]);F.N.push(n[0],n[1],n[2]);F.C.push(c.r,c.g,c.b);F.UV.push(uv[0],uv[1]);}
 function _geo(F){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(F.P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(F.N,3));
   g.setAttribute('color',new THREE.Float32BufferAttribute(F.C,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(F.UV,2));g.computeBoundingSphere();return g;}
-// add a flat-coloured (opaque) geometry, e.g. trunk pieces built with part()
-function folAddPart(F,geo){const p=geo.attributes.position,n=geo.attributes.normal,c=geo.attributes.color;for(let i=0;i<p.count;i++){F.P.push(p.getX(i),p.getY(i),p.getZ(i));F.N.push(n.getX(i),n.getY(i),n.getZ(i));F.C.push(c.getX(i),c.getY(i),c.getZ(i));F.UV.push(UV_SOLID[0],UV_SOLID[1]);}}
+// add opaque trunk/root geometry mapped onto the vertical bark strip of leafAtlas
+function folAddPart(F,geo){const p=geo.attributes.position,n=geo.attributes.normal,c=geo.attributes.color,u=geo.attributes.uv;
+  for(let i=0;i<p.count;i++){F.P.push(p.getX(i),p.getY(i),p.getZ(i));F.N.push(n.getX(i),n.getY(i),n.getZ(i));F.C.push(c.getX(i),c.getY(i),c.getZ(i));
+    if(u){const ux=((u.getX(i)%1)+1)%1,uy=((u.getY(i)%1)+1)%1;F.UV.push(.565+ux*.42,.015+uy*.17);}else F.UV.push(.535,.08);}}
 const _tc=new THREE.Color(),_tc2=new THREE.Color();
 // crown shell: subdivided icosphere, noise-displaced, normals = blend(spherical from crown centre, surface)
 function folShell(F,cx,cy,cz,r,col,crown,seed,sq=1,det=1){const g=new THREE.IcosahedronGeometry(r,det),p=g.attributes.position;const base=new THREE.Color(col);
@@ -3949,8 +3954,8 @@ const GIBLUR=SM({t:{value:null},tD:{value:null},uPI:{value:new THREE.Matrix4()},
   void main(){float z0=vpos(vUv).z;vec4 s=vec4(0.);float w=0.;
     for(int i=-2;i<=2;i++){vec2 uv=vUv+d*float(i)*1.35;float z=vpos(uv).z;float k=exp(-abs(z-z0)*1.6)*(1.-abs(float(i))*.15);s+=texture2D(t,uv)*k;w+=k;}
     gl_FragColor=s/max(w,1e-4);}`);
-const COMP=SM({tM:{value:null},tB1:{value:null},tB2:{value:null},tAO:{value:null},tR:{value:null},tGI:{value:null},uGI:{value:0},uExp:{value:1},uStr:{value:.6},uVig:{value:.3},uAO:{value:0},uR:{value:0},uRC:{value:new THREE.Color(1,.9,.7)},uPx:{value:new THREE.Vector2()},uSh:{value:0},tD:{value:null},uPI:{value:new THREE.Matrix4()},uCR:{value:new THREE.Matrix3()},uSD:{value:new THREE.Vector3(0,1,0)},uSC:{value:new THREE.Color()},uHz:{value:new THREE.Color()},uIn:{value:0},uSun:{value:new THREE.Vector2(.5,.5)},uFl:{value:0},uAsp:{value:1},uCA:{value:0},uGr:{value:1}},
-  DEPTHFN+`uniform sampler2D tM,tB1,tB2,tAO,tR,tGI;uniform float uGI,uExp,uStr,uVig,uAO,uR,uSh,uIn,uFl,uAsp,uCA,uGr;uniform vec3 uRC,uSD,uSC,uHz;uniform vec2 uPx,uSun;uniform mat3 uCR;varying vec2 vUv;
+const COMP=SM({tM:{value:null},tB1:{value:null},tB2:{value:null},tAO:{value:null},tR:{value:null},tGI:{value:null},uGI:{value:0},uDoF:{value:0},uExp:{value:1},uStr:{value:.6},uVig:{value:.3},uAO:{value:0},uR:{value:0},uRC:{value:new THREE.Color(1,.9,.7)},uPx:{value:new THREE.Vector2()},uSh:{value:0},tD:{value:null},uPI:{value:new THREE.Matrix4()},uCR:{value:new THREE.Matrix3()},uSD:{value:new THREE.Vector3(0,1,0)},uSC:{value:new THREE.Color()},uHz:{value:new THREE.Color()},uIn:{value:0},uSun:{value:new THREE.Vector2(.5,.5)},uFl:{value:0},uAsp:{value:1},uCA:{value:0},uGr:{value:1}},
+  DEPTHFN+`uniform sampler2D tM,tB1,tB2,tAO,tR,tGI;uniform float uGI,uDoF,uExp,uStr,uVig,uAO,uR,uSh,uIn,uFl,uAsp,uCA,uGr;uniform vec3 uRC,uSD,uSC,uHz;uniform vec2 uPx,uSun;uniform mat3 uCR;varying vec2 vUv;
   vec3 fit(vec3 v){vec3 a=v*(v+.0245786)-.000090537;vec3 b=v*(.983729*v+.4329510)+.238081;return a/b;}
   vec3 aces(vec3 c){const mat3 I=mat3(vec3(.59719,.07600,.02840),vec3(.35458,.90834,.13383),vec3(.04823,.01566,.83777));const mat3 O=mat3(vec3(1.60475,-.10208,-.00327),vec3(-.53108,1.10813,-.07276),vec3(-.07367,-.00605,1.07602));c*=uExp/.6;return clamp(O*fit(I*c),0.,1.);}
   vec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}
@@ -3958,6 +3963,7 @@ const COMP=SM({tM:{value:null},tB1:{value:null},tB2:{value:null},tAO:{value:null
     vec2 axis=vec2(.5)-uSun;for(int i=0;i<4;i++){float k=float(i)*.55+.45;vec2 gp=uSun+axis*k*2.;vec2 g=uv-gp;g.x*=uAsp;float r=.03+float(i)*.025;float ring=smoothstep(r,r*.75,length(g));
       f+=uSC*ring*vec3(.08,.12,.16)*(i==1?vec3(1.6,.9,.6):vec3(.7,1.,1.4));}return f*step(.99995,texture2D(tD,uSun).x);}
   void main(){vec3 c=texture2D(tM,vUv).rgb;
+    if(uDoF>0.){float dz=length(vpos(vUv));float coc=smoothstep(34.,78.,dz)*uDoF;if(coc>.02){vec2 o=uPx*(1.8+coc*3.2);vec3 b=(texture2D(tM,vUv+vec2(o.x,0.)).rgb+texture2D(tM,vUv-vec2(o.x,0.)).rgb+texture2D(tM,vUv+vec2(0.,o.y)).rgb+texture2D(tM,vUv-vec2(0.,o.y)).rgb+texture2D(tM,vUv+o*.7).rgb+texture2D(tM,vUv-o*.7).rgb)/6.;c=mix(c,b,coc*.65);}}
     if(uCA>0.){vec2 dc=(vUv-.5);float k=dot(dc,dc)*uCA;c.r=texture2D(tM,vUv-dc*k).r;c.b=texture2D(tM,vUv+dc*k).b;}
     if(uSh>0.){vec3 n=texture2D(tM,vUv+vec2(0.,uPx.y)).rgb,s2=texture2D(tM,vUv-vec2(0.,uPx.y)).rgb,e=texture2D(tM,vUv+vec2(uPx.x,0.)).rgb,w=texture2D(tM,vUv-vec2(uPx.x,0.)).rgb;
       vec3 mn=min(c,min(min(n,s2),min(e,w))),mx=max(c,max(max(n,s2),max(e,w)));vec3 amp=sqrt(clamp(min(mn,max(vec3(0.),2.-mx))/max(mx,vec3(1e-4)),0.,1.));vec3 wg=-amp*uSh;c=max(vec3(0.),(c+(n+s2+e+w)*wg)/(1.+4.*wg));}

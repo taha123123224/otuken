@@ -1,5 +1,5 @@
 {
-  "surum": "10.39.0",
+  "surum": "10.40.0",
   "tarih": "2026-12-11T10:19:28.000Z",
   "notlar": "Tüm oyun menüleri (Beceriler, Demirci, Dükkânlar, Pazar, Envanter, Topluluk, Görevler, Ayarlar) ortak Karakter tasarım standardında birleştirildi",
   "minUygulama": "9.0.0",
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 1884488,
-      "sha256": "7925e0117f01586f06d3a4666e09f8879d41f5d532fea7a4f07096289d9447b7"
+      "boyut": 1892142,
+      "sha256": "13c616d296968b6a50f67ce0b760679cc9e061e4a6ee8ef9135b7c686fab00bf"
     },
     {
       "yol": "site/bg.webp",
@@ -596,5 +596,5 @@
       "sha256": "ce3671075f7d8f1a5eb1695e459d0abfd785df9c152db2f6fef06ec59da64690"
     }
   ],
-  "not": "Gerçek zamanlı ekran alanı ışın izleme aydınlatması (RTGI), zengin doğal güneş ışığı ve akıllı renk canlılığı (vibrance)"
+  "not": "Tam AAA grafik paketi: PBR zemin/yapı yansımaları, ağaç kabuk dokusu, rüzgârlı 3D çimen halısı, gelişmiş su yansıması, karakter kenar ışığı ve Sinematik DoF"
 }
