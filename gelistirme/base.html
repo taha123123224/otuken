@@ -4541,15 +4541,18 @@ function skCanvas(kind){const c=document.createElement('canvas');c.width=c.heigh
     const gr=g.createRadialGradient(0,0,0,0,0,40);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(-60,-60,120,120);}
   const t=new THREE.CanvasTexture(c);return t;}
 const SKT={},SKWG=new Map();let _SKDG=null;const skTex=k=>SKT[k]||(SKT[k]=skCanvas(k));
-function skDecal(tex,col,add){if(!_SKDG)_SKDG=new THREE.PlaneGeometry(2,2);return new THREE.Mesh(_SKDG,new THREE.MeshBasicMaterial({map:tex,color:col,transparent:true,depthWrite:false,blending:add?THREE.AdditiveBlending:THREE.NormalBlending,polygonOffset:true,polygonOffsetFactor:-4,fog:false}));}
+const _SKDP_A=[],_SKDP_N=[];
+function skDecal(tex,col,add){if(!_SKDG)_SKDG=new THREE.PlaneGeometry(2,2);const pool=add?_SKDP_A:_SKDP_N;let m=pool.pop();
+  if(!m){m=new THREE.Mesh(_SKDG,new THREE.MeshBasicMaterial({map:tex,color:col,transparent:true,depthWrite:false,blending:add?THREE.AdditiveBlending:THREE.NormalBlending,polygonOffset:true,polygonOffsetFactor:-4,fog:false}));m.userData._dk=add?1:0;}
+  else{m.material.map=tex;m.material.color.set(col);m.material.opacity=1;m.visible=true;}return m;}
 // slash wave: shared cached shader program & cached RingGeometry (NEVER disposed mid-fight so zero D3D11/ANGLE shader recompile freeze!)
 const _WVVS='varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
-const _WVFS='uniform vec3 uC;uniform float uA,uT,uArc,uCore;varying vec2 vUv;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}void main(){vec2 d=vUv-.5;float r=length(d)*2.;float a=atan(d.y,d.x);float t=clamp(abs(a)/(uArc*.5),0.,1.);float th=(uCore>.5?.05:.17)*(1.-t*t)+.004;float rr=(1.-r)/th;if(rr<0.||rr>1.)discard;float band=1.-smoothstep(.55,1.,rr);float edge=exp(-rr*9.);float s=h(floor(vec2(a*40.+uT*2.,rr*4.)));float lead=.55+.45*smoothstep(-1.,1.,-a/(uArc*.5));vec3 c=uC*(band*(.9+.5*s))*1.5+vec3(1.)*edge*(uCore>.5?1.4:.7);float al=(band*(.45+.35*s)+edge*.8)*uA*lead*(1.-t*t*.6);gl_FragColor=vec4(c*al,al);}';
+const _WVFS='uniform vec3 uC;uniform float uA,uT,uArc,uCore;varying vec2 vUv;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}void main(){vec2 d=vUv-.5;float r=length(d)*2.;float a=atan(d.y,d.x);float t=clamp(abs(a)/(uArc*.5),0.,1.);float th=(uCore>.5?.05:.17)*(1.-t*t)+.004;float rr=(1.-r)/th;if(rr<0.||rr>1.)discard;float band=1.-smoothstep(.55,1.,rr);float edge=exp(-rr*9.);float s=h(floor(vec2(a*40.+uT*2.,rr*4.)));float lead=.55+.45*smoothstep(-1.,1.,-a/(uArc*.5));vec3 c=uC*(band*(.9+.5*s))*1.5+vec3(1.)*edge*(uCore>.5?1.4:.7);float al=(band*(.45+.35*s)+edge*.8)*uA*lead*(1.-t*t*.6);gl_FragColor=vec4(clamp(c*al,0.,2.5),clamp(al,0.,1.));}';
 const _WVMPOOL=[];
 function waveMat(col,arc,core){const m=_WVMPOOL.pop()||new THREE.ShaderMaterial({uniforms:{uC:{value:new THREE.Color()},uA:{value:1},uT:SKU.uT,uArc:{value:1.9},uCore:{value:0}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,vertexShader:_WVVS,fragmentShader:_WVFS});
   m.uniforms.uC.value.set(col);m.uniforms.uA.value=1;m.uniforms.uArc.value=arc;m.uniforms.uCore.value=core?1:0;m.customProgramCacheKey=()=>'skwave1';return m;}
 function skWaveGeo(arc){const k=arc.toFixed(2);let g=SKWG.get(k);if(!g){g=new THREE.RingGeometry(.78,1,36,1,-arc/2,arc);SKWG.set(k,g);}return g;}
-function skAdd(o){if(SKFX.length>36)return;SKFX.push(o);SC.add(o.mesh);}
+function skAdd(o){if(SKFX.length>36){if(o.rel)o.rel(o);return;}SKFX.push(o);if(!o.mesh.parent)SC.add(o.mesh);o.mesh.visible=true;}
 let _WTILT=1;
 function spawnWave(x,y,ang,arc,r,col,tier){const s=r*U*(1+tier*.15);_WTILT=-_WTILT;const tilt=_WTILT*(.32+R()*.25),g=skWaveGeo(arc);
   const mk=(c,core,dy,tl,max,sc0)=>{const G=new THREE.Group(),wm=waveMat(c,arc,core),m=new THREE.Mesh(g,wm);m.rotation.x=-Math.PI/2+tl;m.renderOrder=7;m.frustumCulled=false;G.add(m);
@@ -4557,19 +4560,19 @@ function spawnWave(x,y,ang,arc,r,col,tier){const s=r*U*(1+tier*.15);_WTILT=-_WTI
   mk(col,false,0,tilt,.36+tier*.05,.62);mk(col,true,0,tilt,.26,.6);
   if(tier>=2)mk(col,false,.18,-tilt*.6,.32,.5);}
 function spawnCrack(x,y,r,tier,col){const m=skDecal(skTex('crack'),'#1a120a',false);m.rotation.x=-Math.PI/2;m.rotation.z=R()*TAU;const s=r*U*(.6+tier*.12);
-  skAdd({mesh:m,t:0,max:1.6,upd(o,p){o.mesh.position.set(x*U,hW(x,y)+.05,y*U);const k=s*Math.min(1,p*8);o.mesh.scale.set(k,k,1);o.mesh.material.opacity=p<.7?.85:.85*(1-(p-.7)/.3);}});
-  if(tier>=1){const g=skDecal(skTex('crack'),col,true);g.rotation.copy(m.rotation);skAdd({mesh:g,t:0,max:1.2,upd(o,p){o.mesh.position.set(x*U,hW(x,y)+.06,y*U);const k=s*Math.min(1,p*8);o.mesh.scale.set(k,k,1);o.mesh.material.opacity=(1-p)*.9;}});}
+  skAdd({mesh:m,_dk:0,t:0,max:1.6,upd(o,p){o.mesh.position.set(x*U,hW(x,y)+.05,y*U);const k=s*Math.min(1,p*8);o.mesh.scale.set(k,k,1);o.mesh.material.opacity=p<.7?.85:.85*(1-(p-.7)/.3);}});
+  if(tier>=1){const g=skDecal(skTex('crack'),col,true);g.rotation.copy(m.rotation);skAdd({mesh:g,_dk:1,t:0,max:1.2,upd(o,p){o.mesh.position.set(x*U,hW(x,y)+.06,y*U);const k=s*Math.min(1,p*8);o.mesh.scale.set(k,k,1);o.mesh.material.opacity=(1-p)*.9;}});}
   for(let k=0;k<Math.round((10+tier*6)*CFG.particles);k++){const a=R()*TAU,sp=rnd(60,160);parts.push({x:x+Math.cos(a)*r*.2,y:y+Math.sin(a)*r*.1,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp*.5-rnd(40,120),life:.7,max:.7,col:'rgba(120,100,80,.7)',r:rnd(3,6)});}}
 function spawnRunes(x,y,r,col,tier){const m=skDecal(skTex('rune'),col,true);m.rotation.x=-Math.PI/2;const s=r*U*(1.1+tier*.25);
-  skAdd({mesh:m,t:0,max:1.5,upd(o,p){o.mesh.position.set(x*U,hW(x,y)+.08,y*U);o.mesh.rotation.z=-now*.9;const k=s*(p<.15?p/.15:1);o.mesh.scale.set(k,k,1);o.mesh.material.opacity=p<.75?1:(1-p)/.25;}});
-  if(tier>=1){const m2=skDecal(skTex('rune'),'#ffffff',true);m2.rotation.x=-Math.PI/2;skAdd({mesh:m2,t:0,max:1.3,upd(o,p){o.mesh.position.set(x*U,hW(x,y)+.5+p*1.4,y*U);o.mesh.rotation.z=now*1.4;const k=s*.55*(1-p*.3);o.mesh.scale.set(k,k,1);o.mesh.material.opacity=(1-p)*.7;}});}
+  skAdd({mesh:m,_dk:1,t:0,max:1.5,upd(o,p){o.mesh.position.set(x*U,hW(x,y)+.08,y*U);o.mesh.rotation.z=-now*.9;const k=s*(p<.15?p/.15:1);o.mesh.scale.set(k,k,1);o.mesh.material.opacity=p<.75?1:(1-p)/.25;}});
+  if(tier>=1){const m2=skDecal(skTex('rune'),'#ffffff',true);m2.rotation.x=-Math.PI/2;skAdd({mesh:m2,_dk:1,t:0,max:1.3,upd(o,p){o.mesh.position.set(x*U,hW(x,y)+.5+p*1.4,y*U);o.mesh.rotation.z=now*1.4;const k=s*.55*(1-p*.3);o.mesh.scale.set(k,k,1);o.mesh.material.opacity=(1-p)*.7;}});}
   if(tier>=3)for(let k=0;k<3;k++)later(k*.18,()=>{const a=R()*TAU,d=rnd(30,70);fx.push({k:'skybolt',x:x+Math.cos(a)*d,y:y+Math.sin(a)*d,t:.35,max:.35,col:'#ffe9a8'});});}
 function skHook(){for(const e of fx){if(e._sk)continue;e._sk=1;if(!inPlay()||!P)continue;const near=hyp(e.x-P.x,e.y-P.y)<220;if(!near)continue;const tier=skTier(SKLV);
     if((e.k==='crescent'||e.k==='slash')&&e.r)spawnWave(e.x,e.y+20,e.a,(e.arc||1.9)*1.05,e.r,e.col||'#ffffff',tier);
     else if(e.k==='whirl'&&e.r)spawnWave(e.x,e.y+20,P.face+Math.PI,TAU*.92,e.r*.95,e.col||'#ffffff',tier);
     else if(e.k==='shock'&&e.r>=50)spawnCrack(e.x,e.y,e.r,tier,e.col||'#ffb070');
     else if(e.k==='runes')spawnRunes(e.x,e.y,e.r,e.col||'#ffd56b',tier);}}
-function updSkfx(dt){SKU.uT.value=now;skHook();for(let i=SKFX.length-1;i>=0;i--){const o=SKFX[i];o.t+=dt;const p=o.t/o.max;if(p>=1){SC.remove(o.mesh);if(o._wm&&_WVMPOOL.length<24)_WVMPOOL.push(o._wm);if(o._ownGeo&&o.mesh&&o.mesh.geometry)o.mesh.geometry.dispose();SKFX.splice(i,1);continue;}o.upd(o,p);}}
+function updSkfx(dt){SKU.uT.value=now;skHook();for(let i=SKFX.length-1;i>=0;i--){const o=SKFX[i];o.t+=dt;const p=o.t/o.max;if(p>=1){if(o.rel){o.rel(o);}else if(o._dk!=null){o.mesh.visible=false;const pl=o._dk?_SKDP_A:_SKDP_N;if(pl.length<16)pl.push(o.mesh);else SC.remove(o.mesh);}else{SC.remove(o.mesh);if(o._wm&&_WVMPOOL.length<24)_WVMPOOL.push(o._wm);}SKFX.splice(i,1);continue;}o.upd(o,p);}}
 
 // ================= DUNGEONS · TELEPORTS · CHESTS =================
 const TELE_DEST=[

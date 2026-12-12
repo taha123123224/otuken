@@ -1,7 +1,7 @@
 {
-  "surum": "10.51.0",
-  "tarih": "2026-12-12T12:42:35.000Z",
-  "notlar": "Poly Haven CC0 gerçek foto-tarama gökyüzü panoraması (gerçek IBL yansımaları), orta çağ köy meydanı taşı, kale/ev taş duvarları, gerçek kiremit çatılar, toprak yol ve kaya PBR dokuları eklendi; köy evleri gerçek PBR malzemeye yükseltildi; ayılara çok tonlu gerçek kürk dokusu eklendi; çantaya gelen yeni eşyalar için belirgin altın parıltı ve YENİ etiketi güçlendirildi",
+  "surum": "10.52.0",
+  "tarih": "2026-12-12T13:00:45.000Z",
+  "notlar": "Yetenek vuruşlarındaki donma ve takılmalar kökünden çözüldü: tüm 3B yetenek efektleri (dalga, yer çatlağı, rün, halka, ışık sütunu, kıvılcım) %100 havuzlandı (savaş sırasında 0 GPU bellek/shader ayırması) ve canlı oyun sahnesine girerken hem ana ekran hem post-processing hedefinde ön-derlendi",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 1934753,
-      "sha256": "94196da43ad4802ca5f67ccf9bf9e5a93de0336a0fd19581aab4e6007776802d"
+      "boyut": 1939116,
+      "sha256": "bd87ef5c7f8fd014fd2c651ff6a5ae7cb2670cff4d30af1e0d310296511c8aef"
     },
     {
       "yol": "site/bg.webp",
@@ -621,5 +621,5 @@
       "sha256": "bb6b09b29a6fd96cc584e477dff6645bc17c1854023a58f04ca11a7b51dafe6a"
     }
   ],
-  "not": "Poly Haven CC0 gerçek foto-tarama gökyüzü panoraması (gerçek IBL yansımaları), orta çağ köy meydanı taşı, kale/ev taş duvarları, gerçek kiremit çatılar, toprak yol ve kaya PBR dokuları eklendi; köy evleri gerçek PBR malzemeye yükseltildi; ayılara çok tonlu gerçek kürk dokusu eklendi; çantaya gelen yeni eşyalar için belirgin altın parıltı ve YENİ etiketi güçlendirildi"
+  "not": "Yetenek vuruşlarındaki donma ve takılmalar kökünden çözüldü: tüm 3B yetenek efektleri (dalga, yer çatlağı, rün, halka, ışık sütunu, kıvılcım) %100 havuzlandı (savaş sırasında 0 GPU bellek/shader ayırması) ve canlı oyun sahnesine girerken hem ana ekran hem post-processing hedefinde ön-derlendi"
 }
