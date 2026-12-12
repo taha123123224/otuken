@@ -5,8 +5,8 @@
 // WebSocket Hibernation API kullanılır: kimse yokken nesne uyur ve ücret işlemez.
 
 const ROOMS = new Set(['lobby', 'ch1', 'ch2', 'ch3', 'ch4']);
-const MAX_MSG = 16384;             // bytes per incoming message (monster snapshots from the channel host are the largest)
-const RATE = 60, BURST = 160;      // messages per second per connection
+const MAX_MSG = 65536;             // bytes per incoming message (monster snapshots & shared drops)
+const RATE = 140, BURST = 360;     // messages per second per connection (no drops during intense AoE/host sync)
 const UID_RE = /^[A-Za-z0-9_-]{8,48}$/;
 const COLS = { players: 300, clans: 300 };
 
@@ -41,7 +41,8 @@ export class Dunya {
     this.ctx = ctx; this.env = env;
     this.conns = new Map();   // peer -> {ws, st}
     this.cache = new Map();   // collection name -> Map(id -> data)
-    this.dirty = new Set(); this.flushT = null; this.jseq = Date.now() * 10;
+    this.gdrops = new Map();  // room -> Map(gid -> {gid, x, y, it, by, exp})
+    this.dirty = new Set(); this.dirtyCol = new Set(); this.flushT = null; this.flushColT = null; this.jseq = Date.now() * 10;
     // wake up after hibernation: restore the connection table from the socket attachments
     for (const ws of ctx.getWebSockets()) { const st = ws.deserializeAttachment(); if (st && st.peer) this.conns.set(st.peer, { ws, st }); }
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('{"t":"ping"}', '{"t":"pong"}'));
@@ -198,6 +199,14 @@ export class Dunya {
         const pr = m.pr && typeof m.pr === 'object' ? m.pr : {};
         st.rooms[r] = pr; st.js = st.js || {}; st.js[r] = ++this.jseq; this.save(c);
         this.send(c.ws, { t: 'peers', r, peers: this.inRoom(r).map(x => this.peerOf(x, r)) });
+        if (r !== 'lobby') {
+          const gm = this.gdrops.get(r);
+          if (gm && gm.size) {
+            const now = Date.now(), list = [];
+            for (const [gid, gd] of gm) { if (gd.exp > now) list.push(gd); else gm.delete(gid); }
+            if (list.length) this.send(c.ws, { t: 'gdl', r, l: list });
+          }
+        }
         this.bcast(r, { t: 'pj', r, ...this.peerOf(c, r) }, st.peer);
         return;
       }
@@ -234,7 +243,57 @@ export class Dunya {
       case 'pzListe': return this.pzListe(c, m);
       case 'pzAl': return this.pzAl(c, m);
       case 'pzTahsil': return this.pzTahsil(c, m);
+      case 'fnoti': return this.fnoti(c, m);
+      case 'gift': return this.gift(c, m);
+      case 'gdrop': return this.gdrop(c, m);
+      case 'gpick': return this.gpick(c, m);
     }
+  }
+
+  cleanItem(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const it = { id: String(raw.id || '').slice(0, 40), plus: Math.max(0, Math.min(15, raw.plus | 0)), count: Math.max(1, Math.min(999, raw.count | 0 || 1)) };
+    if (Array.isArray(raw.bonus)) it.bonus = raw.bonus.slice(0, 8);
+    if (Array.isArray(raw.sock)) it.sock = raw.sock.slice(0, 4);
+    if (!it.id || JSON.stringify(it).length > 700) return null;
+    return it;
+  }
+  fnoti(c, m) {
+    const toUid = String(m.to || ''); if (!toUid || toUid === c.st.uid) return;
+    const fromName = String(m.n || 'Bir oyuncu').slice(0, 20), act = m.act === 'acc' ? 'acc' : 'add';
+    for (const tc of this.conns.values()) if (tc.st.uid === toUid) this.send(tc.ws, { t: 'fnoti', from: c.st.uid, n: fromName, act });
+  }
+  gift(c, m) {
+    const q = m.q, toUid = String(m.to || ''), it = this.cleanItem(m.it);
+    if (!toUid || toUid === c.st.uid || !it) return this.send(c.ws, { t: 'giftNo', q, code: 'gecersiz' });
+    let tc = null;
+    for (const x of this.conns.values()) if (x.st.uid === toUid) { tc = x; break; }
+    if (!tc) return this.send(c.ws, { t: 'giftNo', q, code: 'cevrimdisi' });
+    const fromName = String(m.n || 'Bir oyuncu').slice(0, 20);
+    this.send(tc.ws, { t: 'giftIn', from: c.st.uid, n: fromName, it });
+    this.send(c.ws, { t: 'giftOk', q, to: toUid });
+  }
+  gdrop(c, m) {
+    const r = String(m.r || ''); if (!ROOMS.has(r) || r === 'lobby' || c.st.rooms[r] === undefined) return;
+    const it = this.cleanItem(m.it), x = Math.round(+m.x), y = Math.round(+m.y);
+    if (!it || !isFinite(x) || !isFinite(y)) return;
+    let gm = this.gdrops.get(r); if (!gm) { gm = new Map(); this.gdrops.set(r, gm); }
+    const now = Date.now();
+    for (const [k, v] of gm) if (v.exp <= now) gm.delete(k);
+    if (gm.size >= 60) { const first = gm.keys().next().value; if (first) { gm.delete(first); this.bcast(r, { t: 'grm', r, gid: first }); } }
+    const gid = 'g' + rid().slice(0, 12);
+    const gd = { gid, x, y, it, by: c.st.uid, bn: String(m.n || '').slice(0, 20), exp: now + 300000 };
+    gm.set(gid, gd);
+    this.bcast(r, { t: 'gd', r, d: gd });
+  }
+  gpick(c, m) {
+    const r = String(m.r || ''), gid = String(m.gid || '');
+    const gm = this.gdrops.get(r); if (!gm) return this.send(c.ws, { t: 'gpno', gid });
+    const gd = gm.get(gid);
+    if (!gd || gd.exp <= Date.now()) { gm.delete(gid); return this.send(c.ws, { t: 'gpno', gid }); }
+    gm.delete(gid);
+    this.send(c.ws, { t: 'gpok', gid, it: gd.it, bn: gd.bn });
+    this.bcast(r, { t: 'grm', r, gid }, c.st.peer);
   }
 
   // ---------- Büyük Pazar: 24 saat açık kalan çevrimdışı tezgâhlar ----------
@@ -340,14 +399,32 @@ export class Dunya {
     if (p.length === 2 && COLS[p[0]] && !before && after) { const col = await this.col(p[0]); if (col.size >= COLS[p[0]] * 3) return ack(false, 'quota_exceeded'); }
     const key = 'd:' + p.join('/');
     if (after) await this.ctx.storage.put(key, after); else await this.ctx.storage.delete(key);
-    if (p.length === 2) { const col = await this.col(p[0]); if (after) col.set(p[1], after); else col.delete(p[1]); this.dirty.add('col:' + p[0]); }
+    if (p.length === 2) { const col = await this.col(p[0]); if (after) col.set(p[1], after); else col.delete(p[1]); this.dirtyCol.add('col:' + p[0]); }
     this.dirty.add('doc:' + p.join('/'));
     ack(true);
-    if (!this.flushT) this.flushT = setTimeout(() => { this.flushT = null; this.flush().catch(() => { }); }, 400);
+    if (!this.flushT) this.flushT = setTimeout(() => { this.flushT = null; this.flush().catch(() => { }); }, 300);
+    if (this.dirtyCol.size && !this.flushColT) this.flushColT = setTimeout(() => { this.flushColT = null; this.flushCols().catch(() => { }); }, 3500);
   }
   async flush() {
     const d = this.dirty; this.dirty = new Set();
-    for (const c of this.conns.values()) for (const id in c.st.subs) { const s = c.st.subs[id]; if (d.has(s.kind + ':' + s.path.split('/').filter(Boolean).join('/'))) await this.pushSub(c, id); }
+    for (const c of this.conns.values()) for (const id in c.st.subs) { const s = c.st.subs[id]; if (s.kind === 'doc' && d.has('doc:' + s.path.split('/').filter(Boolean).join('/'))) await this.pushSub(c, id); }
+  }
+  async flushCols() {
+    const d = this.dirtyCol; this.dirtyCol = new Set();
+    const memo = new Map();
+    for (const c of this.conns.values()) for (const id in c.st.subs) {
+      const s = c.st.subs[id]; if (s.kind !== 'col') continue;
+      const colName = s.path.split('/').filter(Boolean)[0]; if (!colName || !d.has('col:' + colName)) continue;
+      const mk = `${colName}|${s.ob || ''}|${s.dir}|${s.lim}`;
+      let docs = memo.get(mk);
+      if (!docs) {
+        docs = [...(await this.col(colName)).entries()].map(([di, data]) => ({ id: di, data }));
+        if (s.ob) docs.sort((a, b) => { const x = a.data[s.ob] ?? 0, y = b.data[s.ob] ?? 0; return s.dir === 'asc' ? (x > y ? 1 : x < y ? -1 : 0) : (x < y ? 1 : x > y ? -1 : 0); });
+        docs = docs.slice(0, s.lim);
+        memo.set(mk, docs);
+      }
+      this.send(c.ws, { t: 'snap', id, docs });
+    }
   }
   async pushSub(c, id) {
     const s = c.st.subs[id]; if (!s) return; const p = this.split(s.path); if (!p) return;
