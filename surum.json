@@ -1,7 +1,7 @@
 {
-  "surum": "10.50.0",
-  "tarih": "2026-12-12T12:29:20.000Z",
-  "notlar": "Hava Kılıcı çok daha canlı yanan çift sarmallı lazer aurası ve zümrüt-altın parıltıyla güçlendirildi; +7/+9 silahlardaki siyah kare (NaN/bloom) shader hatası kökünden çözüldü; +4 ile +9 arası tüm silah, zırh ve kasklara seviyeye göre animasyonlu yıldız parıltıları, aura ve +9 kask tacı eklendi",
+  "surum": "10.51.0",
+  "tarih": "2026-12-12T12:42:35.000Z",
+  "notlar": "Poly Haven CC0 gerçek foto-tarama gökyüzü panoraması (gerçek IBL yansımaları), orta çağ köy meydanı taşı, kale/ev taş duvarları, gerçek kiremit çatılar, toprak yol ve kaya PBR dokuları eklendi; köy evleri gerçek PBR malzemeye yükseltildi; ayılara çok tonlu gerçek kürk dokusu eklendi; çantaya gelen yeni eşyalar için belirgin altın parıltı ve YENİ etiketi güçlendirildi",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 1934093,
-      "sha256": "484f086451433cc71c88840184b1bdbac2deb0ce52829e9d6a78472a52d3450e"
+      "boyut": 1934753,
+      "sha256": "94196da43ad4802ca5f67ccf9bf9e5a93de0336a0fd19581aab4e6007776802d"
     },
     {
       "yol": "site/bg.webp",
@@ -232,13 +232,13 @@
     },
     {
       "yol": "veri/z_kaya_c.webp",
-      "boyut": 274602,
-      "sha256": "1ac3fcc340d29805ccb22f4e918c88a26b377aa99b9c45e2373b22527034b2be"
+      "boyut": 236028,
+      "sha256": "a1c68629c2026539fbd3ae86ed639ab7eea4f636637363150f183693bb6edf60"
     },
     {
       "yol": "veri/z_kaya_n.webp",
-      "boyut": 384814,
-      "sha256": "70d24280b2bcba7f8864c0c874c7e06885fc47c292f1a42887978c67700bb62b"
+      "boyut": 240438,
+      "sha256": "6259f0d7cedbafbec47b7ac1e2abaf02b47b95c459f8d4af2ebd43e84de5eec8"
     },
     {
       "yol": "veri/z_kum_c.webp",
@@ -292,23 +292,23 @@
     },
     {
       "yol": "veri/z_tas_c.webp",
-      "boyut": 195632,
-      "sha256": "f84f07843cee52ba2c19224c859e12ec7078f4dbdae110ea0d38dd39e29ecd00"
+      "boyut": 183964,
+      "sha256": "075dbcfd2745b7edc76db942f65f08f58ad94c7e4df9b02264ad1a6fbcd081e5"
     },
     {
       "yol": "veri/z_tas_n.webp",
-      "boyut": 328170,
-      "sha256": "12283fcab53e45a6d451bd0d5bd69d065d2a55dbe14fad4665bf5b96d98a6580"
+      "boyut": 141240,
+      "sha256": "d0bd8b1e8f920c84995d6525ac0e9ece2802450898bc4f0e4c2728f3acfd22e3"
     },
     {
       "yol": "veri/z_toprak_c.webp",
-      "boyut": 137606,
-      "sha256": "f1c230829fd155f5881057072897d3f71e07e510e81ce4e60d706d8fc7e29d8a"
+      "boyut": 287592,
+      "sha256": "eda56994b78942c176b70b9be309cbf8779b52bc7c1911375b7c08150c88520d"
     },
     {
       "yol": "veri/z_toprak_n.webp",
-      "boyut": 353198,
-      "sha256": "c229dd115b13ca661f61fdf6429b8990d38f6387520d30a424a29908fc794df1"
+      "boyut": 353902,
+      "sha256": "f82c226ba3d29ecb8064b5f1c0fe6cd8be333fe2f26bf4740259021fe486eceb"
     },
     {
       "yol": "veri/z_war_1.glb",
@@ -594,7 +594,32 @@
       "yol": "ses/village3.ogg",
       "boyut": 1807292,
       "sha256": "ce3671075f7d8f1a5eb1695e459d0abfd785df9c152db2f6fef06ec59da64690"
+    },
+    {
+      "yol": "veri/sky_day.webp",
+      "boyut": 53570,
+      "sha256": "d750f695e68d035bdd8295888b1efd56f8036b11749beb0a5827a3366b77ee64"
+    },
+    {
+      "yol": "veri/ev_tas_c.webp",
+      "boyut": 284892,
+      "sha256": "927dd037ea6c161f2eebd7219f431b449f428c6ad733365e1001f76b51f40a89"
+    },
+    {
+      "yol": "veri/ev_tas_n.webp",
+      "boyut": 307272,
+      "sha256": "1a6842cb4f0d437edb739ba7545b03377daee70747f0c3f50a9500bb8f0c6f76"
+    },
+    {
+      "yol": "veri/ev_cati_c.webp",
+      "boyut": 225044,
+      "sha256": "1206a36d2e941617eb525f1aee9d09000198c64dd38417aac8bc03c738d45698"
+    },
+    {
+      "yol": "veri/ev_cati_n.webp",
+      "boyut": 295722,
+      "sha256": "bb6b09b29a6fd96cc584e477dff6645bc17c1854023a58f04ca11a7b51dafe6a"
     }
   ],
-  "not": "Hava Kılıcı çok daha canlı yanan çift sarmallı lazer aurası ve zümrüt-altın parıltıyla güçlendirildi; +7/+9 silahlardaki siyah kare (NaN/bloom) shader hatası kökünden çözüldü; +4 ile +9 arası tüm silah, zırh ve kasklara seviyeye göre animasyonlu yıldız parıltıları, aura ve +9 kask tacı eklendi"
+  "not": "Poly Haven CC0 gerçek foto-tarama gökyüzü panoraması (gerçek IBL yansımaları), orta çağ köy meydanı taşı, kale/ev taş duvarları, gerçek kiremit çatılar, toprak yol ve kaya PBR dokuları eklendi; köy evleri gerçek PBR malzemeye yükseltildi; ayılara çok tonlu gerçek kürk dokusu eklendi; çantaya gelen yeni eşyalar için belirgin altın parıltı ve YENİ etiketi güçlendirildi"
 }

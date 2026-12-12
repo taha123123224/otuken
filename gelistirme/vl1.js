@@ -7,10 +7,18 @@ function koyParse(buf){KOY.busy=true;
     e=>{console.warn('koy',e);KOY.fail=true;KOY.busy=false;});}catch(e){console.warn('koy',e);KOY.fail=true;KOY.busy=false;}}
 function koyInit(){if(KOY.ready||KOY.busy||KOY.fail||typeof KOY_B==='undefined'||typeof GLTFLoader==='undefined')return;koyParse(b64buf(KOY_B));}
 function koyWhen(f){if(KOY.ready){f();return;}KOY.cb.push(f);koyInit();}
+const _KOYPBR={};
+function koyPbrTex(f,srgb,rep){const k=f+rep;if(_KOYPBR[k])return _KOYPBR[k];
+  const t=new THREE.TextureLoader().load('veri/'+f+'?v='+(window.OTUKEN_SURUM||''));
+  if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep,rep);t.anisotropy=8;return _KOYPBR[k]=t;}
 function koyMat(m){const k=m.name||m.uuid;if(KOY.mats[k])return KOY.mats[k];let r;
-  if(/Glass/i.test(k)){r=new THREE.MeshLambertMaterial({color:0x3a2a18,emissive:0xffa040,emissiveIntensity:.25});if(typeof NIGHTMATS!=='undefined')NIGHTMATS.push(r);}
-  else r=new THREE.MeshLambertMaterial({map:m.map||null,color:m.color?m.color.clone():0xffffff,side:/Vine|Banner|Page/i.test(k)?THREE.DoubleSide:THREE.FrontSide,alphaTest:/Vine/i.test(k)?.5:0});
-  if(r.map)r.map.anisotropy=4;r.name=k;return KOY.mats[k]=r;}
+  const env=typeof ENVMAP!=='undefined'?ENVMAP:null;
+  if(/Glass/i.test(k)){r=new THREE.MeshStandardMaterial({color:0x4a3822,emissive:0xffa040,emissiveIntensity:.25,roughness:.16,metalness:.25,envMap:env,envMapIntensity:1.1});if(typeof NIGHTMATS!=='undefined')NIGHTMATS.push(r);}
+  else if(/Roof|Tile/i.test(k)){r=new THREE.MeshStandardMaterial({map:koyPbrTex('ev_cati_c.webp',1,2),normalMap:koyPbrTex('ev_cati_n.webp',0,2),normalScale:new THREE.Vector2(.85,.85),color:m.color?m.color.clone().lerp(new THREE.Color(0xffffff),.55):0xffffff,roughness:.62,metalness:.06,envMap:env,envMapIntensity:.45});}
+  else if(/Brick|Stone|Chimney|Cobble/i.test(k)){r=new THREE.MeshStandardMaterial({map:koyPbrTex('ev_tas_c.webp',1,2),normalMap:koyPbrTex('ev_tas_n.webp',0,2),normalScale:new THREE.Vector2(.8,.8),color:m.color?m.color.clone().lerp(new THREE.Color(0xffffff),.6):0xffffff,roughness:.84,metalness:.04,envMap:env,envMapIntensity:.38});}
+  else if(/Metal|Iron|Gold|Bronze|Steel|Anvil|Coin|Blade/i.test(k)){r=new THREE.MeshStandardMaterial({map:m.map||null,color:m.color?m.color.clone():0xb8b2a8,roughness:.30,metalness:.84,envMap:env,envMapIntensity:1.05});}
+  else r=new THREE.MeshStandardMaterial({map:m.map||null,color:m.color?m.color.clone():0xffffff,roughness:.82,metalness:.03,envMap:env,envMapIntensity:.32,side:/Vine|Banner|Page/i.test(k)?THREE.DoubleSide:THREE.FrontSide,alphaTest:/Vine/i.test(k)?.5:0});
+  if(r.map)r.map.anisotropy=8;r.name=k;return KOY.mats[k]=r;}
 // list: [piece,x,y,z,ryDeg,scale?] in kit metres -> {mat:BufferGeometry}
 const _km=new THREE.Matrix4(),_km2=new THREE.Matrix4(),_kn=new THREE.Matrix3(),_kv=new THREE.Vector3(),_kq=new THREE.Quaternion(),_ke=new THREE.Euler(),_ks=new THREE.Vector3();
 function koyGeo(list){const acc={};
