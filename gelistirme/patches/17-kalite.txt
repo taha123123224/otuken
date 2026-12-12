@@ -1,6 +1,6 @@
 if(PERF.lo>=2&&DYN>.6){DYN=Math.max(.6,DYN-(fps<28?.15:.1));resize();PERF.cool=6;PERF.lo=0;PERF.ch++;}else if(PERF.hi>=4&&DYN<1&&PERF.ch<4){DYN=Math.min(1,DYN+.1);resize();PERF.cool=10;PERF.hi=0;PERF.ch++;}}
 -----
-if(PERF.lo>=2&&DYN>.8){DYN=Math.max(.8,DYN-.1);resize();PERF.cool=6;PERF.lo=0;}else if(PERF.hi>=3&&DYN<1){DYN=Math.min(1,DYN+.1);resize();PERF.cool=4;PERF.hi=0;}}
+const _busy=state==='play'&&P&&(P.anim||P.swing>0||fx.length>0);if(PERF.lo>=3&&DYN>.8&&!_busy){DYN=Math.max(.8,DYN-.1);resize();PERF.cool=10;PERF.lo=0;}else if(PERF.hi>=5&&DYN<1&&!_busy){DYN=Math.min(1,DYN+.1);resize();PERF.cool=12;PERF.hi=0;}}
 =====
 if(PERF.fps<26&&DYN<=.56){FALLB.low++;}
 -----

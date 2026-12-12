@@ -1,5 +1,5 @@
 {
-  "surum": "10.54.0",
+  "surum": "10.54.1",
   "tarih": "2026-12-12T13:49:10.000Z",
   "notlar": "Tüm Poly Haven harici dokuları ve gökyüzü/ev değişiklikleri tamamen kaldırılıp eski akıcı ayarlara dönüldü; Hava Kılıcı, +4..+9 ekipman parıltıları, YENİ çanta parıltısı ve yetenek efekt havuzları korundu",
   "minUygulama": "9.0.0",
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 1939428,
-      "sha256": "07a3c65ab074644055757400c7e6077d94b20a76094bb6c9f1d3bde90e34ae52"
+      "boyut": 1941601,
+      "sha256": "e5409ea6f02dc1cef233fc212e93befabb0aa9bf49a60d02f2269af70fee4100"
     },
     {
       "yol": "site/bg.webp",

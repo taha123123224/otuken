@@ -31,32 +31,48 @@ function fx2Pillar(x,y,col,h){fx2Init();const hh=h||3.2;let m=FX2.pPool.pop();
   else{m.material.color.set(col);m.material.opacity=1;}
   fx2Add({mesh:m,t:0,max:.82,upd(o,p){m.position.set(x*U,hW(x,y)+hh/2,y*U);const k=.6+p*.8;m.scale.set(k,(1-p*.3)*hh,k);m.material.opacity=(1-p)*.8;m.rotation.y+=.05;}},
     ()=>{m.visible=false;if(FX2.pPool.length<8)FX2.pPool.push(m);});}
-// Oyun dünyasına girildiği ilk karede (canlı SC.fog + PP durumunda) tüm yetenek shader'larını ve dokularını tek seferde GPU'da ön-derle!
+// Oyun dünyasına girildiği ilk karede tüm yetenek havuzlarını tam kapasiteyle hazırla ve SADECE ~10 efekt shader'ını hafif mini-sahnede (<5ms) ön-derle!
 function fx2Prewarm(){if(FX2.warm||typeof R3==='undefined'||typeof SC==='undefined'||typeof CAM3==='undefined'||!inPlay())return;FX2.warm=1;
   try{fx2Init();if(typeof skTex==='function'){skTex('crack');skTex('rune');}
-    const tmp=[];const add=(o)=>{o.position.set(0,-999,0);o.frustumCulled=false;o.visible=true;SC.add(o);tmp.push(o);};
-    if(typeof waveMat==='function'&&typeof skWaveGeo==='function'){const wm=waveMat('#ffffff',2,false);add(new THREE.Mesh(skWaveGeo(2),wm));_WVMPOOL.push(wm);}
-    if(typeof skDecal==='function'){const d0=skDecal(skTex('crack'),'#1a120a',false),d1=skDecal(skTex('rune'),'#ffd56b',true);add(d0);add(d1);_SKDP_N.push(d0);_SKDP_A.push(d1);}
-    const rm=new THREE.Mesh(FX2.ringG,new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));rm.rotation.x=-Math.PI/2;rm.renderOrder=7;add(rm);FX2.rPool.push(rm);
-    const fm=new THREE.Sprite(new THREE.SpriteMaterial({map:FX2.tex,color:'#ffffff',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));fm.renderOrder=8;add(fm);FX2.fPool.push(fm);
-    const pm=new THREE.Mesh(FX2.cylG,new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,map:FX2.pt}));pm.renderOrder=7;add(pm);FX2.pPool.push(pm);
-    {const P0=new Float32Array(24*3),g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P0,3));
+    if(typeof postOn==='function'&&postOn()&&typeof ppSize==='function')ppSize();
+    if(typeof skWaveGeo==='function'){for(const a of [1.9*1.05,1.5*1.05,2.2*1.05,TAU*.92,2])skWaveGeo(a);}
+    if(typeof waveRig==='function'){const wrs=[];for(let k=_WVMPOOL.length;k<8;k++){const rig=waveRig('#ffffff',2,false);rig.G.visible=false;wrs.push(rig);}for(const rig of wrs)_WVMPOOL.push(rig);}
+    if(typeof skDecal==='function'){
+      const dn=[];for(let k=_SKDP_N.length;k<4;k++){const d0=skDecal(skTex('crack'),'#1a120a',false);d0.visible=false;if(!d0.parent)SC.add(d0);dn.push(d0);}for(const d0 of dn)_SKDP_N.push(d0);
+      const da=[];for(let k=_SKDP_A.length;k<6;k++){const d1=skDecal(skTex('rune'),'#ffd56b',true);d1.visible=false;if(!d1.parent)SC.add(d1);da.push(d1);}for(const d1 of da)_SKDP_A.push(d1);}
+    while(FX2.rPool.length<8){const rm=new THREE.Mesh(FX2.ringG,new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));rm.rotation.x=-Math.PI/2;rm.renderOrder=7;rm.visible=false;SC.add(rm);FX2.rPool.push(rm);}
+    while(FX2.fPool.length<8){const fm=new THREE.Sprite(new THREE.SpriteMaterial({map:FX2.tex,color:'#ffffff',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));fm.renderOrder=8;fm.visible=false;SC.add(fm);FX2.fPool.push(fm);}
+    while(FX2.pPool.length<4){const pm=new THREE.Mesh(FX2.cylG,new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,map:FX2.pt}));pm.renderOrder=7;pm.visible=false;SC.add(pm);FX2.pPool.push(pm);}
+    while(FX2.sPool.length<8){const P0=new Float32Array(24*3),g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P0,3));
       const pt=new THREE.Points(g,new THREE.PointsMaterial({map:FX2.tex,color:'#ffffff',size:.22,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true}));
-      pt.renderOrder=8;pt.userData={P0,V:new Float32Array(24*3)};add(pt);FX2.sPool.push(pt);}
-    if(typeof TRV!=='undefined'&&typeof TRF!=='undefined'){const tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(18),3));tg.setAttribute('alpha',new THREE.BufferAttribute(new Float32Array(6),1));
-      add(new THREE.Mesh(tg,new THREE.ShaderMaterial({uniforms:{uCol:{value:new THREE.Color('#ffffff')}},vertexShader:TRV,fragmentShader:TRF,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide})));}
-    if(typeof havaBladeMat==='function')add(new THREE.Mesh(FX2.cylG,havaBladeMat()));
-    if(typeof havaArcMat==='function')add(new THREE.Mesh(FX2.cylG,havaArcMat()));
-    if(typeof havaRingMat==='function')add(new THREE.Mesh(FX2.ringG,havaRingMat()));
-    // Ayrıca base.html FXP havuzundaki TÜM efektleri (arc, rune, pil, spr, rib) ve partikül noktalarını ön-derle!
-    if(typeof getFx==='function'){for(const fk of ['arc','rune','pil','spr','rib']){const fo=getFx(fk);fo.position.set(0,-999,0);fo.visible=true;tmp.push(fo);}}
+      pt.frustumCulled=false;pt.renderOrder=8;pt.visible=false;pt.userData={P0,V:new Float32Array(24*3)};SC.add(pt);FX2.sPool.push(pt);}
+    if(typeof getFx==='function'&&typeof FXP!=='undefined'){
+      const want={arc:10,rune:3,pil:3,spr:8,rib:4};
+      for(const fk in want){const list=[];for(let k=0;k<want[fk];k++){const fo=getFx(fk);fo.visible=false;list.push(fo);}for(const fo of list)fo.userData.f=-1;}}
     if(typeof syncParticles==='function')syncParticles();
     if(typeof starTex==='function')starTex();
+    // Sadece efekt materyallerini içeren 10 nesnelik hafif mini-sahneyi derle (tüm dünyayı ASLA yeniden derleme!)
+    const pre=new THREE.Scene();pre.fog=SC.fog;
+    const put=(g,m)=>{const o=new THREE.Mesh(g,m);o.frustumCulled=false;pre.add(o);};
+    if(_WVMPOOL.length)put(_WVMPOOL[0].m.geometry,_WVMPOOL[0].wm);
+    if(_SKDP_N.length)put(_SKDP_N[0].geometry,_SKDP_N[0].material);
+    if(_SKDP_A.length)put(_SKDP_A[0].geometry,_SKDP_A[0].material);
+    if(FX2.rPool.length)put(FX2.ringG,FX2.rPool[0].material);
+    if(FX2.pPool.length)put(FX2.cylG,FX2.pPool[0].material);
+    if(FX2.fPool.length){const s=new THREE.Sprite(FX2.fPool[0].material);s.frustumCulled=false;pre.add(s);}
+    if(FX2.sPool.length){const p=new THREE.Points(FX2.sPool[0].geometry,FX2.sPool[0].material);p.frustumCulled=false;pre.add(p);}
+    if(typeof FXP!=='undefined'){for(const fk of ['arc','rune','pil','rib'])if(FXP[fk]&&FXP[fk][0])put(FXP[fk][0].geometry,FXP[fk][0].material);if(FXP.spr&&FXP.spr[0]){const s=new THREE.Sprite(FXP.spr[0].material);s.frustumCulled=false;pre.add(s);}}
+    if(typeof TRV!=='undefined'&&typeof TRF!=='undefined'){const tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(18),3));tg.setAttribute('alpha',new THREE.BufferAttribute(new Float32Array(6),1));
+      const tm=new THREE.ShaderMaterial({uniforms:{uCol:{value:new THREE.Color('#ffffff')}},vertexShader:TRV,fragmentShader:TRF,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});tm.customProgramCacheKey=()=>'fxtrail1';put(tg,tm);}
+    if(typeof havaBladeMat==='function')put(FX2.cylG,havaBladeMat());
+    if(typeof havaArcMat==='function')put(FX2.cylG,havaArcMat());
+    if(typeof havaRingMat==='function')put(FX2.ringG,havaRingMat());
+    if(typeof energyMat==='function')put(FX2.cylG,energyMat('#ff6e38'));
     const prevRT=R3.getRenderTarget();
-    if(typeof PP!=='undefined'&&PP&&PP.ok&&PP.rt){R3.setRenderTarget(PP.rt);R3.compile(SC,CAM3);}
-    R3.setRenderTarget(null);R3.compile(SC,CAM3);R3.setRenderTarget(prevRT);
-    for(const o of tmp){o.visible=false;if(!FX2.rPool.includes(o)&&!FX2.fPool.includes(o)&&!FX2.pPool.includes(o)&&!FX2.sPool.includes(o)&&!_SKDP_A.includes(o)&&!_SKDP_N.includes(o)&&!(typeof FXP!=='undefined'&&Object.values(FXP).some(a=>a.includes(o))))SC.remove(o);}
+    const usePP=typeof postOn==='function'&&postOn()&&typeof PP!=='undefined'&&PP&&PP.ok&&PP.rt;
+    R3.setRenderTarget(usePP?PP.rt:null);R3.compile(pre,CAM3);R3.setRenderTarget(prevRT);
   }catch(e){console.warn('fx2Prewarm',e);}}
+if(typeof applyCfg==='function'){const _ac0=applyCfg;applyCfg=function(k){const r=_ac0.apply(this,arguments);if(k==='quality'||k==='bloom'||k==='ssao'||k==='rtgi')FX2.warm=0;return r;};}
 {const sh0=skHook;skHook=function(){if(!FX2.warm&&inPlay())fx2Prewarm();const fresh=[];for(const e of fx)if(!e._sk)fresh.push(e);sh0();if(CFG.quality==='dusuk'||!inPlay()||!P)return;
   for(const e of fresh){if(hyp(e.x-P.x,e.y-P.y)>200)continue;const col=e.col||'#ffffff';
     if((e.k==='crescent'||e.k==='slash')&&e.r){const ix=e.x+Math.cos(e.a||0)*e.r*.55,iy=e.y+20+Math.sin(e.a||0)*e.r*.55;fx2Sparks(ix,iy,col,14,4.5,1);fx2Flash(ix,iy,col,1.8,1);}
