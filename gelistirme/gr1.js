@@ -57,13 +57,7 @@ function grTier(){return GR1.tiers[CFG.quality]||GR1.tiers.yuksek;}
   SUN.intensity*=lerp(1,T.sun*(1-sk*.22),day);SUN.color.lerp(GR1.sun,.38*day);
   HEMI.intensity*=lerp(1,T.hemi*(1-sk*.10),day);HEMI.color.lerp(GR1.sky,.38*day);HEMI.groundColor.lerp(GR1.gnd,.40*day);
   if(typeof AMB!=='undefined'&&AMB)AMB.intensity=Math.min(Math.max(AMB.intensity,T.amb),.21);
-  if(GR1.skyTex&&!env.menu&&!(typeof DGENV!=='undefined'&&DGENV[env.z])&&CFG.quality!=='dusuk'&&CFG.quality!=='orta'){SC.background=GR1.skyTex;SC.backgroundIntensity=lerp(.25,1.0,day);}
 }catch(e){}};}
-// Poly Haven CC0 gerçek gündüz gökyüzü panoraması (sıfır sahne-geneli PBR/IBL yüküyle sadece gökyüzü!)
-try{const _stl=new THREE.TextureLoader();_stl.load('veri/sky_day.webp?v='+(window.OTUKEN_SURUM||''),tx=>{
-  tx.mapping=THREE.EquirectangularReflectionMapping;tx.colorSpace=THREE.SRGBColorSpace;tx.minFilter=THREE.LinearFilter;tx.magFilter=THREE.LinearFilter;
-  GR1.skyTex=tx;
-});}catch(e){}
 // akıllı gölge yenileme kadansı (çözünürlük düşürmeden FPS kazandırır)
 {const r0=renderFinal;renderFinal=function(env){try{
   if(R3.shadowMap.enabled){const st=grTier().shStep||2;R3.shadowMap.autoUpdate=false;if(FRAME%st===0||FRAME<6)R3.shadowMap.needsUpdate=true;}

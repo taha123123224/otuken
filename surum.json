@@ -1,7 +1,7 @@
 {
-  "surum": "10.53.1",
-  "tarih": "2026-12-12T13:43:08.000Z",
-  "notlar": "Tüm Poly Haven dokuları ultra-hafif VRAM boyutlarına indirildi (ev/kale 256px, zemin 512px, gökyüzü 1024x512 — ~%80 daha az VRAM); Hava Kılıcı ve +9 parıltı katmanlarındaki saydam üst-üste çizim sayısı yarıya indirilerek akıcılık en üst düzeye çıkarıldı",
+  "surum": "10.54.0",
+  "tarih": "2026-12-12T13:49:10.000Z",
+  "notlar": "Tüm Poly Haven harici dokuları ve gökyüzü/ev değişiklikleri tamamen kaldırılıp eski akıcı ayarlara dönüldü; Hava Kılıcı, +4..+9 ekipman parıltıları, YENİ çanta parıltısı ve yetenek efekt havuzları korundu",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 1938355,
-      "sha256": "84c95e18f178c56223d68d47a41f4404b9f5870bebfb7e33db5da6310d2eb971"
+      "boyut": 1939428,
+      "sha256": "07a3c65ab074644055757400c7e6077d94b20a76094bb6c9f1d3bde90e34ae52"
     },
     {
       "yol": "site/bg.webp",
@@ -232,13 +232,13 @@
     },
     {
       "yol": "veri/z_kaya_c.webp",
-      "boyut": 42844,
-      "sha256": "0097706d2b18824396b67828698b837fca0cb6856eeb531c56526e89ed126439"
+      "boyut": 274602,
+      "sha256": "1ac3fcc340d29805ccb22f4e918c88a26b377aa99b9c45e2373b22527034b2be"
     },
     {
       "yol": "veri/z_kaya_n.webp",
-      "boyut": 58208,
-      "sha256": "5a4983ac5d4dfed179abff0e58d7ef0ce5959d8aa5ddbeb4030aaea2ffdf23f6"
+      "boyut": 384814,
+      "sha256": "70d24280b2bcba7f8864c0c874c7e06885fc47c292f1a42887978c67700bb62b"
     },
     {
       "yol": "veri/z_kum_c.webp",
@@ -292,23 +292,23 @@
     },
     {
       "yol": "veri/z_tas_c.webp",
-      "boyut": 35180,
-      "sha256": "d1b0728c6b002065b56766f7911ae026291128807cbe5033c318e00f3ea66dbe"
+      "boyut": 195632,
+      "sha256": "f84f07843cee52ba2c19224c859e12ec7078f4dbdae110ea0d38dd39e29ecd00"
     },
     {
       "yol": "veri/z_tas_n.webp",
-      "boyut": 35030,
-      "sha256": "586991c652dbdff78138174474fb70dd626844d74c65bfb0e00a177f6a51860e"
+      "boyut": 328170,
+      "sha256": "12283fcab53e45a6d451bd0d5bd69d065d2a55dbe14fad4665bf5b96d98a6580"
     },
     {
       "yol": "veri/z_toprak_c.webp",
-      "boyut": 42832,
-      "sha256": "13cbeb94d740442d145b9317e15648a490221ddbc12b0aa5f40f2cc1b4f0ba39"
+      "boyut": 137606,
+      "sha256": "f1c230829fd155f5881057072897d3f71e07e510e81ce4e60d706d8fc7e29d8a"
     },
     {
       "yol": "veri/z_toprak_n.webp",
-      "boyut": 47736,
-      "sha256": "a488684acf8f6066a8c7abb804d0badc40c43856b639b5a1bf431651f923229a"
+      "boyut": 353198,
+      "sha256": "c229dd115b13ca661f61fdf6429b8990d38f6387520d30a424a29908fc794df1"
     },
     {
       "yol": "veri/z_war_1.glb",
@@ -594,32 +594,7 @@
       "yol": "ses/village3.ogg",
       "boyut": 1807292,
       "sha256": "ce3671075f7d8f1a5eb1695e459d0abfd785df9c152db2f6fef06ec59da64690"
-    },
-    {
-      "yol": "veri/sky_day.webp",
-      "boyut": 13734,
-      "sha256": "320b0e2a93a4d52c54ecde1ae837ffb1d514e51457f4ccb2ad914439aa43aa5e"
-    },
-    {
-      "yol": "veri/ev_tas_c.webp",
-      "boyut": 17168,
-      "sha256": "7d28c1a6f5b9e7dd5f5f2e89adad67cee8a13ff1b74059b2b73e5c1a942e1b12"
-    },
-    {
-      "yol": "veri/ev_tas_n.webp",
-      "boyut": 16262,
-      "sha256": "82837214d706fb5143c5b41abec8564038c1d287bea6ad62e5532b43bc028972"
-    },
-    {
-      "yol": "veri/ev_cati_c.webp",
-      "boyut": 14400,
-      "sha256": "951703473877e62880334dfaf44122f0633018bccf9484f3d854e5735309abe3"
-    },
-    {
-      "yol": "veri/ev_cati_n.webp",
-      "boyut": 17396,
-      "sha256": "244c94daa12aa8e6b0eb15500dc658a93428d7bd8b78bb34d8552500df8dc302"
     }
   ],
-  "not": "Tüm Poly Haven dokuları ultra-hafif VRAM boyutlarına indirildi (ev/kale 256px, zemin 512px, gökyüzü 1024x512 — ~%80 daha az VRAM); Hava Kılıcı ve +9 parıltı katmanlarındaki saydam üst-üste çizim sayısı yarıya indirilerek akıcılık en üst düzeye çıkarıldı"
+  "not": "Tüm Poly Haven harici dokuları ve gökyüzü/ev değişiklikleri tamamen kaldırılıp eski akıcı ayarlara dönüldü; Hava Kılıcı, +4..+9 ekipman parıltıları, YENİ çanta parıltısı ve yetenek efekt havuzları korundu"
 }
