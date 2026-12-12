@@ -48,10 +48,14 @@ function fx2Prewarm(){if(FX2.warm||typeof R3==='undefined'||typeof SC==='undefin
     if(typeof havaBladeMat==='function')add(new THREE.Mesh(FX2.cylG,havaBladeMat()));
     if(typeof havaArcMat==='function')add(new THREE.Mesh(FX2.cylG,havaArcMat()));
     if(typeof havaRingMat==='function')add(new THREE.Mesh(FX2.ringG,havaRingMat()));
+    // Ayrıca base.html FXP havuzundaki TÜM efektleri (arc, rune, pil, spr, rib) ve partikül noktalarını ön-derle!
+    if(typeof getFx==='function'){for(const fk of ['arc','rune','pil','spr','rib']){const fo=getFx(fk);fo.position.set(0,-999,0);fo.visible=true;tmp.push(fo);}}
+    if(typeof syncParticles==='function')syncParticles();
+    if(typeof starTex==='function')starTex();
     const prevRT=R3.getRenderTarget();
     if(typeof PP!=='undefined'&&PP&&PP.ok&&PP.rt){R3.setRenderTarget(PP.rt);R3.compile(SC,CAM3);}
     R3.setRenderTarget(null);R3.compile(SC,CAM3);R3.setRenderTarget(prevRT);
-    for(const o of tmp){o.visible=false;if(!FX2.rPool.includes(o)&&!FX2.fPool.includes(o)&&!FX2.pPool.includes(o)&&!FX2.sPool.includes(o)&&!_SKDP_A.includes(o)&&!_SKDP_N.includes(o))SC.remove(o);}
+    for(const o of tmp){o.visible=false;if(!FX2.rPool.includes(o)&&!FX2.fPool.includes(o)&&!FX2.pPool.includes(o)&&!FX2.sPool.includes(o)&&!_SKDP_A.includes(o)&&!_SKDP_N.includes(o)&&!(typeof FXP!=='undefined'&&Object.values(FXP).some(a=>a.includes(o))))SC.remove(o);}
   }catch(e){console.warn('fx2Prewarm',e);}}
 {const sh0=skHook;skHook=function(){if(!FX2.warm&&inPlay())fx2Prewarm();const fresh=[];for(const e of fx)if(!e._sk)fresh.push(e);sh0();if(CFG.quality==='dusuk'||!inPlay()||!P)return;
   for(const e of fresh){if(hyp(e.x-P.x,e.y-P.y)>200)continue;const col=e.col||'#ffffff';

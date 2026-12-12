@@ -1,7 +1,7 @@
 {
-  "surum": "10.52.0",
-  "tarih": "2026-12-12T13:00:45.000Z",
-  "notlar": "Yetenek vuruşlarındaki donma ve takılmalar kökünden çözüldü: tüm 3B yetenek efektleri (dalga, yer çatlağı, rün, halka, ışık sütunu, kıvılcım) %100 havuzlandı (savaş sırasında 0 GPU bellek/shader ayırması) ve canlı oyun sahnesine girerken hem ana ekran hem post-processing hedefinde ön-derlendi",
+  "surum": "10.52.1",
+  "tarih": "2026-12-12T13:18:15.000Z",
+  "notlar": "Yetenek vuruşu takılmaları tamamen sıfırlandı: FXP (arc/rune/pil/spr/rib) dahil tüm efekt shader'ları PP.rt hedefinde ön-derlendi, PP.rt 2x MSAA dolgu dar boğazı kaldırıldı, senkron DOM reflow (offsetWidth) ve toplu kritik ses fırtınası engellendi, parçacık tavanı ve gölge yenileme dengelendi",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 1939116,
-      "sha256": "bd87ef5c7f8fd014fd2c651ff6a5ae7cb2670cff4d30af1e0d310296511c8aef"
+      "boyut": 1939648,
+      "sha256": "74ea2c54c4d45fe00278cdd83691418d4071e075af16478ac95043cedcf223f8"
     },
     {
       "yol": "site/bg.webp",
@@ -621,5 +621,5 @@
       "sha256": "bb6b09b29a6fd96cc584e477dff6645bc17c1854023a58f04ca11a7b51dafe6a"
     }
   ],
-  "not": "Yetenek vuruşlarındaki donma ve takılmalar kökünden çözüldü: tüm 3B yetenek efektleri (dalga, yer çatlağı, rün, halka, ışık sütunu, kıvılcım) %100 havuzlandı (savaş sırasında 0 GPU bellek/shader ayırması) ve canlı oyun sahnesine girerken hem ana ekran hem post-processing hedefinde ön-derlendi"
+  "not": "Yetenek vuruşu takılmaları tamamen sıfırlandı: FXP (arc/rune/pil/spr/rib) dahil tüm efekt shader'ları PP.rt hedefinde ön-derlendi, PP.rt 2x MSAA dolgu dar boğazı kaldırıldı, senkron DOM reflow (offsetWidth) ve toplu kritik ses fırtınası engellendi, parçacık tavanı ve gölge yenileme dengelendi"
 }
