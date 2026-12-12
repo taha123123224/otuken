@@ -1636,9 +1636,10 @@ function mkItem(id,o={}){const d=ITEMS[id];const it={u:UID++,id,plus:0,bonus:[],
 const itName=it=>{const d=ITEMS[it.id];return d.name+(d.slot&&it.plus?' +'+it.plus:'');};
 const INV_PAGE=45,INV_MAX=180,BAG4_PRICE=250000;const invCap=()=>INV_PAGE*Math.min(4,(P&&P.bagPages)||3);
 const freeSlot=()=>{const c=invCap();for(let i=0;i<c;i++)if(!P.inv[i])return i;return -1;};const freeCount=()=>{let n=0;const c=invCap();for(let i=0;i<c;i++)if(!P.inv[i])n++;return n;};
-function addItem(it){const d=ITEMS[it.id];
-  const cap=invCap();if(d.stack){for(let i=0;i<cap;i++){const s=P.inv[i];if(s&&s.id===it.id&&s.count<200){const a=Math.min(200-s.count,it.count);s.count+=a;it.count-=a;if(it.count<=0)return true;}}}
-  for(let i=0;i<cap;i++)if(!P.inv[i]){P.inv[i]=it;return true;}return false;}
+function addItem(it){const d=ITEMS[it.id],mkNew=typeof state!=='undefined'&&state==='play';
+  const cap=invCap();if(d.stack){for(let i=0;i<cap;i++){const s=P.inv[i];if(s&&s.id===it.id&&s.count<200){const a=Math.min(200-s.count,it.count);s.count+=a;it.count-=a;if(mkNew)s._new=1;if(it.count<=0){if(mkNew)markBagNew();return true;}}}}
+  for(let i=0;i<cap;i++)if(!P.inv[i]){if(mkNew)it._new=1;P.inv[i]=it;if(mkNew)markBagNew();return true;}return false;}
+function markBagNew(){const b=document.querySelector('[data-open="inv"]');if(b&&!isOpen('inv'))b.classList.add('hasnew');}
 const countItem=id=>P.inv.reduce((s,it)=>s+(it&&it.id===id?it.count:0),0);
 function takeItem(id,n){if(countItem(id)<n)return false;for(let i=0;i<INV_MAX&&n>0;i++){const it=P.inv[i];if(it&&it.id===id){const t=Math.min(n,it.count);it.count-=t;n-=t;if(it.count<=0)P.inv[i]=null;}}return true;}
 const getRef=r=>!r?null:r.w==='inv'?P.inv[r.i]:P.eq[r.k];
@@ -4612,14 +4613,15 @@ function itemCard(it,extra=''){const d=ITEMS[it.id];let h=`<div class="card"><di
     if(d.cls&&!d.cls.includes(P.cls))h+=`<div style="color:var(--bad)">Sınıfın bu silahı kullanamaz</div>`;}
   else{h+=`<div class="ct">${{pot:'İksir',mat:'Yükseltme malzemesi',scroll:'Kağıt',efsun:'Efsun eşyası',book:'Beceri eşyası',stone:'Ruh taşı',horse:'Binek',pet:'Yoldaş',elixir:'Süreli güçlendirme',pbook:'Pasif yetenek kitabı',rbook:'Binicilik',fbook:'Kitap',tele:'Işınlanma',box:'Sandık',gold:'Kese'}[d.type]}</div><div class="ds">${d.d}</div>${d.type==='box'?boxPreview(d.dg):''}`;}
   h+=`<div class="ct">Satış değeri: ${fmt(sellPrice(it))} Yang</div>${extra}</div>`;return h;}
-function slotHtml(it,attr,lab,cls=''){const c='slot'+(cls?' '+cls:'');if(!it)return `<button class="${c}" ${attr}>${lab?`<span class="lab">${lab}</span>`:''}</button>`;
-  const rc=nameCol(it),rar=rc&&!/ebe1c8/i.test(rc);let at=attr;if(rar)at=at.includes('style="')?at.replace('style="',`style="--rc:${rc};`):at+` style="--rc:${rc}"`;return `<button class="${c}${rar?' rar':''}" ${at}><img src="${iconUrl(it.id,it.plus)}" alt="">${it.count>1?`<span class="cnt">${it.count}</span>`:''}${it.plus?`<span class="plus">+${it.plus}</span>`:''}</button>`;}
+function slotHtml(it,attr,lab,cls=''){const c='slot'+(cls?' '+cls:'')+(it&&it._new?' isnew':'');if(!it)return `<button class="${c}" ${attr}>${lab?`<span class="lab">${lab}</span>`:''}</button>`;
+  const rc=nameCol(it),rar=rc&&!/ebe1c8/i.test(rc);let at=attr;if(rar)at=at.includes('style="')?at.replace('style="',`style="--rc:${rc};`):at+` style="--rc:${rc}"`;return `<button class="${c}${rar?' rar':''}" ${at}><img src="${iconUrl(it.id,it.plus)}" alt="">${it._new?'<span class="newdot" aria-hidden="true">✦</span>':''}${it.count>1?`<span class="cnt">${it.count}</span>`:''}${it.plus?`<span class="plus">+${it.plus}</span>`:''}</button>`;}
 function renderInv(){
+  const bNew=document.querySelector('[data-open="inv"]');if(bNew)bNew.classList.remove('hasnew');
   const isSel=r=>sel&&r.w===sel.w&&(r.w==='inv'?r.i===sel.i:r.k===sel.k);
   let h='<div class="invtop"><div class="eqgrid">';for(const k of ['helmet','ear','weapon','armor','shield','brace','shoes','neck'])h+=slotHtml(P.eq[k],`data-eq="${k}" style="grid-area:${k}"`,SLOT_N[k],isSel({w:'eq',k})?'sel':'');
   h+=`<div class="eqmid">${CLS[P.cls].n}<br>Sv. ${P.lvl}</div></div><div class="invstats"><div class="isr"><span>Saldırı</span><b>${S.atkMin}–${S.atkMax}</b></div><div class="isr"><span>Büyü</span><b>${S.matk}</b></div><div class="isr"><span>Savunma</span><b>${S.def}</b></div><div class="isr"><span>Max. HP</span><b>${fmt(S.maxHp)}</b></div><div class="isr"><span>Kritik</span><b>%${S.crit.toFixed(1)}</b></div><div class="isr gold"><span>Yang</span><b>${fmt(P.gold)}</b></div><button class="btn" data-act="sort">Çantayı düzenle</button></div></div>
     <div class="invbar"><span>Çanta</span><small>Sağ tık: seçenekler · Sürükle: taşı / yere at · ${P.inv.slice(0,invCap()).filter(Boolean).length}/${invCap()}</small></div>
-    <div class="bagtabs">${[0,1,2,3].map(k=>{const lock=k>=(P.bagPages||3),n=P.inv.slice(k*INV_PAGE,k*INV_PAGE+INV_PAGE).filter(Boolean).length;return `<button class="bagtab${k===BAGPG?' on':''}${lock?' lock':''}" data-bagtab="${k}" title="${lock?'Kilitli · '+fmt(BAG4_PRICE)+' Yang ile açılır':n+' / 45 dolu'}">${['I','II','III','IV'][k]}${lock?' 🔒':`<small>${n}</small>`}</button>`;}).join('')}</div>`;
+    <div class="bagtabs">${[0,1,2,3].map(k=>{const lock=k>=(P.bagPages||3),sl=P.inv.slice(k*INV_PAGE,k*INV_PAGE+INV_PAGE),n=sl.filter(Boolean).length,hn=sl.some(x=>x&&x._new);return `<button class="bagtab${k===BAGPG?' on':''}${lock?' lock':''}${hn?' hasnew':''}" data-bagtab="${k}" title="${lock?'Kilitli · '+fmt(BAG4_PRICE)+' Yang ile açılır':n+' / 45 dolu'}">${['I','II','III','IV'][k]}${lock?' 🔒':`<small>${n}</small>`}</button>`;}).join('')}</div>`;
   if(BAGPG>=(P.bagPages||3)){h+=`<div class="baglock"><div class="h3">IV. Çanta Sayfası</div><p class="muted" style="margin:4px 0 10px">45 yeni yuva daha. Bir kez açarsın, karakterinde kalıcıdır.</p><button class="btn pri" data-act="buybag" ${P.gold>=BAG4_PRICE?'':'disabled'}>${fmt(BAG4_PRICE)} Yang ile aç</button>${P.gold<BAG4_PRICE?`<div class="muted" style="font-size:12px;margin-top:6px">Yeterli Yang yok.</div>`:''}</div>`;}
   else{h+='<div class="invgrid">';const o=BAGPG*INV_PAGE;for(let i=o;i<o+INV_PAGE;i++)h+=slotHtml(P.inv[i],`data-inv="${i}"`,'',isSel({w:'inv',i})?'sel':'');}
   if(BAGPG<(P.bagPages||3))h+=`</div>`;
@@ -5129,6 +5131,7 @@ CTX.addEventListener('click',e=>{const b=e.target.closest('[data-ctx]');if(!b||!
   if(a==='destroy'){if(!CTXCONF){CTXCONF=true;const r=CTX.getBoundingClientRect();showCtx(ref,r.left,r.top);CTXCONF=true;return;}hideCtx();invAction('dropyes');return;}
   hideCtx();if(a==='ground')return dropToGround(ref);if(a==='split')return splitStack(ref);if(a.startsWith('gift:')){const p=a.slice(5),ci=p.indexOf(':');return giftSend(ref,p.slice(0,ci),p.slice(ci+1));}if(a.startsWith('open:'))return openPanel(a.slice(5));
   dropConfirm=false;invAction(a);if(isOpen('inv'))renderInv();});
+document.addEventListener('pointerover',e=>{const s=e.target.closest&&e.target.closest('[data-inv].isnew');if(!s||!P)return;const it=P.inv[+s.dataset.inv];if(it&&it._new){delete it._new;s.classList.remove('isnew');const nd=s.querySelector('.newdot');if(nd)nd.remove();}},true);
 document.addEventListener('contextmenu',e=>{const s=e.target.closest('[data-inv],[data-eq]');if(!s||!P)return;e.preventDefault();const ref=refFromEl(s);if(!getRef(ref))return;
   sel=ref;dropConfirm=false;renderInv();showCtx(ref,e.clientX+2,e.clientY+2);},true);
 document.addEventListener('pointerdown',e=>{if(!CTX.hidden&&!e.target.closest('.ctx'))hideCtx();},true);
@@ -5880,7 +5883,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(ds.open){togglePanel(ds.open);if(narrow())$('#menu').classList.remove('open');return;}
   if(ds.close){closePanel(ds.close);return;}
   if(ds.bagtab!=null){BAGPG=+ds.bagtab;sel=null;dropConfirm=false;AU.play('click');renderInv();return;}
-  if(ds.inv!=null){const i=+ds.inv;if(!P.inv[i]){sel=null;}else if(sel&&sel.w==='inv'&&sel.i===i&&e.detail===2){const d=ITEMS[P.inv[i].id];if(d.slot)equipIdx(i);else if(d.type==='pot')usePotion(d.color);return;}else sel={w:'inv',i};dropConfirm=false;
+  if(ds.inv!=null){const i=+ds.inv;if(P.inv[i]&&P.inv[i]._new)delete P.inv[i]._new;if(!P.inv[i]){sel=null;}else if(sel&&sel.w==='inv'&&sel.i===i&&e.detail===2){const d=ITEMS[P.inv[i].id];if(d.slot)equipIdx(i);else if(d.type==='pot')usePotion(d.color);return;}else sel={w:'inv',i};dropConfirm=false;
     if(isOpen('smith')&&P.inv[i]&&ITEMS[P.inv[i].id].slot){smithSel={w:'inv',i};renderSmith();}renderInv();return;}
   if(ds.eq){sel=P.eq[ds.eq]?{w:'eq',k:ds.eq}:null;dropConfirm=false;renderInv();return;}
   if(ds.stat){const k=ds.stat;if(P.statPts>0&&P[k]<90){P[k]++;P.statPts--;calc();refreshUI();}return;}
