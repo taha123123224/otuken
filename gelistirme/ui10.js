@@ -326,7 +326,11 @@ ${W}#evRib,${W}#evCmp,${W}#evCalB,${W}#ptBtns button{position:relative;border-ra
   background:${UI10.noise},linear-gradient(180deg,#2e241c,#17120d 55%,#100c09)!important;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000,inset 0 0 0 2px #3a2c1e,inset 0 1px 0 #ffffff14,0 6px 16px #000a!important;
   font-family:var(--u10f)!important;letter-spacing:.06em;text-shadow:0 1px 0 #000!important;overflow:visible!important}
 ${W}#evRib::after,${W}#evCmp::after,${W}#evCalB::after,${W}#ptBtns button::after{content:""!important;position:absolute!important;inset:-7px!important;pointer-events:none!important;display:block!important;border:0!important;background:${UI10.tl} left top/24px 24px no-repeat,${UI10.tr} right top/24px 24px no-repeat,${UI10.bl} left bottom/16px 16px no-repeat,${UI10.br} right bottom/16px 16px no-repeat!important;filter:drop-shadow(0 1px 1px #000)}
-${W}#evRib,${W}#evCmp{max-width:min(280px,30vw)!important;height:26px!important;padding:0 12px!important;gap:6px!important;font-size:11.5px!important;box-sizing:border-box!important}
+${W}#evRib{position:fixed!important;left:388px!important;top:14px!important;transform:none!important;max-width:min(215px,18vw)!important;height:28px!important;padding:0 11px!important;gap:6px!important;font-size:11.5px!important;box-sizing:border-box!important}
+${W}#evCmp{position:fixed!important;left:388px!important;top:50px!important;transform:none!important;max-width:min(215px,18vw)!important;height:28px!important;padding:0 11px!important;gap:6px!important;font-size:11.5px!important;box-sizing:border-box!important}
+${W}#evCalB{position:fixed!important;left:348px!important;top:12px!important}
+${W}#evCal{left:348px!important;top:50px!important;transform:none!important}
+${W}#hud .tracker{top:calc(var(--st,12px) + 252px)!important}
 ${W}#evRib::after,${W}#evCmp::after{inset:-5px!important;background:${UI10.tl} left top/16px 16px no-repeat,${UI10.tr} right top/16px 16px no-repeat,${UI10.bl} left bottom/11px 11px no-repeat,${UI10.br} right bottom/11px 11px no-repeat!important}
 ${W}#evRib b{font-size:12px!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 ${W}#evRib small,${W}#evRib i{flex:none;font-size:11px!important}${W}#evRib:not(.on) small:first-child{display:none!important}

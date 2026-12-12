@@ -1,7 +1,7 @@
 {
-  "surum": "10.47.1",
-  "tarih": "2026-12-12T09:46:12.000Z",
-  "notlar": "Şehir ve köy meydanları %100 eski taş döşemeye döndürüldü; çayır rengi doğal sakin tona çekildi; CH1 çok oyunculu haritada canavarların kaybolma hatası tamamen giderildi",
+  "surum": "10.48.0",
+  "tarih": "2026-12-12T10:10:15.000Z",
+  "notlar": "Ayı ve vahşi canlı 3B modelleri ile Metin taşları (yörüngeli kristaller + yer rün halkası) geliştirildi; karakter/canavar/patron/Metin üst can barları yenilendi; demirci yükseltme zorluğu ve malzeme ekonomisi dengelendi; görev takipçisi CH1 altına, etkinlik şeridi ve takvim sol tarafa alındı; yağlı boya olmadan keskin grafik iyileştirmesi",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 1905597,
-      "sha256": "96b634153d409aed685ebfec05aa991501d9863ea4419885e0116c39be0d0fef"
+      "boyut": 1910644,
+      "sha256": "1cff2e697c1277557018a8cccd7a9e90f0e3644996b31330db3a2e511f50ddb2"
     },
     {
       "yol": "site/bg.webp",
@@ -596,5 +596,5 @@
       "sha256": "ce3671075f7d8f1a5eb1695e459d0abfd785df9c152db2f6fef06ec59da64690"
     }
   ],
-  "not": "Şehir ve köy meydanları %100 eski taş döşemeye döndürüldü; çayır rengi doğal sakin tona çekildi; CH1 çok oyunculu haritada canavarların kaybolma hatası tamamen giderildi"
+  "not": "Ayı ve vahşi canlı 3B modelleri ile Metin taşları (yörüngeli kristaller + yer rün halkası) geliştirildi; karakter/canavar/patron/Metin üst can barları yenilendi; demirci yükseltme zorluğu ve malzeme ekonomisi dengelendi; görev takipçisi CH1 altına, etkinlik şeridi ve takvim sol tarafa alındı; yağlı boya olmadan keskin grafik iyileştirmesi"
 }

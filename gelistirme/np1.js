@@ -149,7 +149,7 @@ function npPlate(g,x,y,o){const f=NP_FR[o.fr]||NP_FR.std,t=o.t||0,T=f.T;g.save()
 const NPT={t:0};
 function npDrawOther(o,p){NPT.t=performance.now()/1000;const r=npPlate(G,p[0],p[1],{lvl:o.l||1,name:o.n||'Oyuncu',clan:o.kn||null,clanCol:o.kc,fr:NP_FR[o.cf]?o.cf:'std',nameCol:SOC.friends.has(o.u)?'#9ff5c0':null,t:NPT.t});
   if(CFG.bubbles&&o.sayT>0&&o.say)drawBubble(p[0],r.top-4,o.say);}
-function npDrawMe(p){NPT.t=performance.now()/1000;let y=p[1];if(P.hp<S.maxHp*.999)drawHpBar(p[0],y+5,44,P.hp/S.maxHp,'#5ad07a');
+function npDrawMe(p){NPT.t=performance.now()/1000;let y=p[1];drawHpBar(p[0],y+5,54,P.hp/S.maxHp,'#32b862','player');
   const r=npPlate(G,p[0],y,{lvl:P.lvl,name:P.name,clan:P.clan?P.clan.name:null,clanCol:P.clan&&P.clan.color,fr:NP_FR[P.cf]?P.cf:'std',t:NPT.t});if(CFG.bubbles&&P.sayT>0&&P.say)drawBubble(p[0],r.top-4,P.say);}
 // ---- Görünüm sekmesinde çerçeve seçimi (Karakter penceresinin altına)
 {const rc=renderChar;renderChar=function(){rc.apply(this,arguments);try{const b=document.getElementById('b-char');if(!b||!P)return;const own=['std'].concat(P.cfs||[]);

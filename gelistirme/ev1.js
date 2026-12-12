@@ -71,7 +71,7 @@ const EV_SLOT=30*60e3,EV_LEN=12*60e3;
 function evIdx(slot){let x=(slot*2654435761)>>>0;x^=x>>>15;x=Math.imul(x,2246822519)>>>0;x^=x>>>13;x=Math.imul(x,3266489917)>>>0;x^=x>>>16;return (x>>>0)%EV_LIST.length;}
 function evOf(slot){let i=evIdx(slot);if(i===evIdx(slot-1))i=(i+7)%EV_LIST.length;return EV_LIST[i];}
 function evUI(){let el=document.getElementById('evRib');if(!el){el=document.createElement('div');el.id='evRib';document.body.appendChild(el);
-    const st=document.createElement('style');st.textContent=`#evRib{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:20;pointer-events:none;display:flex;align-items:center;gap:8px;padding:5px 16px 5px 12px;border-radius:20px;
+    const st=document.createElement('style');st.textContent=`#evRib{position:fixed;left:368px;top:14px;transform:none;z-index:20;pointer-events:none;display:flex;align-items:center;gap:8px;padding:5px 14px 5px 11px;border-radius:18px;
       background:linear-gradient(180deg,#1c1610ee,#0b0907ee);border:1px solid #d8b26a55;box-shadow:0 6px 18px #000a;font:600 12px/1.2 system-ui,sans-serif;color:#e8d6a8;white-space:nowrap}
       #evRib b{font-family:Cinzel,serif;letter-spacing:.04em}#evRib i{font-style:normal;font-size:14px}#evRib.on{border-color:var(--ec);box-shadow:0 0 18px color-mix(in srgb,var(--ec) 40%,transparent),0 6px 18px #000a}
       #evRib small{opacity:.75}body:not(.inplay) #evRib{display:none}`;document.head.appendChild(st);}return el;}
