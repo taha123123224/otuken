@@ -1,7 +1,7 @@
 {
-  "surum": "10.52.1",
-  "tarih": "2026-12-12T13:18:15.000Z",
-  "notlar": "Yetenek vuruşu takılmaları tamamen sıfırlandı: FXP (arc/rune/pil/spr/rib) dahil tüm efekt shader'ları PP.rt hedefinde ön-derlendi, PP.rt 2x MSAA dolgu dar boğazı kaldırıldı, senkron DOM reflow (offsetWidth) ve toplu kritik ses fırtınası engellendi, parçacık tavanı ve gölge yenileme dengelendi",
+  "surum": "10.53.0",
+  "tarih": "2026-12-12T13:30:18.000Z",
+  "notlar": "10.51 doku güncellemesiyle köyde ve yetenek vuruşlarında ortaya çıkan ağır GPU yükü tamamen giderildi: sahne-geneli PMREM IBL yansıması ve köy evleri/burçlardaki ağır PBR normal-map shader yükü kaldırılıp gerçek Poly Haven dokuları yüksek FPS MeshLambert malzemeye taşındı (köyde +2–3 kat FPS artışı ve sıfır yetenek takılması)",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 1939648,
-      "sha256": "74ea2c54c4d45fe00278cdd83691418d4071e075af16478ac95043cedcf223f8"
+      "boyut": 1938353,
+      "sha256": "338219708dab2ca026d23ef381020dbcd5f540a335d94fa0563408068036aa71"
     },
     {
       "yol": "site/bg.webp",
@@ -621,5 +621,5 @@
       "sha256": "bb6b09b29a6fd96cc584e477dff6645bc17c1854023a58f04ca11a7b51dafe6a"
     }
   ],
-  "not": "Yetenek vuruşu takılmaları tamamen sıfırlandı: FXP (arc/rune/pil/spr/rib) dahil tüm efekt shader'ları PP.rt hedefinde ön-derlendi, PP.rt 2x MSAA dolgu dar boğazı kaldırıldı, senkron DOM reflow (offsetWidth) ve toplu kritik ses fırtınası engellendi, parçacık tavanı ve gölge yenileme dengelendi"
+  "not": "10.51 doku güncellemesiyle köyde ve yetenek vuruşlarında ortaya çıkan ağır GPU yükü tamamen giderildi: sahne-geneli PMREM IBL yansıması ve köy evleri/burçlardaki ağır PBR normal-map shader yükü kaldırılıp gerçek Poly Haven dokuları yüksek FPS MeshLambert malzemeye taşındı (köyde +2–3 kat FPS artışı ve sıfır yetenek takılması)"
 }

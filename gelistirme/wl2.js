@@ -27,19 +27,19 @@ function wlStone(col,cx,cy,dark){const m=new THREE.MeshStandardMaterial({color:c
        diffuseColor.rgb*=tone*(.72+.28*bev);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.22,.2,.18),mortar*.85);
        diffuseColor.rgb*=1.-.12*uD;}`);};
   m.customProgramCacheKey=()=>'wlstone'+(dark?1:0)+cx.toFixed(1)+cy.toFixed(1);return m;}
-// kule taş örgüsü ve kiremit çatı için Poly Haven CC0 gerçek foto-tarama 1K PBR dokular
+// kule taş örgüsü ve kiremit çatı için Poly Haven CC0 yüksek FPS dokular (MeshLambert ile ultra akıcı!)
 let _WLTEX=null;
 function wlTowerMats(){if(_WLTEX)return _WLTEX;
   const tl=new THREE.TextureLoader(),v='?v='+(window.OTUKEN_SURUM||'');
-  const mkT=(f,srgb,rx,ry)=>{const t=tl.load('veri/'+f+v);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=12;return t;};
-  const sMap=mkT('ev_tas_c.webp',1,2.6,2.2),sNrm=mkT('ev_tas_n.webp',0,2.6,2.2);
-  const rMap=mkT('ev_cati_c.webp',1,3.4,2.2),rNrm=mkT('ev_cati_n.webp',0,3.4,2.2);
+  const mkT=(f,srgb,rx,ry)=>{const t=tl.load('veri/'+f+v);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;return t;};
+  const sMap=mkT('ev_tas_c.webp',1,2.6,2.2);
+  const rMap=mkT('ev_cati_c.webp',1,3.4,2.2);
   const env=typeof ENVMAP!=='undefined'?ENVMAP:null;
-  const tStone=new THREE.MeshStandardMaterial({map:sMap,normalMap:sNrm,normalScale:new THREE.Vector2(.9,.9),color:0xe2dcd0,roughness:.84,metalness:.04,envMap:env,envMapIntensity:.45});
-  const tStoneD=new THREE.MeshStandardMaterial({map:sMap,normalMap:sNrm,normalScale:new THREE.Vector2(.75,.75),color:0xb2aa9c,roughness:.88,metalness:.04,envMap:env,envMapIntensity:.38});
-  const tRoof=new THREE.MeshStandardMaterial({map:rMap,normalMap:rNrm,normalScale:new THREE.Vector2(.95,.95),color:0xd8b8a8,roughness:.58,metalness:.08,envMap:env,envMapIntensity:.55});
-  const tRed=new THREE.MeshStandardMaterial({color:0x8a241a,roughness:.60,metalness:.06,envMap:env,envMapIntensity:.45});
-  const tGold=new THREE.MeshStandardMaterial({color:0xdfb254,emissive:0x3a2606,emissiveIntensity:.35,metalness:.85,roughness:.22,envMap:env,envMapIntensity:1.25});
+  const tStone=new THREE.MeshLambertMaterial({map:sMap,color:0xe2dcd0});
+  const tStoneD=new THREE.MeshLambertMaterial({map:sMap,color:0xb2aa9c});
+  const tRoof=new THREE.MeshLambertMaterial({map:rMap,color:0xd8b8a8});
+  const tRed=new THREE.MeshLambertMaterial({color:0x8a241a});
+  const tGold=new THREE.MeshStandardMaterial({color:0xdfb254,emissive:0x3a2606,emissiveIntensity:.35,metalness:.85,roughness:.22,envMap:env,envMapIntensity:1.15});
   const tSlit=new THREE.MeshBasicMaterial({color:0x14110e});
   return _WLTEX={tStone,tStoneD,tRoof,tRed,tGold,tSlit};}
 wlBuild=function(){if(WL.built||!SC||!WL.stakes)return;WL.built=true;
