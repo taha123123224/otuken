@@ -10,7 +10,7 @@ function koyWhen(f){if(KOY.ready){f();return;}KOY.cb.push(f);koyInit();}
 const _KOYPBR={};
 function koyPbrTex(f,srgb,rep){const k=f+rep;if(_KOYPBR[k])return _KOYPBR[k];
   const t=new THREE.TextureLoader().load('veri/'+f+'?v='+(window.OTUKEN_SURUM||''));
-  if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep,rep);t.anisotropy=8;return _KOYPBR[k]=t;}
+  if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep,rep);t.anisotropy=4;return _KOYPBR[k]=t;}
 function koyMat(m){const k=m.name||m.uuid;if(KOY.mats[k])return KOY.mats[k];let r;
   if(/Glass/i.test(k)){r=new THREE.MeshLambertMaterial({color:0x4a3822,emissive:0xffa040,emissiveIntensity:.25});if(typeof NIGHTMATS!=='undefined')NIGHTMATS.push(r);}
   else if(/Roof|Tile/i.test(k)){r=new THREE.MeshLambertMaterial({map:koyPbrTex('ev_cati_c.webp',1,2),color:m.color?m.color.clone().lerp(new THREE.Color(0xffffff),.55):0xffffff});}

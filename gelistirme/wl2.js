@@ -31,7 +31,7 @@ function wlStone(col,cx,cy,dark){const m=new THREE.MeshStandardMaterial({color:c
 let _WLTEX=null;
 function wlTowerMats(){if(_WLTEX)return _WLTEX;
   const tl=new THREE.TextureLoader(),v='?v='+(window.OTUKEN_SURUM||'');
-  const mkT=(f,srgb,rx,ry)=>{const t=tl.load('veri/'+f+v);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;return t;};
+  const mkT=(f,srgb,rx,ry)=>{const t=tl.load('veri/'+f+v);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=4;return t;};
   const sMap=mkT('ev_tas_c.webp',1,2.6,2.2);
   const rMap=mkT('ev_cati_c.webp',1,3.4,2.2);
   const env=typeof ENVMAP!=='undefined'?ENVMAP:null;

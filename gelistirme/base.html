@@ -3133,14 +3133,14 @@ function updateHavaFx(R,on){
     const g=new THREE.Group();
     const disc=new THREE.Mesh(gk('hvDisc',()=>new THREE.PlaneGeometry(2.65,2.65)),havaRingMat());
     disc.rotation.x=-Math.PI/2;disc.position.y=.055;disc.renderOrder=6;g.add(disc);
-    const bodyGl=glowSprite('#38ffc0',2.55,g,.42);bodyGl.position.set(0,.95,0);
+    const bodyGl=glowSprite('#38ffc0',2.4,g,.38);bodyGl.position.set(0,.95,0);
     const motes=[];const cols=['#48ffc8','#30ecff','#ffe878','#70ffaa'];
-    for(let i=0;i<8;i++){const sp=starSprite(cols[i%4],.34,g,.9);motes.push(sp);}
+    for(let i=0;i<4;i++){const sp=starSprite(cols[i%4],.34,g,.9);motes.push(sp);}
     R.root.add(g);R._hvG=g;R._hvDisc=disc;R._hvBGl=bodyGl;R._hvMotes=motes;}
   R._hvG.visible=true;R._hvDisc.rotation.z=now*1.25;
   const pulse=.96+.06*Math.sin(now*7.5);R._hvDisc.scale.setScalar(pulse);
-  if(R._hvBGl)R._hvBGl.material.opacity=.34+.12*Math.sin(now*9);
-  for(let i=0;i<R._hvMotes.length;i++){const sp=R._hvMotes[i],ph=now*2.1+i*.785,h=((now*.85+i*.125)%1);
+  if(R._hvBGl)R._hvBGl.material.opacity=.32+.10*Math.sin(now*9);
+  for(let i=0;i<R._hvMotes.length;i++){const sp=R._hvMotes[i],ph=now*2.1+i*1.57,h=((now*.85+i*.25)%1);
     const rad=.55+.22*Math.sin(ph*1.4);sp.position.set(Math.cos(ph)*rad,.10+h*1.65,Math.sin(ph)*rad);
     const sc=(.20+.18*Math.sin(h*Math.PI));sp.scale.setScalar(sc);sp.material.opacity=Math.sin(h*Math.PI)*.95;}
   if(R.wpn){
@@ -3157,7 +3157,7 @@ function updateHavaFx(R,on){
       const s0=glowSprite('#fff4a8',.54,wg,.92);s0.position.set(0,.10,0);
       const s1=glowSprite('#38ffc0',.78,wg,.82);s1.position.set(0,.07+L*.52,0);
       const s2=starSprite('#38f4ff',.66,wg,.95);s2.position.set(0,.07+L*1.04,0);
-      const bsp=[];for(let i=0;i<4;i++)bsp.push(starSprite(i%2?'#48ffc8':'#fff298',.28,wg,.95));
+      const bsp=[];for(let i=0;i<2;i++)bsp.push(starSprite(i%2?'#48ffc8':'#fff298',.28,wg,.95));
       R.wpn.add(wg);R._hvW=wg;R._hvS=[s0,s1,s2];R._hvHx=helix;R._hvBsp=bsp;R._hvL=L;}
     R._hvW.visible=true;R._hvHx.rotation.y=now*5.2;
     const f1=.90+.16*Math.sin(now*20),f2=.88+.18*Math.sin(now*15+1.2);
@@ -3177,7 +3177,7 @@ function updateGearFx(R,st){
     if(!R._upW||R._upW.parent!==R.wpn||R._upWLv!==wp){
       if(R._upW&&R._upW.parent)R._upW.parent.remove(R._upW);
       const wg=new THREE.Group(),L=R.tip?Math.max(.52,R.tip.position.y-.04):1.0,col=upColFor(wp);
-      const cnt=wp>=9?6:wp>=8?5:wp>=7?4:wp>=6?3:2;const sp=[];
+      const cnt=wp>=9?3:wp>=7?2:1;const sp=[];
       for(let i=0;i<cnt;i++)sp.push(starSprite(i%2===0?col:'#ffffff',wp>=8?.28:wp>=7?.24:.18,wg,.92));
       let sh=null,tipS=null;
       if(wp>=7){sh=new THREE.Mesh(new THREE.CylinderGeometry(.016,.040,L*1.04,10,1,true),energyMat(col));sh.position.y=.07+L*.52;sh.renderOrder=6;wg.add(sh);}
@@ -3194,7 +3194,7 @@ function updateGearFx(R,st){
     if(!R._upA||R._upALv!==ap){
       if(R._upA&&R._upA.parent)R._upA.parent.remove(R._upA);
       const ag=new THREE.Group(),col=upColFor(ap);
-      const cnt=ap>=9?10:ap>=8?7:ap>=7?5:ap>=6?3:2;const sp=[];
+      const cnt=ap>=9?4:ap>=7?3:2;const sp=[];
       for(let i=0;i<cnt;i++)sp.push(starSprite(i%3===0?'#ffffff':col,ap>=9?.28:ap>=7?.22:.16,ag,.92));
       let bodyG=null,ring=null;
       if(ap>=7){bodyG=glowSprite(col,ap>=9?1.65:ap>=8?1.35:1.05,ag,ap>=9?.34:ap>=8?.26:.18);bodyG.position.set(0,1.05,0);}
@@ -3212,7 +3212,7 @@ function updateGearFx(R,st){
     if(!R._upH||R._upHLv!==hp){
       if(R._upH&&R._upH.parent)R._upH.parent.remove(R._upH);
       const hg=new THREE.Group(),col=upColFor(hp);
-      const cnt=hp>=9?5:hp>=7?3:2;const sp=[];
+      const cnt=hp>=9?3:2;const sp=[];
       for(let i=0;i<cnt;i++)sp.push(starSprite(i%2===0?col:'#ffffff',hp>=8?.22:.16,hg,.9));
       let halo=null;
       if(hp>=9){halo=new THREE.Mesh(new THREE.TorusGeometry(.22,.012,6,24),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.78,blending:THREE.AdditiveBlending,depthWrite:false}));halo.rotation.x=Math.PI/2;halo.position.y=1.92;halo.renderOrder=7;hg.add(halo);}
