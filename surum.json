@@ -1,7 +1,7 @@
 {
-  "surum": "10.46.0",
-  "tarih": "2026-12-12T09:13:33.000Z",
-  "notlar": "Zorlu seviye eğrisi, güçlü yüksek seviye canavarlar ve nadir eşya ekonomisi; harita gereksiz objelerden arındırıldı, ağaç yoğunluğu dengelendi, 116-150 FPS akıcılık ve gelişmiş doğal ışıklandırma",
+  "surum": "10.47.0",
+  "tarih": "2026-12-12T09:31:31.000Z",
+  "notlar": "Yağlı boya etkisi tamamen kaldırıldı: canlı ve pürüzsüz 1024×1024 çayır dokusu, 256×256 keskin yapraklı 3B çim tutamları, dengeli doğal gün ışığı ve yüksek FPS",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 1904757,
-      "sha256": "a8d02a64b9f9bbd0efad1f80c2dfff4f026fd57277c9ec649e854be4ee4c682e"
+      "boyut": 1904689,
+      "sha256": "b135e77940a467f2c145cbc8fa57c94dacbc7db808ba15f1661651264bd6ff12"
     },
     {
       "yol": "site/bg.webp",
@@ -212,13 +212,13 @@
     },
     {
       "yol": "veri/z_cayir_c.webp",
-      "boyut": 127320,
-      "sha256": "6cb437d60ab70485ff0f0ecdc5b137c9fd59b25abba3d1f8043b618f16f95c0a"
+      "boyut": 55786,
+      "sha256": "c047f82f7478c22e75bbf52337c125ac56298a69669b99cc66955d06f473582b"
     },
     {
       "yol": "veri/z_cayir_n.webp",
-      "boyut": 192014,
-      "sha256": "693f052b763ac16781528909f3f9a4f45629c09004ead460cd8ce0b14666f04c"
+      "boyut": 177134,
+      "sha256": "315fcea27ce7ce16f48a842644211b4619d7aea06d8e8c9fac4b3f8cb4b0f1a8"
     },
     {
       "yol": "veri/z_kar_c.webp",
@@ -596,5 +596,5 @@
       "sha256": "ce3671075f7d8f1a5eb1695e459d0abfd785df9c152db2f6fef06ec59da64690"
     }
   ],
-  "not": "Zorlu seviye eğrisi, güçlü yüksek seviye canavarlar ve nadir eşya ekonomisi; harita gereksiz objelerden arındırıldı, ağaç yoğunluğu dengelendi, 116-150 FPS akıcılık ve gelişmiş doğal ışıklandırma"
+  "not": "Yağlı boya etkisi tamamen kaldırıldı: canlı ve pürüzsüz 1024×1024 çayır dokusu, 256×256 keskin yapraklı 3B çim tutamları, dengeli doğal gün ışığı ve yüksek FPS"
 }

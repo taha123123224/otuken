@@ -2744,7 +2744,7 @@ function buildProtos(){
   PROTO.crystal=merge([part(new THREE.OctahedronGeometry(.3,0),'#ff4058',M(0,.7,0,1,2.6,1,0,0,.25)),part(new THREE.OctahedronGeometry(.25,0),'#e02a44',M(.3,.5,.2,1,2.2,1,0,.3,-.3)),part(new THREE.OctahedronGeometry(.22,0),'#ff7a8a',M(-.28,.45,-.1,1,2,1,0,-.2,.35))]);
   PROTO.icecrys=merge([part(new THREE.OctahedronGeometry(.32,0),'#bff4ff',M(0,.8,0,1,2.8,1,0,0,.2)),part(new THREE.OctahedronGeometry(.26,0),'#8fd8f8',M(.3,.55,.2,1,2.3,1,0,.3,-.3)),part(new THREE.OctahedronGeometry(.22,0),'#dff8ff',M(-.3,.5,-.15,1,2,1,0,-.2,.35))]);
   PROTO.lwin=merge([part(BX(.52,.3,.36),'#ffd890',M(0,1.32,0)),part(BX(.36,.3,.52),'#ffd890',M(0,1.32,0))]);
-  PROTO.tuft=(()=>{const g=new THREE.BufferGeometry(),P=[],UV=[],I=[];for(let k=0;k<2;k++){const a=k*Math.PI/2,c=Math.cos(a)*.45,s=Math.sin(a)*.45,b=P.length/3;P.push(-c,0,-s,c,0,-s,c,.62,-s,-c,.62,-s);UV.push(0,0,1,0,1,1,0,1);I.push(b,b+1,b+2,b,b+2,b+3);}
+  PROTO.tuft=(()=>{const g=new THREE.BufferGeometry(),P=[],UV=[],I=[];for(let k=0;k<3;k++){const a=k*Math.PI/3,c=Math.cos(a)*.56,s=Math.sin(a)*.56,b=P.length/3;P.push(-c,0,-s,c,0,-s,c,.46,-s,-c,.46,-s);UV.push(0,0,1,0,1,1,0,1);I.push(b,b+1,b+2,b,b+2,b+3);}
     g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));g.setIndex(I);g.computeVertexNormals();
     const n=g.attributes.normal;for(let i=0;i<n.count;i++)n.setXYZ(i,0,1,0);return g;})();
   buildFoliageProtos();
@@ -2777,15 +2777,17 @@ function buildWorldProps(){buildProtos();
     if(t==='slantern'){instGroup('lwin',PROTO.lwin,glowW,items.map(i=>Object.assign({},i,{r:0})),{});for(const i of items)LIGHTSRC.push({x:i.x,y:i.y+1.3,z:i.z,c:0xffb060,i:.9,night:1});}
     if(t==='crystal')for(const i of items)LIGHTSRC.push({x:i.x,y:i.y+.8,z:i.z,c:0xff3048,i:1.1});
     if(t==='icecrys')for(const i of items)LIGHTSRC.push({x:i.x,y:i.y+.8,z:i.z,c:0x80d8ff,i:.9});}
-  // grass tufts & flowers (wind-swayed)
-  const bc=document.createElement('canvas');bc.width=64;bc.height=64;const bg=bc.getContext('2d');const rr3=mulberry(5);bg.lineCap='round';
-  for(let k=0;k<22;k++){const x=6+rr3()*52,h=26+rr3()*36,l=(rr3()-.5)*14;const gr=bg.createLinearGradient(0,64,0,64-h);gr.addColorStop(0,'#2a4a1c');gr.addColorStop(1,'#d8f0a0');bg.strokeStyle=gr;bg.lineWidth=2+rr3()*2;bg.beginPath();bg.moveTo(x,64);bg.quadraticCurveTo(x+l*.3,64-h*.6,x+l,64-h);bg.stroke();}
-  const fc=document.createElement('canvas');fc.width=64;fc.height=64;const fg=fc.getContext('2d');fg.drawImage(bc,0,0);for(let k=0;k<5;k++){const x=10+k*11,y=10+rr3()*22,c=['#ffd84a','#ff8ab0','#ffffff','#c8a8ff','#ffd84a'][k];fg.fillStyle=c;for(let q=0;q<5;q++){fg.beginPath();fg.arc(x+Math.cos(q*1.26)*3,y+Math.sin(q*1.26)*3,2.6,0,TAU);fg.fill();}fg.fillStyle='#f8b020';fg.beginPath();fg.arc(x,y,1.8,0,TAU);fg.fill();}
-  const mkGrassMat=(cvs)=>{const t=new THREE.CanvasTexture(cvs);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.MeshLambertMaterial({map:t,alphaTest:.45,side:THREE.DoubleSide});
+  // crisp 256x256 alpha-cutout 3D meadow grass tufts (pointed tapered blades, Bozkurt Online style — zero oil-paint blur)
+  const bc=document.createElement('canvas');bc.width=256;bc.height=256;const bg=bc.getContext('2d');const rr3=mulberry(5);
+  for(let k=0;k<22;k++){const x=18+rr3()*220,h=115+rr3()*130,w=8+rr3()*9,l=(rr3()-.5)*62;
+    const gr=bg.createLinearGradient(x,256,x+l,256-h);gr.addColorStop(0,'#204012');gr.addColorStop(.48,'#4a7d26');gr.addColorStop(1,'#8ac248');
+    bg.fillStyle=gr;bg.beginPath();bg.moveTo(x-w*.55,256);bg.quadraticCurveTo(x-w*.25+l*.35,256-h*.58,x+l,256-h);bg.quadraticCurveTo(x+w*.25+l*.35,256-h*.58,x+w*.55,256);bg.closePath();bg.fill();}
+  const fc=document.createElement('canvas');fc.width=64;fc.height=64;const fg=fc.getContext('2d');fg.drawImage(bc,0,0,64,64);
+  const mkGrassMat=(cvs)=>{const t=new THREE.CanvasTexture(cvs);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const m=new THREE.MeshLambertMaterial({map:t,alphaTest:.46,side:THREE.DoubleSide});
     m.onBeforeCompile=sh=>{sh.uniforms.uT={value:0};GRASSU=GRASSU||[];GRASSU.push(sh.uniforms.uT);sh.vertexShader='uniform float uT;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
-      vec4 ip=instanceMatrix*vec4(0.,0.,0.,1.);float sw=sin(uT*1.8+ip.x*.6+ip.z*.4)*.13+sin(uT*3.1+ip.x*1.7)*.04;transformed.x+=sw*position.y*1.6;transformed.z+=sw*.6*position.y;`);};return m;};
+      vec4 ip=instanceMatrix*vec4(0.,0.,0.,1.);float sw=sin(uT*1.8+ip.x*.6+ip.z*.4)*.09+sin(uT*3.1+ip.x*1.7)*.03;transformed.x+=sw*position.y*1.4;transformed.z+=sw*.5*position.y;`);};return m;};
   const gm=mkGrassMat(bc),fm=mkGrassMat(fc);const GT=[],FT=[];
-  const gcol={1:[.62,.86,.42],2:[.36,.6,.34],3:[.75,.4,.36],4:[.82,.84,.7],9:[1.05,.9,.5],10:[.42,.52,.32]};
+  const gcol={1:[.82,1.02,.52],2:[.58,.82,.42],3:[.78,.48,.38],4:[.84,.88,.78],9:[1.02,.90,.54],10:[.54,.68,.40]};
   for(let ty=2;ty<MH-2;ty++)for(let tx=2;tx<MW-2;tx++){const i=ty*MW+tx;if(ground[i]!==0||solid[i])continue;const z=zoneT(tx,ty);if(!z||!OUTZ(z))continue;const h=hash(tx*17,ty*31);const dens=z===4?.18:z===3?.35:z===9?.85:.6;if(h>dens)continue;
     const n=z===1||z===2||z===9?2:1;for(let k=0;k<n;k++){const x=tx+hash(tx*5+k,ty)*.95,zz=ty+hash(tx,ty*5+k)*.95,c=gcol[z],v=.8+hash(tx+k,ty*3)*.4;
       const it={x,z:zz,y:hAt(x,zz)-.02,s:.75+hash(tx*3+k,ty*7)*.6,r:hash(tx+k*7,ty)*TAU,c:[c[0]*v,c[1]*v,c[2]*v]};(z===1&&hash(tx*11+k,ty*17)<.12?FT:GT).push(it);}}

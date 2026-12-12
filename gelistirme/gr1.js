@@ -7,16 +7,16 @@ try{delete CFG.fsr;if(CFG._perfFix!==1){CFG._perfFix=1;CFG._uhdFix=1;DYN=1;CFG.r
   if(CFG.quality==='sinematik'||CFG.quality==='ultra'||CFG.quality==='yuksek'){CFG.bloom=true;CFG.scale=1;}
   if(typeof saveCfg==='function')saveCfg();}}catch(e){}
 const GR1={
-  sun:new THREE.Color(1.0,.93,.80),
-  sky:new THREE.Color(.56,.75,.97),
-  gnd:new THREE.Color(.33,.32,.23),
-  fog:new THREE.Color(.74,.83,.91),
+  sun:new THREE.Color(1.0,.95,.86),
+  sky:new THREE.Color(.54,.72,.94),
+  gnd:new THREE.Color(.28,.31,.20),
+  fog:new THREE.Color(.74,.82,.90),
   tiers:{
-    dusuk:    {exp:1.01,sun:1.06,hemi:1.05,amb:.19,uIn:.08,bloom:0,  ao:0,  rtgi:0,  rays:0,  sharp:.08,vig:.07,aniso:4, shStep:4},
-    orta:     {exp:1.02,sun:1.10,hemi:1.07,amb:.19,uIn:.14,bloom:.15,ao:0,  rtgi:0,  rays:.18,sharp:.11,vig:.08,aniso:4, shStep:3},
-    yuksek:   {exp:1.03,sun:1.15,hemi:1.09,amb:.19,uIn:.20,bloom:.22,ao:.38,rtgi:.45,rays:.40,sharp:.13,vig:.09,aniso:8, shStep:3},
-    ultra:    {exp:1.04,sun:1.18,hemi:1.10,amb:.19,uIn:.24,bloom:.25,ao:.46,rtgi:.60,rays:.50,sharp:.15,vig:.10,aniso:16,shStep:2},
-    sinematik:{exp:1.05,sun:1.21,hemi:1.12,amb:.20,uIn:.28,bloom:.28,ao:.54,rtgi:.70,rays:.60,sharp:.16,vig:.11,aniso:16,shStep:2}
+    dusuk:    {exp:.95,sun:1.06,hemi:.92,amb:.14,uIn:.02,bloom:0,  ao:0,  rtgi:0,  rays:0,  sharp:.05,vig:.05,aniso:4, shStep:4},
+    orta:     {exp:.96,sun:1.09,hemi:.94,amb:.14,uIn:.03,bloom:.06,ao:0,  rtgi:0,  rays:.08,sharp:.06,vig:.05,aniso:4, shStep:3},
+    yuksek:   {exp:.96,sun:1.12,hemi:.95,amb:.15,uIn:.04,bloom:.08,ao:.26,rtgi:.40,rays:.16,sharp:.07,vig:.06,aniso:8, shStep:3},
+    ultra:    {exp:.97,sun:1.15,hemi:.96,amb:.15,uIn:.05,bloom:.10,ao:.32,rtgi:.55,rays:.22,sharp:.08,vig:.06,aniso:16,shStep:2},
+    sinematik:{exp:.97,sun:1.17,hemi:.97,amb:.15,uIn:.06,bloom:.11,ao:.36,rtgi:.65,rays:.26,sharp:.09,vig:.07,aniso:16,shStep:2}
   },
   hw:null,snowK:0
 };

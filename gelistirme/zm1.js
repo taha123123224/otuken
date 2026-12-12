@@ -4,7 +4,7 @@
 // tekrar gizleme (yüksek ve üstü), normal haritası (orta ve üstü), boyanmış eski doku yalnızca bölge renk tonu olarak kalır.
 // Kış örtüsü artık arazide kar katmanıyla yapılır: yollar çiğnenmiş, taşlar ve ot uçları kardan seçilir.
 const ZM={names:['cayir','orman','toprak','tas','kaya','kum','kar','bozkir'],
-  avg:[[.4,.367,.199],[.3,.238,.111],[.38,.301,.206],[.663,.586,.504],[.371,.34,.303],[.677,.521,.345],[.853,.881,.911],[.538,.485,.237]],
+  avg:[[.468,.610,.265],[.3,.238,.111],[.38,.301,.206],[.663,.586,.504],[.371,.34,.303],[.677,.521,.345],[.853,.881,.911],[.538,.485,.237]],
   C:null,N:null,W0:null,W1:null,ready:null,ok:false};
 function zmQ(){const q=CFG.quality;return q==='dusuk'?0:q==='orta'?1:q==='yuksek'?2:3;}
 function zmLoad(){if(ZM.ready)return ZM.ready;
@@ -61,7 +61,7 @@ function zmMaterial(){const Q=zmQ();const det=new THREE.CanvasTexture(GRAIN);det
     sh.vertexShader='varying vec3 vTN;varying vec3 zWP;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvTN=normal;zWP=position;');
     sh.fragmentShader=`precision highp sampler2DArray;
 uniform sampler2DArray zC,zN;uniform sampler2D zW0,zW1,detailMap;uniform vec3 zAvg[8];uniform float uCT,uCS,uXmS;varying vec3 vTN;varying vec3 zWP;
-vec2 zNrm=vec2(0.);float zRough=.88;
+ vec2 zNrm=vec2(0.);float zRough=.88;float zCg=0.;
 `+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
 {vec3 macro=diffuseColor.rgb;vec2 wuv=zWP.xz/vec2(${MW}.0,${MH}.0);vec4 a=texture2D(zW0,wuv),b=texture2D(zW1,wuv);
  float w[8];w[0]=a.r;w[1]=a.g;w[2]=a.b;w[3]=a.a;w[4]=b.r;w[5]=b.g;w[6]=b.b;w[7]=b.a;
@@ -80,10 +80,10 @@ vec2 zNrm=vec2(0.);float zRough=.88;
  for(int i=0;i<8;i++){float f=max(sc[i]-mx+.2,0.);if(f<=0.)continue;col+=cs[i]*f;nr+=(ns[i].rg*2.-1.)*f;ref+=zAvg[i]*f;tw+=f;}
  col/=tw;nr/=tw;ref/=tw;
  float cg=clamp(w[0],0.,1.);vec3 tint=clamp(macro/max(ref,vec3(.03)),vec3(.55),vec3(1.6));col*=mix(vec3(1.),tint,mix(.38,.08,cg))*mix(.9+.2*dn,.96+.08*dn,cg);
- col*=1.-w[6]*.14;diffuseColor.rgb=col;zNrm=nr;}
+ col*=1.-w[6]*.14;diffuseColor.rgb=col;zNrm=nr;zCg=cg;}
 if(uCS>0.){vec2 wxz=zWP.xz;float cn=texture2D(detailMap,wxz*.0042+uCT*vec2(.0016,.0007)).r*.6+texture2D(detailMap,wxz*.0105+uCT*vec2(.0021,.0011)).r*.4;diffuseColor.rgb*=1.-smoothstep(.5,.68,cn)*uCS;}`)
      .replace('#include <normal_fragment_maps>',Q>=1?`#include <normal_fragment_maps>
-{vec3 gN=normalize(vTN);vec3 T=normalize(vec3(1.,0.,0.)-gN*gN.x);vec3 B=cross(T,gN);vec3 wn=normalize(gN+(T*zNrm.x-B*zNrm.y)*.85);normal=normalize((viewMatrix*vec4(wn,0.)).xyz);}`:'#include <normal_fragment_maps>');};
+{vec3 gN=normalize(vTN);vec3 T=normalize(vec3(1.,0.,0.)-gN*gN.x);vec3 B=cross(T,gN);vec3 wn=normalize(gN+(T*zNrm.x-B*zNrm.y)*mix(.44,.16,zCg));normal=normalize((viewMatrix*vec4(wn,0.)).xyz);}`:'#include <normal_fragment_maps>');};
   m.customProgramCacheKey=()=>'zmPBR'+Q;return m;}
 {const bt=buildTerrainTexture;buildTerrainTexture=async function(prog){const p=zmLoad();const r=await bt(prog);await p;return r;};}
 {const bt=buildTerrain;buildTerrain=function(){const r=bt.apply(this,arguments);
