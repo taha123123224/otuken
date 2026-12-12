@@ -3084,73 +3084,145 @@ function buildWeapon3(sub,tier,plus){const g=new THREE.Group(),col=TIER_COL[tier
     glowSprite(col,1.1,g,.6).position.set(0,by+L*.5,0);glowSprite('#ffffff',.35,g,.8).position.copy(tip.position);}
   else if(plus>=7)glowSprite(col,.7,g,.35).position.set(0,.11+L*.5,0);
   return g;}
-// additive energy shell for +9 blades & Metin2 Hava Kılıcı laser aura
+// additive energy shell for +7..+9 blades & Metin2 Hava Kılıcı laser aura (100% NaN-safe for HDR bloom)
 const _EM=new Map();function energyMat(col,core){const k=col+(core?'c':'');let m=_EM.get(k);if(m)return m;
   m=new THREE.ShaderMaterial({uniforms:{uC:{value:new THREE.Color(col)},uT:FLOWU,uCore:{value:core?1:0}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
     vertexShader:'varying vec3 vN;varying vec3 vV;varying float vY;void main(){vY=position.y;vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
-    fragmentShader:'uniform vec3 uC;uniform float uT,uCore;varying vec3 vN;varying vec3 vV;varying float vY;void main(){float f=pow(1.-abs(dot(vN,vV)),1.6);float b=.5+.5*sin(vY*46.-uT*14.);float b2=.5+.5*sin(vY*13.+uT*5.);'+
-      'vec3 c=uCore>.5?vec3(1.)*(.9+.3*b):uC*(f*1.9+.18+b*.35*b2);float a=uCore>.5?.95:clamp(f*.9+.12+b*.12,0.,1.);gl_FragColor=vec4(c*a,a);}'});_EM.set(k,m);return m;}
-let _HVBM=null,_HVRM=null,_HVSPR=null;
+    fragmentShader:'uniform vec3 uC;uniform float uT,uCore;varying vec3 vN;varying vec3 vV;varying float vY;void main(){vec3 nn=vN/max(0.001,length(vN));vec3 vv=vV/max(0.001,length(vV));float ndv=clamp(abs(dot(nn,vv)),0.,1.);float f=pow(max(0.001,1.-ndv),1.6);float b=.5+.5*sin(vY*46.-uT*14.);float b2=.5+.5*sin(vY*13.+uT*5.);'+
+      'vec3 c=uCore>.5?vec3(1.)*(.9+.3*b):uC*(f*1.9+.18+b*.35*b2);float a=uCore>.5?.95:clamp(f*.9+.12+b*.12,0.,1.);gl_FragColor=vec4(clamp(c*a,0.,2.5),a);}'});_EM.set(k,m);return m;}
+let _HVBM=null,_HVRM=null,_HVSPR=null,_STARTEX=null;
+function starTex(){if(_STARTEX)return _STARTEX;const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
+  const gr=g.createRadialGradient(32,32,0,32,32,28);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.22,'rgba(255,255,255,.85)');gr.addColorStop(.55,'rgba(255,255,255,.18)');gr.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=gr;g.fillRect(0,0,64,64);
+  g.fillStyle='#ffffff';
+  for(const [rx,ry] of [[28,2.6],[2.6,28]]){g.beginPath();g.ellipse(32,32,rx,ry,0,0,TAU);g.fill();}
+  for(const a of [Math.PI/4,-Math.PI/4]){g.save();g.translate(32,32);g.rotate(a);g.globalAlpha=.55;g.beginPath();g.ellipse(0,0,16,1.6,0,0,TAU);g.fill();g.restore();}
+  _STARTEX=new THREE.CanvasTexture(c);return _STARTEX;}
+function starSprite(col,sz,parent,op=.95){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:starTex(),color:col,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false}));sp.scale.set(sz,sz,1);sp.renderOrder=8;if(parent)parent.add(sp);return sp;}
 function havaBladeMat(){if(_HVBM)return _HVBM;
   _HVBM=new THREE.ShaderMaterial({uniforms:{uT:FLOWU},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
     vertexShader:'varying vec2 vUv;varying vec3 vN;varying vec3 vV;void main(){vUv=uv;vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
     fragmentShader:'uniform float uT;varying vec2 vUv;varying vec3 vN;varying vec3 vV;void main(){float y=clamp(vUv.y,0.,1.);'+
-      'float ndv=clamp(abs(dot(normalize(vN),normalize(vV))),0.,1.);float rim=pow(max(0.001,1.-ndv),1.55);'+
-      'float w1=.5+.5*sin(y*32.-uT*20.);float w2=.5+.5*sin(y*16.-uT*11.+vUv.x*6.283);'+
-      'float fade=smoothstep(0.0,0.10,y)*(1.0-smoothstep(0.82,1.0,y));'+
-      'vec3 cGold=vec3(1.0,0.92,0.58);vec3 cGrn=vec3(0.18,1.0,0.68);vec3 cCyan=vec3(0.22,0.90,1.0);'+
-      'vec3 col=mix(cGold,mix(cGrn,cCyan,w2),smoothstep(0.12,0.85,y));col=mix(col,vec3(1.0),0.38*rim*w1);'+
-      'float a=clamp(fade*(rim*0.82+w1*0.16),0.0,0.92);gl_FragColor=vec4(clamp(col*a*1.35,0.0,2.5),a);}'});return _HVBM;}
+      'float ndv=clamp(abs(dot(normalize(vN),normalize(vV))),0.,1.);float rim=pow(max(0.001,1.-ndv),1.25);'+
+      'float w1=.5+.5*sin(y*34.-uT*22.);float w2=.5+.5*sin(y*16.-uT*12.+vUv.x*6.283);'+
+      'float fade=smoothstep(0.0,0.08,y)*(1.0-smoothstep(0.84,1.0,y));'+
+      'vec3 cGold=vec3(1.0,0.95,0.60);vec3 cGrn=vec3(0.16,1.0,0.62);vec3 cCyan=vec3(0.18,0.94,1.0);'+
+      'vec3 col=mix(cGold,mix(cGrn,cCyan,w2),smoothstep(0.08,0.85,y));col=mix(col,vec3(1.0),0.45*w1);'+
+      'float a=clamp(fade*(0.42+rim*0.58+w1*0.22),0.0,0.98);gl_FragColor=vec4(clamp(col*a*1.75,0.0,2.8),a);}'});return _HVBM;}
 function havaArcMat(){if(_HVSPR)return _HVSPR;
   _HVSPR=new THREE.ShaderMaterial({uniforms:{uT:FLOWU},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
     vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:'uniform float uT;varying vec2 vUv;void main(){float y=clamp(vUv.y,0.,1.);'+
-      'float spiral=abs(sin((vUv.x*3.14159*2.0)+(y*10.0)-(uT*9.0)));float line=pow(max(0.001,1.0-spiral),6.0);'+
-      'float fade=smoothstep(0.02,0.16,y)*(1.0-smoothstep(0.80,0.98,y));'+
-      'vec3 col=mix(vec3(0.20,1.0,0.72),vec3(0.35,0.92,1.0),y);col=mix(col,vec3(1.0,0.96,0.78),line*0.6);'+
-      'float a=clamp(line*fade*0.95,0.0,0.95);gl_FragColor=vec4(clamp(col*a*1.6,0.0,2.5),a);}'});return _HVSPR;}
+      'float s1=abs(sin((vUv.x*6.28318)+(y*11.0)-(uT*11.0)));float s2=abs(sin((vUv.x*6.28318)-(y*9.0)-(uT*8.5)));'+
+      'float line=pow(max(0.001,1.0-s1),4.2)+0.75*pow(max(0.001,1.0-s2),4.8);'+
+      'float fade=smoothstep(0.02,0.14,y)*(1.0-smoothstep(0.80,0.98,y));'+
+      'vec3 col=mix(vec3(0.18,1.0,0.66),vec3(0.24,0.94,1.0),y);col=mix(col,vec3(1.0,0.96,0.72),clamp(line*0.65,0.0,1.0));'+
+      'float a=clamp(line*fade*0.95,0.0,0.96);gl_FragColor=vec4(clamp(col*a*1.85,0.0,2.8),a);}'});return _HVSPR;}
 function havaRingMat(){if(_HVRM)return _HVRM;
   _HVRM=new THREE.ShaderMaterial({uniforms:{uT:FLOWU},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
     vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:'uniform float uT;varying vec2 vUv;void main(){vec2 p=vUv*2.-1.;float r=length(p);float ang=atan(p.y,p.x);'+
-      'float ring=exp(-pow((r-0.80)*11.0,2.0))+0.48*exp(-pow((r-0.64)*13.0,2.0));'+
-      'float wave=0.72+0.28*sin(ang*8.0-uT*5.0)*sin(ang*3.0+uT*2.8);'+
-      'vec3 c1=vec3(0.18,1.0,0.68);vec3 c2=vec3(0.24,0.88,1.0);vec3 c3=vec3(1.0,0.92,0.60);'+
-      'vec3 col=mix(c1,c2,0.5+0.5*sin(ang*2.0+uT*2.2));col=mix(col,c3,smoothstep(0.55,0.74,1.0-abs(r-0.72))*0.45);'+
-      'float edge=1.0-smoothstep(0.90,1.0,r);float a=clamp(ring*wave*edge*0.72,0.0,0.85);gl_FragColor=vec4(clamp(col*a*1.25,0.0,2.0),a);}'});return _HVRM;}
+      'float ring=exp(-pow((r-0.80)*10.0,2.0))+0.65*exp(-pow((r-0.62)*11.5,2.0))+0.25*exp(-pow((r-0.42)*12.0,2.0));'+
+      'float wave=0.75+0.25*sin(ang*8.0-uT*5.5)*sin(ang*3.0+uT*3.0);'+
+      'vec3 c1=vec3(0.16,1.0,0.62);vec3 c2=vec3(0.22,0.92,1.0);vec3 c3=vec3(1.0,0.94,0.58);'+
+      'vec3 col=mix(c1,c2,0.5+0.5*sin(ang*2.0+uT*2.4));col=mix(col,c3,smoothstep(0.52,0.75,1.0-abs(r-0.72))*0.52);'+
+      'float edge=1.0-smoothstep(0.90,1.0,r);float a=clamp(ring*wave*edge*0.90,0.0,0.95);gl_FragColor=vec4(clamp(col*a*1.55,0.0,2.5),a);}'});return _HVRM;}
 function updateHavaFx(R,on){
   if(!on){if(R._hvG)R._hvG.visible=false;if(R._hvW)R._hvW.visible=false;return;}
   if(!R._hvG){
     const g=new THREE.Group();
-    const disc=new THREE.Mesh(gk('hvDisc',()=>new THREE.PlaneGeometry(2.15,2.15)),havaRingMat());
+    const disc=new THREE.Mesh(gk('hvDisc',()=>new THREE.PlaneGeometry(2.65,2.65)),havaRingMat());
     disc.rotation.x=-Math.PI/2;disc.position.y=.055;disc.renderOrder=6;g.add(disc);
-    // sleek orbiting starlight motes around the character (zero flat planes / zero boxes!)
-    const motes=[];const cols=['#48ffc8','#38e4ff','#ffe888','#78ffd8'];
-    for(let i=0;i<6;i++){const sp=glowSprite(cols[i%4],.24,g,.75);motes.push(sp);}
-    R.root.add(g);R._hvG=g;R._hvDisc=disc;R._hvMotes=motes;}
-  R._hvG.visible=true;R._hvDisc.rotation.z=now*1.05;
-  const pulse=.96+.05*Math.sin(now*6.5);R._hvDisc.scale.setScalar(pulse);
-  for(let i=0;i<R._hvMotes.length;i++){const sp=R._hvMotes[i],ph=now*1.9+i*1.047,h=((now*0.75+i*0.17)%1);
-    const rad=.52+.16*Math.sin(ph*1.3);sp.position.set(Math.cos(ph)*rad,.12+h*1.45,Math.sin(ph)*rad);
-    const sc=(.16+.12*Math.sin(h*Math.PI));sp.scale.setScalar(sc);sp.material.opacity=Math.sin(h*Math.PI)*.85;}
+    const bodyGl=glowSprite('#38ffc0',2.55,g,.42);bodyGl.position.set(0,.95,0);
+    const motes=[];const cols=['#48ffc8','#30ecff','#ffe878','#70ffaa'];
+    for(let i=0;i<8;i++){const sp=starSprite(cols[i%4],.34,g,.9);motes.push(sp);}
+    R.root.add(g);R._hvG=g;R._hvDisc=disc;R._hvBGl=bodyGl;R._hvMotes=motes;}
+  R._hvG.visible=true;R._hvDisc.rotation.z=now*1.25;
+  const pulse=.96+.06*Math.sin(now*7.5);R._hvDisc.scale.setScalar(pulse);
+  if(R._hvBGl)R._hvBGl.material.opacity=.34+.12*Math.sin(now*9);
+  for(let i=0;i<R._hvMotes.length;i++){const sp=R._hvMotes[i],ph=now*2.1+i*.785,h=((now*.85+i*.125)%1);
+    const rad=.55+.22*Math.sin(ph*1.4);sp.position.set(Math.cos(ph)*rad,.10+h*1.65,Math.sin(ph)*rad);
+    const sc=(.20+.18*Math.sin(h*Math.PI));sp.scale.setScalar(sc);sp.material.opacity=Math.sin(h*Math.PI)*.95;}
   if(R.wpn){
     if(!R._hvW||R._hvW.parent!==R.wpn){
       const wg=new THREE.Group();
       const L=R.tip?Math.max(.55,R.tip.position.y-.04):1.05;
-      // razor-slim fresnel plasma sheath hugging the blade so the sword itself stays 100% sharp & visible
-      const sheath=new THREE.Mesh(new THREE.CylinderGeometry(.016,.042,L*1.06,12,1,true),havaBladeMat());
-      sheath.position.y=.07+L*.52;sheath.renderOrder=7;wg.add(sheath);
-      // modern spiraling double-helix laser arc wrapping around the blade
-      const helix=new THREE.Mesh(new THREE.CylinderGeometry(.032,.068,L*1.12,14,1,true),havaArcMat());
-      helix.position.y=.07+L*.54;helix.renderOrder=7;wg.add(helix);
-      // crisp subtle hilt & tip starlight flares (small so they accentuate, never hide the sword!)
-      const s0=glowSprite('#fff2a8',.28,wg,.75);s0.position.set(0,.10,0);
-      const s1=glowSprite('#38f4ff',.34,wg,.72);s1.position.set(0,.07+L*1.02,0);
-      R.wpn.add(wg);R._hvW=wg;R._hvS=[s0,s1];R._hvHx=helix;}
-    R._hvW.visible=true;R._hvHx.rotation.y=now*4.5;
-    const f1=.90+.14*Math.sin(now*18),f2=.88+.16*Math.sin(now*13+1.2);
-    R._hvS[0].scale.setScalar(.26*f1);R._hvS[1].scale.setScalar(.32*f2);
+      // blazing plasma energy sheath hugging the blade
+      const sheath=new THREE.Mesh(new THREE.CylinderGeometry(.028,.066,L*1.12,12,1,true),havaBladeMat());
+      sheath.position.y=.07+L*.54;sheath.renderOrder=7;wg.add(sheath);
+      // intense double-helix laser flame ribbon wrapping around the blade
+      const helix=new THREE.Mesh(new THREE.CylinderGeometry(.048,.118,L*1.20,14,1,true),havaArcMat());
+      helix.position.y=.07+L*.56;helix.renderOrder=7;wg.add(helix);
+      // radiant flares along hilt, mid-blade & tip + racing plasma sparks
+      const s0=glowSprite('#fff4a8',.54,wg,.92);s0.position.set(0,.10,0);
+      const s1=glowSprite('#38ffc0',.78,wg,.82);s1.position.set(0,.07+L*.52,0);
+      const s2=starSprite('#38f4ff',.66,wg,.95);s2.position.set(0,.07+L*1.04,0);
+      const bsp=[];for(let i=0;i<4;i++)bsp.push(starSprite(i%2?'#48ffc8':'#fff298',.28,wg,.95));
+      R.wpn.add(wg);R._hvW=wg;R._hvS=[s0,s1,s2];R._hvHx=helix;R._hvBsp=bsp;R._hvL=L;}
+    R._hvW.visible=true;R._hvHx.rotation.y=now*5.2;
+    const f1=.90+.16*Math.sin(now*20),f2=.88+.18*Math.sin(now*15+1.2);
+    R._hvS[0].scale.setScalar(.52*f1);R._hvS[1].scale.setScalar(.76*f2);R._hvS[2].scale.setScalar(.64*f1);
+    const L=R._hvL||1;
+    for(let i=0;i<R._hvBsp.length;i++){const sp=R._hvBsp[i],u=((now*1.8+i*.25)%1),a=now*6+i*1.57;
+      sp.position.set(Math.cos(a)*.065,.09+u*L*1.02,Math.sin(a)*.065);
+      sp.scale.setScalar((.18+.16*Math.sin(u*Math.PI))*f1);sp.material.opacity=Math.sin(u*Math.PI)*.95;}
   }
+}
+// ---- animated Metin2-style +4..+9 upgrade sparkles & glow on weapons, armor and helmets
+function upColFor(p){return p>=9?'#ff6e38':p>=8?'#ffd454':p>=7?'#6ce4ff':p>=6?'#ffe89a':'#eef4ff';}
+function updateGearFx(R,st){
+  const wp=(st&&st.upW)|0,ap=(st&&st.upA)|0,hp=(st&&st.upH)|0,dead=!!(st&&st.dead);
+  // 1) Weapon animated upgrade sparkles (+4..+9)
+  if(R.wpn&&wp>=4&&!dead){
+    if(!R._upW||R._upW.parent!==R.wpn||R._upWLv!==wp){
+      if(R._upW&&R._upW.parent)R._upW.parent.remove(R._upW);
+      const wg=new THREE.Group(),L=R.tip?Math.max(.52,R.tip.position.y-.04):1.0,col=upColFor(wp);
+      const cnt=wp>=9?6:wp>=8?5:wp>=7?4:wp>=6?3:2;const sp=[];
+      for(let i=0;i<cnt;i++)sp.push(starSprite(i%2===0?col:'#ffffff',wp>=8?.28:wp>=7?.24:.18,wg,.92));
+      let sh=null,tipS=null;
+      if(wp>=7){sh=new THREE.Mesh(new THREE.CylinderGeometry(.016,.040,L*1.04,10,1,true),energyMat(col));sh.position.y=.07+L*.52;sh.renderOrder=6;wg.add(sh);}
+      if(wp>=8){tipS=starSprite(col,wp>=9?.46:.34,wg,.9);tipS.position.set(0,.07+L*.98,0);}
+      R.wpn.add(wg);R._upW=wg;R._upWSp=sp;R._upWL=L;R._upWLv=wp;R._upWTip=tipS;}
+    R._upW.visible=true;const L=R._upWL||1,sp=R._upWSp;
+    for(let i=0;i<sp.length;i++){const u=((now*(wp>=9?1.35:wp>=7?1.05:.75)+i/sp.length)%1),a=now*3.8+i*2.1;
+      const rad=wp>=9?.065:wp>=7?.05:.035;sp[i].position.set(Math.cos(a)*rad,.10+u*L*.94,Math.sin(a)*rad);
+      const tw=Math.pow(Math.max(0,Math.sin(now*9+i*2.3)),2);sp[i].scale.setScalar((wp>=8?.18:.13)+tw*(wp>=9?.24:wp>=7?.18:.11));sp[i].material.opacity=.35+tw*.65;}
+    if(R._upWTip){const f=.82+.28*Math.sin(now*12);R._upWTip.scale.setScalar((wp>=9?.46:.34)*f);}
+  }else if(R._upW)R._upW.visible=false;
+  // 2) Armor animated upgrade shimmer & star sparkles (+4..+9)
+  if(ap>=4&&!dead){
+    if(!R._upA||R._upALv!==ap){
+      if(R._upA&&R._upA.parent)R._upA.parent.remove(R._upA);
+      const ag=new THREE.Group(),col=upColFor(ap);
+      const cnt=ap>=9?10:ap>=8?7:ap>=7?5:ap>=6?3:2;const sp=[];
+      for(let i=0;i<cnt;i++)sp.push(starSprite(i%3===0?'#ffffff':col,ap>=9?.28:ap>=7?.22:.16,ag,.92));
+      let bodyG=null,ring=null;
+      if(ap>=7){bodyG=glowSprite(col,ap>=9?1.65:ap>=8?1.35:1.05,ag,ap>=9?.34:ap>=8?.26:.18);bodyG.position.set(0,1.05,0);}
+      if(ap>=9){ring=new THREE.Mesh(new THREE.RingGeometry(.52,.66,28),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.45,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.05;ring.renderOrder=5;ag.add(ring);}
+      R.root.add(ag);R._upA=ag;R._upASp=sp;R._upALv=ap;R._upAB=bodyG;R._upAR=ring;}
+    R._upA.visible=true;const sp=R._upASp;
+    for(let i=0;i<sp.length;i++){const ph=now*(ap>=9?1.6:1.15)+i*(TAU/sp.length),h=((now*(ap>=8?.55:.38)+i*.19)%1);
+      const rad=.34+.16*Math.sin(ph*1.7+i);sp[i].position.set(Math.cos(ph)*rad,.42+h*1.12,Math.sin(ph)*rad);
+      const tw=Math.pow(Math.max(0,Math.sin(now*8.5+i*1.9)),2.2);sp[i].scale.setScalar((ap>=9?.12:.09)+tw*(ap>=9?.24:ap>=7?.18:.12));sp[i].material.opacity=Math.sin(h*Math.PI)*(.4+.6*tw);}
+    if(R._upAB)R._upAB.material.opacity=(ap>=9?.26:ap>=8?.20:.14)+.08*Math.sin(now*5);
+    if(R._upAR){R._upAR.rotation.z=-now*.8;R._upAR.material.opacity=.32+.16*Math.sin(now*4.5);}
+  }else if(R._upA)R._upA.visible=false;
+  // 3) Helmet animated upgrade sparkles & +9 crown halo (+4..+9)
+  if(hp>=4&&!dead){
+    if(!R._upH||R._upHLv!==hp){
+      if(R._upH&&R._upH.parent)R._upH.parent.remove(R._upH);
+      const hg=new THREE.Group(),col=upColFor(hp);
+      const cnt=hp>=9?5:hp>=7?3:2;const sp=[];
+      for(let i=0;i<cnt;i++)sp.push(starSprite(i%2===0?col:'#ffffff',hp>=8?.22:.16,hg,.9));
+      let halo=null;
+      if(hp>=9){halo=new THREE.Mesh(new THREE.TorusGeometry(.22,.012,6,24),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.78,blending:THREE.AdditiveBlending,depthWrite:false}));halo.rotation.x=Math.PI/2;halo.position.y=1.92;halo.renderOrder=7;hg.add(halo);}
+      R.root.add(hg);R._upH=hg;R._upHSp=sp;R._upHLv=hp;R._upHH=halo;}
+    R._upH.visible=true;const sp=R._upHSp;
+    for(let i=0;i<sp.length;i++){const a=now*(hp>=8?2.4:1.6)+i*(TAU/sp.length);
+      sp[i].position.set(Math.cos(a)*.24,1.76+.08*Math.sin(now*4+i*1.7),Math.sin(a)*.24);
+      const tw=Math.pow(Math.max(0,Math.sin(now*10+i*2.1)),2);sp[i].scale.setScalar(.09+tw*(hp>=9?.18:.13));sp[i].material.opacity=.35+tw*.65;}
+    if(R._upHH){R._upHH.rotation.z=now*1.8;R._upHH.position.y=1.90+.03*Math.sin(now*4);}
+  }else if(R._upH)R._upH.visible=false;
 }
 // ---- humanoid
 function buildHumanP(o){const s=o.s||1,root=new THREE.Group(),body=grp(root),hips=grp(body,0,.9,0);
@@ -3481,7 +3553,7 @@ function heroCloth(R,A,v,dt){const tw=R.tw,b=R.bones;const ang=(u,l)=>{u.getWorl
 // ---- dispatch: realistic hero when available, procedural humanoid otherwise
 function heroOk(o){return HERO.ready&&!o.monkey&&!o.ghost&&CFG.heroes!==false;}
 function buildHuman(o){if(heroOk(o)){try{return buildHero(o);}catch(e){console.warn('hero build',e);}}return buildHumanP(o);}
-function animHuman(R,st,dt){if(R.hero){animHero(R,st,dt);updateHavaFx(R,!!(st&&st.hava&&!st.dead));return;}animHumanP(R,st,dt);updateHavaFx(R,!!(st&&st.hava&&!st.dead));}
+function animHuman(R,st,dt){if(R.hero){animHero(R,st,dt);updateHavaFx(R,!!(st&&st.hava&&!st.dead));updateGearFx(R,st);return;}animHumanP(R,st,dt);updateHavaFx(R,!!(st&&st.hava&&!st.dead));updateGearFx(R,st);}
 
 // ================= HERO v8: class identity — own body build, face, gear silhouette, stance, real grips =================
 // Every class gets its own proportions (bone scales), a reshaped face (jaw, cheekbones, length), its own head gear (beard, wrap, horns,
@@ -3779,13 +3851,13 @@ function syncEntities(){FRAME++;updFrustum();
     place3(R,n.x,n.y);animHuman(R,{face:inPlay()?Math.atan2(P.y-n.y,P.x-n.x):Math.PI/2,walk:0,moving:false,swing:0,seed:n.x});}
   if(inPlay()){const ap=appearP(),sig='P:'+P.cls+JSON.stringify(ap);const R=useModel(P,sig,()=>buildHuman(ap));place3(R,P.x,P.y);
     const hasHv=!!(P.effects&&P.effects.some(e=>e.id==='x_hava'));
-    animHuman(R,{look:P.target&&!P.target.dead?Math.atan2(P.target.y-P.y,P.target.x-P.x):null,hit:P.hurtF>0?P.hurtF/.15:0,face:P.face,walk:P.walk,moving:P.moving,swing:P.swing,combo:P.combo,combo3:(P.swingN||0)%3,anim:P.anim,mine:P.target&&P.target.ore&&!P.target.dead?1:0,combat:P.combatT>0,cast:P.cast||0,castCol:P.castCol||(P.anim?SKILLS[P.cls][P.anim.i]&&SKILLS[P.cls][P.anim.i].col:null),mount:P.mounted,dead:P.dead?1:0,flash:P.hurtF,hava:hasHv,seed:1});
+    animHuman(R,{look:P.target&&!P.target.dead?Math.atan2(P.target.y-P.y,P.target.x-P.x):null,hit:P.hurtF>0?P.hurtF/.15:0,face:P.face,walk:P.walk,moving:P.moving,swing:P.swing,combo:P.combo,combo3:(P.swingN||0)%3,anim:P.anim,mine:P.target&&P.target.ore&&!P.target.dead?1:0,combat:P.combatT>0,cast:P.cast||0,castCol:P.castCol||(P.anim?SKILLS[P.cls][P.anim.i]&&SKILLS[P.cls][P.anim.i].col:null),mount:P.mounted,dead:P.dead?1:0,flash:P.hurtF,hava:hasHv,upW:P.eq.weapon?P.eq.weapon.plus:0,upA:P.eq.armor?P.eq.armor.plus:0,upH:P.eq.helmet?P.eq.helmet.plus:0,seed:1});
     {const w=P.eq.weapon,tc=hasHv?'#48ffc8':P.anim&&SKILLS[P.cls][P.anim.i]?SKILLS[P.cls][P.anim.i].col:w&&w.plus>=7?TIER_COL[ITEMS[w.id].tier]:'#dfe9f5';updTrail(R,!P.dead&&(P.swing>.12||(P.anim&&TRAIL_ANIMS.includes(P.anim.k))),tc);}
 
     if(P.mounted&&!P.dead){const H=useModel(HORSEK,'horse'+(ANI.ready?'#a':''),buildHorse);place3(H,P.x,P.y);animHorse(H,{face:P.face,walk:P.walk,moving:P.moving});R.body.position.y+=.0;}
     if(P.pet){const PR=useModel(PET,'pet',buildPet);place3(PR,PET.x,PET.y);animPet(PR,{face:PET.face});}
     if(typeof SOC!=='undefined'&&CFG.others)for(const o of SOC.others.values()){if(!o.show||!inView(o.x,o.y))continue;const ap2=appearO(o);const R2=useModel(o,'O:'+o.c+JSON.stringify(ap2),()=>buildHuman(ap2));place3(R2,o.x,o.y);
-      updTrail(R2,o.swing>.12||(o.anim&&TRAIL_ANIMS.includes(o.anim.k)),o.hv?'#48ffc8':'#dfe9f5');animHuman(R2,{face:o.f||0,walk:o.walk,moving:o.moving,swing:o.swing,combo:o.combo,combo3:(o.lastSw||0)%3,anim:o.anim,mount:o.mt,dead:o.d?1:0,hava:!!o.hv,seed:o.seed});
+      updTrail(R2,o.swing>.12||(o.anim&&TRAIL_ANIMS.includes(o.anim.k)),o.hv?'#48ffc8':'#dfe9f5');animHuman(R2,{face:o.f||0,walk:o.walk,moving:o.moving,swing:o.swing,combo:o.combo,combo3:(o.lastSw||0)%3,anim:o.anim,mount:o.mt,dead:o.d?1:0,hava:!!o.hv,upW:o.w?o.w[2]||0:0,upA:o.up?o.up[0]||0:0,upH:o.up?o.up[1]||0:0,seed:o.seed});
       if(o.mt){let hk=OH.get(o);if(!hk){hk={};OH.set(o,hk);}const H=useModel(hk,'horse'+(ANI.ready?'#a':''),buildHorse);place3(H,o.x,o.y);animHorse(H,{face:o.f||0,walk:o.walk,moving:o.moving});}}}
   else if(state==='create'){const c=CLS[selCls],w=ITEMS[c.start.replace('0','5')]||ITEMS[c.start];const ap={cls:selCls,body:c.body,trim:c.trim,skin:c.skin,hair:c.hair,hs:c.hs,cape:c.cape,scarf:c.scarf,robe:c.robe,pants:c.pants,wsub:w.sub,wtier:w.tier,wplus:7,pauld:3,plate:3,aura:TIER_COL[w.tier]};
     const R=useModel(SHOWK,'S:'+selCls,()=>buildHuman(ap));R.root.position.set(VCX,0,VCY+1.6);const cyc=now%2.6,sw=cyc>1.7&&cyc<2.05?1-(cyc-1.7)/.35:0;
@@ -4869,7 +4941,7 @@ function socPeers(ch){for(const pe of ch.left)SOC.others.delete(pe.peer);
     const x=+p.x,y=+p.y;if(!isFinite(x)||!isFinite(y))continue;let o=SOC.others.get(pe.peer);
     if(!o){o={x,y,walk:0,swing:0,combo:0,seed:R()*10,say:null,sayT:0};SOC.others.set(pe.peer,o);}
     o.peer=pe.peer;o.tx=clamp(x,0,MW*T);o.ty=clamp(y,0,MH*T);o.u=typeof pe.by==='string'?pe.by:(typeof p.u==='string'?p.u:null);o.n=cleanName(p.n,14)||'Oyuncu';o.c=CLS[p.c]?p.c:'war';o.l=clamp(p.l|0,1,99);
-    o.f=+p.f||0;o.m=!!p.m;o.mt=!!p.mt;o.d=!!p.d;o.hv=!!p.hv;o.hp=clamp(+p.hp||0,0,100);o.pt=typeof p.pt==='string'?p.pt.slice(0,40):null;
+    o.f=+p.f||0;o.m=!!p.m;o.mt=!!p.mt;o.d=!!p.d;o.hv=!!p.hv;o.up=Array.isArray(p.up)?[clamp(p.up[0]|0,0,9),clamp(p.up[1]|0,0,9)]:null;o.hp=clamp(+p.hp||0,0,100);o.pt=typeof p.pt==='string'?p.pt.slice(0,40):null;
     o.w=Array.isArray(p.w)&&W_SETS[p.w[0]]?[p.w[0],clamp(p.w[1]|0,0,8),clamp(p.w[2]|0,0,9),clamp(p.w[3]|0,0,8)]:null;
     if(p.sw!==o.lastSw){if(o.lastSw!=null){o.swing=1;o.combo^=1;}o.lastSw=p.sw;}
     if(typeof p.an==='string'&&p.an!==o.lastAn){const k=p.an.split(':')[0];if(o.lastAn!==undefined&&POSES[k])o.anim={k,t:0};o.lastAn=p.an;}
@@ -5013,7 +5085,7 @@ function socTick(dt){if(SOC.tpT>0)SOC.tpT-=dt;if(P&&P.sayT>0)P.sayT-=dt;
   SOC.pxpT+=dt;if(SOC.pxpT>1.5){SOC.pxpT=0;if(SOC.pxpAcc>0&&SOC.party&&CR()){CR().emit('pxp',{pid:SOC.party.id,xp:SOC.pxpAcc,x:Math.round(SOC.pxpX),y:Math.round(SOC.pxpY)}).catch(()=>{});}SOC.pxpAcc=0;if(SOC.party)renderParty();}
   if(!SOC.room||state!=='play')return;presAcc+=dt;if(presAcc<.20)return;presAcc=0;
   const w=P.eq.weapon?ITEMS[P.eq.weapon.id]:null,a=P.eq.armor?ITEMS[P.eq.armor.id]:null;
-  const pr={u:SOC.uid,n:P.name,c:P.cls,l:P.lvl,x:Math.round(P.x),y:Math.round(P.y),f:Math.round(P.face*100)/100,m:P.moving?1:0,mt:P.mounted?1:0,sw:P.swingN||0,an:P.anim?P.anim.k+':'+(P.animN||0):null,d:P.dead?1:0,hv:P.effects&&P.effects.some(e=>e.id==='x_hava')?1:0,
+  const pr={u:SOC.uid,n:P.name,c:P.cls,l:P.lvl,x:Math.round(P.x),y:Math.round(P.y),f:Math.round(P.face*100)/100,m:P.moving?1:0,mt:P.mounted?1:0,sw:P.swingN||0,an:P.anim?P.anim.k+':'+(P.animN||0):null,d:P.dead?1:0,hv:P.effects&&P.effects.some(e=>e.id==='x_hava')?1:0,up:[P.eq.armor?P.eq.armor.plus:0,P.eq.helmet?P.eq.helmet.plus:0],
     w:w?[w.sub,w.tier,P.eq.weapon.plus,a?a.tier:0]:null,k:P.clan&&!P.clan.local?P.clan.id:null,pt:SOC.party?SOC.party.id:null,hp:Math.round(P.hp/S.maxHp*100)};
   const key=JSON.stringify(pr);if(key===lastPres)return;lastPres=key;CR().presence({p:pr}).catch(()=>{});}
 function socLeave(){lastPres='';partyLeave(true);if(SOC.chRoom){SOC.chRoom.leave().catch(()=>{});SOC.chRoom=null;}SOC.others.clear();SOC.ch=0;if(SOC.room)SOC.room.presence({p:null,ch:0}).catch(()=>{});renderNet();}

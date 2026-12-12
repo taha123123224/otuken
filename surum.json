@@ -1,7 +1,7 @@
 {
-  "surum": "10.49.2",
-  "tarih": "2026-12-12T12:10:33.000Z",
-  "notlar": "Hava Kılıcı shader siyah kare (NaN/bloom) hatası tamamen giderildi; kılıcı kapatmayan modern sarmal lazer aurası, uç yıldız parıltısı ve yükselen ışık zerreleriyle yenilendi",
+  "surum": "10.50.0",
+  "tarih": "2026-12-12T12:29:20.000Z",
+  "notlar": "Hava Kılıcı çok daha canlı yanan çift sarmallı lazer aurası ve zümrüt-altın parıltıyla güçlendirildi; +7/+9 silahlardaki siyah kare (NaN/bloom) shader hatası kökünden çözüldü; +4 ile +9 arası tüm silah, zırh ve kasklara seviyeye göre animasyonlu yıldız parıltıları, aura ve +9 kask tacı eklendi",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 1927375,
-      "sha256": "3ee7b683f6805aa2656af8521a0710c2672c8b4b294fcf01ed5e595a3602758a"
+      "boyut": 1934093,
+      "sha256": "484f086451433cc71c88840184b1bdbac2deb0ce52829e9d6a78472a52d3450e"
     },
     {
       "yol": "site/bg.webp",
@@ -596,5 +596,5 @@
       "sha256": "ce3671075f7d8f1a5eb1695e459d0abfd785df9c152db2f6fef06ec59da64690"
     }
   ],
-  "not": "Hava Kılıcı shader siyah kare (NaN/bloom) hatası tamamen giderildi; kılıcı kapatmayan modern sarmal lazer aurası, uç yıldız parıltısı ve yükselen ışık zerreleriyle yenilendi"
+  "not": "Hava Kılıcı çok daha canlı yanan çift sarmallı lazer aurası ve zümrüt-altın parıltıyla güçlendirildi; +7/+9 silahlardaki siyah kare (NaN/bloom) shader hatası kökünden çözüldü; +4 ile +9 arası tüm silah, zırh ve kasklara seviyeye göre animasyonlu yıldız parıltıları, aura ve +9 kask tacı eklendi"
 }
