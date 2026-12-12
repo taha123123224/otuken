@@ -7,16 +7,16 @@ try{delete CFG.fsr;if(CFG._perfFix!==1){CFG._perfFix=1;CFG._uhdFix=1;DYN=1;CFG.r
   if(CFG.quality==='sinematik'||CFG.quality==='ultra'||CFG.quality==='yuksek'){CFG.bloom=true;CFG.scale=1;}
   if(typeof saveCfg==='function')saveCfg();}}catch(e){}
 const GR1={
-  sun:new THREE.Color(1.0,.92,.79),
-  sky:new THREE.Color(.54,.71,.93),
-  gnd:new THREE.Color(.34,.32,.22),
-  fog:new THREE.Color(.75,.83,.90),
+  sun:new THREE.Color(1.0,.93,.80),
+  sky:new THREE.Color(.56,.75,.97),
+  gnd:new THREE.Color(.33,.32,.23),
+  fog:new THREE.Color(.74,.83,.91),
   tiers:{
-    dusuk:    {exp:1.00,sun:1.04,hemi:1.05,amb:.19,uIn:.06,bloom:0,  ao:0,  rtgi:0,  rays:0,  sharp:.06,vig:.07,aniso:2, shStep:4},
-    orta:     {exp:1.01,sun:1.08,hemi:1.06,amb:.19,uIn:.12,bloom:.14,ao:0,  rtgi:0,  rays:.16,sharp:.08,vig:.08,aniso:4, shStep:4},
-    yuksek:   {exp:1.02,sun:1.12,hemi:1.08,amb:.19,uIn:.18,bloom:.20,ao:.36,rtgi:.45,rays:.38,sharp:.10,vig:.09,aniso:8, shStep:3},
-    ultra:    {exp:1.03,sun:1.15,hemi:1.09,amb:.19,uIn:.22,bloom:.23,ao:.45,rtgi:.60,rays:.48,sharp:.11,vig:.10,aniso:8, shStep:3},
-    sinematik:{exp:1.04,sun:1.18,hemi:1.10,amb:.20,uIn:.25,bloom:.26,ao:.52,rtgi:.70,rays:.58,sharp:.12,vig:.11,aniso:16,shStep:2}
+    dusuk:    {exp:1.01,sun:1.06,hemi:1.05,amb:.19,uIn:.08,bloom:0,  ao:0,  rtgi:0,  rays:0,  sharp:.08,vig:.07,aniso:4, shStep:4},
+    orta:     {exp:1.02,sun:1.10,hemi:1.07,amb:.19,uIn:.14,bloom:.15,ao:0,  rtgi:0,  rays:.18,sharp:.11,vig:.08,aniso:4, shStep:3},
+    yuksek:   {exp:1.03,sun:1.15,hemi:1.09,amb:.19,uIn:.20,bloom:.22,ao:.38,rtgi:.45,rays:.40,sharp:.13,vig:.09,aniso:8, shStep:3},
+    ultra:    {exp:1.04,sun:1.18,hemi:1.10,amb:.19,uIn:.24,bloom:.25,ao:.46,rtgi:.60,rays:.50,sharp:.15,vig:.10,aniso:16,shStep:2},
+    sinematik:{exp:1.05,sun:1.21,hemi:1.12,amb:.20,uIn:.28,bloom:.28,ao:.54,rtgi:.70,rays:.60,sharp:.16,vig:.11,aniso:16,shStep:2}
   },
   hw:null,snowK:0
 };
@@ -91,7 +91,7 @@ function grAniso(){try{if(typeof R3==='undefined'||!R3.capabilities)return;
   const mx=Math.min(grTier().aniso,R3.capabilities.getMaxAnisotropy()||1);if(mx<=1)return;
   if(GA.last!==mx){GA.seen=new WeakSet();GA.last=mx;}
   SC.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):null;if(!ms)return;for(const m of ms){if(!m||GA.seen.has(m))continue;GA.seen.add(m);
-    if(m.isMeshStandardMaterial&&typeof ENVMAP!=='undefined'&&ENVMAP){if(!m.envMap)m.envMap=ENVMAP;m.envMapIntensity=Math.min(m.envMapIntensity||.45,(m.metalness||0)>.35?.68:.30);m.needsUpdate=true;}
+    if(m.isMeshStandardMaterial&&typeof ENVMAP!=='undefined'&&ENVMAP){const had=!!m.envMap;if(!had)m.envMap=ENVMAP;m.envMapIntensity=Math.min(m.envMapIntensity||.45,(m.metalness||0)>.35?.68:.30);if(!had)m.needsUpdate=true;}
     for(const k of ['map','normalMap','roughnessMap','aoMap','emissiveMap']){const t=m[k];if(t&&t.isTexture&&!t.isDataTexture&&t.anisotropy!==mx){t.anisotropy=mx;t.needsUpdate=true;}}}});
   if(typeof FOL!=='undefined'&&FOL.atlas&&FOL.atlas.anisotropy!==mx){FOL.atlas.anisotropy=mx;FOL.atlas.needsUpdate=true;}
 }catch(e){}}

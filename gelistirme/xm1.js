@@ -94,7 +94,7 @@ if(XM.on){
   {const km=koyMat;koyMat=function(m){const r=km(m);xmPatch(r);return r;};}
   koyWhen(()=>setTimeout(()=>{try{xmPatchScene();}catch(e){}},50));
   {const us=updSkfx;updSkfx=function(dt){us(dt);try{xmTick(dt);}catch(e){}};}
-  {const rl=rollLoot;rollLoot=function(m){const o=rl(m);if(!m.ore&&Math.random()<(m.boss?.6:m.metin?.3:m.elite?.07:.018))o.push({item:mkItem('xm_gift')});return o;};}
+  {const rl=rollLoot;rollLoot=function(m){const o=rl(m);if(!m.ore&&Math.random()<(m.boss?.22:m.metin?.10:m.elite?.025:.004))o.push({item:mkItem('xm_gift')});return o;};}
 
 }
 // gift boxes: the item always exists (saved gifts open after the event too); they only drop while it runs

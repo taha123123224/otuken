@@ -1055,10 +1055,10 @@ const UNIQ2=[
   ['u_tp_armor',{name:'Kara Tapınak Zırhı',type:'equip',slot:'armor',idx:6,lvl:63,tier:8,def:182,fixed:[{k:'hp',v:2000},{k:'defb',v:10}],dg:'temple'}],
   ['u_tp_neck',{name:'Erlik\'in Mührü',type:'equip',slot:'neck',idx:4,lvl:62,tier:8,def:0,base:{hp:900},fixed:[{k:'boss',v:15},{k:'expb',v:15}],dg:'temple'}]];
 for(const [id,o] of UNIQ2)defItem(id,Object.assign({uq:1,price:priceFor(o.lvl)*3},o));
-DG_DROPS.temple=[['u_tp_sword',.002,.2],['u_tp_big',.002,.16],['u_tp_dagger',.002,.2],['u_tp_fan',.002,.2],['u_tp_armor',.002,.16],['u_tp_neck',.002,.16],['m_erlik',.12,1],['m_bone',.25,1],
-  ['e_rare',.008,.4],['e_add',.03,.7],['b_soul',.01,.5],['x_wolf',.01,.4],['x_shield',.01,.4],['st_boss',.01,.35],['st_skill',.01,.35],['box_gold',.06,1],['s_tele',.04,.5],['box_tp',0,1]];
-// world drops: more variety from regular monsters (by level band)
-const WORLD_EXTRA=[['m_bone',.05,22,99],['box_gold',.02,1,99],['x_green',.01,8,99],['x_purple',.01,12,99],['p_white',.02,20,99],['p_red_xl',.02,45,99],['p_blue_l',.015,35,99]];
+DG_DROPS.temple=[['u_tp_sword',.0005,.07],['u_tp_big',.0005,.06],['u_tp_dagger',.0005,.07],['u_tp_fan',.0005,.07],['u_tp_armor',.0005,.06],['u_tp_neck',.0005,.06],['m_erlik',.045,.55],['m_bone',.09,.75],
+  ['e_rare',.002,.14],['e_add',.008,.25],['b_soul',.003,.18],['x_wolf',.003,.16],['x_shield',.003,.16],['st_boss',.003,.14],['st_skill',.003,.14],['box_gold',.02,.5],['s_tele',.015,.22],['box_tp',0,.65]];
+// world drops: rare extras from regular monsters (by level band)
+const WORLD_EXTRA=[['m_bone',.018,22,99],['box_gold',.006,1,99],['x_green',.003,8,99],['x_purple',.003,12,99],['p_white',.006,20,99],['p_red_xl',.007,45,99],['p_blue_l',.005,35,99]];
 Object.assign(MD,{
   skelwar:{n:'İskelet Savaşçı',lvl:55,kind:'hum',skin:'#e8e0cc',body:'#3a3430',trim:'#9a8a6a',hair:'#e8e0cc',hs:'hood',ghost:1,wsub:'sword',wt:6,size:18,spd:98,aggro:1,mat:'m_bone',dg:'temple'},
   hellhound:{n:'Cehennem Tazısı',lvl:58,kind:'beast',col:'#2a0e0a',col2:'#ff5a2a',size:20,spd:124,aggro:1,mat:'m_erlik',dg:'temple'},
@@ -1671,10 +1671,10 @@ function mkMob(type,x,y,o={}){const d=MD[type];const lvl=Math.max(1,d.lvl+(d.bos
   const hm=boss?14:elite?3:1,am=boss?1.5:elite?1.4:1;const hp=Math.round((50+Math.pow(lvl,1.6)*14)*hm);
   return {type,d,lvl,x,y,sx:x,sy:y,hp,maxHp:hp,atk:[Math.round((8+lvl*4)*am),Math.round((12+lvl*5)*am)],def:Math.round(lvl*1.8*(boss?1.3:1)),
     size:d.size*(elite?1.14:1),spd:d.spd,aggro:!!o.aggro,face:R()*TAU,walk:0,moving:false,atkCd:0,wT:R()*3,tx:x,ty:y,hitF:0,dead:false,deadT:0,respawn:0,boss,elite,temp:!!o.temp,
-    exp:Math.round((12+Math.pow(lvl,1.6)*8)*(boss?20:elite?3:1)),dots:[],slow:0,swing:0,ret:false,stuck:0,spawnT:.6,seed:R()*10};}
-function mkMetin(z,x,y){const m=pick(METINS[z]);const hp=Math.round(400+Math.pow(m.lvl,1.8)*35);
-  return {metin:true,type:'metin',name:m.n,zone:z,lvl:m.lvl,x,y,sx:x,sy:y,hp,maxHp:hp,def:Math.round(m.lvl*1.2),size:24,waves:[.8,.6,.4,.2],shake:0,hitF:0,dead:false,deadT:0,
-    exp:Math.round((12+Math.pow(m.lvl,1.6)*8)*14),dots:[],seed:R(),slow:0,aggro:false,spawnT:1};}
+    exp:Math.round((10+Math.pow(lvl,1.55)*6.5)*(boss?12:elite?2.4:1)),dots:[],slow:0,swing:0,ret:false,stuck:0,spawnT:.6,seed:R()*10};}
+function mkMetin(z,x,y){const m=pick(METINS[z]);const hp=Math.round((560+Math.pow(m.lvl,1.88)*54)*(m.lvl>=25?1.35:1));
+  return {metin:true,type:'metin',name:m.n,zone:z,lvl:m.lvl,x,y,sx:x,sy:y,hp,maxHp:hp,def:Math.round(m.lvl*1.85),size:24,waves:[.8,.6,.4,.2],shake:0,hitF:0,dead:false,deadT:0,
+    exp:Math.round((10+Math.pow(m.lvl,1.55)*6.5)*8),dots:[],seed:R(),slow:0,aggro:false,spawnT:1};}
 const mobName=m=>m.metin?m.name:(m.elite?'Elit ':'')+m.d.n;
 function waveType(m){const z=m.zone,l=m.lvl;if(z===9)return l>66?'kurganguard':'steppewolf';if(z===10)return l>51?'bogwitch':'bogfox';if(z===1)return l>7?'boar':'wolf';if(z===2)return l>18?'orc':'bear';if(z===3)return l>30?'demon':'ghost';return l>46?'icewitch':'icewolf';}
 function typeFor(z,d){if(z===9)return d<114?'steppewolf':d<126?'blackbull':'kurganguard';if(z===10)return d<114?'bogfox':d<126?'bogspider':'bogwitch';if(z===8)return d<14?'skelwar':d<26?'hellhound':'darkmonk';if(z===5)return d<14?'monkey':d<26?'redmonkey':'monkeyshaman';if(z===6)return d<14?'spider':d<26?'spiderwar':'giantspider';if(z===1)return d<20?'wolf':'boar';if(z===2)return d<36?'awolf':d<42?'bear':'orc';if(z===3)return d<60?'ghost':'demon';return d<80?'icewolf':d<92?'yeti':'icewitch';}
@@ -1741,26 +1741,26 @@ function killMob(m){
   if(m.boss){toast(`${m.d.n} yenildi!`,'Ganimetler yerde seni bekliyor.');sfxAt('break',m.x,m.y);}
   if(isOpen('quest'))renderQuest();
 }
-function rollLoot(m){if(m.ore){const o=[{item:mkItem(m.ore,{count:rint(1,3)})}];if(Math.random()<.12)o.push({item:mkItem('m_soul')});if(Math.random()<.05)o.push({item:mkItem(pick(Object.keys(STONES)))});return o;}
+function rollLoot(m){if(m.ore){const o=[{item:mkItem(m.ore,{count:rint(1,2)})}];if(Math.random()<.05)o.push({item:mkItem('m_soul')});if(Math.random()<.015)o.push({item:mkItem(pick(Object.keys(STONES)))});return o;}
   const L=m.lvl,out=[],big=m.metin?1:m.boss?2:0,el=m.elite,dm=1+(S.dropB||0);const R=()=>Math.random()/dm;
-  if(R()<(big||el?1:.65))out.push({gold:Math.round(rint(L*3,L*7)*(big===1?9:big===2?25:el?4:1)*(1+(S.goldB||0)/100))});
-  if(m.d&&m.d.dg&&DG_DROPS[m.d.dg])for(const [id,pn,pb] of DG_DROPS[m.d.dg]){const pc=m.boss?pb:pn*(el?3:1);if(pc>0&&R()<pc)out.push({item:ITEMS[id].slot?genUnique(id):mkItem(id,{count:m.boss&&ITEMS[id].type==='mat'?rint(3,6):1})});}
-  if(R()<(big?.8:el?.5:.1))out.push({item:mkItem(L<14?'p_red_s':L<28?'p_red_m':'p_red_l',{count:big?rint(2,5):1})});
-  if(R()<(big?.5:.05))out.push({item:mkItem(L<20?'p_blue_s':'p_blue_m',{count:big?rint(1,3):1})});
-  if(!m.metin&&m.d.mat&&R()<(m.boss?1:el?.7:.22))out.push({item:mkItem(m.d.mat,{count:m.boss?rint(3,6):el?2:1})});
-  if(!m.metin)for(const [id,ch,l0,l1] of WORLD_EXTRA)if(L>=l0&&L<=l1&&R()<ch*(big?4:el?2:1))out.push({item:mkItem(id)});
-  if(m.metin){out.push({item:mkItem('m_soul',{count:rint(1,2)})});if(R()<.55)out.push({item:mkItem(pick(['m_fur','m_claw','m_orc']),{count:rint(1,3)})});}
-  if(R()<(m.metin?.55:m.boss?1:el?.35:.04))out.push({item:genEquip(L+(big?2:0),el||m.boss)});
-  if(m.zone===4||(m.d&&m.d.mat==='m_ice'))if(R()<(big?1:.2))out.push({item:mkItem('m_ice',{count:big?rint(2,4):1})});
-  if(m.boss&&R()<.6)out.push({item:genEquip(L+3,true)});
-  if(R()<(m.metin?.3:m.boss?.8:el?.08:.008))out.push({item:mkItem(R()<.7?'e_change':'e_add')});
-  if(R()<(m.metin?.22:m.boss?.6:el?.08:.01))out.push({item:mkItem(R()<.6?'s_bless':'s_manual')});
-  if(R()<(m.metin?.18:m.boss?.6:el?.03:.002))out.push({item:mkItem('b_skill')});
-  if(L>=18&&R()<(m.metin?.08:m.boss?.35:0))out.push({item:mkItem('b_soul')});
-  if(R()<(m.metin?.35:m.boss?.5:el?.06:.003))out.push({item:mkItem(pick(Object.keys(STONES)))});
-  if(R()<(m.metin?.1:m.boss?.45:el?.025:.0015))out.push({item:mkItem(pick(PASSIVES).book)});
-  if(R()<(m.metin?.12:m.boss?.5:el?.04:.002))out.push({item:mkItem(pick(Object.keys(ELIX)))});
-  if(R()<(m.metin?.04:m.boss?.2:.0005))out.push({item:mkItem(Math.random()<.6?'b_ride':'b_forget')});
+  if(R()<(big?1:el?.72:.40))out.push({gold:Math.round(rint(L*2.5,L*5.5)*(big===1?6:big===2?16:el?3:1)*(1+(S.goldB||0)/100))});
+  if(m.d&&m.d.dg&&DG_DROPS[m.d.dg])for(const [id,pn,pb] of DG_DROPS[m.d.dg]){const pc=m.boss?pb:pn*(el?2.2:1);if(pc>0&&R()<pc)out.push({item:ITEMS[id].slot?genUnique(id):mkItem(id,{count:m.boss&&ITEMS[id].type==='mat'?rint(2,4):1})});}
+  if(R()<(big?.45:el?.22:.045))out.push({item:mkItem(L<14?'p_red_s':L<28?'p_red_m':'p_red_l',{count:big?rint(1,3):1})});
+  if(R()<(big?.25:el?.12:.022))out.push({item:mkItem(L<20?'p_blue_s':'p_blue_m',{count:big?rint(1,2):1})});
+  if(!m.metin&&m.d.mat&&R()<(m.boss?.8:el?.26:.075))out.push({item:mkItem(m.d.mat,{count:m.boss?rint(2,4):el?1:1})});
+  if(!m.metin)for(const [id,ch,l0,l1] of WORLD_EXTRA)if(L>=l0&&L<=l1&&R()<ch*(big?2.2:el?1.4:.65))out.push({item:mkItem(id)});
+  if(m.metin){if(R()<.55)out.push({item:mkItem('m_soul',{count:1})});if(R()<.28)out.push({item:mkItem(pick(['m_fur','m_claw','m_orc']),{count:rint(1,2)})});}
+  if(R()<(m.metin?.24:m.boss?.65:el?.11:.009))out.push({item:genEquip(L+(big?1:0),el||m.boss)});
+  if(m.zone===4||(m.d&&m.d.mat==='m_ice'))if(R()<(big?.65:.07))out.push({item:mkItem('m_ice',{count:big?rint(1,3):1})});
+  if(m.boss&&R()<.18)out.push({item:genEquip(L+2,true)});
+  if(R()<(m.metin?.10:m.boss?.32:el?.02:.0018))out.push({item:mkItem(R()<.75?'e_change':'e_add')});
+  if(R()<(m.metin?.08:m.boss?.26:el?.02:.002))out.push({item:mkItem(R()<.65?'s_bless':'s_manual')});
+  if(R()<(m.metin?.07:m.boss?.24:el?.008:.0005))out.push({item:mkItem('b_skill')});
+  if(L>=18&&R()<(m.metin?.025:m.boss?.14:0))out.push({item:mkItem('b_soul')});
+  if(R()<(m.metin?.13:m.boss?.24:el?.016:.0008))out.push({item:mkItem(pick(Object.keys(STONES)))});
+  if(R()<(m.metin?.035:m.boss?.18:el?.006:.0004))out.push({item:mkItem(pick(PASSIVES).book)});
+  if(R()<(m.metin?.045:m.boss?.20:el?.01:.0006))out.push({item:mkItem(pick(Object.keys(ELIX)))});
+  if(R()<(m.metin?.012:m.boss?.08:.00015))out.push({item:mkItem(Math.random()<.6?'b_ride':'b_forget')});
   return out;}
 function genUnique(id){const d=ITEMS[id];const nb=rint(1,3),bonus=[];for(let k=0;k<nb;k++)bonus.push(rollBonus(d.slot,bonus.map(x=>x.k).concat((d.fixed||[]).map(f=>f.k))));return mkItem(id,{plus:rint(0,3),bonus,nsock:3});}
 function gainExp(n){if(P.lvl>=99)return;P.exp+=n;let up=false;const L0=P.lvl;
@@ -2511,9 +2511,9 @@ function applyEnv(env,tx,tz){const DE=DGENV[env.z];if(DE){SC.fog.color.copy(DE.f
   if(CFG.shadows&&R3.shadowMap.enabled){const ts=52/2048;SUN.position.x=Math.round(SUN.position.x/ts)*ts;SUN.position.z=Math.round(SUN.position.z/ts)*ts;}
   WATER.material.normalMap.offset.set(now*.012,now*.008);CLOUDU.uCT.value=now;CLOUDU.uCS.value=CFG.clouds&&CFG.lighting?.3*clamp(1-d*2.2,0,1)*(1-weather.k*.5):0;WATU.uWT.value=now;WATU.uDay.value=1-clamp(d,0,1)*.8;WATERU.value.copy(su.top.value).lerp(su.bot.value,.45);if(zone===10)WATERU.value.lerp(ENVC.w10||(ENVC.w10=new THREE.Color(.12,.2,.1)),.8);su.uT.value=now;su.uDark.value=d;su.uGold.value=g;su.uCl.value=CFG.clouds?1-weather.k*.2+weather.k*.5:0;
 }
-function applyQuality(){const sh=CFG.shadows&&CFG.lighting;const st=CFG.quality==='sinematik'||CFG.quality==='ultra'?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;if(R3.shadowMap.type!==st){R3.shadowMap.type=st;R3.shadowMap.needsUpdate=true;}R3.shadowMap.enabled=sh;SUN.castShadow=sh;const ms=CFG.quality==='sinematik'?4096:CFG.quality==='ultra'?2048:CFG.quality==='yuksek'?2048:1024;
+function applyQuality(){const sh=CFG.shadows&&CFG.lighting,wasSh=R3.shadowMap.enabled;const st=CFG.quality==='sinematik'||CFG.quality==='ultra'?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;if(R3.shadowMap.type!==st){R3.shadowMap.type=st;R3.shadowMap.needsUpdate=true;}R3.shadowMap.enabled=sh;SUN.castShadow=sh;const ms=CFG.quality==='sinematik'?4096:CFG.quality==='ultra'?2048:CFG.quality==='yuksek'?2048:1024;
   if(SUN.shadow.mapSize.x!==ms){SUN.shadow.mapSize.set(ms,ms);if(SUN.shadow.map){SUN.shadow.map.dispose();SUN.shadow.map=null;}}
-  SC.traverse(o=>{if(o.material){const ms2=Array.isArray(o.material)?o.material:[o.material];for(const m of ms2)m.needsUpdate=true;}});}
+  if(wasSh!==sh)SC.traverse(o=>{if(o.material){const ms2=Array.isArray(o.material)?o.material:[o.material];for(const m of ms2)m.needsUpdate=true;}});}
 function resize(){W=innerWidth;H=innerHeight;const dpr=window.devicePixelRatio||1,cap=CFG.quality==='sinematik'?1.25:CFG.quality==='ultra'?1.15:CFG.quality==='yuksek'?1.05:CFG.quality==='orta'?1:.85;
   const minQ=CFG.quality==='dusuk'?.85:1;
   DPR=clamp(Math.max(Math.min(cap,dpr),minQ)*Math.min(CFG.scale||1,1.15)*(CFG.autoRes===true&&CFG.quality!=='sinematik'&&CFG.quality!=='ultra'?DYN:1),.75,1.35);
@@ -4263,12 +4263,7 @@ function natAssign(T_){if(!NAT.ready)return;const pickN=(arr,f)=>{const keep=[],
   for(const it of pickN(T_.redoak,it=>hash(it.x*11|0,it.z*13|0)<.18)){(hash(it.x|0,it.z|0)<.5?dd1:dd3).push(it);}
   for(const it of pickN(T_.rock,()=>true)){const h=hash(it.x*17|0,it.z*19|0);(h<.25?rb1:h<.45?rb2:h<.75?rm1:rm2).push(Object.assign(it,{y:it.y-.06}));}
   natGroup('TwistedTree_1',tw1);natGroup('TwistedTree_3',tw3);natGroup('DeadTree_1',dd1);natGroup('DeadTree_3',dd3);
-  natGroup('Rock_Big_1',rb1);natGroup('Rock_Big_2',rb2);natGroup('Rock_Medium_1',rm1);natGroup('Rock_Medium_2',rm2);
-  // fern and bush undergrowth at the feet of forest and swamp trees
-  const fern=[],bush=[];for(let ty=3;ty<MH-3;ty++)for(let tx=3;tx<MW-3;tx++){const i=ty*MW+tx;if(ground[i]!==0||solid[i])continue;const z=zoneT(tx,ty);if(z!==1&&z!==2&&z!==10)continue;
-    let nt=0;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]])if(solid[i+dy*MW+dx]===1)nt++;if(!nt)continue;const h=hash(tx*29,ty*23);if(h>(z===10?.5:.32))continue;
-    const x=tx+hash(tx*3,ty)*.9+.05,zz=ty+hash(tx,ty*3)*.9+.05,it={x,z:zz,y:hAt(x,zz)-.03,s:.8+hash(tx*7,ty*5)*.6,r:hash(tx,ty*7)*TAU,c:[1,1,1]};(h<.08&&z!==10?bush:fern).push(it);}
-  natGroup('Fern_1',fern,{cast:false});natGroup('Bush_Common',bush,{cast:true});}
+  natGroup('Rock_Big_1',rb1);natGroup('Rock_Big_2',rb2);natGroup('Rock_Medium_1',rm1);natGroup('Rock_Medium_2',rm2);}
 
 // ================= NATURE v2: plateau water, waterfall with spray and mist, wooden bridges =================
 const WFU={uT:{value:0},uDay:{value:1}};let WFMESH=[],WFSPRAY=null;

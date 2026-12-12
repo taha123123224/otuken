@@ -7,13 +7,14 @@ function pfRegGroup(G,r=8){if(!G)return G;try{if(typeof pfMergeModel==='function
 function pfRegInst(im){if(!im)return im;if(!im.boundingSphere&&im.computeBoundingSphere)im.computeBoundingSphere();if(typeof PROPS!=='undefined')PROPS.push(im);return im;}
 function pfMat(){if(PF.mat)return PF.mat;PF.mat=new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true});if(typeof xmPatch==='function'&&typeof XM!=='undefined'&&XM.on)xmPatch(PF.mat);return PF.mat;}
 function pfProxy(geo){return null;}
-const PF_LOD={dusuk:28,orta:42,yuksek:58,ultra:74,sinematik:90},PF_FAR={dusuk:62,orta:78,yuksek:96,ultra:112,sinematik:126};
-{const pc=propCull;propCull=function(){pc();const cx=CAM3.position.x,cz=CAM3.position.z,q=CFG.quality,far=Math.max(SC.fog.far+14,(PF_FAR[q]||112)),shF=q==='sinematik'?26:q==='ultra'?22:18;
+const PF_LOD={dusuk:24,orta:36,yuksek:50,ultra:66,sinematik:82},PF_FAR={dusuk:56,orta:72,yuksek:88,ultra:100,sinematik:112};
+{const pc=propCull;propCull=function(){pc();const cx=CAM3.position.x,cz=CAM3.position.z,q=CFG.quality,far=PF_FAR[q]||96,shF=q==='sinematik'?24:q==='ultra'?20:16;
   for(const im of PROPS){const s=im.boundingSphere;if(!s)continue;const tuft=typeof PROTO!=='undefined'&&im.geometry===PROTO.tuft;if(tuft)continue;
     const d=Math.hypot(s.center.x-cx,s.center.z-cz)-s.radius;im.visible=d<=far;if(!im.visible)continue;
     const U0=im.userData;if(U0.cs0===undefined)U0.cs0=im.castShadow;if(U0.cs0)im.castShadow=d<shF;}
   for(let i=PF.grps.length-1;i>=0;i--){const e=PF.grps[i],G=e.g;if(!G||!G.parent){if(G&&!G.parent)PF.grps.splice(i,1);continue;}
-    const d=Math.hypot(G.position.x-cx,G.position.z-cz)-e.r;G.visible=d<=far;}}; }
+    const d=Math.hypot(G.position.x-cx,G.position.z-cz)-e.r;G.visible=d<=far;
+    if(G.visible){const cs=d<shF;if(e.cs!==cs){e.cs=cs;G.traverse(o=>{if(o.isMesh){if(o.userData.cs0===undefined)o.userData.cs0=o.castShadow;if(o.userData.cs0)o.castShadow=cs;}});}}}}; }
 // fog / view distance per quality: clean far landscape without overloading GPU triangle budget
 {const ae=applyEnv;applyEnv=function(env,tx,tz){ae(env,tx,tz);if(DGENV[env.z])return;const f=PF_FAR[CFG.quality]||112;
   SC.fog.far=Math.max(SC.fog.far,f);SC.fog.near=Math.max(SC.fog.near,f*.58);const nf=Math.round(f+26);if(CAM3.far!==nf){CAM3.far=nf;CAM3.updateProjectionMatrix();}};}

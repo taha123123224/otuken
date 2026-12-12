@@ -1,7 +1,7 @@
 {
-  "surum": "10.45.0",
-  "tarih": "2026-12-11T21:52:01.000Z",
-  "notlar": "Sıfır donma: zorunlu üst-örnekleme, 4× MSAA ve varsayılan RTGI kaldırıldı (doğal net çözünürlük korundu); uzak köyler/pazar/surlar mesafeye göre gizleniyor; sunucu Avrupa'ya taşındı, gerçek ms ölçümü ve hafif ağ paketleri",
+  "surum": "10.46.0",
+  "tarih": "2026-12-12T09:13:33.000Z",
+  "notlar": "Zorlu seviye eğrisi, güçlü yüksek seviye canavarlar ve nadir eşya ekonomisi; harita gereksiz objelerden arındırıldı, ağaç yoğunluğu dengelendi, 116-150 FPS akıcılık ve gelişmiş doğal ışıklandırma",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 1904084,
-      "sha256": "d53e73981feb09ae27fecbf9abc674f15766daf67f739b80fd5f2ed4d0cdb567"
+      "boyut": 1904757,
+      "sha256": "a8d02a64b9f9bbd0efad1f80c2dfff4f026fd57277c9ec649e854be4ee4c682e"
     },
     {
       "yol": "site/bg.webp",
@@ -596,5 +596,5 @@
       "sha256": "ce3671075f7d8f1a5eb1695e459d0abfd785df9c152db2f6fef06ec59da64690"
     }
   ],
-  "not": "Sıfır donma: zorunlu üst-örnekleme, 4× MSAA ve varsayılan RTGI kaldırıldı (doğal net çözünürlük korundu); uzak köyler/pazar/surlar mesafeye göre gizleniyor; sunucu Avrupa'ya taşındı, gerçek ms ölçümü ve hafif ağ paketleri"
+  "not": "Zorlu seviye eğrisi, güçlü yüksek seviye canavarlar ve nadir eşya ekonomisi; harita gereksiz objelerden arındırıldı, ağaç yoğunluğu dengelendi, 116-150 FPS akıcılık ve gelişmiş doğal ışıklandırma"
 }

@@ -18,6 +18,6 @@ MD.kizilejder={n:'Kızıl Ejder',lvl:86,kind:'dragon',col:'#8a1e12',col2:'#ffb86
 {const tf=typeFor;typeFor=function(z,d){if(z===14)return d<14?'ayazdis':d<26?'buzdev':'kiragicadi';if(z===15)return d<14?'kortazi':d<26?'laviblis':'atesrahip';return tf(z,d);};}
 defItem('box_fr',{name:'Buz Azdahası Sandığı',type:'box',dg:'frost',stack:1,price:16000,col:'#9fe8ff',d:'Aç: Buzul Mağarası benzersiz eşyaları, Ejderha Efsunu, kitaplar ve Yang çıkabilir.'});
 defItem('box_fi',{name:'Kızıl Ejder Sandığı',type:'box',dg:'fire',stack:1,price:24000,col:'#ff8a3a',d:'Aç: Ateş Kalesi benzersiz eşyaları, Ejderha Efsunu, kitaplar ve Yang çıkabilir.'});
-DG_DROPS.frost=[['u_fr_saber',.003,.22],['u_fr_gdag',.003,.22],['m_ice',.14,1],['e_add',.03,.6],['e_rare',.008,.35],['st_boss',.01,.35],['st_skill',.01,.3],['b_soul',.008,.4],['s_tele',.04,.5],['box_fr',0,1]];
-DG_DROPS.fire=[['u_fi_gaxe',.003,.2],['u_fi_axe',.003,.22],['m_erlik',.14,1],['e_add',.03,.6],['e_rare',.01,.4],['st_boss',.012,.4],['st_hp',.01,.35],['b_soul',.01,.45],['s_tele',.04,.5],['box_fi',0,1]];
+DG_DROPS.frost=[['u_fr_saber',.0006,.08],['u_fr_gdag',.0006,.08],['m_ice',.05,.55],['e_add',.008,.24],['e_rare',.002,.12],['st_boss',.003,.14],['st_skill',.003,.12],['b_soul',.002,.16],['s_tele',.015,.22],['box_fr',0,.65]];
+DG_DROPS.fire=[['u_fi_gaxe',.0006,.07],['u_fi_axe',.0006,.08],['m_erlik',.05,.55],['e_add',.008,.24],['e_rare',.0025,.14],['st_boss',.0035,.15],['st_hp',.003,.14],['b_soul',.0025,.18],['s_tele',.015,.22],['box_fi',0,.65]];
 for(const k of ['st_boss','st_skill','st_hp','b_soul','m_erlik'])if(!ITEMS[k])for(const L of [DG_DROPS.frost,DG_DROPS.fire]){const i=L.findIndex(x=>x[0]===k);if(i>=0)L.splice(i,1);}
