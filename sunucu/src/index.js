@@ -22,7 +22,7 @@ export default {
       const r = await getDunya(env).fetch('https://dunya/durum');
       return new Response(await r.text(), { headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*' } });
     }
-    if (url.pathname.startsWith('/hesap/')) {
+    if (url.pathname.startsWith('/hesap/') || url.pathname.startsWith('/admin/')) {
       return getDunya(env).fetch(req);
     }
     if (url.pathname === '/ws') {
@@ -89,6 +89,7 @@ export class Dunya {
       return new Response(JSON.stringify({ ok: true, ad: 'Ötüken', baglanti: this.conns.size, kanallar: ch }));
     }
     if (url.pathname.startsWith('/hesap/')) { await this.ensureMigrated(); return this.hesap(req, url); }
+    if (url.pathname.startsWith('/admin/')) { await this.ensureMigrated(); return this.admin(req, url); }
     const pair = new WebSocketPair(); const [client, server] = Object.values(pair);
     const st = { peer: rid(), uid: null, name: '', rooms: {}, subs: {}, tk: BURST, tt: Date.now() };
     this.ctx.acceptWebSocket(server);
@@ -140,6 +141,8 @@ export class Dunya {
       const b = await body(); if (!b) return J({ ok: false, code: 'bozuk' }, 400);
       const k = String(b.ad || '').trim().toLocaleLowerCase('tr'); const a = k && await st.get('h:' + k);
       if (!a || await pbk(String(b.sifre || ''), a.salt) !== a.h) return J({ ok: false, code: 'yanlis' }, 401);
+      const ban = await this.checkBan(a.uid, k);
+      if (ban) return J({ ok: false, code: 'yasakli', neden: ban.neden || 'Yönetici tarafından yasaklandı.', bitis: ban.bitis || 0 }, 403);
       return J(pub(a, await token(k)));
     }
     const me = await auth();
@@ -197,6 +200,13 @@ export class Dunya {
       const h = await sha(key), k = 'a:' + uid, old = await this.ctx.storage.get(k);
       if (old && old !== h) return this.send(c.ws, { t: 'err', code: 'bad_key' });
       if (!old) await this.ctx.storage.put(k, h);
+      const hk = await this.ctx.storage.get('hu:' + uid);
+      const ban = await this.checkBan(uid, hk);
+      if (ban) {
+        this.send(c.ws, { t: 'admBan', neden: ban.neden || 'Yönetici tarafından yasaklandı.', bitis: ban.bitis || 0 });
+        try { c.ws.close(4003, 'banned'); } catch (e) { }
+        return;
+      }
       st.uid = uid; this.save(c);
       return this.send(c.ws, { t: 'welcome', peer: st.peer, uid });
     }
@@ -279,6 +289,8 @@ export class Dunya {
       case 'gift': return this.gift(c, m);
       case 'gdrop': return this.gdrop(c, m);
       case 'gpick': return this.gpick(c, m);
+      case 'admCheck': return this.admCheck(c);
+      case 'admAck': return this.admAck(c, m);
     }
   }
 
@@ -468,5 +480,285 @@ export class Dunya {
     } else {
       const v = await this.getDoc(s.path); this.send(c.ws, { t: 'snap', id, exists: v !== undefined && v !== null, data: v ?? null });
     }
+  }
+
+  // ---------- YÖNETİM PANELİ API (/admin/*) & CANLI OYUNCU YÖNETİMİ ----------
+  async pbkdf(pw, salt) {
+    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+    const b = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(salt), iterations: 60000 }, key, 256);
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  }
+  async checkBan(uid, hk) {
+    const st = this.ctx.storage, now = Date.now();
+    for (const k of [uid ? 'ban:u:' + uid : null, hk ? 'ban:h:' + hk : null]) {
+      if (!k) continue;
+      const b = await st.get(k);
+      if (!b) continue;
+      if (b.bitis > 0 && b.bitis <= now) { await st.delete(k); continue; }
+      return b;
+    }
+    return null;
+  }
+  async admLogPush(tur, hedef, detay) {
+    const st = this.ctx.storage;
+    const arr = (await st.get('_adm_log')) || [];
+    arr.unshift({ t: Date.now(), tur, hedef: String(hedef || '').slice(0, 40), detay: String(detay || '').slice(0, 180) });
+    if (arr.length > 80) arr.length = 80;
+    await st.put('_adm_log', arr);
+  }
+  async admCheck(c) {
+    const st = this.ctx.storage, uid = c.st.uid; if (!uid) return;
+    const list = await st.get('admg:' + uid);
+    if (Array.isArray(list) && list.length) this.send(c.ws, { t: 'admGrant', list });
+    const duy = await st.get('_adm_duyuru');
+    if (duy && duy.metin) this.send(c.ws, { t: 'admDuyuru', id: duy.id, metin: duy.metin, tarih: duy.tarih });
+  }
+  async admAck(c, m) {
+    const st = this.ctx.storage, uid = c.st.uid; if (!uid) return;
+    const ids = new Set(Array.isArray(m.ids) ? m.ids.map(String) : []);
+    if (!ids.size) return;
+    const list = await st.get('admg:' + uid);
+    if (!Array.isArray(list) || !list.length) return;
+    const left = list.filter(g => !ids.has(String(g.id)));
+    if (left.length) await st.put('admg:' + uid, left);
+    else await st.delete('admg:' + uid);
+  }
+  async admin(req, url) {
+    const H = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type, authorization', 'access-control-allow-methods': 'GET, POST, OPTIONS', 'cache-control': 'no-store' };
+    const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: H });
+    if (req.method === 'OPTIONS') return new Response(null, { headers: H });
+    const st = this.ctx.storage, p = url.pathname, now = Date.now();
+    const ip = req.headers.get('cf-connecting-ip') || '?';
+    this.lim = this.lim || new Map();
+    const limited = () => { const k = ip + 'adm'; let e = this.lim.get(k); if (!e || now - e.t > 600000) { e = { n: 0, t: now }; this.lim.set(k, e); } e.n++; if (this.lim.size > 5000) this.lim.clear(); return e.n > 15; };
+    const body = async () => { try { const t = await req.text(); if (t.length > 65536) return null; return JSON.parse(t); } catch (e) { return null; } };
+    // İlk kurulumda yönetici şifre özetini oluştur (yalnızca tuzlu PBKDF2 özeti saklanır)
+    let authRec = await st.get('_adm_auth');
+    if (!authRec) {
+      const salt = rid();
+      const defPw = String(this.env.ADMIN_PASS || 'OtukenAdmin2026!');
+      authRec = { salt, h: await this.pbkdf(defPw, salt), t: now };
+      await st.put('_adm_auth', authRec);
+    }
+    if (p === '/admin/giris' && req.method === 'POST') {
+      if (limited()) return J({ ok: false, code: 'cok_deneme' }, 429);
+      const b = await body(); if (!b) return J({ ok: false, code: 'bozuk' }, 400);
+      const pw = String(b.sifre || '');
+      if (!pw || await this.pbkdf(pw, authRec.salt) !== authRec.h) return J({ ok: false, code: 'yanlis' }, 401);
+      const tok = rid() + rid();
+      await st.put('admt:' + tok, { exp: now + 7 * 864e5, t: now });
+      return J({ ok: true, token: tok });
+    }
+    const hdr = req.headers.get('authorization') || '';
+    const tok = hdr.startsWith('Bearer ') ? hdr.slice(7) : '';
+    const ses = /^[a-f0-9]{40}$/.test(tok) ? await st.get('admt:' + tok) : null;
+    if (!ses || ses.exp < now) return J({ ok: false, code: 'yetkisiz' }, 401);
+
+    if (p === '/admin/cikis' && req.method === 'POST') { await st.delete('admt:' + tok); return J({ ok: true }); }
+    if (p === '/admin/sifre' && req.method === 'POST') {
+      const b = await body(); if (!b) return J({ ok: false, code: 'bozuk' }, 400);
+      const eski = String(b.eski || ''), yeni = String(b.yeni || '');
+      if (await this.pbkdf(eski, authRec.salt) !== authRec.h) return J({ ok: false, code: 'eski_yanlis' }, 400);
+      if (yeni.length < 6 || yeni.length > 72) return J({ ok: false, code: 'sifre_kisa' }, 400);
+      const salt = rid();
+      await st.put('_adm_auth', { salt, h: await this.pbkdf(yeni, salt), t: now });
+      await this.admLogPush('sifre', 'Yönetici', 'Yönetici şifresi değiştirildi');
+      return J({ ok: true });
+    }
+
+    if (p === '/admin/ozet' && req.method === 'GET') {
+      const ch = { lobby: 0, ch1: 0, ch2: 0, ch3: 0, ch4: 0 };
+      const byUid = new Map();
+      const ensure = uid => {
+        let o = byUid.get(uid);
+        if (!o) { o = { uid, hesap: '', karakter: '', sinif: '', sv: 0, bolge: '', kanal: '', cevrimici: false, yasak: null, bekleyen: 0, olusturma: 0, son: 0, klan: '' }; byUid.set(uid, o); }
+        return o;
+      };
+      // 1) Kayıtlı hesaplar (h:*)
+      const accs = await st.list({ prefix: 'h:' });
+      for (const [k, a] of accs) {
+        if (!a || !a.uid) continue;
+        const o = ensure(a.uid); o.hesap = a.ad || k.slice(2); o.hk = k.slice(2); o.olusturma = a.t || 0;
+      }
+      // 2) Oyuncu rehberi (d:players/*)
+      const pl = await this.col('players');
+      for (const [uid, d] of pl) {
+        if (!d) continue;
+        const o = ensure(uid);
+        o.karakter = o.karakter || d.n || '';
+        o.sinif = o.sinif || d.c || '';
+        o.sv = Math.max(o.sv, d.lv | 0);
+        o.klan = o.klan || d.clan || '';
+        o.son = Math.max(o.son, d.t || 0);
+      }
+      // 3) Şu an çevrimiçi bağlantılar
+      for (const { st: cs } of this.conns.values()) {
+        for (const r in cs.rooms) ch[r] = (ch[r] || 0) + 1;
+        if (!cs.uid) continue;
+        const o = ensure(cs.uid);
+        o.cevrimici = true; o.son = now;
+        for (const r of ['ch1', 'ch2', 'ch3', 'ch4', 'lobby']) {
+          if (cs.rooms[r] !== undefined) {
+            const pr = cs.rooms[r] || {};
+            if (!o.kanal || o.kanal === 'lobby') o.kanal = r;
+            if (pr.n) o.karakter = pr.n;
+            if (pr.c) o.sinif = pr.c;
+            if (pr.lv) o.sv = pr.lv | 0;
+            if (pr.z !== undefined) o.bolge = pr.z;
+          }
+        }
+      }
+      // 4) Yasaklar (ban:u:* ve ban:h:*)
+      const bans = [];
+      const bMap = await st.list({ prefix: 'ban:u:' });
+      for (const [k, b] of bMap) {
+        if (!b) continue;
+        if (b.bitis > 0 && b.bitis <= now) { await st.delete(k); continue; }
+        const uid = k.slice(6);
+        const o = ensure(uid); o.yasak = b;
+        bans.push(Object.assign({ uid, hesap: o.hesap || b.hesap || '', karakter: o.karakter || '' }, b));
+      }
+      // 5) Bekleyen hediye/para sayıları (admg:*)
+      const gMap = await st.list({ prefix: 'admg:' });
+      for (const [k, list] of gMap) {
+        if (Array.isArray(list) && list.length) { const o = ensure(k.slice(5)); o.bekleyen = list.length; }
+      }
+      const pazarAll = await this.pzAll();
+      const oyuncular = [...byUid.values()].sort((a, b) => (b.cevrimici - a.cevrimici) || ((b.son || b.olusturma) - (a.son || a.olusturma)));
+      const duyuru = (await st.get('_adm_duyuru')) || null;
+      const log = (await st.get('_adm_log')) || [];
+      return J({ ok: true, baglanti: this.conns.size, kanallar: ch, pazarSay: pazarAll.size, oyuncular, yasaklar: bans, duyuru, log });
+    }
+
+    // Hedef UID çözümleyici (uid, hesap adı veya karakter adı)
+    const resolveTarget = async (b) => {
+      let uid = String(b.uid || '').trim(), hesap = String(b.hesap || '').trim(), hk = '';
+      if (hesap) {
+        const k = hesap.toLocaleLowerCase('tr');
+        const a = await st.get('h:' + k);
+        if (a && a.uid) { uid = a.uid; hesap = a.ad; hk = k; }
+      }
+      if (!uid && hesap) {
+        const low = hesap.toLocaleLowerCase('tr');
+        for (const { st: cs } of this.conns.values()) {
+          for (const r in cs.rooms) if (cs.rooms[r] && String(cs.rooms[r].n || '').toLocaleLowerCase('tr') === low) { uid = cs.uid; break; }
+          if (uid) break;
+        }
+        if (!uid) {
+          const pl = await this.col('players');
+          for (const [u, d] of pl) if (d && String(d.n || '').toLocaleLowerCase('tr') === low) { uid = u; break; }
+        }
+      }
+      if (uid && !hk) {
+        hk = (await st.get('hu:' + uid)) || '';
+        if (hk && !hesap) { const a = await st.get('h:' + hk); if (a) hesap = a.ad; }
+      }
+      return { uid, hesap, hk };
+    };
+
+    if (p === '/admin/odul' && req.method === 'POST') {
+      const b = await body(); if (!b) return J({ ok: false, code: 'bozuk' }, 400);
+      const yang = Math.max(0, Math.min(2e9, Math.floor(+b.yang || 0)));
+      const tl = Math.max(0, Math.min(1e7, Math.floor(+b.tl || 0)));
+      const rawItems = Array.isArray(b.esya) ? b.esya.slice(0, 12) : [];
+      const esya = rawItems.map(x => this.cleanItem(x)).filter(Boolean);
+      const not = String(b.not || '').trim().slice(0, 180);
+      if (!yang && !tl && !esya.length) return J({ ok: false, code: 'bos_odul' }, 400);
+      const uids = new Set();
+      let label = '';
+      if (b.hedef === 'cevrimici') {
+        for (const { st: cs } of this.conns.values()) if (cs.uid) uids.add(cs.uid);
+        label = `Tüm çevrimiçi (${uids.size} kişi)`;
+        if (!uids.size) return J({ ok: false, code: 'kimse_yok' }, 400);
+      } else {
+        const tgt = await resolveTarget(b);
+        if (!tgt.uid) return J({ ok: false, code: 'oyuncu_yok' }, 404);
+        uids.add(tgt.uid);
+        label = tgt.hesap || tgt.uid;
+      }
+      let liveCount = 0;
+      for (const uid of uids) {
+        const grant = { id: 'g' + rid().slice(0, 12), yang, tl, esya, not, t: now };
+        const q = (await st.get('admg:' + uid)) || [];
+        q.push(grant); if (q.length > 50) q.splice(0, q.length - 50);
+        await st.put('admg:' + uid, q);
+        let pushed = false;
+        for (const tc of this.conns.values()) if (tc.st.uid === uid) { this.send(tc.ws, { t: 'admGrant', list: [grant] }); pushed = true; }
+        if (pushed) liveCount++;
+      }
+      const parts = [];
+      if (yang) parts.push(`${yang.toLocaleString('tr-TR')} Yang`);
+      if (tl) parts.push(`${tl.toLocaleString('tr-TR')} TL`);
+      if (esya.length) parts.push(esya.map(x => `${x.id}${x.plus ? ' +' + x.plus : ''}${x.count > 1 ? ' ×' + x.count : ''}`).join(', '));
+      if (not) parts.push(`"${not}"`);
+      await this.admLogPush('odul', label, parts.join(' · '));
+      return J({ ok: true, gonderilen: uids.size, cevrimici: liveCount });
+    }
+
+    if (p === '/admin/yasakla' && req.method === 'POST') {
+      const b = await body(); if (!b) return J({ ok: false, code: 'bozuk' }, 400);
+      const tgt = await resolveTarget(b);
+      if (!tgt.uid && !tgt.hk) return J({ ok: false, code: 'oyuncu_yok' }, 404);
+      const neden = String(b.neden || 'Kural ihlali').trim().slice(0, 180) || 'Kural ihlali';
+      const sureSaat = Math.max(0, Math.min(87600, +b.sureSaat || 0));
+      const bitis = sureSaat > 0 ? now + Math.round(sureSaat * 3600000) : 0;
+      const rec = { uid: tgt.uid, hesap: tgt.hesap || tgt.hk, neden, bitis, tarih: now };
+      if (tgt.uid) await st.put('ban:u:' + tgt.uid, rec);
+      if (tgt.hk) await st.put('ban:h:' + tgt.hk, rec);
+      let kicked = 0;
+      if (tgt.uid) {
+        for (const tc of [...this.conns.values()]) if (tc.st.uid === tgt.uid) {
+          this.send(tc.ws, { t: 'admBan', neden, bitis });
+          try { tc.ws.close(4003, 'banned'); } catch (e) { }
+          kicked++;
+        }
+      }
+      await this.admLogPush('yasakla', tgt.hesap || tgt.uid, `${sureSaat ? sureSaat + ' saat' : 'Kalıcı'} · ${neden}`);
+      return J({ ok: true, atilan: kicked, rec });
+    }
+
+    if (p === '/admin/yasakKaldir' && req.method === 'POST') {
+      const b = await body(); if (!b) return J({ ok: false, code: 'bozuk' }, 400);
+      const tgt = await resolveTarget(b);
+      if (!tgt.uid && !tgt.hk) return J({ ok: false, code: 'oyuncu_yok' }, 404);
+      if (tgt.uid) await st.delete('ban:u:' + tgt.uid);
+      if (tgt.hk) await st.delete('ban:h:' + tgt.hk);
+      await this.admLogPush('yasakKaldir', tgt.hesap || tgt.uid, 'Yasak kaldırıldı');
+      return J({ ok: true });
+    }
+
+    if (p === '/admin/at' && req.method === 'POST') {
+      const b = await body(); if (!b) return J({ ok: false, code: 'bozuk' }, 400);
+      const tgt = await resolveTarget(b);
+      if (!tgt.uid) return J({ ok: false, code: 'oyuncu_yok' }, 404);
+      const neden = String(b.neden || 'Yönetici tarafından oyundan çıkarıldın.').trim().slice(0, 180);
+      let kicked = 0;
+      for (const tc of [...this.conns.values()]) if (tc.st.uid === tgt.uid) {
+        this.send(tc.ws, { t: 'admKick', neden });
+        try { tc.ws.close(4002, 'kicked'); } catch (e) { }
+        kicked++;
+      }
+      await this.admLogPush('at', tgt.hesap || tgt.uid, neden);
+      return J({ ok: true, atilan: kicked });
+    }
+
+    if (p === '/admin/duyuru' && req.method === 'POST') {
+      const b = await body(); if (!b) return J({ ok: false, code: 'bozuk' }, 400);
+      const metin = String(b.metin || '').trim().slice(0, 400);
+      if (!metin) {
+        await st.delete('_adm_duyuru');
+        await this.admLogPush('duyuru', 'Genel', 'Aktif duyuru kaldırıldı');
+        return J({ ok: true, duyuru: null });
+      }
+      const duy = { id: 'd' + now, metin, tarih: now };
+      await st.put('_adm_duyuru', duy);
+      const payload = JSON.stringify({ t: 'admDuyuru', id: duy.id, metin: duy.metin, tarih: duy.tarih });
+      let sent = 0;
+      for (const tc of this.conns.values()) { this.send(tc.ws, payload); sent++; }
+      await this.admLogPush('duyuru', `Tüm sunucu (${sent} kişi)`, metin);
+      return J({ ok: true, duyuru: duy, gonderilen: sent });
+    }
+
+    return J({ ok: false, code: 'yok' }, 404);
   }
 }

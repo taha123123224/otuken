@@ -9,7 +9,7 @@ async function hsApi(path,o){o=o||{};const h={'content-type':'application/json'}
   const r=await fetch(HS.base+'/hesap/'+path,{method:o.m||'GET',headers:h,body:o.b==null?undefined:(typeof o.b==='string'?o.b:JSON.stringify(o.b)),keepalive:!!o.keep,cache:'no-store'});
   let j=null;try{j=await r.json();}catch(e){}return j||{ok:false,code:'ag'};}
 const HS_ERR={ad_gecersiz:'Kullanıcı adı 3–16 karakter olmalı; harf, rakam ve _ kullanabilirsin.',sifre_kisa:'Şifre en az 6 karakter olmalı.',ad_alinmis:'Bu kullanıcı adı alınmış.',
-  yanlis:'Kullanıcı adı ya da şifre yanlış.',cok_deneme:'Çok fazla deneme yaptın. Birkaç dakika sonra tekrar dene.',ag:'Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.',oturum:'Oturumun sona erdi, tekrar giriş yap.',bozuk:'Bir şeyler ters gitti, tekrar dene.'};
+  yanlis:'Kullanıcı adı ya da şifre yanlış.',yasakli:'Bu hesap yönetici tarafından yasaklandı.',cok_deneme:'Çok fazla deneme yaptın. Birkaç dakika sonra tekrar dene.',ag:'Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.',oturum:'Oturumun sona erdi, tekrar giriş yap.',bozuk:'Bir şeyler ters gitti, tekrar dene.'};
 // ---- cloud saves ----
 function hsBundle(){const o={v:1,slots:[],last:null};try{for(let i=0;i<SLOT_COUNT;i++)o.slots.push(store.getItem(slotKey(i)));o.last=store.getItem(LAST_KEY);}catch(e){}return o;}
 function hsPlayed(s){try{const j=JSON.parse(s);return j&&j.p&&j.p.played||0;}catch(e){return -1;}}
@@ -79,7 +79,7 @@ function hsBuild(){if(document.getElementById('hsx'))return;const d=document.cre
     if(!HS.base){err.textContent=HS_ERR.ag;return;}
     go.disabled=true;d.classList.add('wait');try{const b={ad,sifre:pw};if(mode==='kayit'){b.uid=NET.uid;b.key=NET.key;}
       const r=await hsApi(mode==='kayit'?'kayit':'giris',{m:'POST',b,auth:false});
-      if(!r.ok){err.textContent=HS_ERR[r.code]||HS_ERR.bozuk;d.querySelector('.hsx-card').classList.remove('shake');void d.offsetWidth;d.querySelector('.hsx-card').classList.add('shake');return;}
+      if(!r.ok){err.textContent=(r.code==='yasakli'&&r.neden)?(`Hesabın yasaklandı: ${r.neden}${r.bitis>0?' (Bitiş: '+new Date(r.bitis).toLocaleString('tr-TR')+')':' (Kalıcı)'}`):(HS_ERR[r.code]||HS_ERR.bozuk);d.querySelector('.hsx-card').classList.remove('shake');void d.offsetWidth;d.querySelector('.hsx-card').classList.add('shake');return;}
       $q('#hsxPw').value='';$q('#hsxPw2').value='';hsAdopt(r,$q('#hsxRem').checked);try{toast(mode==='kayit'?'Hesabın oluşturuldu':'Hoş geldin, '+r.ad,mode==='kayit'?'Karakterlerin artık buluta kaydediliyor':'Karakterlerin eşitleniyor');}catch(_){}
       hsHide();}catch(x){err.textContent=HS_ERR.ag;}finally{go.disabled=false;d.classList.remove('wait');}};
   $q('#hsxGuest').onclick=()=>{HS.guest=true;try{sessionStorage.setItem('otk_misafir','1');}catch(e){}hsHide();};
