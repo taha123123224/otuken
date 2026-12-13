@@ -25,7 +25,7 @@ function mk3Mount(m,base){const it=m.items&&m.items[0]&&ITEMS[m.items[0][0]];con
   if(it&&it.type==='mountx'){if(MKA.has(m.id)&&!MK3.busy.has(m.id+'#p'))return MKA.get(m.id);const base=ma(Object.assign({},m,{id:m.id+'#bg',items:[]}));if(!MKA.has(m.id))MKA.set(m.id,base);mk3Mount(m,base);return MKA.get(m.id);}
   return ma(m);};}
 // ---- adetli satın alma
-{const pb=ptBuy;ptBuy=function(id){const q=Math.max(1,Math.min(99,(PT.mq&&PT.mq[id])||1));const m=MK.find(x=>x.id===id);if(!m||q===1||m.bag||!P)return pb(id);
+{const pb=ptBuy;ptBuy=function(id){const q=Math.max(1,Math.min(99,(PT.mq&&PT.mq[id])||1));const m=MK.find(x=>x.id===id);const uniq=m&&(m.bag||m.cf||id.startsWith('mk_')||id==='m_pet'||id.startsWith('m_pet_'));if(!m||q===1||uniq||!P)return pb(id);
   const tl=m.tl*q;if(ptTL()<tl){ptToast('Yetersiz Ötüken TL');return;}
   ptModal(`<h3>${m.n} ×${q}</h3><p>${m.d}</p><p><b style="color:#ffe08a">${tlFmt(tl)} TL</b> harcanacak. Kalan: ${tlFmt(ptTL()-tl)} TL</p><div class="row"><button class="pbtn ghost" data-close>Vazgeç</button><button class="pbtn" id="ptOk">Satın al</button></div>`);
   document.getElementById('ptOk').onclick=()=>{document.getElementById('ptModal').classList.remove('on');const need=(m.items||[]).reduce((a,[i2,n])=>a+(ITEMS[i2].stack?1:n*q),0);
@@ -41,13 +41,19 @@ function mk3List(t){const s=(PT.ms||'').toLocaleLowerCase('tr');let L=t==='tum'?
 const mk3Chip=(id,n)=>ITEMS[id]?`<span class="nm-chip" title="${ITEMS[id].name}"><img src="${iconUrl(id,0)}" alt=""><small>${n>1?'×'+n:''}</small></span>`:'';
 function mk3Col(m){const it0=m&&m.items&&m.items[0]&&ITEMS[m.items[0][0]];return (m&&m.c==='efsun'&&it0&&it0.col)||MK_COL[m&&m.c]||'#e8c063';}
 function mk3Cards(t){const L=mk3List(t);PT.mq=PT.mq||{};if(!L.length)return '<div class="nm-empty">Aradığın nesne bulunamadı.</div>';
-  return L.map(m=>{const col=mk3Col(m),q=PT.mq[m.id]||1,own=m.bag&&P&&P.bagPages>=m.bag,poor=ptTL()<m.tl*q;
+  return L.map(m=>{const col=mk3Col(m),uniq=!!(m.bag||m.cf||m.id.startsWith('mk_')||m.id==='m_pet'||m.id.startsWith('m_pet_')),q=uniq?1:(PT.mq[m.id]||1);
+    const ownBag=m.bag&&P&&P.bagPages>=m.bag;
+    const mkKey=m.id.startsWith('mk_')?m.id.slice(3):null,ownMt=!!(mkKey&&P&&P.mounts&&P.mounts.includes(mkKey));
+    const petKey=m.id==='m_pet'?'tilki':(m.id.startsWith('m_pet_')?m.id.slice(6):null),ownPet=!!(petKey&&P&&((P.pets&&P.pets.includes(petKey))||(P.pet&&(P.petK||'tilki')===petKey)));
+    const ownCf=!!(m.cf&&P&&P.cfs&&P.cfs.includes(m.cf));
+    const canSwitch=ownMt||ownPet||ownCf,poor=!canSwitch&&ptTL()<m.tl*q;
+    const btnTxt=ownBag?'Sahipsin':ownMt?(P.mountK===mkKey?'Aktif · Bin':'Seç & Bin'):ownPet?(P.pet&&(P.petK||'tilki')===petKey?'Aktif':'Çağır'):ownCf?(P.cf===m.cf?'Takılı':'Kullan'):'Satın Al';
     const rib=m.id==='m_egokturk'||m.id==='pk_efs_tengri'?['EFSANEVİ','#b88218']:m.tl<=20?['FIRSAT','#c8423a']:m.hot?['POPÜLER','#c9902a']:mk3IsNew(m)?['YENİ','#1d9c8f']:null;
     const tags=(m.tags||[]).slice(0,2).map(x=>`<span>${x}</span>`).join('');
     return `<div class="nm-card" style="--cc:${col}">${rib?`<i class="nm-rib" style="--rc:${rib[1]}"><b>${rib[0]}</b></i>`:''}<div class="nm-pic"><img data-mk="${m.id}" src="${mkArt(m)}" alt=""></div>
       <b class="nm-n">${m.n}</b>${tags?`<div class="nm-tags">${tags}</div>`:''}<div class="nm-pr"><i class="nm-coin">TL</i><b>${tlFmt(m.tl)}</b><span>TL</span>${q>1?` <small>× ${q} = ${tlFmt(m.tl*q)} TL</small>`:''}</div>
       ${m.items&&m.items.length>1?`<div class="nm-chips">${m.items.slice(0,5).map(([id,n])=>mk3Chip(id,n)).join('')}</div>`:''}<div class="nm-d">${m.d}</div>
-      <div class="nm-buy">${m.bag?'':`<div class="nm-q"><button data-mq="${m.id}" data-d="-1">−</button><span>${q}</span><button data-mq="${m.id}" data-d="1">+</button></div>`}<button class="nm-btn" data-buy="${m.id}" ${poor||own?'disabled':''}>${own?'Sahipsin':'Satın Al'}</button></div></div>`;}).join('');}
+      <div class="nm-buy">${uniq?'':`<div class="nm-q"><button data-mq="${m.id}" data-d="-1">−</button><span>${q}</span><button data-mq="${m.id}" data-d="1">+</button></div>`}<button class="nm-btn" data-buy="${m.id}" ${poor||ownBag?'disabled':''}>${btnTxt}</button></div></div>`;}).join('');}
 function mk3Banner(){const H=MK.filter(m=>m.hot);if(!H.length)return '';const i=((PT.bi||0)%H.length+H.length)%H.length,m=H[i],cat=(MK_CAT.find(c=>c[0]===m.c)||['',''])[1],col=mk3Col(m);
   const tags=(m.tags||[]).map(x=>`<span>${x}</span>`).join('');
   return `<div class="nm-ban nm-fr" id="mkBan" style="--cc:${col}"><div class="nm-ban-in"><div class="nm-ban-k">${cat}${m.tl>=99?' <em>EFSANEVİ</em>':' <em>ÖNE ÇIKAN</em>'}</div><h3>${m.n}</h3>

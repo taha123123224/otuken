@@ -1940,8 +1940,10 @@ function pickupDrop(dr){
   burst(dr.x,dr.y-10,dr.gold?'#ffd56b':'#cfe8ff',6,60,.4,2);
   const idx=drops.indexOf(dr);if(idx>=0)drops.splice(idx,1);if(isOpen('inv'))renderInv();return true;}
 function pickupNear(r){let n=0;for(const dr of drops.slice())if(hyp(dr.x-P.x,dr.y-P.y)<r&&pickupDrop(dr))n++;return n;}
-function toggleMount(){if(!P.horse){log('Bir atın yok. Seyis\'ten At Mührü alabilirsin (Sv. 10).','bad');AU.play('err');return;}if(P.dead)return;
-  P.mounted=!P.mounted;burst(P.x,P.y-10,'#d9c4a0',16,90,.5);if(P.mounted)AU.play('mount');log(P.mounted?'Atına bindin.':'Attan indin.');syncMenu();}
+function toggleMount(){if(!P.horse&&!(P.mounts&&P.mounts.length)){log('Bir bineğin yok. Seyis\'ten At Mührü veya Market\'ten Binek alabilirsin.','bad');AU.play('err');return;}if(P.dead)return;
+  if(!P.horse&&P.mounts&&P.mounts.length)P.horse=true;
+  P.mounted=!P.mounted;const mn=(P.mountK&&typeof MOUNTS!=='undefined'&&MOUNTS[P.mountK])?MOUNTS[P.mountK].n:'At';
+  burst(P.x,P.y-10,'#d9c4a0',16,90,.5);if(P.mounted)AU.play('mount');log(P.mounted?`${mn} bineğine bindin.`:`${mn} bineğinden indin.`);syncMenu();}
 
 // ================= QUESTS =================
 function questKill(t){const q=QUESTS[P.q.i];if(!q||!P.q.active||P.q.c>=q.c)return;if(q.t===t){P.q.c++;if(P.q.c>=q.c){toast('Görev tamamlandı',`${q.n} · Köy Muhafızı'na dön`);AU.play('quest');log(`Görev tamamlandı: ${q.n}. Ödül için Köy Muhafızı'na dön.`,'gold');}}}
@@ -4762,7 +4764,7 @@ function itemCard(it,extra=''){const d=ITEMS[it.id];let h=`<div class="card"><di
     if(d.set)h+=setHtml(d);
     if(d.lvl>P.lvl)h+=`<div class="tp-req">⚠ Seviyen yetersiz (Sv. ${d.lvl} gerekli)</div>`;
     if(d.cls&&!d.cls.includes(P.cls))h+=`<div class="tp-req">⚠ Sınıfın bu eşyayı kullanamaz</div>`;}
-  else{h+=`<div class="ct">${{pot:'İksir',mat:'Yükseltme malzemesi',scroll:'Kağıt',efsun:'Efsun eşyası',book:'Beceri eşyası',stone:'Ruh taşı',horse:'Binek',pet:'Yoldaş',elixir:'Süreli güçlendirme',pbook:'Pasif yetenek kitabı',rbook:'Binicilik',fbook:'Kitap',tele:'Işınlanma',box:'Sandık',gold:'Kese',tool:'Alet',fish:'Balık'}[d.type]||'Eşya'}</div><div class="ds">${d.d||''}</div>${d.type==='box'?boxPreview(d.dg):''}`;}
+  else{h+=`<div class="ct">${{pot:'İksir',mat:'Yükseltme malzemesi',scroll:'Kağıt',efsun:'Efsun eşyası',book:'Beceri eşyası',stone:'Ruh taşı',horse:'Binek Mührü',mountx:'Binek Mührü',pet:'Yoldaş Mührü',elixir:'Süreli güçlendirme',pbook:'Pasif yetenek kitabı',rbook:'Binicilik',fbook:'Kitap',tele:'Işınlanma',box:'Sandık',gold:'Kese',tool:'Alet',fish:'Balık'}[d.type]||'Eşya'}</div><div class="ds">${d.d||''}</div>${d.type==='box'?boxPreview(d.dg):''}`;}
   h+=`<div class="tp-foot"><span>Satış değeri</span><b>${fmt(sellPrice(it))} Yang</b></div>${extra}</div>`;return h;}
 function slotHtml(it,attr,lab,cls=''){const c='slot'+(cls?' '+cls:'')+(it&&it._new?' isnew':'');if(!it)return `<button class="${c}" ${attr}>${lab?`<span class="lab">${lab}</span>`:''}</button>`;
   const rc=nameCol(it),rar=rc&&!/ebe1c8/i.test(rc);let at=attr;if(rar)at=at.includes('style="')?at.replace('style="',`style="--rc:${rc};`):at+` style="--rc:${rc}"`;return `<button class="${c}${rar?' rar':''}" ${at}><img src="${iconUrl(it.id,it.plus)}" alt="">${it._new?'<span class="newdot" aria-hidden="true">YENİ</span>':''}${it.count>1?`<span class="cnt">${it.count}</span>`:''}${it.plus?`<span class="plus">+${it.plus}</span>`:''}</button>`;}
@@ -4771,7 +4773,7 @@ function renderInv(){
   const isSel=r=>sel&&r.w===sel.w&&(r.w==='inv'?r.i===sel.i:r.k===sel.k);
   let h='<div class="invtop"><div class="eqgrid">';for(const k of ['helmet','ear','weapon','armor','shield','brace','shoes','neck'])h+=slotHtml(P.eq[k],`data-eq="${k}" style="grid-area:${k}"`,SLOT_N[k],isSel({w:'eq',k})?'sel':'');
   h+=`<div class="eqmid">${CLS[P.cls].n}<br>Sv. ${P.lvl}</div></div><div class="invstats"><div class="isr"><span>Saldırı</span><b>${S.atkMin}–${S.atkMax}</b></div><div class="isr"><span>Büyü</span><b>${S.matk}</b></div><div class="isr"><span>Savunma</span><b>${S.def}</b></div><div class="isr"><span>Max. HP</span><b>${fmt(S.maxHp)}</b></div><div class="isr"><span>Kritik</span><b>%${S.crit.toFixed(1)}</b></div><div class="isr gold"><span>Yang</span><b>${fmt(P.gold)}</b></div><button class="btn" data-act="sort">Çantayı düzenle</button></div></div>
-    <div class="invbar"><span>Çanta</span><small>Sağ tık: seçenekler · Sürükle: taşı / yere at · ${P.inv.slice(0,invCap()).filter(Boolean).length}/${invCap()}</small></div>
+    <div class="invbar"><span>Çanta</span><small>Çift tık: kullan · Sağ tık: menü · ${P.inv.slice(0,invCap()).filter(Boolean).length}/${invCap()}</small><button class="btn" style="padding:3px 9px;font-size:11.5px;margin-left:auto" data-act="mounts">🐎 Binekler</button></div>
     <div class="bagtabs">${[0,1,2,3].map(k=>{const lock=k>=(P.bagPages||3),sl=P.inv.slice(k*INV_PAGE,k*INV_PAGE+INV_PAGE),n=sl.filter(Boolean).length,hn=sl.some(x=>x&&x._new);return `<button class="bagtab${k===BAGPG?' on':''}${lock?' lock':''}${hn?' hasnew':''}" data-bagtab="${k}" title="${lock?'Kilitli · '+fmt(BAG4_PRICE)+' Yang ile açılır':n+' / 45 dolu'}">${['I','II','III','IV'][k]}${lock?' 🔒':`<small>${n}</small>`}</button>`;}).join('')}</div>`;
   if(BAGPG>=(P.bagPages||3)){h+=`<div class="baglock"><div class="h3">IV. Çanta Sayfası</div><p class="muted" style="margin:4px 0 10px">45 yeni yuva daha. Bir kez açarsın, karakterinde kalıcıdır.</p><button class="btn pri" data-act="buybag" ${P.gold>=BAG4_PRICE?'':'disabled'}>${fmt(BAG4_PRICE)} Yang ile aç</button>${P.gold<BAG4_PRICE?`<div class="muted" style="font-size:12px;margin-top:6px">Yeterli Yang yok.</div>`:''}</div>`;}
   else{h+='<div class="invgrid">';const o=BAGPG*INV_PAGE;for(let i=o;i<o+INV_PAGE;i++)h+=slotHtml(P.inv[i],`data-inv="${i}"`,'',isSel({w:'inv',i})?'sel':'');}
@@ -4780,8 +4782,11 @@ function renderInv(){
   if(it){const d=ITEMS[it.id],acts=[];
     if(sel.w==='inv'&&d.slot)acts.push(`<button class="btn pri" data-act="equip">Kuşan</button>`);
     if(sel.w==='eq')acts.push(`<button class="btn" data-act="unequip">Çıkar</button>`);
-    if(['pot','horse','pet','elixir','rbook','fbook','tele','box','gold'].includes(d.type))acts.push(`<button class="btn pri" data-act="use">${d.type==='rbook'||d.type==='fbook'||d.type==='tele'?'Oku':d.type==='box'?'Aç':'Kullan'}</button>`);
+    if(['pot','horse','mountx','pet','elixir','rbook','fbook','tele','box','gold'].includes(d.type))acts.push(`<button class="btn pri" data-act="use">${d.type==='mountx'||d.type==='horse'?'Kullan & Bin':d.type==='pet'?'Çağır':d.type==='rbook'||d.type==='fbook'||d.type==='tele'?'Oku':d.type==='box'||d.type==='gold'?'Aç':'Kullan'}</button>`);
     if(d.type==='pbook')acts.push(`<button class="btn pri" data-act="use">Oku</button>`);
+    if(d.type==='efsun')acts.push(`<button class="btn pri" data-act="use">Efsun Masasında Kullan</button>`);
+    if(d.type==='stone'&&STONES[it.id]){let anyS=0;for(const k in P.eq){const eq=P.eq[k];if(eq&&eq.sock&&eq.sock.includes(null)){anyS=1;acts.push(`<button class="btn pri" data-act="sockeq:${k}">${ITEMS[eq.id].name}'a Tak</button>`);}}if(!anyS)acts.push(`<button class="btn" disabled>Boş taş yuvalı eşya kuşan</button>`);}
+    if(d.type==='scroll')acts.push(`<button class="btn" data-open="smith">Demircide Kullan</button>`);
     if((d.type==='pot'||d.type==='elixir')&&sel.w==='inv')acts.push(`<button class="btn" data-act="quick">Hızlı slota koy</button>`);
     if(d.type==='book')acts.push(`<button class="btn" data-open="skill">Beceriler penceresinde oku</button>`);
     if(d.slot){for(const eid of EFSUN_IDS){const c=countItem(eid);if(c&&efsunCanUse(it,eid))acts.push(`<button class="btn" data-act="efsun:${eid}">${ITEMS[eid].name} (${c})</button>`);}
@@ -4909,7 +4914,9 @@ function invAction(a){if(a==='desel'){sel=null;dropConfirm=false;if(isOpen('inv'
     else if(d.type==='box'){if(freeCount()<3){log('Sandığı açmak için envanterinde en az 3 boş yer aç.','bad');AU.play('err');return;}takeItem(it.id,1);openBox(d.dg);}
     else if(d.type==='gold'){takeItem(it.id,1);const g=Math.round(rint(800,2400)*(1+P.lvl/12));P.gold+=g;AU.play('coin');burst(P.x,P.y-20,'#ffd56b',16,90,.5);log(`Keseden ${fmt(g)} Yang çıktı.`,'gold');}
     else if(d.type==='pet'){if(P.pet){log('Zaten bir yoldaşın var.','sys');return;}takeItem(it.id,1);P.pet=true;PET.x=P.x-30;PET.y=P.y;toast('Ruh tilkisi seninle','Yerdeki ganimetleri senin için toplayacak');AU.play('heal');}
+    else if(d.type==='efsun'){if(typeof efsOpen==='function'){efsOpen(null,it.id);return;}log('Efsunu uygulamak için bir ekipmanın üzerine sürükle.','sys');}
     refreshUI();return;}
+  if(a.startsWith('sockeq:')){const k=a.slice(7),eq=P.eq[k];if(!eq||!eq.sock||!STONES[it.id])return;const idx=eq.sock.indexOf(null);if(idx<0||!takeItem(it.id,1))return;eq.sock[idx]=it.id;log(`${STONES[it.id].n} → ${ITEMS[eq.id].name} yuvasına takıldı!`,'item');AU.play('stone',{v:.6});calc();refreshUI();return;}
   if(a==='efsun'){applyEfsun(it,'e_change');return;}
   if(a==='efsunR'){applyEfsun(it,'e_rare');return;}
   if(a==='takviye'){applyEfsun(it,'e_add');return;}
@@ -5261,7 +5268,7 @@ let CTXREF=null,CTXCONF=false;
 function refFromEl(s){return s.dataset.inv!=null?{w:'inv',i:+s.dataset.inv}:{w:'eq',k:s.dataset.eq};}
 function itemActions(ref){const it=getRef(ref);if(!it)return [];const d=ITEMS[it.id],A=[];
   if(ref.w==='inv'&&d.slot)A.push(['Kuşan','equip','pri']);if(ref.w==='eq')A.push(['Çıkar','unequip']);
-  if(['pot','horse','pet','elixir','rbook','fbook','tele','box','pbook','gold'].includes(d.type))A.push([d.type==='box'||d.type==='gold'?'Aç':/book|tele/.test(d.type)?'Oku':'Kullan','use','pri']);
+  if(['pot','horse','mountx','pet','elixir','rbook','fbook','tele','box','pbook','gold','efsun'].includes(d.type))A.push([d.type==='mountx'||d.type==='horse'?'Kullan & Bin':d.type==='pet'?'Çağır':d.type==='efsun'?'Efsun Masasında Kullan':d.type==='box'||d.type==='gold'?'Aç':/book|tele/.test(d.type)?'Oku':'Kullan','use','pri']);
   if((d.type==='pot'||d.type==='elixir')&&ref.w==='inv')A.push(['Hızlı slota koy','quick']);
   if(d.type==='book')A.push(['Beceriler penceresini aç','open:skill']);
   if(d.slot){let anyE=0;for(const eid of EFSUN_IDS){const c=countItem(eid);if(c){anyE=1;const ok=efsunCanUse(it,eid);A.push([`${ITEMS[eid].name} (${c})`,ok?'efsun:'+eid:'',ok?'':'off']);}}
@@ -6102,7 +6109,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(ds.open){togglePanel(ds.open);if(narrow())$('#menu').classList.remove('open');return;}
   if(ds.close){closePanel(ds.close);return;}
   if(ds.bagtab!=null){BAGPG=+ds.bagtab;sel=null;dropConfirm=false;AU.play('click');renderInv();return;}
-  if(ds.inv!=null){const i=+ds.inv;if(P.inv[i]&&P.inv[i]._new)delete P.inv[i]._new;if(!P.inv[i]){sel=null;}else if(sel&&sel.w==='inv'&&sel.i===i&&e.detail===2){const d=ITEMS[P.inv[i].id];if(d.slot)equipIdx(i);else if(d.type==='pot')usePotion(d.color);return;}else sel={w:'inv',i};dropConfirm=false;
+  if(ds.inv!=null){const i=+ds.inv;if(P.inv[i]&&P.inv[i]._new)delete P.inv[i]._new;if(!P.inv[i]){sel=null;}else if(sel&&sel.w==='inv'&&sel.i===i&&e.detail===2){const d=ITEMS[P.inv[i].id];if(d.slot)equipIdx(i);else if(['pot','horse','mountx','pet','elixir','rbook','fbook','pbook','tele','box','gold','efsun'].includes(d.type))invAction('use');return;}else sel={w:'inv',i};dropConfirm=false;
     if(isOpen('smith')&&P.inv[i]&&ITEMS[P.inv[i].id].slot){smithSel={w:'inv',i};renderSmith();}renderInv();return;}
   if(ds.eq){sel=P.eq[ds.eq]?{w:'eq',k:ds.eq}:null;dropConfirm=false;renderInv();return;}
   if(ds.stat){const k=ds.stat;if(P.statPts>0&&P[k]<90){P[k]++;P.statPts--;calc();refreshUI();}return;}
@@ -6124,7 +6131,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(ds.sell!=null){const i=+ds.sell,it=P.inv[i];if(!it)return;P.gold+=sellPrice(it);log(`${itName(it)} satıldı: ${fmt(sellPrice(it))} Yang`,'gold');AU.play('coin');P.inv[i]=null;if(sel&&sel.w==='inv'&&sel.i===i)sel=null;refreshUI();return;}
   if(ds.hot){const h=ds.hot;if(h[0]==='s')useSkill(+h[1]);else if(h[0]==='f')useQuick(+h[1]);else usePotion(h);return;}
   if(ds.act){const a=ds.act;
-    if(a==='map')return toggleMap();if(a==='mount')return toggleMount();if(a==='upgrade')return doUpgrade();if(a==='help')return openModal('helpM');
+    if(a==='map')return toggleMap();if(a==='mount')return toggleMount();if(a==='mounts'){if(typeof mtOpenStable==='function')mtOpenStable();return;}if(a==='upgrade')return doUpgrade();if(a==='help')return openModal('helpM');
     if(a==='pause')return pauseGame();if(a==='resume')return closeModal('pause');if(a==='settings')return openModal('settings');
     if(a==='savegame'){save();toast('Oyun kaydedildi');return;}if(a==='chan'){closeModal('settings');closeModal('pause');openChannels(null);return;}if(a==='tomenu')return goMenu();
     if(a==='cfgreset'){CFG=Object.assign({},DEF_CFG);applyCfg('quality');resize();renderSettings();return;}
