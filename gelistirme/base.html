@@ -3146,25 +3146,25 @@ function updateHavaFx(R,on){
   if(R.wpn){
     if(!R._hvW||R._hvW.parent!==R.wpn){
       const wg=new THREE.Group();
-      const L=R.tip?Math.max(.55,R.tip.position.y-.04):1.05;
+      const bY=R.base?R.base.position.y:.07,tY=R.tip?R.tip.position.y:1.09,L=Math.max(.46,tY-bY),cY=bY+L*.5;
       // blazing plasma energy sheath hugging the blade
-      const sheath=new THREE.Mesh(new THREE.CylinderGeometry(.028,.066,L*1.12,12,1,true),havaBladeMat());
-      sheath.position.y=.07+L*.54;sheath.renderOrder=7;wg.add(sheath);
+      const sheath=new THREE.Mesh(new THREE.CylinderGeometry(.028,.066,L*1.08,12,1,true),havaBladeMat());
+      sheath.position.y=cY;sheath.renderOrder=7;wg.add(sheath);
       // intense double-helix laser flame ribbon wrapping around the blade
-      const helix=new THREE.Mesh(new THREE.CylinderGeometry(.048,.118,L*1.20,14,1,true),havaArcMat());
-      helix.position.y=.07+L*.56;helix.renderOrder=7;wg.add(helix);
+      const helix=new THREE.Mesh(new THREE.CylinderGeometry(.048,.118,L*1.14,14,1,true),havaArcMat());
+      helix.position.y=cY;helix.renderOrder=7;wg.add(helix);
       // radiant flares along hilt, mid-blade & tip + racing plasma sparks
-      const s0=glowSprite('#fff4a8',.54,wg,.92);s0.position.set(0,.10,0);
-      const s1=glowSprite('#38ffc0',.78,wg,.82);s1.position.set(0,.07+L*.52,0);
-      const s2=starSprite('#38f4ff',.66,wg,.95);s2.position.set(0,.07+L*1.04,0);
+      const s0=glowSprite('#fff4a8',.54,wg,.92);s0.position.set(0,bY,0);
+      const s1=glowSprite('#38ffc0',.78,wg,.82);s1.position.set(0,cY,0);
+      const s2=starSprite('#38f4ff',.66,wg,.95);s2.position.set(0,tY,0);
       const bsp=[];for(let i=0;i<2;i++)bsp.push(starSprite(i%2?'#48ffc8':'#fff298',.28,wg,.95));
-      R.wpn.add(wg);R._hvW=wg;R._hvS=[s0,s1,s2];R._hvHx=helix;R._hvBsp=bsp;R._hvL=L;}
+      R.wpn.add(wg);R._hvW=wg;R._hvS=[s0,s1,s2];R._hvHx=helix;R._hvBsp=bsp;R._hvL=L;R._hvB=bY;}
     R._hvW.visible=true;R._hvHx.rotation.y=now*5.2;
     const f1=.90+.16*Math.sin(now*20),f2=.88+.18*Math.sin(now*15+1.2);
     R._hvS[0].scale.setScalar(.52*f1);R._hvS[1].scale.setScalar(.76*f2);R._hvS[2].scale.setScalar(.64*f1);
-    const L=R._hvL||1;
+    const L=R._hvL||1,bY=R._hvB!=null?R._hvB:.09;
     for(let i=0;i<R._hvBsp.length;i++){const sp=R._hvBsp[i],u=((now*1.8+i*.25)%1),a=now*6+i*1.57;
-      sp.position.set(Math.cos(a)*.065,.09+u*L*1.02,Math.sin(a)*.065);
+      sp.position.set(Math.cos(a)*.065,bY+u*L,Math.sin(a)*.065);
       sp.scale.setScalar((.18+.16*Math.sin(u*Math.PI))*f1);sp.material.opacity=Math.sin(u*Math.PI)*.95;}
   }
 }
@@ -3176,16 +3176,16 @@ function updateGearFx(R,st){
   if(R.wpn&&wp>=4&&!dead){
     if(!R._upW||R._upW.parent!==R.wpn||R._upWLv!==wp){
       if(R._upW&&R._upW.parent)R._upW.parent.remove(R._upW);
-      const wg=new THREE.Group(),L=R.tip?Math.max(.52,R.tip.position.y-.04):1.0,col=upColFor(wp);
+      const wg=new THREE.Group(),bY=R.base?R.base.position.y:.07,tY=R.tip?R.tip.position.y:1.07,L=Math.max(.46,tY-bY),col=upColFor(wp);
       const cnt=wp>=9?3:wp>=7?2:1;const sp=[];
       for(let i=0;i<cnt;i++)sp.push(starSprite(i%2===0?col:'#ffffff',wp>=8?.28:wp>=7?.24:.18,wg,.92));
       let sh=null,tipS=null;
-      if(wp>=7){sh=new THREE.Mesh(new THREE.CylinderGeometry(.016,.040,L*1.04,10,1,true),energyMat(col));sh.position.y=.07+L*.52;sh.renderOrder=6;wg.add(sh);}
-      if(wp>=8){tipS=starSprite(col,wp>=9?.46:.34,wg,.9);tipS.position.set(0,.07+L*.98,0);}
-      R.wpn.add(wg);R._upW=wg;R._upWSp=sp;R._upWL=L;R._upWLv=wp;R._upWTip=tipS;}
-    R._upW.visible=true;const L=R._upWL||1,sp=R._upWSp;
+      if(wp>=7){sh=new THREE.Mesh(new THREE.CylinderGeometry(.016,.040,L*1.04,10,1,true),energyMat(col));sh.position.y=bY+L*.5;sh.renderOrder=6;wg.add(sh);}
+      if(wp>=8){tipS=starSprite(col,wp>=9?.46:.34,wg,.9);tipS.position.set(0,tY,0);}
+      R.wpn.add(wg);R._upW=wg;R._upWSp=sp;R._upWL=L;R._upWB=bY;R._upWLv=wp;R._upWTip=tipS;}
+    R._upW.visible=true;const L=R._upWL||1,bY=R._upWB!=null?R._upWB:.10,sp=R._upWSp;
     for(let i=0;i<sp.length;i++){const u=((now*(wp>=9?1.35:wp>=7?1.05:.75)+i/sp.length)%1),a=now*3.8+i*2.1;
-      const rad=wp>=9?.065:wp>=7?.05:.035;sp[i].position.set(Math.cos(a)*rad,.10+u*L*.94,Math.sin(a)*rad);
+      const rad=wp>=9?.065:wp>=7?.05:.035;sp[i].position.set(Math.cos(a)*rad,bY+u*L*.94,Math.sin(a)*rad);
       const tw=Math.pow(Math.max(0,Math.sin(now*9+i*2.3)),2);sp[i].scale.setScalar((wp>=8?.18:.13)+tw*(wp>=9?.24:wp>=7?.18:.11));sp[i].material.opacity=.35+tw*.65;}
     if(R._upWTip){const f=.82+.28*Math.sin(now*12);R._upWTip.scale.setScalar((wp>=9?.46:.34)*f);}
   }else if(R._upW)R._upW.visible=false;
@@ -3285,7 +3285,7 @@ function buildHumanP(o){const s=o.s||1,root=new THREE.Group(),body=grp(root),hip
       mesh(UBOX,trim,.205,.016,.03,0,-.18,side*.125,pg,false).rotation.x=-side*.35;}
     return {sh,el,hand};};
   R.armL=armF(-1);R.armR=armF(1);
-  if(o.wsub){const w=buildWeapon3(o.wsub,o.wtier||0,o.wplus||0);R.armR.hand.add(w);w.rotation.z=-1.25;w.position.set(.01,-.02,0);R.wpn=w;R.tip=w.userData.tip;R.base=w.userData.base;}
+  if(o.wsub){const w=buildWeapon3(o.wsub,o.wtier||0,o.wplus||0,o.wid);R.armR.hand.add(w);w.rotation.z=-1.25;w.position.set(.01,-.02,0);R.wpn=w;R.tip=w.userData.tip;R.base=w.userData.base;}
   if(o.aura){const a=glowSprite(o.aura,2.2,root,.35);a.position.y=.2;a.scale.set(2.4,.9,1);R.aura=a;}
   root.scale.setScalar(s);return R;}
 // ---- keyframed action poses (channels: r*/l* arm lift Z, sweep Y, abduct A, elbow E; t* torso; w* weapon; legs k*/n*)
@@ -3483,9 +3483,9 @@ function buildHero(o){const root=new THREE.Group(),pose=grp(root,0,.9,0),inner=S
   const mixer=new THREE.AnimationMixer(inner),act={};for(const k of ['Idle','Walk','Run']){const a=mixer.clipAction(HERO.clips[k]);a.play();a.setEffectiveWeight(k==='Idle'?1:0);act[k]=a;}
   const R={root,pose,off,inner,body,bones,mixer,act,hero:1,s:o.s||1,head:H,rig:heroRig(o),A:{},cls:CL?o.cls:null,CL};R.rig.cls=R.cls;
   if(CL){root.updateMatrixWorld(true);try{classGear(R,o,o.cls);}catch(e){console.warn('gear',e);}R.hR=handRig(R,1);R.hL=handRig(R,-1);try{ualHeroRest(R);}catch(e){console.warn('ual rest',e);}}
-  if(o.wsub){const w=buildWeapon3(o.wsub,o.wtier||0,o.wplus||0);root.add(w);R.wpn=w;R.tip=w.userData.tip;R.base=w.userData.base;
-    R.wgy=o.wsub==='fan'?-.05:.04-(o.wsub==='big'?.34:o.wsub==='dagger'?.16:.25)*.42;R.wsc=CL?CL.wsc*(o.wsub==='big'?.95:o.wsub==='fan'?.74:1):1.2;
-    if(o.cls==='nin'){const w2=buildWeapon3(o.wsub,o.wtier||0,o.wplus||0);root.add(w2);R.wpnL=w2;}}
+  if(o.wsub){const w=buildWeapon3(o.wsub,o.wtier||0,o.wplus||0,o.wid);root.add(w);R.wpn=w;R.tip=w.userData.tip;R.base=w.userData.base;
+    R.wgy=(w.userData&&w.userData.gripY!=null)?w.userData.gripY:(o.wsub==='fan'?-.05:.04-(o.wsub==='big'?.34:o.wsub==='dagger'?.16:.25)*.42);R.wsc=CL?CL.wsc*(o.wsub==='big'?.95:o.wsub==='fan'?.74:1):1.2;
+    if(o.cls==='nin'){const w2=buildWeapon3(o.wsub,o.wtier||0,o.wplus||0,o.wid);root.add(w2);R.wpnL=w2;}}
   if(o.cape){const cm=mat(o.cape,{side:THREE.DoubleSide});const cg=new THREE.Group();root.add(cg);const geo=new THREE.PlaneGeometry(.5,.95,1,6);geo.translate(0,-.47,0);const p=geo.attributes.position;
     for(let i=0;i<p.count;i++){const y=p.getY(i);p.setZ(i,-Math.pow(Math.max(0,-y),1.4)*.1);}geo.computeVertexNormals();const cp=new THREE.Mesh(geo,cm);cp.rotation.y=Math.PI/2;cp.castShadow=true;cg.add(cp);R.capeG=cg;R.capeM=cp;}
   if(o.aura){const a=glowSprite(o.aura,2.2,root,.35);a.position.y=.2;a.scale.set(2.4,.9,1);R.aura=a;}
@@ -3822,7 +3822,7 @@ function relModel(obj){const L=LIVE.get(obj);if(!L)return;L.R.root.visible=false
 function sweepModels(){for(const [o,L] of LIVE)if(L.f!==FRAME)relModel(o);}
 const HORSEK={},OH=new WeakMap();
 function appearP(){const c=CLS[P.cls],eg=P.cls==='sura'?'#c890ff':null,w=P.eq.weapon?ITEMS[P.eq.weapon.id]:null,a=P.eq.armor?ITEMS[P.eq.armor.id]:null,h=P.eq.helmet?ITEMS[P.eq.helmet.id]:null,wp=P.eq.weapon?P.eq.weapon.plus:0;
-  return {cls:P.cls,eyeGlow:eg,body:c.body,trim:a&&a.tier>=3?TIER_COL[a.tier]:c.trim,skin:c.skin,hair:c.hair,hs:c.hs,cape:c.cape,scarf:c.scarf,robe:c.robe,pants:c.pants,wsub:w?w.sub:null,wtier:w?w.tier:0,wplus:wp,
+  return {cls:P.cls,eyeGlow:eg,body:c.body,trim:a&&a.tier>=3?TIER_COL[a.tier]:c.trim,skin:c.skin,hair:c.hair,hs:c.hs,cape:c.cape,scarf:c.scarf,robe:c.robe,pants:c.pants,wsub:w?w.sub:null,wid:w?w.id:null,wtier:w?w.tier:0,wplus:wp,
     pauld:a&&a.tier>=1?a.tier:null,plate:a&&a.tier>=2?a.tier:null,helm:h?(h.tier>=2?2:1):0,helmCol:h?TIER_COL[h.tier]:null,aura:wp>=9&&w?TIER_COL[w.tier]:null,aplus:P.eq.armor?P.eq.armor.plus:0,aglow:P.eq.armor&&P.eq.armor.plus>=7?(P.eq.armor.plus-6)*.55:P.eq.armor&&P.eq.armor.plus>=4?(P.eq.armor.plus-3)*.08:0};}
 function appearO(o){const c=CLS[o.c]||CLS.war,w=o.w||[];return {cls:CLS[o.c]?o.c:'war',body:c.body,trim:c.trim,skin:c.skin,hair:c.hair,hs:c.hs,cape:c.cape,scarf:c.scarf,robe:c.robe,pants:c.pants,wsub:w[0]||null,wtier:w[1]||0,wplus:w[2]||0,pauld:w[3]>=1?w[3]:null,plate:w[3]>=2?w[3]:null,aura:(w[2]||0)>=9?TIER_COL[w[1]||0]:null};}
 const MON_CLS={orc:'war',orcchief:'war',skelwar:'war',demon:'sura',darkmonk:'sham',icewitch:'sham',kurganguard:'war',kurganhan:'sura',bogwitch:'sham'};

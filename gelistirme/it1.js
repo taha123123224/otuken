@@ -30,8 +30,9 @@ function ico3Obj(d,plus){const t=d.tier||0,col=TIER_COL[t]||'#c0c6cc',dk=TIER_DA
   const metal=IM(col,{emissive:em}),metalDk=IM(dk,{roughness:.45}),gold=IM(t>=4?'#f0c860':'#c9a24f',{roughness:.28}),leather=IM('#5a3a22',{metalness:0,roughness:.75}),dark=IM('#22160e',{metalness:0,roughness:.8});
   const spin=(o,y,x)=>{o.rotation.y=y;o.rotation.x=x||0;root.add(o);};
   switch(d.type){
-    case 'weapon':{if(typeof buildWeapon3!=='function')return null;const w=buildWeapon3(d.sub,d.tier,plus);icoSwapMats(w);const a=new THREE.Group(),b=new THREE.Group();
-      b.add(w);w.scale.multiplyScalar(1);b.scale.set(1.55,1,1.55);b.rotation.y=Math.PI/2-.42;a.add(b);a.rotation.z=d.sub==='fan'?-.35:-Math.PI/4;root.add(a);return root;}
+    case 'weapon':{if(typeof buildWeapon3!=='function')return null;const w=buildWeapon3(d.sub,d.tier,plus,d.id);icoSwapMats(w);const a=new THREE.Group(),b=new THREE.Group();
+      const isWp3=!!(w.userData&&w.userData.wp3&&!w.userData.tk);
+      b.add(w);w.scale.multiplyScalar(1);b.scale.set(isWp3?1.2:1.55,1,isWp3?1.2:1.55);b.rotation.y=isWp3?.34:(Math.PI/2-.42);a.add(b);a.rotation.z=d.sub==='fan'?-.32:-Math.PI/4;root.add(a);return root;}
     case 'equip':{const s=d.slot,g=new THREE.Group();
       if(s==='armor'){// Metin2-style plate: shaped cuirass, layered pauldrons, gorget, tassets and a belt
         const L=(pts,seg)=>new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vector2(r,y)),seg||32);

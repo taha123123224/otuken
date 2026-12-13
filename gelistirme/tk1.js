@@ -76,16 +76,17 @@ function tkwPrep(sub,scene){scene.updateMatrixWorld(true);const P=[];const v=new
   const tGrip=base+(tGuard-base)*.5;const s=(TKW.len[sub]||1.2)/L;
   inner.quaternion.copy(q);inner.scale.setScalar(s);const off=c.clone().add(a.clone().multiplyScalar(tGrip)).applyQuaternion(q).multiplyScalar(s);inner.position.copy(off.negate());
   outer.userData.tipY=(base+L-tGrip)*s;outer.userData.baseY=(tGuard-tGrip)*s;return outer;}
+const _TKW_IDS={sword0:1,big0:1,dagger0:1,fan0:1};
 function tkwBuild(sub,tier,plus){const f=tkwFile(sub,tier);const S=TKW.src[f];if(!S)tkwLoad(f,sub);if(!S)return null;const g=SkeletonUtils?S.clone(true):S.clone(true);const col=TIER_COL[tier]||'#c0c6cc';
   if((plus|0)>=7){const em=new THREE.Color(col).multiplyScalar(((plus|0)-6)*.12);g.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.emissive=em;}});}
-  const tip=new THREE.Object3D(),base=new THREE.Object3D();tip.position.y=S.userData.tipY||(sub==='fan'?.53:1);base.position.y=S.userData.baseY||.12;g.add(tip);g.add(base);g.userData={tip,base,wp3:1,tk:1};
+  const tip=new THREE.Object3D(),base=new THREE.Object3D();tip.position.y=S.userData.tipY||(sub==='fan'?.53:1);base.position.y=S.userData.baseY||.12;g.add(tip);g.add(base);g.userData={tip,base,wp3:1,tk:1,gripY:0};
   if((plus|0)>=9&&typeof glowSprite==='function')glowSprite(col,.9,g,.5).position.set(0,(tip.position.y)*.5,0);return g;}
-{const bw=buildWeapon3;buildWeapon3=function(sub,tier,plus){if(TKW.list[sub]&&CFG.tripo!==false){const g=tkwBuild(sub,tier,plus);if(g)return g;}return bw(sub,tier,plus);};}
+{const bw=buildWeapon3;buildWeapon3=function(sub,tier,plus,id){const useTk=TKW.list[sub]&&CFG.tripo!==false&&(id?_TKW_IDS[id]:(tier|0)===0);if(useTk){const g=tkwBuild(sub,tier,plus);if(g)return g;}return bw(sub,tier,plus,id);};}
 {const ap=appearP;appearP=function(){const o=ap.apply(this,arguments);try{o.tkw=TKW.n;}catch(e){}return o;};}
 {const ao=appearO;appearO=function(x){const o=ao(x);try{o.tkw=TKW.n;}catch(e){}return o;};}
 {const hi=heroInit;heroInit=function(){const r=hi.apply(this,arguments);try{const w=P&&P.eq&&P.eq.weapon&&ITEMS[P.eq.weapon.id];if(w)tkwLoad(tkwFile(w.sub,w.tier),w.sub);for(const sub in TKW.list)for(const f of TKW.list[sub])tkwLoad(f,sub);}catch(e){}return r;};}
-// simgeler: silahlar kendi 3D Tripo modelinden; zırh simgesi o zırhın Tripo gövdesinden (oyuncunun sınıfına göre)
-{const d0=ic2Draw;ic2Draw=function(g,d){if(d&&d.type==='weapon'&&TKW.list[d.sub])return false;return d0(g,d);};}
+// simgeler: silahlar kendi 3D modelinden (başlangıç 4 silahı Tripo GLB, diğerleri özgün WP3 3D); zırh simgesi Tripo gövdesinden
+{const d0=ic2Draw;ic2Draw=function(g,d){if(d&&d.type==='weapon'&&d.sub!=='rod')return false;return d0(g,d);};}
 {const io=ico3Obj;ico3Obj=function(d,plus){try{if(d&&d.type==='equip'&&d.slot==='armor'&&CFG.tripo!==false){const c=(typeof P!=='undefined'&&P&&P.cls)||'war';const f=tkFile(c,tkNear(c,tkIdx(d.id)));const src=TK.src[f];
     if(src){const sc=SkeletonUtils.clone(src.scene);const root=new THREE.Group(),g=new THREE.Group();g.add(sc);sc.updateMatrixWorld(true);
       let L=null,Rr=null;sc.traverse(b=>{if(b.isBone){if(/LeftArm$/.test(b.name))L=b;if(/RightArm$/.test(b.name))Rr=b;}});
@@ -93,8 +94,8 @@ function tkwBuild(sub,tier,plus){const f=tkwFile(sub,tier);const S=TKW.src[f];if
       g.rotation.y+=-.45;root.add(g);return root;}
     tkLoad(f);}}catch(e){console.warn('zırh simgesi',e);}return io(d,plus);};}
 
-// Tripo silahının merkezi kabzanın ortasıdır: eski modeller için yapılan tutuş kaydırması uygulanmaz
-{const bh=buildHuman;buildHuman=function(o){const R=bh.apply(this,arguments);try{if(R&&R.wpn&&R.wpn.userData&&R.wpn.userData.tk){R.wgy=0;R._tkw=1;}}catch(e){}return R;};}
+// Tripo ve WP3 silahlarının merkezi kabzanın ortasıdır (gripY:0): eski modeller için yapılan tutuş kaydırması uygulanmaz
+{const bh=buildHuman;buildHuman=function(o){const R=bh.apply(this,arguments);try{if(R&&R.wpn&&R.wpn.userData&&(R.wpn.userData.tk||R.wpn.userData.gripY!=null)){R.wgy=R.wpn.userData.gripY||0;R._tkw=1;}}catch(e){}return R;};}
 
 // Tripo gövdesinde silah, gizli iskeletin eline değil GÖRÜNEN elin avucuna oturtulur (her karede): bilek→orta parmak
 // kökü çizgisinin %60'ı, avuç içine doğru biraz derinde. Yön gizli elden gelir (aynı döndürmeler kopyalanır).

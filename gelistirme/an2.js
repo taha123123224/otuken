@@ -34,7 +34,7 @@ function a2Ride(R,st,isMe){const b=R.bones;if(!b||!b.LeftUpLeg||!b.Hips)return;R
   if(R.wpnL&&R.hL){const sc=R.wpnL.scale.x||1;R.hL.grip.getWorldPosition(_a2v2);R.root.worldToLocal(_a2v2);const off=_a2o.set(0,(R.wgy||0)*sc,0).applyQuaternion(R.wpnL.quaternion);R.wpnL.position.copy(_a2v2.sub(off));}}
 // baltalar: sap ucundan tutulsun (kavrama noktası modelin gerçek sap ucundan hesaplanır)
 const A2_POLE={axe:.1,gaxe:.12};
-function a2Grip(R){const w=R.wpn;if(!w||R._wgK===w.uuid)return;R._wgK=w.uuid;const sub=R._wsub;const k=A2_POLE[sub];if(k==null)return;
+function a2Grip(R){const w=R.wpn;if(!w||R._wgK===w.uuid)return;R._wgK=w.uuid;if(w.userData&&w.userData.gripY!=null){R.wgy=w.userData.gripY;return;}const sub=R._wsub;const k=A2_POLE[sub];if(k==null)return;
   w.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(w.matrixWorld).invert(),bx=new THREE.Box3(),m=new THREE.Matrix4();
   w.traverse(o=>{if(o.isMesh&&o.geometry){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();const b=o.geometry.boundingBox.clone().applyMatrix4(m.multiplyMatrices(inv,o.matrixWorld));bx.union(b);}});
   if(isFinite(bx.min.y))R.wgy=bx.min.y+k*(bx.max.y-bx.min.y)*.5;}

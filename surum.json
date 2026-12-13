@@ -1,7 +1,7 @@
 {
-  "surum": "10.54.2",
-  "tarih": "2026-12-13T09:06:15.000Z",
-  "notlar": "Kılıç ve Teber (gaxe) yetenek vuruşlarında oluşan donma giderildi: wp3Sword eksik base noktası eklendi, gaxe yanlışlıkla kılıca yönlenme hatası düzeltildi, updTrail güvenlik/performans koruması ve +1..+9 silah parıltı gölgelendirici ön-derlemesi eklendi",
+  "surum": "10.55.0",
+  "tarih": "2026-12-13T09:20:16.000Z",
+  "notlar": "Tüm silah aileleri (kılıç, büyük kılıç, pala, balta, teber, hançer, kama, yelpaze) eşyaya özel benzersiz dövme çelik/rünlü 3B tasarımlara ve 3B simgelere kavuştu; balta/teber el tutuşu ve Hava Kılıcı aura hizalaması düzeltildi",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 1942073,
-      "sha256": "92548769bb24ed8349b9e79a270decb96128e5f4e9655a4e53042601dd290e4d"
+      "boyut": 1958669,
+      "sha256": "cb600c1b562f146343173917db3bb538580b9ab0d061cb1226332c2a69e489a5"
     },
     {
       "yol": "site/bg.webp",
@@ -596,5 +596,5 @@
       "sha256": "ce3671075f7d8f1a5eb1695e459d0abfd785df9c152db2f6fef06ec59da64690"
     }
   ],
-  "not": "Kılıç ve Teber (gaxe) yetenek vuruşlarında oluşan donma giderildi: wp3Sword eksik base noktası eklendi, gaxe yanlışlıkla kılıca yönlenme hatası düzeltildi, updTrail güvenlik/performans koruması ve +1..+9 silah parıltı gölgelendirici ön-derlemesi eklendi"
+  "not": "Tüm silah aileleri (kılıç, büyük kılıç, pala, balta, teber, hançer, kama, yelpaze) eşyaya özel benzersiz dövme çelik/rünlü 3B tasarımlara ve 3B simgelere kavuştu; balta/teber el tutuşu ve Hava Kılıcı aura hizalaması düzeltildi"
 }
