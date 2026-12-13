@@ -19,38 +19,67 @@ function zmLoad(){if(ZM.ready)return ZM.ready;
       t.onUpdate=()=>{t.image={width:S,height:S,depth:L,data:null};};return t;};
     try{ZM.C=await mk('c',true);ZM.N=await mk('n',false);ZM.ok=true;}catch(e){console.warn('zemin dokuları yüklenemedi',e);ZM.ok=false;}})();
   return ZM.ready;}
-// per-tile layer weights → two RGBA textures (MW×MH), softened by a 3×3 blur
-function zmSplat(){const n=MW*MH,L=8,w=new Float32Array(n*L);
+// per-tile layer weights → two RGBA textures (MW×MH):
+// 10.60: Biyom tabanı 2 geçişli geniş yumuşatma (16-20 karelik doğal bölge geçiş kuşağı) ile eritilir;
+// yollar, taş meydanlar ve su kıyıları ise net 3×3 kenarla üstüne bindirilir (ani kar/çayır kesilmesi biter!).
+function zmSplat(){const n=MW*MH,L=8,wb=new Float32Array(n*L),wo=new Float32Array(n*L),om=new Float32Array(n);
   const water=i=>ground[i]===3;const sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
   for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const i=y*MW+x,o=i*L,gd=ground[i],z=ZT[i],s=solid[i],nn=nz[i],h=hash(x*3+1,y*5+2);
-    const set=(k,v)=>{w[o+k]+=v;};
-    if(gd===1){set(2,1);if(z===4)set(6,.6);}
-    else if(gd===2||gd===5){set(3,1);}
-    else if(gd===6){set(4,.55);set(2,.45);}
-    else if(gd===3){set(5,.6);set(2,.4);}
-    else if(gd===4){set(6,1);}
-    else if(s===8){set(4,1);}
-    else switch(z){
-      case 0:case 1:set(0,1);set(1,sm(.72,.95,nn)*.5);set(7,sm(.15,0,nn)*.35);break;
-      case 2:set(0,.55);set(1,.45+sm(.5,.9,nn)*.4);break;
-      case 3:set(0,.35);set(7,.35+sm(.4,.8,nn)*.3);set(1,.25);break;
-      case 4:set(6,1);set(4,sm(.7,.95,nn)*.4);break;
-      case 5:case 6:case 8:set(4,.5);set(2,.5);break;
-      case 7:set(4,.8);set(6,.25);break;
-      case 9:set(7,1);set(2,sm(.75,1,nn)*.4);set(0,sm(.2,0,nn)*.3);break;
-      case 10:set(1,.5);set(2,.3);set(0,.25);break;
-      case 11:set(1,.65);set(0,.35);break;
-      case 12:set(5,.75);set(4,.25+sm(.6,.9,nn)*.3);break;
-      case 13:set(7,.55);set(4,.25);set(2,.2);break;
-      default:set(0,1);}
-    if((s===1||s===5)&&gd!==1&&gd!==2)set(1,.7);
-    if(s===4)set(4,.5);
-    if(gd!==3&&gd!==1&&(z<5||z>8)){let wa=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<MW&&yy<MH&&water(yy*MW+xx))wa++;}if(wa)set(z===4?6:5,.35+wa*.12);}
-    if(h<.03&&gd===0&&z<4)set(2,.5);}
-  const b=new Float32Array(n*L);
-  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const o=(y*MW+x)*L;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=clamp(x+dx,0,MW-1),yy=clamp(y+dy,0,MH-1),q=(yy*MW+xx)*L,f=dx===0&&dy===0?4:dx===0||dy===0?2:1;for(let k=0;k<L;k++)b[o+k]+=w[q+k]*f;}}
+    const setB=(k,v)=>{wb[o+k]+=v;},setO=(k,v)=>{wo[o+k]+=v;};
+    // 1) Biyom taban ağırlıkları (geniş geçiş kuşağı için yumuşatılacak)
+    switch(z){
+      case 0:case 1:setB(0,1);setB(1,sm(.72,.95,nn)*.5);setB(7,sm(.15,0,nn)*.35);break;
+      case 2:setB(0,.55);setB(1,.45+sm(.5,.9,nn)*.4);break;
+      case 3:setB(0,.32);setB(7,.38+sm(.4,.8,nn)*.3);setB(1,.28);break;
+      case 4:setB(6,1);setB(4,sm(.7,.95,nn)*.4);break;
+      case 5:case 6:case 8:setB(4,.5);setB(2,.5);break;
+      case 7:setB(4,.8);setB(6,.25);break;
+      case 9:setB(7,1);setB(2,sm(.75,1,nn)*.4);setB(0,sm(.2,0,nn)*.3);break;
+      case 10:setB(1,.5);setB(2,.3);setB(0,.25);break;
+      case 11:setB(1,.65);setB(0,.35);break;
+      case 12:setB(5,.75);setB(4,.25+sm(.6,.9,nn)*.3);break;
+      case 13:setB(7,.55);setB(4,.25);setB(2,.2);break;
+      default:setB(0,1);}
+    if((s===1||s===5)&&gd!==1&&gd!==2)setB(1,.55);
+    if(s===4)setB(4,.45);
+    if(h<.03&&gd===0&&z<4)setB(2,.45);
+    // 2) Yapısal net katmanlar (yol, taş meydan, su kıyısı, buz, dağ duvarı)
+    if(gd===1){setO(2,1);if(z===4)setO(6,.45);om[i]=1;}
+    else if(gd===2||gd===5){setO(3,1);om[i]=1;}
+    else if(gd===6){setO(4,.55);setO(2,.45);om[i]=1;}
+    else if(gd===3){setO(5,.6);setO(2,.4);om[i]=1;}
+    else if(gd===4){setO(6,1);om[i]=1;}
+    else if(s===8){setO(4,1);om[i]=1;}
+    else if(z<5||z>8){let wa=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<MW&&yy<MH&&water(yy*MW+xx))wa++;}if(wa){setO(z===4?6:5,.42+wa*.14);om[i]=Math.min(1,.55+wa*.1);}}}
+  // Biyom tabanını 2 geçişli hızlı kutu bulanıklaştırma ile yumuşat (yarıçap 7 -> ~16-20 kare organik geçiş!)
+  const tmp=new Float32Array(n*L);
+  const blurPass=(src,dst,R)=>{const inv=1/(2*R+1);
+    // Yatay geçiş
+    for(let y=0;y<MH;y++){const row=y*MW;const acc=new Float32Array(L);
+      for(let dx=-R;dx<=R;dx++){const xx=clamp(dx,0,MW-1)*L+row*L;for(let k=0;k<L;k++)acc[k]+=src[xx+k];}
+      for(let x=0;x<MW;x++){const o=(row+x)*L;for(let k=0;k<L;k++)tmp[o+k]=acc[k]*inv;
+        const x0=clamp(x-R,0,MW-1),x1=clamp(x+R+1,0,MW-1),o0=(row+x0)*L,o1=(row+x1)*L;
+        for(let k=0;k<L;k++)acc[k]+=src[o1+k]-src[o0+k];}}
+    // Dikey geçiş
+    for(let x=0;x<MW;x++){const acc=new Float32Array(L);
+      for(let dy=-R;dy<=R;dy++){const yy=clamp(dy,0,MH-1)*MW*L+x*L;for(let k=0;k<L;k++)acc[k]+=tmp[yy+k];}
+      for(let y=0;y<MH;y++){const o=(y*MW+x)*L;for(let k=0;k<L;k++)dst[o+k]=acc[k]*inv;
+        const y0=clamp(y-R,0,MH-1),y1=clamp(y+R+1,0,MH-1),o0=(y0*MW+x)*L,o1=(y1*MW+x)*L;
+        for(let k=0;k<L;k++)acc[k]+=tmp[o1+k]-tmp[o0+k];}}};
+  const wb2=new Float32Array(n*L);
+  blurPass(wb,wb2,7);blurPass(wb2,wb,6);
+  // Yapısal katmanlara 3×3 yumuşak kenar ver ve biyom tabanının üstüne harmanla
   const A=new Uint8Array(n*4),B=new Uint8Array(n*4);
-  for(let i=0;i<n;i++){let t=0;for(let k=0;k<L;k++)t+=b[i*L+k];t=t||1;for(let k=0;k<4;k++){A[i*4+k]=Math.round(b[i*L+k]/t*255);B[i*4+k]=Math.round(b[i*L+4+k]/t*255);}}
+  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const idx=y*MW+x,o=idx*L;
+    let omS=0;const ov=[0,0,0,0,0,0,0,0];
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=clamp(x+dx,0,MW-1),yy=clamp(y+dy,0,MH-1),qi=yy*MW+xx,f=dx===0&&dy===0?4:dx===0||dy===0?2:1;
+      omS+=om[qi]*f;if(om[qi]>0){const q=qi*L;for(let k=0;k<L;k++)ov[k]+=wo[q+k]*f;}}
+    const blend=clamp(omS/16,0,1);
+    let bSum=0,oSum=0;for(let k=0;k<L;k++){bSum+=wb[o+k];oSum+=ov[k];}bSum=bSum||1;oSum=oSum||1;
+    let tot=0;const fin=[0,0,0,0,0,0,0,0];
+    for(let k=0;k<L;k++){fin[k]=(wb[o+k]/bSum)*(1-blend)+(ov[k]/oSum)*blend;tot+=fin[k];}
+    tot=tot||1;
+    for(let k=0;k<4;k++){A[idx*4+k]=Math.round(fin[k]/tot*255);B[idx*4+k]=Math.round(fin[4+k]/tot*255);}}
   const tx=d=>{const t=new THREE.DataTexture(d,MW,MH,THREE.RGBAFormat,THREE.UnsignedByteType);t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return t;};
   ZM.W0=tx(A);ZM.W1=tx(B);}
 function zmMaterial(){const Q=zmQ();const det=new THREE.CanvasTexture(GRAIN);det.wrapS=det.wrapT=THREE.RepeatWrapping;
@@ -75,11 +104,12 @@ uniform sampler2DArray zC,zN;uniform sampler2D zW0,zW1,detailMap;uniform vec3 zA
  for(int i=0;i<8;i++){sc[i]=-9.;if(w[i]<.015)continue;
    vec3 c=texture(zC,vec3(uv,float(i))).rgb;${Q>=1?'vec3 nn=texture(zN,vec3(uv,float(i))).rgb;':'vec3 nn=vec3(.5,.5,.5);'}
    ${Q>=2?'if(am>.01){vec3 c2=texture(zC,vec3(uv2,float(i))).rgb;vec3 n2=texture(zN,vec3(uv2,float(i))).rgb;c=mix(c,c2,am);nn=mix(nn,n2,am);}':''}
-   c*=i==0?vec3(1.0,1.0,1.0):i==7?vec3(1.08,1.06,1.):i==1?vec3(1.05,1.05,1.):vec3(1.);cs[i]=c;ns[i]=nn;sc[i]=w[i]+nn.b*${Q>=1?'.55':'0.'};mx=max(mx,sc[i]);}
+   c*=i==0?vec3(1.0,1.0,1.0):i==7?vec3(1.08,1.06,1.):i==1?vec3(1.05,1.05,1.):vec3(1.);cs[i]=c;ns[i]=nn;sc[i]=w[i]+nn.b*${Q>=1?'.48':'0.'}+(i==6?(dn*.14+dn2*.10-.12)*step(.04,w[6])*step(w[6],.96):0.);mx=max(mx,sc[i]);}
  vec3 col=vec3(0.),ref=vec3(0.);vec2 nr=vec2(0.);float tw=0.;
- for(int i=0;i<8;i++){float f=max(sc[i]-mx+.2,0.);if(f<=0.)continue;col+=cs[i]*f;nr+=(ns[i].rg*2.-1.)*f;ref+=zAvg[i]*f;tw+=f;}
+ float bw=mix(.34,.18,smoothstep(.45,.85,w[3]));
+ for(int i=0;i<8;i++){float f=max(sc[i]-mx+bw,0.);if(f<=0.)continue;col+=cs[i]*f;nr+=(ns[i].rg*2.-1.)*f;ref+=zAvg[i]*f;tw+=f;}
  col/=tw;nr/=tw;ref/=tw;
- float cg=clamp(w[0],0.,1.);vec3 tint=clamp(macro/max(ref,vec3(.03)),vec3(.55),vec3(1.6));col*=mix(vec3(1.),tint,mix(.38,.08,cg))*mix(.9+.2*dn,.96+.08*dn,cg);
+ float cg=clamp(w[0],0.,1.);vec3 tint=clamp(macro/max(ref,vec3(.03)),vec3(.55),vec3(1.6));col*=mix(vec3(1.),tint,mix(.34,.08,cg))*mix(.9+.2*dn,.96+.08*dn,cg);
  col*=1.-w[6]*.14;
  // Yongan meydanı taş döşeme içinde zarif dairesel bordür şeritleri (saf taş görünümü korunur)
  if(w[3]>.72){float vd=length(zWP.xz-vec2(${VCX}.0,${VCY}.0));float r1=1.-smoothstep(.08,.36,abs(vd-5.2));float r2=1.-smoothstep(.08,.38,abs(vd-13.2));
@@ -87,7 +117,7 @@ uniform sampler2DArray zC,zN;uniform sampler2D zW0,zW1,detailMap;uniform vec3 zA
  diffuseColor.rgb=col;zNrm=nr;zCg=cg;}
 if(uCS>0.){vec2 wxz=zWP.xz;float cn=texture2D(detailMap,wxz*.0042+uCT*vec2(.0016,.0007)).r*.6+texture2D(detailMap,wxz*.0105+uCT*vec2(.0021,.0011)).r*.4;diffuseColor.rgb*=1.-smoothstep(.5,.68,cn)*uCS;}`)
      .replace('#include <normal_fragment_maps>',Q>=1?`#include <normal_fragment_maps>
-{vec3 gN=normalize(vTN);vec3 T=normalize(vec3(1.,0.,0.)-gN*gN.x);vec3 B=cross(T,gN);vec3 wn=normalize(gN+(T*zNrm.x-B*zNrm.y)*mix(.62,.20,zCg));normal=normalize((viewMatrix*vec4(wn,0.)).xyz);}`:'#include <normal_fragment_maps>');};
+{vec3 gN=normalize(vTN);vec3 T=normalize(vec3(1.,0.,0.)-gN*gN.x);vec3 B=cross(T,gN);vec3 wn=normalize(gN+(T*zNrm.x-B*zNrm.y)*mix(.72,.20,zCg));normal=normalize((viewMatrix*vec4(wn,0.)).xyz);}`:'#include <normal_fragment_maps>');};
   m.customProgramCacheKey=()=>'zmPBR'+Q;return m;}
 {const bt=buildTerrainTexture;buildTerrainTexture=async function(prog){const p=zmLoad();const r=await bt(prog);await p;return r;};}
 {const bt=buildTerrain;buildTerrain=function(){const r=bt.apply(this,arguments);

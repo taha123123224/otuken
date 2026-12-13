@@ -93,62 +93,111 @@ function koyHouses(){// map generation: footprints become solid house tiles
   for(const p of KOY_PL)if(p[4]){const tx=Math.floor(VCX+p[1]),ty=Math.floor(VCY+p[2]);if(!solid[ty*MW+tx])solid[ty*MW+tx]=7;}
   for(const [a,r] of KOY_LAMP){const [lx,ly]=koyLamp(a,r),tx=Math.floor(VCX+lx),ty=Math.floor(VCY+ly);if(!solid[ty*MW+tx])solid[ty*MW+tx]=7;}
   // Yongan Meydanı merkez şadırvan kaidesi (oyuncu doğuş noktası VCX+0.5, VCY+1.6'dan tamamen açık)
-  const fx=VCX,fz=VCY-1.6;for(let ty=Math.floor(fz-2);ty<=Math.ceil(fz+2);ty++)for(let tx=Math.floor(fx-2);tx<=Math.ceil(fx+2);tx++){if(Math.hypot(tx+.5-fx,ty+.5-fz)<1.82&&!solid[ty*MW+tx])solid[ty*MW+tx]=7;}}
-let _YF_ANIM=null;
+  const fx=VCX,fz=VCY-1.6;for(let ty=Math.floor(fz-3);ty<=Math.ceil(fz+3);ty++)for(let tx=Math.floor(fx-3);tx<=Math.ceil(fx+3);tx++){if(Math.hypot(tx+.5-fx,ty+.5-fz)<2.18&&!solid[ty*MW+tx])solid[ty*MW+tx]=7;}}
+let _YF_ANIM=null,_YF_TEX=null;
+function fountTextures(){if(_YF_TEX)return _YF_TEX;
+  // 1) 512x512 sıcak krem mermer & oyma taş dokusu + kabartma normal haritası
+  const S=512,mc=document.createElement('canvas'),mn=document.createElement('canvas');mc.width=mc.height=mn.width=mn.height=S;
+  const g=mc.getContext('2d'),ng=mn.getContext('2d'),rr=mulberry(419);
+  const gr=g.createLinearGradient(0,0,S,S);gr.addColorStop(0,'#dfd6c4');gr.addColorStop(.5,'#d4c9b4');gr.addColorStop(1,'#c7baa2');g.fillStyle=gr;g.fillRect(0,0,S,S);
+  ng.fillStyle='#8080ff';ng.fillRect(0,0,S,S);
+  // mermer damarları ve ince taş gözenekleri
+  for(let k=0;k<48;k++){g.strokeStyle=k%3?'rgba(135,120,98,.16)':'rgba(255,250,238,.22)';g.lineWidth=1+rr()*3.2;g.beginPath();
+    let x=rr()*S,y=rr()*S;g.moveTo(x,y);for(let s=0;s<6;s++){x+=(rr()-.4)*90;y+=(rr()-.5)*65;g.lineTo(x,y);}g.stroke();}
+  for(let k=0;k<900;k++){g.fillStyle=rr()<.5?'rgba(80,70,56,.08)':'rgba(255,252,244,.10)';g.fillRect(rr()*S,rr()*S,1+rr()*4,1+rr()*3);}
+  // yatay taş blok derzleri & oyma silme çizgileri
+  for(let y=0;y<S;y+=64){g.fillStyle='rgba(70,60,48,.32)';g.fillRect(0,y,S,3);g.fillStyle='rgba(255,250,238,.22)';g.fillRect(0,y+3,S,2);
+    ng.fillStyle='#8050ff';ng.fillRect(0,y,S,3);ng.fillStyle='#80b0ff';ng.fillRect(0,y+3,S,3);
+    for(let x=(y/64&1)?64:0;x<S;x+=128){g.fillStyle='rgba(70,60,48,.26)';g.fillRect(x,y,2,64);ng.fillStyle='#5880ff';ng.fillRect(x,y,2,64);}}
+  const mMap=new THREE.CanvasTexture(mc);mMap.colorSpace=THREE.SRGBColorSpace;mMap.wrapS=mMap.wrapT=THREE.RepeatWrapping;mMap.repeat.set(2,2);mMap.anisotropy=16;
+  const mNrm=new THREE.CanvasTexture(mn);mNrm.wrapS=mNrm.wrapT=THREE.RepeatWrapping;mNrm.repeat.set(2,2);mNrm.anisotropy=16;
+  // 2) 256x256 turkuaz havuz suyu kaustik ve dalga dokusu
+  const wc=document.createElement('canvas');wc.width=wc.height=256;const wg=wc.getContext('2d');
+  const wgr=wg.createRadialGradient(128,128,12,128,128,128);wgr.addColorStop(0,'#46d0dc');wgr.addColorStop(.55,'#1e9db4');wgr.addColorStop(1,'#0f6078');
+  wg.fillStyle=wgr;wg.fillRect(0,0,256,256);
+  for(let k=0;k<44;k++){wg.strokeStyle='rgba(195,252,255,.26)';wg.lineWidth=1.5+rr()*2;wg.beginPath();wg.arc(rr()*256,rr()*256,10+rr()*26,0,TAU);wg.stroke();}
+  for(let k=0;k<95;k++){wg.fillStyle='rgba(220,255,255,.22)';wg.beginPath();wg.ellipse(rr()*256,rr()*256,3+rr()*9,1.5+rr()*3,rr()*Math.PI,0,TAU);wg.fill();}
+  const wMap=new THREE.CanvasTexture(wc);wMap.colorSpace=THREE.SRGBColorSpace;wMap.wrapS=wMap.wrapT=THREE.RepeatWrapping;wMap.anisotropy=16;
+  return _YF_TEX={mMap,mNrm,wMap};
+}
 function buildYonganFountain(){
   if(_YF_ANIM||typeof SC==='undefined')return;
   const fx=VCX,fz=VCY-1.6,fy=hAt(fx,fz)-.02;
   const G=new THREE.Group();G.position.set(fx,fy,fz);
-  const st=typeof wlStone==='function'?wlStone('#b8afa0',fx,fz,0):new THREE.MeshStandardMaterial({color:0xb8afa0,roughness:.85});
-  const stD=typeof wlStone==='function'?wlStone('#888072',fx,fz,1):new THREE.MeshStandardMaterial({color:0x888072,roughness:.9});
-  const gold=new THREE.MeshStandardMaterial({color:0xe2b44f,emissive:0x3c2604,emissiveIntensity:.32,roughness:.24,metalness:.88,envMap:typeof ENVMAP!=='undefined'?ENVMAP:null,envMapIntensity:1.25});
-  const iron=new THREE.MeshStandardMaterial({color:0x2b2824,roughness:.45,metalness:.78,envMap:typeof ENVMAP!=='undefined'?ENVMAP:null,envMapIntensity:.75});
+  const T2=fountTextures(),ev=typeof ENVMAP!=='undefined'?ENVMAP:null;
+  const marble=new THREE.MeshStandardMaterial({map:T2.mMap,normalMap:T2.mNrm,normalScale:new THREE.Vector2(.55,.55),color:0xf2eadc,roughness:.48,metalness:.06,envMap:ev,envMapIntensity:.55});
+  const marbleD=new THREE.MeshStandardMaterial({map:T2.mMap,normalMap:T2.mNrm,normalScale:new THREE.Vector2(.65,.65),color:0xc8beaa,roughness:.58,metalness:.05,envMap:ev,envMapIntensity:.42});
+  const stoneB=typeof wlStone==='function'?wlStone('#989082',fx,fz,1):marbleD;
+  const gold=new THREE.MeshStandardMaterial({color:0xe8ba52,emissive:0x422a06,emissiveIntensity:.35,roughness:.22,metalness:.90,envMap:ev,envMapIntensity:1.35});
+  const bronze=new THREE.MeshStandardMaterial({color:0x7c5a2a,roughness:.36,metalness:.78,envMap:ev,envMapIntensity:.95});
+  const wMat=new THREE.MeshStandardMaterial({map:T2.wMap,color:0x36c4d8,emissive:0x0b4c5e,emissiveIntensity:.38,roughness:.08,metalness:.14,transparent:true,opacity:.90,envMap:ev,envMapIntensity:1.45});
   const add=(geo,mat,x,y,z,rx=0,ry=0,rz=0,cs=true)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.castShadow=cs;m.receiveShadow=true;G.add(m);return m;};
-  // Sekizgen basamaklı taş kaide ve oyma havuz duvarı
-  add(new THREE.CylinderGeometry(2.08,2.22,.22,8),stD,0,.11,0,0,Math.PI/8);
-  add(new THREE.CylinderGeometry(1.86,1.96,.20,8),st,0,.31,0,0,Math.PI/8);
-  for(let k=0;k<8;k++){const a=k/8*TAU+Math.PI/8,mx=Math.cos(a)*1.62,mz=Math.sin(a)*1.62;
-    add(new THREE.BoxGeometry(1.36,.52,.24),st,mx,.65,mz,0,-a+Math.PI/2);
-    add(new THREE.BoxGeometry(1.44,.11,.32),stD,mx,.93,mz,0,-a+Math.PI/2);
-    const ca=a+Math.PI/8;add(new THREE.CylinderGeometry(.13,.15,.64,6),stD,Math.cos(ca)*1.74,.70,Math.sin(ca)*1.74);}
-  // Havuz içi koyu taş taban + berrak turkuaz su yüzeyi
-  add(new THREE.CylinderGeometry(1.52,1.52,.12,16),stD,0,.44,0,0,0,0,false);
-  const wMat=new THREE.MeshStandardMaterial({color:0x2698b0,emissive:0x0a3846,emissiveIntensity:.32,roughness:.09,metalness:.14,transparent:true,opacity:.88,envMap:typeof ENVMAP!=='undefined'?ENVMAP:null,envMapIntensity:1.35});
-  const waterDisc=add(new THREE.CylinderGeometry(1.53,1.53,.06,24),wMat,0,.81,0,0,0,0,false);
-  // Merkez yontma taş sütun + çift kademeli çanak + altın Göktürk güneş alemi
-  add(new THREE.CylinderGeometry(.42,.52,.85,8),stD,0,.85,0,0,Math.PI/8);
-  add(new THREE.CylinderGeometry(.82,.42,.26,12),st,0,1.35,0);
-  add(new THREE.CylinderGeometry(.76,.76,.05,16),wMat,0,1.49,0,0,0,0,false);
-  add(new THREE.CylinderGeometry(.24,.30,.92,10),st,0,1.90,0);
-  add(new THREE.CylinderGeometry(.46,.22,.20,12),stD,0,2.42,0);
-  add(new THREE.TorusGeometry(.28,.045,8,18),gold,0,2.56,0,Math.PI/2);
-  add(new THREE.SphereGeometry(.19,14,12),gold,0,2.78,0);
-  add(new THREE.ConeGeometry(.07,.48,8),gold,0,3.12,0);
-  // 4 bronz su oluğu + 4 köşe taş meşale/mangal (gece altın parıltı)
+  // 3 kademeli mermer sekizgen basamak kaidesi
+  add(new THREE.CylinderGeometry(2.38,2.52,.18,8),stoneB,0,.09,0,0,Math.PI/8);
+  add(new THREE.CylinderGeometry(2.14,2.24,.17,8),marbleD,0,.26,0,0,Math.PI/8);
+  add(new THREE.CylinderGeometry(1.92,2.00,.15,8),marble,0,.42,0,0,Math.PI/8);
+  // Oyma sekizgen mermer havuz duvarı + bronz rozetler + köşe mermer babaları
+  for(let k=0;k<8;k++){const a=k/8*TAU+Math.PI/8,mx=Math.cos(a)*1.74,mz=Math.sin(a)*1.74;
+    add(new THREE.BoxGeometry(1.46,.62,.24),marble,mx,.78,mz,0,-a+Math.PI/2);
+    add(new THREE.BoxGeometry(1.56,.13,.34),marbleD,mx,1.12,mz,0,-a+Math.PI/2);
+    // Dış yüz kabartma altın/bronz madalyon
+    add(new THREE.CylinderGeometry(.16,.16,.05,12),bronze,Math.cos(a)*1.87,.78,Math.sin(a)*1.87,Math.PI/2,0,-a+Math.PI/2,false);
+    add(new THREE.CylinderGeometry(.09,.09,.06,10),gold,Math.cos(a)*1.88,.78,Math.sin(a)*1.88,Math.PI/2,0,-a+Math.PI/2,false);
+    // 8 köşe yivli sütuncuk + mermer küre başlık
+    const ca=a+Math.PI/8,cx0=Math.cos(ca)*1.87,cz0=Math.sin(ca)*1.87;
+    add(new THREE.CylinderGeometry(.14,.16,.76,8),marbleD,cx0,.84,cz0);
+    add(new THREE.SphereGeometry(.11,10,8),marble,cx0,1.28,cz0);
+    add(new THREE.TorusGeometry(.12,.022,6,14),gold,cx0,1.19,cz0,Math.PI/2);}
+  // Havuz içi serin taş taban + berrak hareketli turkuaz su yüzeyi
+  add(new THREE.CylinderGeometry(1.64,1.64,.14,16),stoneB,0,.52,0,0,0,0,false);
+  const waterDisc=add(new THREE.CylinderGeometry(1.66,1.66,.06,24),wMat,0,.96,0,0,0,0,false);
+  // 3 kademeli lotus mermer merkez sütun (LatheGeometry ile akıcı oyma profil)
+  const colPts=[[.54,0],[.50,.18],[.40,.34],[.34,.85],[.38,1.02],[.72,1.18],[.96,1.38],[.92,1.50],[.34,1.38],[.28,1.98],[.54,2.14],[.62,2.28],[.58,2.36],[.22,2.26],[.18,2.62],[.02,2.70]].map(([r,y])=>new THREE.Vector2(r,y));
+  add(new THREE.LatheGeometry(colPts,16),marble,0,.52,0);
+  // Orta ve üst lotus çanakların içi parıldayan su + altın bilezikler
+  add(new THREE.CylinderGeometry(.86,.86,.05,20),wMat,0,1.94,0,0,0,0,false);
+  add(new THREE.CylinderGeometry(.52,.52,.05,16),wMat,0,2.82,0,0,0,0,false);
+  add(new THREE.TorusGeometry(.95,.035,8,24),gold,0,1.96,0,Math.PI/2);
+  add(new THREE.TorusGeometry(.60,.03,8,20),gold,0,2.84,0,Math.PI/2);
+  // Tepe: yaldızlı Göktürk Güneş-Hilal Alemi
+  add(new THREE.CylinderGeometry(.10,.14,.32,10),gold,0,3.30,0);
+  add(new THREE.SphereGeometry(.20,16,12),gold,0,3.56,0);
+  add(new THREE.TorusGeometry(.30,.038,8,20,Math.PI*1.38),gold,0,3.88,0,0,0,Math.PI*.81);
+  add(new THREE.ConeGeometry(.065,.42,8),gold,0,3.96,0);
+  // 4 gerçek parabolik su yayı (TubeGeometry + QuadraticBezierCurve3) + üst çanak taşmaları + köpük halkaları
   const jets=[],rings=[];
-  const jetMat=new THREE.MeshBasicMaterial({color:0xc8f4ff,transparent:true,opacity:.56,depthWrite:false});
-  for(let k=0;k<4;k++){const a=k*Math.PI/2;
-    add(new THREE.CylinderGeometry(.04,.055,.32,6),gold,Math.cos(a)*.42,2.42,Math.sin(a)*.42,0,-a,Math.PI/2-.28);
-    const j=add(new THREE.CylinderGeometry(.024,.065,1.62,6),jetMat,Math.cos(a)*.68,1.60,Math.sin(a)*.68,0,-a,-.16,false);jets.push(j);
-    const rm=new THREE.MeshBasicMaterial({color:0xe8fbff,transparent:true,opacity:.45,side:THREE.DoubleSide,depthWrite:false});
-    const rg=add(new THREE.RingGeometry(.12,.22,16),rm,Math.cos(a)*.92,.85,Math.sin(a)*.92,-Math.PI/2,0,0,false);rings.push(rg);
-    // Köşe taş fener direkleri (45° çaprazda)
-    const ba=a+Math.PI/4,bx=Math.cos(ba)*2.18,bz=Math.sin(ba)*2.18;
-    add(new THREE.CylinderGeometry(.14,.18,.68,6),stD,bx,.34,bz);
-    add(new THREE.CylinderGeometry(.22,.12,.18,8),iron,bx,.76,bz);
-    const emb=new THREE.MeshStandardMaterial({color:0xff7a24,emissive:0xff6a18,emissiveIntensity:1.55,roughness:.5});
-    add(new THREE.SphereGeometry(.12,8,6),emb,bx,.90,bz,0,0,0,false);
-    LIGHTSRC.push({x:fx+bx,y:fy+1.15,z:fz+bz,c:0xff9a3c,i:1.15,night:1});}
-  const topJet=add(new THREE.ConeGeometry(.14,.55,10,1,true),jetMat,0,2.72,0,0,0,0,false);
-  SC.add(G);if(typeof pfRegGroup==='function')pfRegGroup(G,5);
-  _YF_ANIM={waterDisc,jets,rings,topJet};
+  const jetMat=new THREE.MeshBasicMaterial({color:0xdaf8ff,transparent:true,opacity:.62,depthWrite:false});
+  for(let k=0;k<4;k++){const a=k*Math.PI/2,ca=Math.cos(a),sa=Math.sin(a);
+    // Alt 4 bronz çörten (su oluğu) ve ana havuza dökülen parabolik su yayı
+    add(new THREE.CylinderGeometry(.045,.075,.34,8),bronze,ca*.90,1.92,sa*.90,0,-a,Math.PI/2-.22);
+    const arc1=new THREE.QuadraticBezierCurve3(new THREE.Vector3(ca*1.02,1.90,sa*1.02),new THREE.Vector3(ca*1.32,1.76,sa*1.32),new THREE.Vector3(ca*1.36,.97,sa*1.36));
+    const j1=add(new THREE.TubeGeometry(arc1,14,.032,6,false),jetMat,0,0,0,0,0,0,false);jets.push(j1);
+    // Üst çanaktan orta çanağa akan 4 zarif su yayı (45° kayık)
+    const a2=a+Math.PI/4,c2=Math.cos(a2),s2=Math.sin(a2);
+    const arc2=new THREE.QuadraticBezierCurve3(new THREE.Vector3(c2*.54,2.80,s2*.54),new THREE.Vector3(c2*.72,2.66,s2*.72),new THREE.Vector3(c2*.74,1.96,s2*.74));
+    jets.push(add(new THREE.TubeGeometry(arc2,10,.024,5,false),jetMat,0,0,0,0,0,0,false));
+    // Her su yayının havuza düştüğü noktada bağımsız köpük dalga halkası
+    const rm=new THREE.MeshBasicMaterial({color:0xf0fcff,transparent:true,opacity:.52,side:THREE.DoubleSide,depthWrite:false});
+    const rg=add(new THREE.RingGeometry(.10,.20,18),rm,ca*1.36,1.00,sa*1.36,-Math.PI/2,0,0,false);rings.push(rg);
+    // 4 köşe mermer bahçe feneri (sabit sıcak altın ışık — yanıp sönmez!)
+    const ba=a+Math.PI/4,bx=Math.cos(ba)*2.38,bz=Math.sin(ba)*2.38;
+    add(new THREE.CylinderGeometry(.13,.18,.68,8),marbleD,bx,.34,bz);
+    add(new THREE.CylinderGeometry(.17,.17,.08,8),bronze,bx,.72,bz);
+    const gl=new THREE.MeshStandardMaterial({color:0xffe296,emissive:0xffa838,emissiveIntensity:1.15,roughness:.25});
+    add(new THREE.CylinderGeometry(.11,.11,.24,8),gl,bx,.88,bz,0,0,0,false);
+    add(new THREE.ConeGeometry(.18,.16,8),bronze,bx,1.07,bz);
+    LIGHTSRC.push({x:fx+bx,y:fy+1.15,z:fz+bz,c:0xffa848,i:1.1,night:1});}
+  // Tepe kristal fıskiye tacı
+  const topJet=add(new THREE.ConeGeometry(.16,.58,12,1,true),jetMat,0,3.10,0,0,0,0,false);
+  SC.add(G);if(typeof pfRegGroup==='function')pfRegGroup(G,6);
+  _YF_ANIM={waterDisc,jets,rings,topJet,wMap:T2.wMap};
 }
 if(typeof renderFinal==='function'){const _rfYF=renderFinal;renderFinal=function(){
-  if(_YF_ANIM){const t=performance.now()*.0028;
-    _YF_ANIM.waterDisc.position.y=.805+Math.sin(t*1.6)*.012;
-    _YF_ANIM.topJet.scale.set(1+Math.sin(t*3.1)*.08,.92+Math.cos(t*4.2)*.14,1+Math.cos(t*3.1)*.08);
-    _YF_ANIM.rings.forEach((rg,i)=>{const p=(t*.7+i*.25)%1;rg.scale.setScalar(.6+p*1.65);rg.material.opacity=.48*(1-p);});
-    _YF_ANIM.jets.forEach((j,i)=>{j.scale.x=j.scale.z=.88+Math.sin(t*5.5+i*1.7)*.18;});}
+  if(_YF_ANIM){const t=performance.now()*.0024;
+    _YF_ANIM.waterDisc.position.y=.955+Math.sin(t*1.5)*.01;
+    if(_YF_ANIM.wMap){_YF_ANIM.wMap.offset.x=(t*.035)%1;_YF_ANIM.wMap.offset.y=(t*.022)%1;}
+    _YF_ANIM.topJet.scale.set(1+Math.sin(t*3.2)*.07,.92+Math.cos(t*4.1)*.12,1+Math.cos(t*3.2)*.07);
+    _YF_ANIM.rings.forEach((rg,i)=>{const p=(t*.62+i*.25)%1;rg.scale.setScalar(.55+p*1.65);rg.material.opacity=.50*(1-p);});}
   return _rfYF.apply(this,arguments);};}
 // Meydan sokak fenerleri için taş kaideli yüksek demir/ahşap direkler (asılı fenerleri 2.7m yükseğe taşır)
 function koyAddLampPosts(pts){

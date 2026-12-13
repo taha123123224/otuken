@@ -1,5 +1,5 @@
 {
-  "surum": "10.59.0",
+  "surum": "10.60.0",
   "tarih": "2026-12-13T13:01:58.000Z",
   "notlar": "v10.58.0: Gerçek zamanlı çok oyunculu canlı, Metin, patron, cevher ve savaş senkronizasyonu (MP v2)",
   "minUygulama": "9.0.0",
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2061034,
-      "sha256": "2a143bc1776388bedf6ac5654616caf8b3578dbc8aba181fc8348d18f1c050db"
+      "boyut": 2085635,
+      "sha256": "ec87164aa305d20831ba940514832fc0dd7d00a60b2640e2e308e110cbba5d5b"
     },
     {
       "yol": "site/bg.webp",

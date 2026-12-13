@@ -57,7 +57,20 @@ const UI10={};
   UI10.tl=u(TL);UI10.tr=u(flip(TL,-1,1,92,92));UI10.bl=u(flip(BL,1,-1,66,66));UI10.br=u(flip(BL,-1,-1,66,66));
   UI10.dockL=u(DOCKL);UI10.dockR=u(flip(DOCKL,-1,1,76,92));
   UI10.barCap=u(BARCAP);UI10.flame=u(FLAME);
-  // bölüm başlığı uç elmas süsü
+  // 10.60: Modern dövme altın Yang para birimi simgesi (çift pahlı sikke, oyma kare orta boşluk, 4 yön yıldız çentiği ve parlak yansıma)
+  const YANG_COIN=`<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><defs>
+<radialGradient id='yg1' cx='.32' cy='.28' r='.75'><stop offset='0' stop-color='#fffbe0'/><stop offset='.36' stop-color='#f6ca52'/><stop offset='.76' stop-color='#b8781c'/><stop offset='1' stop-color='#6a3b08'/></radialGradient>
+<linearGradient id='yg2' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#fff4be'/><stop offset='.5' stop-color='#d89c32'/><stop offset='1' stop-color='#6e3f08'/></linearGradient>
+<linearGradient id='yg3' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='#5e3406'/><stop offset='.5' stop-color='#e4b044'/><stop offset='1' stop-color='#fff7d2'/></linearGradient></defs>
+<circle cx='16' cy='16' r='14.5' fill='url(%23yg1)' stroke='#241202' stroke-width='1.5'/>
+<circle cx='16' cy='16' r='11.6' fill='none' stroke='url(%23yg3)' stroke-width='1.4'/>
+<circle cx='16' cy='16' r='9.8' fill='none' stroke='#5e3406' stroke-opacity='.55' stroke-width='.8'/>
+<path d='M16 4.6v2.1M16 25.3v2.1M4.6 16h2.1M25.3 16h2.1' stroke='#fff6cc' stroke-opacity='.82' stroke-width='1.35' stroke-linecap='round'/>
+<path d='M8.5 8.5l1.3 1.3M22.2 22.2l1.3 1.3M23.5 8.5l-1.3 1.3M9.8 22.2l-1.3 1.3' stroke='#7a4408' stroke-opacity='.65' stroke-width='1.1' stroke-linecap='round'/>
+<rect x='11.6' y='11.6' width='8.8' height='8.8' rx='1.4' transform='rotate(45 16 16)' fill='#241305' stroke='url(%23yg2)' stroke-width='1.5'/>
+<rect x='13.6' y='13.6' width='4.8' height='4.8' rx='.6' transform='rotate(45 16 16)' fill='#140a02' stroke='#f5ce6c' stroke-opacity='.5' stroke-width='.7'/>
+<path d='M7.2 12.2A9.8 9.8 0 0 1 13.8 6.4' fill='none' stroke='#ffffff' stroke-opacity='.65' stroke-width='1.5' stroke-linecap='round'/></svg>`;
+  UI10.yang=u(YANG_COIN);
   UI10.band=u(`<svg xmlns='http://www.w3.org/2000/svg' width='24' height='20' viewBox='0 0 24 20'>${gold}<path d='M2 10l10-8 10 8-10 8z' fill='url(%23g)' ${o}/><path d='M8 10l4-3.5 4 3.5-4 3.5z' fill='%23160d07' stroke='%23f5d488' stroke-width='.8'/></svg>`);
   UI10.noise=u(`<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .25  0 0 0 .08 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>`);
   UI10.grid=u(`<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4'><rect width='4' height='4' fill='%23000' fill-opacity='0'/><rect width='1' height='1' fill='%23fff' fill-opacity='.022'/></svg>`);
@@ -216,7 +229,12 @@ ${W}.m2 .hd{margin:0 0 10px!important;padding:12px 14px!important;border-radius:
   box-shadow:inset 0 0 0 1px #5a4630,inset 0 1px 0 #ffffff14!important}
 ${W}.m2 .por{width:68px!important;height:68px!important;box-shadow:0 0 0 2px #000,0 0 0 4px #c99a52,0 0 0 5px #000,0 6px 14px #000c!important}
 ${W}.m2 .nm{font:700 20px var(--u10f)!important;color:#ffe9b8!important}
-${W}.m2 .yang{padding:6px 11px;border-radius:2px;background:linear-gradient(180deg,#261d15,#110d09);border:1px solid #000;box-shadow:inset 0 0 0 1px #5a4630;font:700 15px 'Cinzel',serif!important;color:#ffd978!important}
+${W}.m2 .yang,${W}#p-inv .yang{display:inline-flex!important;align-items:center!important;gap:7px!important;padding:6px 12px 6px 8px;border-radius:3px;background:linear-gradient(180deg,#261d15,#110d09);border:1px solid #000;box-shadow:inset 0 0 0 1px #6a5032;font:700 15px 'Cinzel',serif!important;color:#ffe084!important}
+${W}.m2 .yang::before,${W}#p-inv .yang::before,${W}#p-inv .isr.gold b::before,${W}#pzP .pr::before,${W}.tp-foot b::before{content:"";display:inline-block;width:18px;height:18px;flex:0 0 18px;vertical-align:-3px;margin-right:5px;background:${UI10.yang} center/contain no-repeat;filter:drop-shadow(0 1px 2px #000c)}
+${W}#p-inv .isr.gold b{display:inline-flex;align-items:center;color:#ffe28a!important}
+${W}.m2 .yang::before,${W}#p-inv .yang::before{margin-right:0}
+${W}.ic.coin{background:${UI10.yang} center/contain no-repeat!important;border-radius:50%;filter:drop-shadow(0 1px 3px #000c)}
+${W}.yang-ic{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:4px;background:${UI10.yang} center/contain no-repeat;filter:drop-shadow(0 1px 2px #000c)}
 ${W}.m2 .sg,${W}.m2 .det{border-radius:3px!important;border:1px solid #000!important;background:#0c0a08!important;box-shadow:inset 0 0 0 1px #332619,inset 0 2px 10px #000c!important}
 ${W}.m2 .det{background:linear-gradient(180deg,#18130e,#0d0a08)!important;box-shadow:inset 0 0 0 1px #3d2f20!important}
 ${W}.m2 .det .big{width:84px!important;height:84px!important;border-radius:3px!important;border:1px solid #7c5f3d!important;box-shadow:0 0 0 1px #000,inset 0 0 14px #000d!important}
@@ -498,14 +516,13 @@ ${W}#hud .pb span,${W}#hud .pb .pexp{position:absolute!important;inset:0 0 0 12p
   text-shadow:0 1px 2px #000,0 0 4px #000,0 0 2px #000!important;margin:0!important;text-align:center!important}
 ${W}#hud .pb .pexp{font-size:8.5px!important;color:#fff3d0!important;opacity:.92}
 ${W}#hud .yangline{grid-area:yang!important;margin:2px 0 0 22px!important;display:inline-flex!important;align-items:center!important;gap:6px!important;
-  padding:2px 9px 2px 4px!important;height:19px!important;width:max-content!important;border-radius:10px!important;
-  background:linear-gradient(180deg,#1b1510dd,#0d0a07ee)!important;border:1px solid #7d5f3c!important;
-  box-shadow:0 0 0 1px #000c,inset 0 1px 0 #ffffff18,0 3px 8px #000a!important}
-${W}#hud .yangline span{font-size:0!important;width:13px!important;height:13px!important;border-radius:50%!important;
-  background:radial-gradient(circle at 35% 30%,#fff6cc,#eab842 48%,#8c5810)!important;box-shadow:0 0 0 1px #2a1604,inset 0 0 0 1.5px #ffd97866!important}
-${W}#hud .yangline span::before{display:none!important}
-${W}#hud .yangline span::after{inset:3.5px!important;border-width:1px!important}
-${W}#hud .yangline b{font:700 12px/1 'Cinzel',serif!important;color:#ffe28a!important;letter-spacing:.03em!important;text-shadow:0 1px 2px #000!important}
+  padding:2px 10px 2px 4px!important;height:22px!important;width:max-content!important;border-radius:11px!important;
+  background:linear-gradient(180deg,#221a12e6,#0d0a07f2)!important;border:1px solid #8c6a3e!important;
+  box-shadow:0 0 0 1px #000c,inset 0 1px 0 #ffe6a822,0 3px 9px #000b!important}
+${W}#hud .yangline span{font-size:0!important;width:18px!important;height:18px!important;border-radius:50%!important;flex:0 0 18px!important;
+  background:${UI10.yang} center/contain no-repeat!important;box-shadow:none!important;filter:drop-shadow(0 1px 2px #000c)!important}
+${W}#hud .yangline span::before,${W}#hud .yangline span::after{display:none!important;content:none!important}
+${W}#hud .yangline b{font:700 12.5px/1 'Cinzel',serif!important;color:#ffe694!important;letter-spacing:.04em!important;text-shadow:0 1px 2px #000!important}
 ${W}#hud .buffs{top:114px!important;left:22px!important;gap:6px!important}
 ${W}#hud .buffs .buff{width:32px!important;height:32px!important;border-radius:50%!important;overflow:hidden!important;border:1.5px solid #b88a4a!important;
   background:radial-gradient(circle,#261b12,#0c0907)!important;box-shadow:0 0 0 1px #000,0 4px 10px #000c!important}
