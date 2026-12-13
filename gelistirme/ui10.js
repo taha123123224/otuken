@@ -5,65 +5,59 @@
 // Süsler bu oyun için çizilmiş SVG'lerdir (dış dosya yok).
 const UI10={};
 {const gold=`<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23fff6d4'/><stop offset='.32' stop-color='%23dfb464'/><stop offset='.68' stop-color='%238d5f26'/><stop offset='1' stop-color='%233d240b'/></linearGradient>
-<linearGradient id='g2' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23fff2c2'/><stop offset='.5' stop-color='%23c89844'/><stop offset='1' stop-color='%234c2d0e'/></linearGradient>
-<radialGradient id='fi' cx='.68' cy='.62' r='.55'><stop offset='0' stop-color='%23fff8b8'/><stop offset='.32' stop-color='%23ff9a1e'/><stop offset='.7' stop-color='%23d82c08'/><stop offset='1' stop-color='%23500802' stop-opacity='0'/></radialGradient>
-<radialGradient id='r' cx='.4' cy='.35' r='.7'><stop offset='0' stop-color='%23ffb46a'/><stop offset='.45' stop-color='%23c42410'/><stop offset='1' stop-color='%232e0502'/></radialGradient></defs>`;
-  const o=`stroke='%230c0704' stroke-width='1.35' stroke-linejoin='round'`;
-  // 10.55.5: keskin gotik ejderha kanadı / pençe üst köşe (92x92) — referans Metin2 koyu-altın üslubu
-  const TL=`<svg xmlns='http://www.w3.org/2000/svg' width='92' height='92' viewBox='0 0 92 92'>${gold}
-<path d='M24 19h68v6H29v67h-6V22a3 3 0 0 1 1-3z' fill='url(%23g)' ${o}/>
-<path d='M31 21.2h59M25.2 31v59' stroke='%23fff4cc' stroke-opacity='.55' stroke-width='.75'/>
-<path d='M22 20L3 5c7 1 15 4 21 11z' fill='url(%23g)' ${o}/>
-<path d='M24 19L11 1c8 3 15 8 19 16z' fill='url(%23g2)' ${o}/>
-<path d='M20 24L1 11c3 8 8 15 16 19z' fill='url(%23g2)' ${o}/>
-<path d='M30 18L24 3c7 4 12 9 15 15zM18 30L3 24c4 7 9 12 15 15z' fill='url(%23g)' ${o}/>
-<path d='M42 19c4-7 12-10 19-7-5 1-8 3-9 7zM19 42c-7 4-10 12-7 19 1-5 3-8 7-9z' fill='url(%23g)' ${o}/>
-<path d='M58 19c4-5 10-6 15-3-4 0-7 1-8 3zM19 58c-5 4-6 10-3 15 0-4 1-7 3-8z' fill='url(%23g)' ${o}/>
-<path d='M24 11l10 10-10 10-10-10z' fill='url(%23g)' ${o}/>
-<path d='M24 15.2l5.8 5.8-5.8 5.8-5.8-5.8z' fill='%231c1108' stroke='%23f5d488' stroke-width='.9'/>
-<path d='M24 17.8l3.2 3.2-3.2 3.2-3.2-3.2z' fill='url(%23g)'/>
-<path d='M34 30l4-4 4 4-4 4z' fill='url(%23g)' ${o}/></svg>`;
-  // alt ejderha pençesi köşe (66x66)
-  const BL=`<svg xmlns='http://www.w3.org/2000/svg' width='66' height='66' viewBox='0 0 66 66'>${gold}
-<path d='M18 13h48v5H22v48h-5V16a3 3 0 0 1 1-3z' fill='url(%23g)' ${o}/>
-<path d='M17 15L2 3c6 1 13 4 18 10z' fill='url(%23g)' ${o}/>
-<path d='M21 13L11 1c6 2 11 6 14 12zM13 21L1 11c2 6 6 11 12 14z' fill='url(%23g2)' ${o}/>
-<path d='M32 13c3-5 9-7 14-4-4 0-6 2-7 4zM13 32c-5 3-7 9-4 14 0-4 2-6 4-7z' fill='url(%23g)' ${o}/>
-<path d='M18 8l7 7-7 7-7-7z' fill='url(%23g)' ${o}/><path d='M18 11.8l3.2 3.2-3.2 3.2-3.2-3.2z' fill='%231c1108' stroke='%23f2cf84' stroke-width='.7'/></svg>`;
-  // 10.55.5: alt menü iki yanında alevli döküm altın ejderha başları (148x92, sağa/içe bakan sol baş)
-  const DRG=`<svg xmlns='http://www.w3.org/2000/svg' width='148' height='92' viewBox='0 0 148 92'>${gold}
-<ellipse cx='106' cy='62' rx='36' ry='22' fill='url(%23fi)'/>
-<path d='M2 58C14 42 28 32 48 26L22 14c18 1 35 6 48 14L44 4c18 3 34 11 45 22L74 8c14 6 24 15 30 26l26 8-6 11-26-4-14 6 18 14-14 8-22-12-10 14-24-4-24 10 12-16-26 2 14-11z' fill='url(%23g)' ${o}/>
-<path d='M62 32l44 10 22 4-10 11-24-4-24 6z' fill='url(%23g2)' ${o}/>
-<path d='M80 48c16-2 30 1 42 7l-12 17c-14-4-26-8-34-15z' fill='%231a0803'/>
-<path d='M86 52c14-1 26 2 34 8l-9 10c-10-3-20-6-27-12z' fill='url(%23fi)'/>
-<path d='M92 49l3 9 4-8 4 8 4-7 4 7 4-6 3 6 4-5' fill='%23fff6d6' stroke='%231a0c04' stroke-width='.9'/>
-<path d='M94 67l4-7 4 7 4-6 4 6 4-5' fill='%23ffe6a4' stroke='%231a0c04' stroke-width='.9'/>
-<path d='M68 27l14-6 18 8-12 6-18-2z' fill='url(%23g)' ${o}/>
-<path d='M78 36l14 4-6 5-10-3z' fill='%23ff3a0c' stroke='%23180602' stroke-width='.9'/>
-<circle cx='85' cy='40' r='2.1' fill='%23fff6a8'/>
-<path d='M28 46c18-10 38-14 58-12M18 58c16-8 34-10 52-8M52 20c14 4 24 10 32 18' fill='none' stroke='%23fff6d0' stroke-opacity='.55' stroke-width='1.1'/></svg>`;
-  // portre etrafı alev halesi + HP/SP kanat ucu
-  const FLAME=`<svg xmlns='http://www.w3.org/2000/svg' width='124' height='124' viewBox='0 0 124 124'>${gold}
-<defs><linearGradient id='fl' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='%23ff5a08'/><stop offset='.45' stop-color='%23ffaa1e'/><stop offset='1' stop-color='%23fff4a8'/></linearGradient></defs>
-<path d='M62 8c22 0 42 13 50 34 5 14 4 30-3 43-6 12-17 21-31 26-14 5-31 4-44-4C20 99 10 84 8 68c-2-17 4-35 16-47C35 11 48 7 62 8z' fill='none' stroke='url(%23fl)' stroke-width='3.5' stroke-opacity='.75'/>
-<path d='M22 92C8 78 6 54 15 36c2 8 6 13 11 16-5-14 0-30 13-39-2 7 1 13 6 16-3-9 2-18 11-22-1 6 3 10 9 11 14-6 31-2 41 11-6-2-12 0-16 4 12 1 22 10 25 22-4-4-10-5-15-3 10 7 14 21 9 33-4-5-10-7-16-6 6 9 4 21-5 28-4-5-11-7-17-5 3 8-4 15-13 16-14 2-27-4-36-15z' fill='url(%23fl)' fill-opacity='.34'/>
-<path d='M16 78c-7-16-3-36 10-49-2 8 2 14 7 18-3-11 2-23 13-29-1 6 3 11 8 13-2-6 2-12 9-15M106 46c7 16 3 36-10 49 2-8-2-14-7-18 3 11-2 23-13 29 1-6-3-11-8-13' fill='none' stroke='%23ffcf54' stroke-width='2.2' stroke-linecap='round' stroke-opacity='.85'/></svg>`;
-  const WING=`<svg xmlns='http://www.w3.org/2000/svg' width='44' height='54' viewBox='0 0 44 54'>${gold}
-<path d='M4 10l24-8-6 10 18-2-12 11 14 5-16 5 10 9-18-3 4 10-18-8z' fill='url(%23g)' ${o}/>
-<path d='M8 14l16-5M10 22l18-2M10 30l14 4' stroke='%23fff4cc' stroke-opacity='.55' stroke-width='.9'/></svg>`;
+<linearGradient id='g2' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23fff0bc'/><stop offset='.5' stop-color='%23c49442'/><stop offset='1' stop-color='%23462a0d'/></linearGradient>
+<linearGradient id='dk' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2336281c'/><stop offset='.5' stop-color='%2316100a'/><stop offset='1' stop-color='%23281d13'/></linearGradient>
+<radialGradient id='r' cx='.4' cy='.35' r='.7'><stop offset='0' stop-color='%23ffcf88'/><stop offset='.5' stop-color='%23b86e24'/><stop offset='1' stop-color='%23381806'/></radialGradient></defs>`;
+  const o=`stroke='%230a0603' stroke-width='1.2' stroke-linejoin='round'`;
+  // 10.55.6: modern keskin mimari bronz-altın köşe çerçeve süsü (88x88)
+  const TL=`<svg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'>${gold}
+<path d='M16 14h70v5H21v67h-5V16a2 2 0 0 1 0-2z' fill='url(%23g)' ${o}/>
+<path d='M25 16.2h59M18.2 25v59' stroke='%23fff5cf' stroke-opacity='.58' stroke-width='.8'/>
+<path d='M23 23h58v2.5H25.5V81H23z' fill='url(%23dk)' stroke='%23b88c46' stroke-opacity='.55' stroke-width='.7'/>
+<polygon points='18,7 29,18 18,29 7,18' fill='url(%23g)' ${o}/>
+<polygon points='18,11.5 24.5,18 18,24.5 11.5,18' fill='url(%23dk)' stroke='%23f6d990' stroke-width='.9'/>
+<polygon points='18,14.5 21.5,18 18,21.5 14.5,18' fill='url(%23g)'/>
+<polygon points='38,12 43,16.5 38,21 33,16.5' fill='url(%23g2)' ${o}/>
+<polygon points='16.5,33 21,38 16.5,43 12,38' fill='url(%23g2)' ${o}/>
+<circle cx='56' cy='16.5' r='2' fill='url(%23g)' ${o}/><circle cx='16.5' cy='56' r='2' fill='url(%23g)' ${o}/></svg>`;
+  // modern alt köşe çerçeve süsü (64x64)
+  const BL=`<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'>${gold}
+<path d='M13 11h50v4.5H17.5V63H13z' fill='url(%23g)' ${o}/>
+<path d='M20 13h41M15 20v41' stroke='%23fff4cc' stroke-opacity='.52' stroke-width='.75'/>
+<polygon points='15,6 23,14 15,22 7,14' fill='url(%23g)' ${o}/>
+<polygon points='15,9.8 19.2,14 15,18.2 10.8,14' fill='url(%23dk)' stroke='%23f4d488' stroke-width='.8'/>
+<circle cx='34' cy='13.2' r='1.7' fill='url(%23g)' ${o}/><circle cx='13.2' cy='34' r='1.7' fill='url(%23g)' ${o}/></svg>`;
+  // 10.55.6: alt çubuk sol/sağ modern dövme-altın mimari uç çerçeve konsolu (76x92)
+  const DOCKL=`<svg xmlns='http://www.w3.org/2000/svg' width='76' height='92' viewBox='0 0 76 92'>${gold}
+<path d='M74 10H28L10 28v48l12 10h52v-8H26l-8-7V31l14-14h42z' fill='url(%23g)' ${o}/>
+<path d='M74 17H32L18 31v40l8 7h48V17z' fill='url(%23dk)' stroke='%23090503' stroke-width='1.1'/>
+<path d='M74 22H35L23 34v34l6 5h45' fill='none' stroke='%23c89c52' stroke-opacity='.55' stroke-width='1'/>
+<path d='M30 13.5h42M14.5 31v42' stroke='%23fff4cc' stroke-opacity='.55' stroke-width='.9'/>
+<polygon points='16,26 24,34 16,42 8,34' fill='url(%23g)' ${o}/>
+<polygon points='16,29.5 20.5,34 16,38.5 11.5,34' fill='url(%23r)' stroke='%23180c04' stroke-width='.7'/>
+<polygon points='28,7 34,13 28,19 22,13' fill='url(%23g2)' ${o}/>
+<circle cx='15' cy='58' r='2.3' fill='url(%23g)' ${o}/><circle cx='15' cy='70' r='2.1' fill='url(%23g)' ${o}/>
+<circle cx='46' cy='13.5' r='2' fill='url(%23g)' ${o}/><circle cx='60' cy='13.5' r='2' fill='url(%23g)' ${o}/></svg>`;
+  // 10.55.6: HP/SP bar sağ ucu modern pahlı metalik çerçeve başlığı (24x44)
+  const BARCAP=`<svg xmlns='http://www.w3.org/2000/svg' width='24' height='44' viewBox='0 0 24 44'>${gold}
+<path d='M2 3h11l8 8v22l-8 8H2v-4h9.5l5.5-5.5v-19L11.5 7H2z' fill='url(%23g)' ${o}/>
+<path d='M4 7h7.5l5.5 5.5v19L11.5 37H4z' fill='url(%23dk)' stroke='%23b88c46' stroke-opacity='.45' stroke-width='.8'/>
+<polygon points='18,16 23,22 18,28 13,22' fill='url(%23g)' ${o}/>
+<polygon points='18,18.8 20.8,22 18,25.2 15.2,22' fill='url(%23r)'/>
+<path d='M6 5h5.5l6.5 6.5' fill='none' stroke='%23fff4cc' stroke-opacity='.6' stroke-width='.8'/></svg>`;
   const flip=(svg,sx,sy,w,h)=>svg.replace(/<svg ([^>]*)>/,(m,a)=>`<svg ${a}><g transform='translate(${sx<0?w:0} ${sy<0?(h||w):0}) scale(${sx} ${sy})'>`).replace(/<\/svg>$/,'</g></svg>');
   const u=s=>`url("data:image/svg+xml,${s.replace(/\n/g,'').replace(/#/g,'%23').replace(/"/g,"'")}")`;
-  UI10.tl=u(TL);UI10.tr=u(flip(TL,-1,1,92,92));UI10.bl=u(flip(BL,1,-1,66,66));UI10.br=u(flip(BL,-1,-1,66,66));
-  UI10.dragonL=u(DRG);UI10.dragonR=u(flip(DRG,-1,1,148,92));
-  UI10.flame=u(FLAME);UI10.wingR=u(WING);
+  UI10.tl=u(TL);UI10.tr=u(flip(TL,-1,1,88,88));UI10.bl=u(flip(BL,1,-1,64,64));UI10.br=u(flip(BL,-1,-1,64,64));
+  UI10.dockL=u(DOCKL);UI10.dockR=u(flip(DOCKL,-1,1,76,92));
+  UI10.barCap=u(BARCAP);
   // bölüm başlığı uç elmas süsü
   UI10.band=u(`<svg xmlns='http://www.w3.org/2000/svg' width='24' height='20' viewBox='0 0 24 20'>${gold}<path d='M2 10l10-8 10 8-10 8z' fill='url(%23g)' ${o}/><path d='M8 10l4-3.5 4 3.5-4 3.5z' fill='%23160d07' stroke='%23f5d488' stroke-width='.8'/></svg>`);
   UI10.noise=u(`<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .25  0 0 0 .08 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>`);
   UI10.grid=u(`<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4'><rect width='4' height='4' fill='%23000' fill-opacity='0'/><rect width='1' height='1' fill='%23fff' fill-opacity='.022'/></svg>`);
-  // portre madalyonu — koyu dövme bronz/altın halka + alevli pençeler
+  // portre madalyonu — koyu dövme bronz/altın hassas halka + 4 yön elmas başlığı
   const ticks=Array.from({length:24},(_,i)=>{const a=i*15*Math.PI/180,c=Math.cos(a),s=Math.sin(a),r1=i%6===0?42.5:43.6,r2=i%6===0?48.5:47.4;return `<line x1='${(58+c*r1).toFixed(1)}' y1='${(58+s*r1).toFixed(1)}' x2='${(58+c*r2).toFixed(1)}' y2='${(58+s*r2).toFixed(1)}' stroke='%23f5d58e' stroke-opacity='${i%2?.32:.62}' stroke-width='${i%6===0?1.3:.8}'/>`;}).join('');
   const studs=[45,135,225,315].map(d=>{const a=d*Math.PI/180,x=(58+Math.cos(a)*45.5).toFixed(1),y=(58+Math.sin(a)*45.5).toFixed(1);return `<circle cx='${x}' cy='${y}' r='2.4' fill='url(%23g)' stroke='%230c0704' stroke-width='.9'/>`;}).join('');
+  const gems=[0,90,270].map(d=>`<g transform='rotate(${d} 58 58)'><polygon points='58,3 63,9.5 58,16 53,9.5' fill='url(%23g)' ${o}/><polygon points='58,6 60.6,9.5 58,13 55.4,9.5' fill='url(%23r)'/></g>`).join('');
   UI10.ring=u(`<svg xmlns='http://www.w3.org/2000/svg' width='116' height='116' viewBox='0 0 116 116'>${gold}
 <defs><linearGradient id='ir' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%232e2116'/><stop offset='.5' stop-color='%23120c08'/><stop offset='1' stop-color='%23281c11'/></linearGradient>
 <mask id='hm'><rect width='116' height='116' fill='%23fff'/><circle cx='58' cy='58' r='38.5' fill='%23000'/></mask></defs>
@@ -74,7 +68,7 @@ const UI10={};
 ${ticks}
 <circle cx='58' cy='58' r='41.6' fill='url(%23g)' stroke='%23100804' stroke-width='1.1'/>
 <circle cx='58' cy='58' r='39.6' fill='none' stroke='%23ffe9ad' stroke-opacity='.65' stroke-width='.9'/>
-</g>${studs}</svg>`);
+</g>${studs}${gems}</svg>`);
   UI10.lv=u(`<svg xmlns='http://www.w3.org/2000/svg' width='48' height='26' viewBox='0 0 48 26' preserveAspectRatio='none'>${gold}
 <polygon points='8,1.5 40,1.5 46.5,13 40,24.5 8,24.5 1.5,13' fill='url(%23g)' stroke='%230c0603' stroke-width='1.5' stroke-linejoin='round'/>
 <polygon points='9.6,3.8 38.4,3.8 43.8,13 38.4,22.2 9.6,22.2 4.2,13' fill='%2324120a' stroke='%23c89848' stroke-width='.8'/></svg>`);
@@ -404,12 +398,11 @@ ${W}#hud .dock{overflow:visible!important}
 ${W}#hud .dock-in{background:${UI10.grid},${UI10.noise},radial-gradient(ellipse at 50% 0%,#4e372055,transparent 65%),linear-gradient(180deg,#1f1711 0%,#120d09 58%,#090705 100%)!important;
   border:1px solid #967448!important;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000,inset 0 0 0 2px #443321,inset 0 1px 0 #ffeec424,0 -10px 32px #000e!important;border-radius:3px!important;position:relative!important;overflow:visible!important}
 ${W}#hud .dock-in::before,${W}#hud .dock-in::after{display:none!important;content:none!important}
-/* 10.55.5: alt çubuk iki yanında alevli döküm ejderha başları */
-@keyframes drgGlow{0%,100%{filter:drop-shadow(0 3px 6px #000e) drop-shadow(0 0 10px #ff6a1455)}50%{filter:drop-shadow(0 3px 6px #000e) drop-shadow(0 0 18px #ff8a24aa)}}
-${W}#hud .dk-drg{position:absolute;bottom:-6px;width:128px;height:80px;pointer-events:none;z-index:8;background-size:100% 100%;background-repeat:no-repeat;animation:drgGlow 3.2s ease-in-out infinite}
-${W}#hud .dk-drg.L{left:-64px;background-image:${UI10.dragonL}}
-${W}#hud .dk-drg.R{right:-64px;background-image:${UI10.dragonR}}
-@media (max-width:1040px){${W}#hud .dk-drg{width:92px;height:58px}${W}#hud .dk-drg.L{left:-42px}${W}#hud .dk-drg.R{right:-42px}}
+/* 10.55.6: alt çubuk iki yanında modern pahlı bronz-altın çerçeve uç başlıkları */
+${W}#hud .dk-drg{position:absolute;bottom:-2px;width:62px;height:76px;pointer-events:none;z-index:2;background-size:100% 100%;background-repeat:no-repeat;filter:drop-shadow(0 4px 10px #000e)}
+${W}#hud .dk-drg.L{left:-34px;background-image:${UI10.dockL}}
+${W}#hud .dk-drg.R{right:-34px;background-image:${UI10.dockR}}
+@media (max-width:1040px){${W}#hud .dk-drg{width:46px;height:62px}${W}#hud .dk-drg.L{left:-22px}${W}#hud .dk-drg.R{right:-22px}}
 @media (max-width:760px){${W}#hud .dk-drg{display:none!important}}
 ${W}#hud .hotbar{padding:6px 8px!important;gap:4px!important;align-items:center!important}
 ${W}#hud .hotbar .slot,${W}#hud .hotbar .qs{width:44px!important;height:44px!important;border-radius:2px!important;border:1px solid #7d5f3c!important;
@@ -448,22 +441,22 @@ ${W}.c10-v{min-width:40px!important;padding:3px 6px;text-align:center!important;
 ${W}.c10-plus{width:26px!important;height:26px!important;border-radius:50%!important;background:radial-gradient(circle at 38% 32%,#ffe8a8,#c8923a 58%,#5a3610)!important;
   border:1.5px solid #f0cf80!important;box-shadow:0 0 0 1px #000,0 2px 6px #000c!important;color:#1a0d04!important}
 ${W}.c10-plus:disabled{background:radial-gradient(circle at 38% 32%,#34281e,#16110c)!important;border-color:#4c3926!important;color:#62503c!important}
-/* ---- 10.55.5: alev halkalı sol üst portre + ejderha kanatlı HP/SP/EXP barları ---- */
-@keyframes u10Flame{0%,100%{transform:scale(1) rotate(0deg);opacity:.92}50%{transform:scale(1.04) rotate(2deg);opacity:1}}
+/* ---- 10.55.6: modern sıcak altın haleli sol üst portre + pahlı metalik bar çerçevesi ---- */
+@keyframes u10Aura{0%,100%{box-shadow:0 0 14px #e8a43a44,0 0 28px #c86a1822}50%{box-shadow:0 0 22px #f2be5877,0 0 38px #d87a2038}}
 ${W}#hud .plate{position:absolute!important;left:14px!important;top:12px!important;display:flex!important;align-items:center!important;gap:0!important;padding:4px 8px 6px 4px!important;min-width:0!important;width:fit-content!important;
   background:none!important;border:0!important;border-image:none!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
 ${W}#hud .plate::before,${W}#hud .plate::after{display:none!important;content:none!important}
 ${W}#hud .portrait{position:relative!important;z-index:3!important;width:76px!important;height:76px!important;margin:9px!important;flex:none!important;border-radius:50%!important;border:0!important;cursor:pointer;
-  background:radial-gradient(circle at 50% 38%,#2e2116,#0c0806 78%)!important;box-shadow:inset 0 0 12px #000e,0 0 22px #ff6e1a66,0 6px 18px #000c!important;transition:filter .15s,transform .15s}
+  background:radial-gradient(circle at 50% 38%,#2e2116,#0c0806 78%)!important;box-shadow:inset 0 0 12px #000e,0 6px 18px #000c!important;transition:filter .15s,transform .15s}
 ${W}#hud .portrait:hover{filter:brightness(1.1)}
 ${W}#hud .portrait canvas{width:76px!important;height:76px!important;border-radius:50%!important;display:block!important;box-shadow:inset 0 2px 8px #000c}
-${W}#hud .portrait::before{content:""!important;display:block!important;position:absolute!important;inset:-21px!important;pointer-events:none!important;z-index:3!important;
-  background:${UI10.flame} center/100% 100% no-repeat!important;animation:u10Flame 2.8s ease-in-out infinite!important;filter:drop-shadow(0 0 8px #ff6e1488)}
+${W}#hud .portrait::before{content:""!important;display:block!important;position:absolute!important;inset:-10px!important;border-radius:50%!important;pointer-events:none!important;z-index:2!important;
+  border:1px solid #e6b86855!important;animation:u10Aura 3.4s ease-in-out infinite!important}
 ${W}#hud .portrait::after{content:""!important;position:absolute!important;inset:-14px!important;pointer-events:none!important;z-index:4!important;display:block!important;
   background:${UI10.ring} center/100% 100% no-repeat!important;filter:drop-shadow(0 3px 6px #000d)}
-${W}#hud .pbars{position:relative!important;grid-area:bars!important;display:flex!important;flex-direction:column!important;gap:5px!important;width:auto!important;margin:2px 0 1px!important;padding-right:16px!important}
-${W}#hud .pbars::after{content:""!important;position:absolute!important;right:-2px!important;top:-6px!important;width:30px!important;height:40px!important;pointer-events:none!important;z-index:5!important;
-  background:${UI10.wingR} center/contain no-repeat!important;filter:drop-shadow(0 2px 4px #000e)}
+${W}#hud .pbars{position:relative!important;grid-area:bars!important;display:flex!important;flex-direction:column!important;gap:5px!important;width:auto!important;margin:2px 0 1px!important;padding-right:18px!important}
+${W}#hud .pbars::after{content:""!important;position:absolute!important;right:0!important;top:-3px!important;width:21px!important;height:40px!important;pointer-events:none!important;z-index:5!important;
+  background:${UI10.barCap} center/contain no-repeat!important;filter:drop-shadow(0 2px 4px #000e)}
 ${W}#hud .pb.ex i{background:linear-gradient(180deg,#b8f09c 0%,#46a84c 48%,#1e5c24 100%)!important;box-shadow:inset 0 1px 0 #e6ffd688,0 0 8px #48b85066!important}
 ${W}#hud .lvbadge{position:absolute!important;z-index:6!important;left:50%!important;right:auto!important;top:auto!important;bottom:-14px!important;transform:translateX(-50%)!important;
   min-width:38px!important;height:22px!important;padding:0 10px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
@@ -481,7 +474,6 @@ ${W}#hud .pclass{grid-area:class!important;display:inline-flex!important;align-i
 ${W}#hud .pclass small{display:inline-flex!important;align-items:center!important;gap:5px!important;color:#f0dfc0!important}
 ${W}#hud .pclass small::before{content:""!important;width:6px!important;height:6px!important;transform:rotate(45deg)!important;background:var(--cc,#e8c063)!important;box-shadow:0 0 0 1px #000,0 0 6px var(--cc,#e8c063)!important}
 ${W}#hud .pclass #pClan:not(:empty){padding:1px 6px!important;border-radius:3px!important;background:#120d09cc!important;border:1px solid #c99a5266!important;color:#ffd978!important;font-size:10px!important;letter-spacing:.05em!important;box-shadow:0 1px 3px #000a}
-${W}#hud .pbars{grid-area:bars!important;display:flex!important;flex-direction:column!important;gap:5px!important;width:auto!important;margin:2px 0 1px!important}
 ${W}#hud .pb{position:relative!important;clip-path:none!important;overflow:hidden!important;
   border-radius:0 9px 9px 0!important;border:1.5px solid #9c7648!important;border-left:0!important;
   background:linear-gradient(180deg,#070504 0%,#17110c 55%,#090705 100%)!important;
@@ -494,7 +486,7 @@ ${W}#hud .pb.ex{width:194px!important;height:11px!important;border-radius:0 7px 
 ${W}#hud .pb i{position:absolute!important;left:0;top:0;bottom:0;clip-path:none!important;border-radius:0 7px 7px 0!important;transition:width .22s ease-out}
 ${W}#hud .pb.hp i{background:linear-gradient(180deg,#ff9a88 0%,#dc2418 42%,#9e1008 78%,#620704 100%)!important;box-shadow:inset 0 1px 0 #ffd8ce88,0 0 8px #d8201466!important}
 ${W}#hud .pb.sp i{background:linear-gradient(180deg,#92d0ff 0%,#1f68dc 42%,#10429e 78%,#09225c 100%)!important;box-shadow:inset 0 1px 0 #d6eeff88,0 0 8px #1e68dc66!important}
-${W}#hud .pb.ex i{background:linear-gradient(180deg,#fff0a6 0%,#e0a41e 45%,#a86e0a 82%,#6b4204 100%)!important;box-shadow:inset 0 1px 0 #fff8d699,0 0 8px #e8ad2466!important}
+${W}#hud .pb.ex i{background:linear-gradient(180deg,#b8f09c 0%,#46a84c 48%,#1e5c24 100%)!important;box-shadow:inset 0 1px 0 #e6ffd688,0 0 8px #48b85066!important}
 ${W}#hud .pb span,${W}#hud .pb .pexp{position:absolute!important;inset:0 0 0 12px!important;z-index:3!important;display:flex!important;align-items:center!important;justify-content:center!important;
   font:800 9.5px/1 var(--body),sans-serif!important;color:#fff8ea!important;letter-spacing:.04em!important;font-variant-numeric:tabular-nums!important;
   text-shadow:0 1px 2px #000,0 0 4px #000,0 0 2px #000!important;margin:0!important;text-align:center!important}
@@ -514,8 +506,7 @@ ${W}#hud .buffs .buff{width:32px!important;height:32px!important;border-radius:5
 ${W}#hud .buffs .buff img{border-radius:50%!important}
 ${W}#hud .party{top:154px!important}
 ${W}#hud .mini{border-radius:50%!important;position:absolute!important;right:var(--sr,14px)!important;top:var(--st,12px)!important;width:auto!important;overflow:visible!important}
-${W}#hud .mini::after{content:""!important;position:absolute!important;right:-16px!important;top:16px!important;width:36px!important;height:46px!important;pointer-events:none!important;z-index:5!important;
-  background:${UI10.wingR} center/contain no-repeat!important;filter:drop-shadow(0 2px 4px #000e)}
+${W}#hud .mini::after{display:none!important;content:none!important}
 ${W}#hud .mini canvas#mini{border-radius:50%!important;box-shadow:0 0 0 2px #000,0 0 0 5px #b8874a,0 0 0 6px #000,0 0 0 10px #241911,0 0 0 11px #7c5f3d,0 0 0 12px #000,0 8px 24px #000d!important}
 ${W}#hud .mini .zone,${W}#hud .mini .clock{background:linear-gradient(180deg,#3d1a11,#1e0b06)!important;border:1px solid #967042!important;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000,inset 0 1px 0 #ffe9b81e,0 4px 10px #000c!important;color:#f3e1bc!important;font-family:var(--u10f)!important;border-radius:2px!important}
 ${W}#hud .tframe{background:linear-gradient(180deg,#1d1813,#100c09)!important;border:1px solid var(--u10b)!important;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000,inset 0 0 0 2px #3a2c1e!important;border-radius:3px!important}
@@ -526,10 +517,10 @@ ${W}#evRib,${W}#evCmp,${W}#evCalB,${W}#ptBtns button{position:relative;border-ra
   background:${UI10.noise},linear-gradient(180deg,#2e241c,#17120d 55%,#100c09)!important;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000,inset 0 0 0 2px #3a2c1e,inset 0 1px 0 #ffffff14,0 6px 16px #000a!important;
   font-family:var(--u10f)!important;letter-spacing:.06em;text-shadow:0 1px 0 #000!important;overflow:visible!important}
 ${W}#evRib::after,${W}#evCmp::after,${W}#evCalB::after,${W}#ptBtns button::after{content:""!important;position:absolute!important;inset:-7px!important;pointer-events:none!important;display:block!important;border:0!important;background:${UI10.tl} left top/24px 24px no-repeat,${UI10.tr} right top/24px 24px no-repeat,${UI10.bl} left bottom/16px 16px no-repeat,${UI10.br} right bottom/16px 16px no-repeat!important;filter:drop-shadow(0 1px 1px #000)}
-${W}#evRib{position:fixed!important;left:388px!important;top:14px!important;transform:none!important;max-width:min(215px,18vw)!important;height:28px!important;padding:0 11px!important;gap:6px!important;font-size:11.5px!important;box-sizing:border-box!important}
-${W}#evCmp{position:fixed!important;left:388px!important;top:50px!important;transform:none!important;max-width:min(215px,18vw)!important;height:28px!important;padding:0 11px!important;gap:6px!important;font-size:11.5px!important;box-sizing:border-box!important}
-${W}#evCalB{position:fixed!important;left:348px!important;top:12px!important}
-${W}#evCal{left:348px!important;top:50px!important;transform:none!important}
+${W}#evRib{position:fixed!important;left:398px!important;top:14px!important;transform:none!important;max-width:min(215px,18vw)!important;height:28px!important;padding:0 11px!important;gap:6px!important;font-size:11.5px!important;box-sizing:border-box!important}
+${W}#evCmp{position:fixed!important;left:398px!important;top:50px!important;transform:none!important;max-width:min(215px,18vw)!important;height:28px!important;padding:0 11px!important;gap:6px!important;font-size:11.5px!important;box-sizing:border-box!important}
+${W}#evCalB{position:fixed!important;left:358px!important;top:12px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+${W}#evCal{left:358px!important;top:50px!important;transform:none!important}
 ${W}#hud .tracker{top:calc(var(--st,12px) + 252px)!important}
 ${W}#evRib::after,${W}#evCmp::after{inset:-5px!important;background:${UI10.tl} left top/16px 16px no-repeat,${UI10.tr} right top/16px 16px no-repeat,${UI10.bl} left bottom/11px 11px no-repeat,${UI10.br} right bottom/11px 11px no-repeat!important}
 ${W}#evRib b{font-size:12px!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -541,13 +532,13 @@ ${W}#ptBtns button.mk{background:${UI10.noise},linear-gradient(180deg,#8a3422,#5
 ${W}#ptBtns button.mk b,${W}#ptBtnTL{color:#ffd870!important;-webkit-text-fill-color:#ffd870!important}
 ${W}#ptBtns button:hover,${W}#evCalB:hover{border-color:#e0b070!important;filter:brightness(1.18)!important}
 ${W}#evCalB{width:34px!important;height:32px!important}
-/* sohbet — referans ejderha pençeli koyu-bronz sohbet penceresi */
-${W}#hud .log{overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;padding:26px 11px 11px!important;border:1px solid #8a6a42!important;border-radius:2px!important;background:${UI10.noise},linear-gradient(180deg,#140f0bee,#090705f4)!important;
-  box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000,inset 0 0 0 2px #36281a,0 12px 28px #000c!important;backdrop-filter:blur(3px)}
-${W}#hud .log::before{content:"Sohbet";position:absolute;left:2px;right:2px;top:2px;height:21px;display:flex;align-items:center;justify-content:center;font:700 11.5px 'Cinzel Decorative','Cinzel',serif;letter-spacing:.14em;color:#f2ddba;
-  background:linear-gradient(180deg,#2e2218,#16100b);border-bottom:1px solid #5c452c;box-shadow:inset 0 1px 0 #ffe9b81e;border-radius:1px 1px 0 0;pointer-events:none;text-shadow:0 1px 2px #000}
-${W}#hud .log::after{content:"";position:absolute;inset:-10px;pointer-events:none;z-index:4;
-  background:${UI10.tl} left top/40px 40px no-repeat,${UI10.tr} right top/40px 40px no-repeat,${UI10.bl} left bottom/28px 28px no-repeat,${UI10.br} right bottom/28px 28px no-repeat;filter:drop-shadow(0 2px 3px #000d)}
+/* sohbet — taşma yapmayan modern bronz-altın çerçeveli sohbet kutusu */
+${W}#hud .log{overflow:hidden!important;max-height:178px!important;-webkit-mask-image:none!important;mask-image:none!important;padding:28px 11px 9px!important;border:1px solid #8a6a42!important;border-radius:3px!important;
+  background:${UI10.tl} left top/28px 28px no-repeat,${UI10.tr} right top/28px 28px no-repeat,${UI10.bl} left bottom/22px 22px no-repeat,${UI10.br} right bottom/22px 22px no-repeat,${UI10.noise},linear-gradient(180deg,#140f0bee,#090705f4)!important;
+  box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000,inset 0 0 0 2px #36281a,0 12px 28px #000c!important;backdrop-filter:blur(3px);justify-content:flex-end!important}
+${W}#hud .log::before{content:"Sohbet";position:absolute;left:2px;right:2px;top:2px;height:22px;display:flex;align-items:center;justify-content:center;font:700 11.5px 'Cinzel Decorative','Cinzel',serif;letter-spacing:.14em;color:#f2ddba;
+  background:linear-gradient(180deg,#2e2218,#16100b);border-bottom:1px solid #5c452c;box-shadow:inset 0 1px 0 #ffe9b81e;border-radius:1px 1px 0 0;pointer-events:none;text-shadow:0 1px 2px #000;z-index:2}
+${W}#hud .log::after{display:none!important;content:none!important}
 ${W}#hud .log>div{padding:2px 6px!important;margin:1px 0!important;border-radius:2px;text-shadow:0 1px 2px #000,0 0 4px #000!important;font-size:12.5px!important;line-height:1.45!important}
 ${W}#hud .log>div:nth-child(odd){background:#ffffff05}
 ${W}#hud .chatf{padding:4px!important;gap:4px!important;border:1px solid #000!important;border-radius:3px!important;background:linear-gradient(180deg,#1d1813,#0f0c09)!important;box-shadow:0 0 0 1px #5e4830,inset 0 1px 0 #ffffff10!important}
@@ -579,10 +570,12 @@ ${W}#charsBody .slotc.empty{min-height:400px;border:1px solid #3a2c1e!important;
 function ui10Min(){document.querySelectorAll('.panel>header').forEach(h=>{if(h.querySelector('.u10min'))return;const b=document.createElement('button');b.className='u10min';b.type='button';b.title='Küçült';b.setAttribute('aria-label','Küçült');b.textContent='–';
   b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();h.parentElement.classList.toggle('u10m');});h.appendChild(b);});}
 ui10Min();setTimeout(ui10Min,1500);
-// alt çubuk: Tecrübe çubuğu title temizliği + sol/sağ alevli ejderha başı süsleri
+// alt çubuk: Tecrübe çubuğu title temizliği + sol/sağ modern pahlı bronz-altın uç çerçeve başlıkları + takvim simgesi
 {const xp=document.querySelector('#hud .xpbar');if(xp)xp.removeAttribute('title');
   const di=document.querySelector('#hud .dock-in');if(di&&!di.querySelector('.dk-drg')){
-    for(const s of ['L','R']){const d=document.createElement('div');d.className='dk-drg '+s;d.setAttribute('aria-hidden','true');di.appendChild(d);}}}
+    for(const s of ['L','R']){const d=document.createElement('div');d.className='dk-drg '+s;d.setAttribute('aria-hidden','true');di.appendChild(d);}}
+  const calFix=()=>{const cb=document.getElementById('evCalB');if(cb&&!cb.dataset.gsvg){cb.dataset.gsvg=1;cb.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#f0d494" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8 14h2M14 14h2M8 17.5h2M14 17.5h2"/></svg>';}};
+  calFix();setTimeout(calFix,800);setTimeout(calFix,2000);}
 // portre madalyonuna tıklayınca Karakter (C) penceresi açılır/kapanır
 {const pt=document.querySelector('#hud .portrait');if(pt){pt.title='Karakter (C)';pt.addEventListener('click',()=>{if(typeof togglePanel==='function')togglePanel('char');});}}
 // pencere açıldığında küçült düğmesi ve başlık simgesi eklenir; NPC penceresi açılınca kalabalık yapmaması için diğer sol pencereler kapanır
