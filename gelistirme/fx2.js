@@ -68,6 +68,8 @@ function fx2Prewarm(){if(FX2.warm||typeof R3==='undefined'||typeof SC==='undefin
     if(typeof havaArcMat==='function')put(FX2.cylG,havaArcMat());
     if(typeof havaRingMat==='function')put(FX2.ringG,havaRingMat());
     if(typeof energyMat==='function')put(FX2.cylG,energyMat('#ff6e38'));
+    if(typeof glwMat==='function')put(FX2.cylG,glwMat(5,false));
+    if(typeof fx3Shell==='function')put(FX2.cylG,fx3Shell('#b8d8ff',.45,true));
     const prevRT=R3.getRenderTarget();
     const usePP=typeof postOn==='function'&&postOn()&&typeof PP!=='undefined'&&PP&&PP.ok&&PP.rt;
     R3.setRenderTarget(usePP?PP.rt:null);R3.compile(pre,CAM3);R3.setRenderTarget(prevRT);

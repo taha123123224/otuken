@@ -1,7 +1,7 @@
 {
-  "surum": "10.54.1",
-  "tarih": "2026-12-12T13:49:10.000Z",
-  "notlar": "Tüm Poly Haven harici dokuları ve gökyüzü/ev değişiklikleri tamamen kaldırılıp eski akıcı ayarlara dönüldü; Hava Kılıcı, +4..+9 ekipman parıltıları, YENİ çanta parıltısı ve yetenek efekt havuzları korundu",
+  "surum": "10.54.2",
+  "tarih": "2026-12-13T09:06:15.000Z",
+  "notlar": "Kılıç ve Teber (gaxe) yetenek vuruşlarında oluşan donma giderildi: wp3Sword eksik base noktası eklendi, gaxe yanlışlıkla kılıca yönlenme hatası düzeltildi, updTrail güvenlik/performans koruması ve +1..+9 silah parıltı gölgelendirici ön-derlemesi eklendi",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 1941601,
-      "sha256": "e5409ea6f02dc1cef233fc212e93befabb0aa9bf49a60d02f2269af70fee4100"
+      "boyut": 1942073,
+      "sha256": "92548769bb24ed8349b9e79a270decb96128e5f4e9655a4e53042601dd290e4d"
     },
     {
       "yol": "site/bg.webp",
@@ -596,5 +596,5 @@
       "sha256": "ce3671075f7d8f1a5eb1695e459d0abfd785df9c152db2f6fef06ec59da64690"
     }
   ],
-  "not": "Tüm Poly Haven harici dokuları ve gökyüzü/ev değişiklikleri tamamen kaldırılıp eski akıcı ayarlara dönüldü; Hava Kılıcı, +4..+9 ekipman parıltıları, YENİ çanta parıltısı ve yetenek efekt havuzları korundu"
+  "not": "Kılıç ve Teber (gaxe) yetenek vuruşlarında oluşan donma giderildi: wp3Sword eksik base noktası eklendi, gaxe yanlışlıkla kılıca yönlenme hatası düzeltildi, updTrail güvenlik/performans koruması ve +1..+9 silah parıltı gölgelendirici ön-derlemesi eklendi"
 }

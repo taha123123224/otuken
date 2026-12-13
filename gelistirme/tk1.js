@@ -83,7 +83,7 @@ function tkwBuild(sub,tier,plus){const f=tkwFile(sub,tier);const S=TKW.src[f];if
 {const bw=buildWeapon3;buildWeapon3=function(sub,tier,plus){if(TKW.list[sub]&&CFG.tripo!==false){const g=tkwBuild(sub,tier,plus);if(g)return g;}return bw(sub,tier,plus);};}
 {const ap=appearP;appearP=function(){const o=ap.apply(this,arguments);try{o.tkw=TKW.n;}catch(e){}return o;};}
 {const ao=appearO;appearO=function(x){const o=ao(x);try{o.tkw=TKW.n;}catch(e){}return o;};}
-{const hi=heroInit;heroInit=function(){const r=hi.apply(this,arguments);try{const w=P&&P.eq&&P.eq.weapon&&ITEMS[P.eq.weapon.id];if(w)tkwLoad(tkwFile(w.sub,w.tier),w.sub);}catch(e){}return r;};}
+{const hi=heroInit;heroInit=function(){const r=hi.apply(this,arguments);try{const w=P&&P.eq&&P.eq.weapon&&ITEMS[P.eq.weapon.id];if(w)tkwLoad(tkwFile(w.sub,w.tier),w.sub);for(const sub in TKW.list)for(const f of TKW.list[sub])tkwLoad(f,sub);}catch(e){}return r;};}
 // simgeler: silahlar kendi 3D Tripo modelinden; zırh simgesi o zırhın Tripo gövdesinden (oyuncunun sınıfına göre)
 {const d0=ic2Draw;ic2Draw=function(g,d){if(d&&d.type==='weapon'&&TKW.list[d.sub])return false;return d0(g,d);};}
 {const io=ico3Obj;ico3Obj=function(d,plus){try{if(d&&d.type==='equip'&&d.slot==='armor'&&CFG.tripo!==false){const c=(typeof P!=='undefined'&&P&&P.cls)||'war';const f=tkFile(c,tkNear(c,tkIdx(d.id)));const src=TK.src[f];

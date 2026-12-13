@@ -116,7 +116,6 @@ function grPrewarm(){if(GA.warm)return;GA.warm=1;try{
     pfCompile(dummy);
   }
   grAniso();
-  if(typeof R3!=='undefined'&&R3.compile&&typeof SC!=='undefined'&&typeof CAM3!=='undefined')R3.compile(SC,CAM3);
 }catch(e){}}
 if(typeof applyQuality==='function'){const _aq2=applyQuality;applyQuality=function(){_aq2.apply(this,arguments);setTimeout(grAniso,120);};}
 const _wt=setInterval(()=>{if(state==='play'&&typeof P!=='undefined'&&P){clearInterval(_wt);setTimeout(grPrewarm,450);}},600);}

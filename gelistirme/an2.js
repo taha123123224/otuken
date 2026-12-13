@@ -95,6 +95,4 @@ const A2_ENTER={war:['Sword_Heavy_C',1],nin:['Sword_Aerial_A',1.1],sura:['Sword_
 
 // demirci erkek; yanaklarında sakal, deri önlük
 {const bh=buildHuman;buildHuman=function(o){if(o&&o.apron&&!o.cls&&o.vill==null){o.vill=6;o.hs='short';}return bh(o);};}
-// takılmaları azalt: dünya kurulduktan sonra tüm gölgelendiriciler bir kez önceden derlenir (ilk görüşte donma olmaz)
-{let done=0;setInterval(()=>{if(done||typeof state==='undefined'||state!=='play'||!SC||!CAM3)return;if(typeof KOY!=='undefined'&&!KOY.built)return;done=1;
-  setTimeout(()=>{try{const vis=[];SC.traverse(o=>{if(o.isMesh&&!o.visible){vis.push(o);o.visible=true;}});R3.compile(SC,CAM3);for(const o of vis)o.visible=false;}catch(e){}},2500);},2000);}
+// 10.54.2: oyun-içi tam sahne R3.compile(SC,CAM3) kaldırıldı (açılışta boot + fx2Prewarm hafif ön-derleme yapar)
