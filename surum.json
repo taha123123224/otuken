@@ -1,7 +1,7 @@
 {
-  "surum": "10.55.3",
-  "tarih": "2026-12-13T09:52:58.000Z",
-  "notlar": "Çanta seçili eşya çakışması giderildi: tıklanan eşya için alt sabit işlem şeridi, sürükle-bırak efsunlama ve tek ekranda tüm efsun seçenekleri eklendi; eşya bilgi kutucukları MMORPG bronz-altın çerçeve, yan yana kıyaslama ve Cinzel Decorative yazı stiliyle yenilendi",
+  "surum": "10.55.4",
+  "tarih": "2026-12-13T10:24:10.000Z",
+  "notlar": "Alt menü ve tüm açılan pencereler tek tip üst seviye bronz-altın MMORPG standardına yükseltildi: 128px boyamalı yüksek detaylı menü ve başlık simgeleri, kabartma beceri/hızlı erişim konsolu, Envanter, Karakter, Beceriler, Görevler/Destan, Demirci, Dükkânlar, Topluluk ve Yardım pencerelerinde tek tip Cinzel Decorative başlıklar, dövme bronz kartlar ve dengeli yerleşim",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 1973745,
-      "sha256": "4b2d8d237ecdbc5d3971209235d69ba3e68bc849195726a288b7cdbef5ec1ede"
+      "boyut": 1991367,
+      "sha256": "044bd1d4dfffb139708187a55edd17ad820d4ff4511c3ece7175d4c30fcb8980"
     },
     {
       "yol": "site/bg.webp",
@@ -596,5 +596,5 @@
       "sha256": "ce3671075f7d8f1a5eb1695e459d0abfd785df9c152db2f6fef06ec59da64690"
     }
   ],
-  "not": "Çanta seçili eşya çakışması giderildi: tıklanan eşya için alt sabit işlem şeridi, sürükle-bırak efsunlama ve tek ekranda tüm efsun seçenekleri eklendi; eşya bilgi kutucukları MMORPG bronz-altın çerçeve, yan yana kıyaslama ve Cinzel Decorative yazı stiliyle yenilendi"
+  "not": "Alt menü ve tüm açılan pencereler tek tip üst seviye bronz-altın MMORPG standardına yükseltildi: 128px boyamalı yüksek detaylı menü ve başlık simgeleri, kabartma beceri/hızlı erişim konsolu, Envanter, Karakter, Beceriler, Görevler/Destan, Demirci, Dükkânlar, Topluluk ve Yardım pencerelerinde tek tip Cinzel Decorative başlıklar, dövme bronz kartlar ve dengeli yerleşim"
 }

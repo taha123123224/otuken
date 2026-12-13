@@ -64,29 +64,27 @@ ${W}#pzHud::after{content:""!important;position:absolute!important;inset:-10px!i
   background:${UI10.tl} left top/40px 40px no-repeat,${UI10.tr} right top/40px 40px no-repeat,${UI10.bl} left bottom/28px 28px no-repeat,${UI10.br} right bottom/28px 28px no-repeat!important}
 ${W}.panel::before,${W}.mbox::before,${W}#pzP::before{display:none!important}
 ${W}.panel>.body,${W}.mbox>.body,${W}#pzP>.pzb{overflow:auto!important;border-radius:0 0 3px 3px;padding:12px 14px 14px!important;scrollbar-width:thin;scrollbar-color:#7a5c3a #0b0907}
-${W}.panel>header,${W}.mbox>header,${W}.modal .mbox>header,${W}#pzP>.pzh,${W}.efs-card>header{position:relative!important;height:32px!important;min-height:32px!important;padding:0 64px!important;margin:3px 3px 0!important;display:flex!important;align-items:center!important;justify-content:center!important;
-  background:radial-gradient(ellipse at 50% 0%,#4a362266,transparent 70%),linear-gradient(180deg,#2e241b,#1b140e 60%,#120e0a)!important;border:1px solid #000!important;border-bottom:1px solid #523e29!important;border-radius:2px 2px 0 0!important;box-shadow:inset 0 1px 0 #ffe9b81e,0 1px 0 #000!important}
+${W}.panel>header,${W}.mbox>header,${W}.modal .mbox>header,${W}#pzP>.pzh,${W}.efs-card>header{position:relative!important;height:36px!important;min-height:36px!important;padding:0 66px!important;margin:3px 3px 0!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  background:radial-gradient(ellipse at 50% 0%,#6a4c2a66,transparent 68%),linear-gradient(180deg,#33271c 0%,#1d150f 56%,#120d09 100%)!important;border:1px solid #000!important;border-bottom:1px solid #5e472f!important;border-radius:2px 2px 0 0!important;box-shadow:inset 0 1px 0 #fff0c824,inset 0 -1px 0 #000a,0 2px 6px #0008!important}
 ${W}.panel>header::after,${W}.mbox>header::after{display:none!important}
-${W}.panel>header::before,${W}.mbox>header::before,${W}#pzP>.pzh::before,${W}.efs-card>header::before{content:""!important;position:absolute!important;left:12px!important;right:12px!important;bottom:-1px!important;height:1px!important;background:linear-gradient(90deg,transparent,#d6a85ecc,transparent)!important;display:block!important}
-${W}.panel>header span,${W}.mbox>header span,${W}.mbox>header h2,${W}#pzP>.pzh b,${W}.efs-card>header span{font:700 14.5px var(--u10f)!important;letter-spacing:.11em!important;color:#f2dfba!important;-webkit-text-fill-color:#f2dfba!important;background:none!important;text-shadow:0 1px 0 #000,0 0 10px #d8a65644!important;margin:0!important;padding:0!important;text-transform:uppercase!important}
+${W}.panel>header::before,${W}.mbox>header::before,${W}#pzP>.pzh::before,${W}.efs-card>header::before{content:""!important;position:absolute!important;left:16px!important;right:16px!important;bottom:-1px!important;height:1px!important;background:linear-gradient(90deg,transparent,#e6ba6ccc 50%,transparent)!important;display:block!important}
+${W}.panel>header .hd-ic,${W}.mbox>header .hd-ic{width:22px!important;height:22px!important;flex:none!important;display:block!important;pointer-events:none!important;filter:drop-shadow(0 1px 3px #000e) drop-shadow(0 0 6px #d8a65644)!important}
+${W}.panel>header span,${W}.mbox>header span,${W}.mbox>header h2,${W}#pzP>.pzh b,${W}.efs-card>header span{font:700 15px/1 'Cinzel Decorative','Cinzel','Alegreya SC',serif!important;letter-spacing:.09em!important;color:#f6e3bc!important;-webkit-text-fill-color:#f6e3bc!important;background:none!important;text-shadow:0 1px 0 #000,0 2px 6px #000c,0 0 12px #d8a65644!important;margin:0!important;padding:0!important;text-transform:uppercase!important}
 ${W}#pzP>.pzh>div{display:flex;align-items:center;gap:8px}${W}#pzP>.pzh small,${W}#pzP>.pzh br,${W}.efs-card>header img{display:none!important}
-html body #p-inv>header>button.x,html body #p-char>header>button.x,html body #p-skill>header>button.x,html body #p-quest>header>button.x,html body #p-smith>header>button.x,html body #p-shop>header>button.x,html body #p-social>header>button.x,html body #p-npc>header>button.x,html body .modal .mbox>header>button.x,${W}.panel>header .x,${W}.mbox>header .x,${W}#pzP .pzx,${W}.efs-card>header .x,${W}.u10min{position:absolute!important;top:5px!important;right:6px!important;width:21px!important;height:20px!important;min-width:0!important;padding:0!important;margin:0!important;display:grid!important;place-items:center!important;border-radius:2px!important;clip-path:none!important;
-  background:linear-gradient(180deg,#3f3126,#1d1611)!important;border:1px solid #886947!important;box-shadow:0 0 0 1px #000,inset 0 1px 0 #ffe9b822!important;color:#efe0be!important;font:700 14px/1 Arial,sans-serif!important;cursor:pointer;opacity:1!important;transform:none!important;left:auto!important;bottom:auto!important;line-height:18px!important;text-indent:0!important}
-${W}.u10min{right:31px!important;font-size:12px!important}
-html body #p-inv>header>button.x:hover,html body #p-char>header>button.x:hover,html body #p-skill>header>button.x:hover,html body #p-quest>header>button.x:hover,html body #p-smith>header>button.x:hover,html body #p-shop>header>button.x:hover,html body #p-social>header>button.x:hover,html body #p-npc>header>button.x:hover,${W}.panel>header .x:hover,${W}.mbox>header .x:hover,${W}#pzP .pzx:hover,${W}.efs-card>header .x:hover,${W}.u10min:hover{background:linear-gradient(180deg,#7a3220,#3e160c)!important;border-color:#d8965e!important;color:#fff!important}
+html body #p-inv>header>button.x,html body #p-char>header>button.x,html body #p-skill>header>button.x,html body #p-quest>header>button.x,html body #p-smith>header>button.x,html body #p-shop>header>button.x,html body #p-social>header>button.x,html body #p-npc>header>button.x,html body .modal .mbox>header>button.x,${W}.panel>header .x,${W}.mbox>header .x,${W}#pzP .pzx,${W}.efs-card>header .x,${W}.u10min{position:absolute!important;top:7px!important;right:7px!important;width:22px!important;height:21px!important;min-width:0!important;padding:0!important;margin:0!important;display:grid!important;place-items:center!important;border-radius:2px!important;clip-path:none!important;
+  background:linear-gradient(180deg,#443426,#1e1610)!important;border:1px solid #96744c!important;box-shadow:0 0 0 1px #000,inset 0 1px 0 #ffeec428!important;color:#f4e4c2!important;font:700 14px/1 Arial,sans-serif!important;cursor:pointer;opacity:1!important;transform:none!important;left:auto!important;bottom:auto!important;line-height:19px!important;text-indent:0!important}
+${W}.u10min{right:33px!important;font-size:12px!important}
+html body #p-inv>header>button.x:hover,html body #p-char>header>button.x:hover,html body #p-skill>header>button.x:hover,html body #p-quest>header>button.x:hover,html body #p-smith>header>button.x:hover,html body #p-shop>header>button.x:hover,html body #p-social>header>button.x:hover,html body #p-npc>header>button.x:hover,${W}.panel>header .x:hover,${W}.mbox>header .x:hover,${W}#pzP .pzx:hover,${W}.efs-card>header .x:hover,${W}.u10min:hover{background:linear-gradient(180deg,#883622,#44170c)!important;border-color:#e4a264!important;color:#fff!important}
 ${W}.panel.u10m>.body{display:none!important}${W}.panel.u10m{max-height:none!important}
-/* ---- standart pencere yerleşimi ve boyutları (sürükleme korunur) ---- */
+/* ---- standart pencere yerleşimi ve boyutları (tüm pencereler tek dengeli ölçü ailesinde) ---- */
 @media (min-width:781px){
   html body #hud #p-char,html body #hud #p-skill,html body #hud #p-quest,html body #hud #p-smith,html body #hud #p-shop,html body #hud #p-npc{left:26px;top:128px;right:auto}
   html body #hud #p-inv,html body #hud #p-social{right:26px;top:128px;left:auto}
 }
-${W}#p-char{width:min(500px,95vw)!important}
-${W}#p-skill{width:min(486px,95vw)!important}
-${W}#p-smith{width:min(486px,95vw)!important}
-${W}#p-quest,${W}#p-npc{width:min(466px,95vw)!important}
-${W}#p-social{width:min(466px,95vw)!important}
-${W}#p-inv{width:min(496px,95vw)!important}
-${W}#p-shop{width:min(800px,95vw)!important}
+${W}.panel{max-height:calc(100vh - 246px)!important}
+${W}#p-char,${W}#p-inv,${W}#p-skill,${W}#p-smith{width:min(500px,95vw)!important}
+${W}#p-quest,${W}#p-npc,${W}#p-social{width:min(480px,95vw)!important}
+${W}#p-shop{width:min(820px,95vw)!important}
 /* ---- bölüm başlıkları (Karakter c10-sec standardı) ---- */
 ${W}.panel .h3,${W}.mbox .h3,${W}.panel h3,${W}.mbox h3,${W}#pzP h4,${W}.eqv-h,${W}#p-inv .invbar{position:relative;display:flex!important;align-items:center;justify-content:space-between;gap:10px;height:auto!important;min-height:22px;margin:10px 0 6px!important;padding:0 2px!important;font:700 12.5px var(--u10f)!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:#e8d09e!important;-webkit-text-fill-color:#e8d09e!important;
   background:none!important;border:0!important;box-shadow:none!important;text-shadow:0 1px 2px #000!important}
@@ -345,12 +343,69 @@ ${W}.efs-r{font:600 13px/1.4 'Alegreya Sans',sans-serif!important}
 ${W}.efs-btns{flex-wrap:wrap!important}
 /* modal arka planı */
 ${W}.modal{background:radial-gradient(ellipse at center,#0006,#000a)!important}
-/* alt çubuk, portre, mini harita */
-${W}#hud .dock-in{background:linear-gradient(180deg,#1f1914,#0f0c09)!important;border:1px solid var(--u10b)!important;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000,inset 0 0 0 2px #3a2c1e,0 -6px 24px #000a!important;border-radius:4px!important;position:relative}
-${W}#hud .dock-in::after{content:"";position:absolute;inset:-12px -12px -6px;pointer-events:none;background:${UI10.tl} left top/52px 52px no-repeat,${UI10.tr} right top/52px 52px no-repeat}
-${W}#hud .hotbar>*,${W}#hud .hotbar .hk{border-radius:4px!important;border:1px solid #3b2e20!important;background:radial-gradient(circle at 50% 40%,#1c1712,#0b0907 75%)!important;box-shadow:inset 0 0 0 1px #000,inset 0 2px 6px #000c!important}
-${W}#hud .dmenu button{border-radius:3px!important;background:linear-gradient(180deg,#2e241c,#17120d)!important;border:1px solid #5e4830!important;box-shadow:0 0 0 1px #000,inset 0 1px 0 #ffffff14!important}
-${W}#hud .dmenu button:hover{border-color:#c99a5a!important;filter:brightness(1.2)}
+/* ---- 10.55.4: TEK TİP ÜST SEVİYE SAYFA İÇERİKLERİ & ALT MENÜ / DOCK TASARIMI ---- */
+/* Karakter, Beceriler, Görevler, Destan, Demirci, Dükkânlar, Sosyal, Yardım tek tip başlık ve kart hiyerarşisi */
+${W}.c10-nm,${W}.qn,${W}.cn2,${W}.fg-name,${W}.m2 .nm,${W}#b-skill .skc-b .nm,${W}#b-skill .skrow .nm{font-family:'Cinzel Decorative','Cinzel','Alegreya SC',Georgia,serif!important;letter-spacing:.035em!important}
+${W}.c10-card,${W}.qbox,${W}.clanhead,${W}.m2 .hd,${W}.fg-stage,${W}#b-skill .sk-head{box-shadow:inset 0 0 0 1px #5c462e,inset 0 1px 0 #fff0c81c,0 4px 14px #0008!important}
+${W}.c10-st:hover,${W}#b-skill .skc:hover,${W}#b-skill .skrow:hover,${W}.dch:hover{box-shadow:inset 0 0 0 1px #8c6a42,inset 3px 0 0 color-mix(in srgb,var(--sc,#d8a85c) 85%,transparent),0 6px 14px #000a!important}
+${W}.destan{display:flex;flex-direction:column;gap:8px}
+${W}.dch{padding:10px 12px!important;border-radius:3px!important;background:linear-gradient(180deg,#1b1510,#0f0b08)!important;border:1px solid #000!important;box-shadow:inset 0 0 0 1px #3d2e1f,inset 3px 0 0 #c99a5288!important;transition:box-shadow .14s}
+${W}.dch-r{display:inline-block;padding:1px 8px;margin-bottom:4px;border-radius:2px;background:#261a0e;border:1px solid #7d5d38;font:700 10px 'Alegreya SC','Cinzel',serif!important;letter-spacing:.18em;color:#f0cf88!important}
+${W}.dch-n{font:700 15px/1.25 'Cinzel Decorative','Cinzel',serif!important;color:#ffe7b2!important;margin-bottom:4px;text-shadow:0 1px 3px #000}
+${W}.dch p{margin:0;font:500 13px/1.48 'Alegreya Sans',Georgia,serif;color:#cbbba0}
+${W}#b-quest .qbox{display:flex;flex-direction:column;gap:8px}
+${W}#b-npc .btns,${W}#b-social .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+${W}#b-social .row{display:flex!important;align-items:center!important;gap:6px 10px!important;flex-wrap:wrap!important}
+${W}#b-social .row .nm,${W}#b-smith .row .nm{font:700 14px 'Alegreya SC','Cinzel',serif!important;color:#f3dfb6!important}
+${W}#b-social .row .sub,${W}#b-smith .row .sub{font:500 12px 'Alegreya Sans',sans-serif;color:#a89678}
+${W}#b-social .row .btn{padding:4px 9px!important;min-height:26px!important;font-size:11.5px!important}
+${W}.c10-bar.xp{height:13px!important}
+${W}.guide{margin:0 0 12px;padding:0;list-style:none;counter-reset:gd;display:flex;flex-direction:column;gap:6px}
+${W}.guide li{counter-increment:gd;position:relative;padding:8px 11px 8px 36px;border-radius:3px;background:linear-gradient(180deg,#1a140f,#0f0c08);border:1px solid #000;box-shadow:inset 0 0 0 1px #382a1c;font:500 13px/1.45 'Alegreya Sans',sans-serif;color:#dcd0b6}
+${W}.guide li::before{content:counter(gd);position:absolute;left:9px;top:9px;width:20px;height:20px;display:grid;place-items:center;border-radius:2px;background:linear-gradient(180deg,#6e2616,#360f08);border:1px solid #d49c56;font:700 11px 'Cinzel',serif;color:#fff0c8;box-shadow:0 0 0 1px #000}
+${W}.guide li b{color:#ffd97c}
+${W}.help{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;padding:10px 12px;border-radius:3px;background:#0c0907;border:1px solid #000;box-shadow:inset 0 0 0 1px #342619}
+${W}.help kbd{display:inline-block;padding:2px 8px;border-radius:2px;background:linear-gradient(180deg,#34281e,#18120c);border:1px solid #8a6a42;box-shadow:0 0 0 1px #000,inset 0 1px 0 #ffe9b828;font:700 11px 'Alegreya SC','Cinzel',serif;color:#ffe6aa;text-align:center;white-space:nowrap}
+${W}.help span{font:500 12.5px 'Alegreya Sans',sans-serif;color:#cbbba0}
+/* ---- ALT MENÜ / DOCK (üst seviye dövme bronz konsol, kabartma yuva ve 128px simgeler) ---- */
+${W}#hud .xpbar{height:12px!important;border-radius:2px!important;background:linear-gradient(180deg,#080604,#140f0b)!important;border:1px solid #82623c!important;
+  box-shadow:0 0 0 1px #000,inset 0 1px 4px #000f,0 2px 10px #000c!important;overflow:hidden!important}
+${W}#hud .xpbar i{background:linear-gradient(180deg,#fff4b0 0%,#e5ab2a 48%,#9a620a 100%)!important;box-shadow:inset 0 1px 0 #fff8d6bb,0 0 12px #f0b83a88!important}
+${W}#hud .xpbar .xpseg{background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#000b calc(10% - 1px) 10%)!important}
+${W}#hud .xpbar b{font:700 9.5px/1 'Cinzel',serif!important;letter-spacing:.08em!important;color:#fff4d4!important;text-shadow:0 1px 2px #000,0 0 4px #000!important}
+${W}#hud .dock-in{background:${UI10.grid},${UI10.noise},radial-gradient(ellipse at 50% 0%,#523b2255,transparent 65%),linear-gradient(180deg,#251d16 0%,#14100c 58%,#0c0907 100%)!important;
+  border:1px solid #8e6e46!important;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000,inset 0 0 0 2px #463523,inset 0 1px 0 #ffeec422,0 -10px 30px #000d!important;border-radius:4px!important;position:relative!important}
+${W}#hud .dock-in::before{display:none!important}
+${W}#hud .dock-in::after{content:""!important;position:absolute!important;inset:-12px -12px -6px!important;pointer-events:none!important;background:${UI10.tl} left top/52px 52px no-repeat,${UI10.tr} right top/52px 52px no-repeat!important;filter:drop-shadow(0 2px 3px #000c)}
+${W}#hud .hotbar{padding:6px 8px!important;gap:5px!important;align-items:center!important}
+${W}#hud .hotbar .slot,${W}#hud .hotbar .qs{width:46px!important;height:46px!important;border-radius:4px!important;border:1px solid #6b5134!important;
+  background:radial-gradient(circle at 50% 34%,#261e16,#0d0a07 78%)!important;
+  box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000,inset 0 2px 8px #000d,inset 0 1px 0 #ffe8b018!important;transition:border-color .14s,box-shadow .14s,transform .14s!important}
+${W}#hud .hotbar .slot:hover{border-color:#e4b668!important;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #ffe09a44,0 0 14px #e8b45455!important;transform:translateY(-1px)}
+${W}#hud .hotbar .slot .key{left:2px!important;top:2px!important;padding:1px 4px!important;border-radius:2px!important;background:linear-gradient(180deg,#2b2016ee,#120d08f5)!important;
+  border:1px solid #7d5f3b!important;font:700 9.5px/1.1 'Cinzel',serif!important;color:#ffe6a8!important;text-shadow:0 1px 1px #000!important;box-shadow:0 1px 3px #000c}
+${W}#hud .hotbar .slot .lv{right:2px!important;bottom:2px!important;padding:0 4px!important;border-radius:2px!important;background:#1a0e08e8!important;border:1px solid #8a643688!important;font:700 9px/1.2 'Alegreya Sans',sans-serif!important;color:#ffd87c!important}
+${W}#hud .hotbar .slot .cnt{right:3px!important;bottom:1px!important;font:800 11px/1 'Alegreya Sans',sans-serif!important;color:#fff6dc!important;text-shadow:0 1px 2px #000,0 0 3px #000!important}
+${W}#hud .hotbar .sep{width:2px!important;height:36px!important;margin:0 3px!important;border:0!important;border-radius:1px!important;
+  background:linear-gradient(180deg,transparent,#a8824e 25%,#f0cc7c 50%,#a8824e 75%,transparent)!important;box-shadow:0 0 6px #d8a65644!important}
+${W}#hud .dmenu{display:grid!important;grid-template-columns:repeat(5,40px)!important;gap:5px!important;margin:0 4px 8px!important;padding:5px 6px!important;position:static!important;
+  background:linear-gradient(180deg,#120e0a,#090705)!important;border:1px solid #4d3a26!important;border-radius:4px!important;
+  box-shadow:0 0 0 1px #000,inset 0 2px 8px #000e!important}
+${W}#hud .dmenu::before{display:none!important}
+${W}#hud .dmenu button{position:relative!important;width:40px!important;height:32px!important;border-radius:3px!important;clip-path:none!important;overflow:visible!important;padding:0!important;
+  background:radial-gradient(circle at 50% 32%,#382a1d 0%,#1d150e 65%,#110c08 100%)!important;
+  border:1px solid #785b3b!important;box-shadow:0 0 0 1px #000,inset 0 1px 0 #ffedc024,inset 0 -2px 5px #000b,0 2px 5px #000a!important;
+  transition:border-color .14s,box-shadow .14s,transform .14s,filter .14s!important}
+${W}#hud .dmenu button:hover,${W}#hud .dmenu button:focus-visible{border-color:#ebb968!important;
+  background:radial-gradient(circle at 50% 28%,#4c3722 0%,#261a10 68%,#160f09 100%)!important;
+  box-shadow:0 0 0 1px #000,inset 0 1px 0 #fff4d244,0 0 14px #e8b45466,0 4px 10px #000c!important;transform:translateY(-1px)!important;filter:none!important}
+${W}#hud .dmenu button.on{background:radial-gradient(circle at 50% 30%,#8a3420 0%,#521a0e 68%,#2e0c06 100%)!important;
+  border-color:#e8b464!important;box-shadow:0 0 0 1px #000,inset 0 1px 0 #ffeac040,inset 0 -2px 0 #ffd878,0 0 14px #d8843a66!important}
+${W}#hud .dmenu button span{bottom:calc(100% + 9px)!important;padding:4px 10px!important;border-radius:3px!important;
+  background:linear-gradient(180deg,#251c14f8,#110c08fc)!important;border:1px solid #967248!important;
+  box-shadow:0 0 0 1px #000,0 6px 16px #000e!important;font:700 11px/1.2 'Alegreya SC','Cinzel',serif!important;letter-spacing:.08em!important;color:#ffe9b6!important;pointer-events:none!important}
+${W}#hud .dmenu button .dot{right:2px!important;top:2px!important;width:7px!important;height:7px!important;background:#ffe054!important;box-shadow:0 0 8px #ffb820,0 0 0 1px #000!important}
+@media (max-width:760px){${W}#hud .dmenu{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;bottom:calc(var(--sb,0px) + 150px)!important;grid-template-columns:repeat(5,52px)!important}${W}#hud .dmenu button{width:52px!important;height:46px!important}}
 /* ---- 10.36.1: sol üst karakter profil HUD (çerçevesiz yüzen madalyon + gömme üçlü metal barlar) ---- */
 ${W}#hud .plate{position:absolute!important;left:14px!important;top:12px!important;display:flex!important;align-items:center!important;gap:0!important;padding:4px 8px 6px 4px!important;min-width:0!important;width:fit-content!important;
   background:none!important;border:0!important;border-image:none!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
@@ -472,13 +527,15 @@ ${W}#charsBody .slotc.empty{min-height:400px;border:1px solid #3a2c1e!important;
 function ui10Min(){document.querySelectorAll('.panel>header').forEach(h=>{if(h.querySelector('.u10min'))return;const b=document.createElement('button');b.className='u10min';b.type='button';b.title='Küçült';b.setAttribute('aria-label','Küçült');b.textContent='–';
   b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();h.parentElement.classList.toggle('u10m');});h.appendChild(b);});}
 ui10Min();setTimeout(ui10Min,1500);
+// alt çubuk: Tecrübe çubuğunun üstünü kapatan eski native title'ı kaldır + başlık simgelerini tazele
+{const xp=document.querySelector('#hud .xpbar');if(xp)xp.removeAttribute('title');}
 // portre madalyonuna tıklayınca Karakter (C) penceresi açılır/kapanır
 {const pt=document.querySelector('#hud .portrait');if(pt){pt.title='Karakter (C)';pt.addEventListener('click',()=>{if(typeof togglePanel==='function')togglePanel('char');});}}
-// pencere açıldığında küçült düğmesi eklenir; NPC penceresi açılınca kalabalık yapmaması için diğer sol pencereler kapanır
+// pencere açıldığında küçült düğmesi ve başlık simgesi eklenir; NPC penceresi açılınca kalabalık yapmaması için diğer sol pencereler kapanır
 {const LEFT=['char','skill','quest','smith','shop','npc'],RIGHT=['inv','social'];
   const op=openPanel;openPanel=function(id){
     if(!narrow()){
       if(['smith','shop','npc'].includes(id))LEFT.forEach(k=>{if(k!==id&&isOpen(k))closePanel(k);});
       else if(RIGHT.includes(id))RIGHT.forEach(k=>{if(k!==id&&isOpen(k))closePanel(k);});
     }
-    const r=op.apply(this,arguments);setTimeout(ui10Min,0);return r;};}
+    const r=op.apply(this,arguments);setTimeout(()=>{ui10Min();try{if(typeof ic2Menu==='function')ic2Menu();}catch(e){}},0);return r;};}
