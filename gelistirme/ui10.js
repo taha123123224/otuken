@@ -461,9 +461,8 @@ ${W}#hud .portrait::before{content:""!important;display:block!important;position
   background:${UI10.flame} center/100% 100% no-repeat!important;animation:u10Flame 2.8s ease-in-out infinite!important;filter:drop-shadow(0 0 8px #ff6e1488)}
 ${W}#hud .portrait::after{content:""!important;position:absolute!important;inset:-14px!important;pointer-events:none!important;z-index:4!important;display:block!important;
   background:${UI10.ring} center/100% 100% no-repeat!important;filter:drop-shadow(0 3px 6px #000d)}
-${W}#hud .pbars{position:relative!important;grid-area:bars!important;display:flex!important;flex-direction:column!important;gap:5px!important;width:auto!important;margin:2px 0 1px!important;padding-right:18px!important}
-${W}#hud .pbars::after{content:""!important;position:absolute!important;right:0!important;top:-3px!important;width:21px!important;height:40px!important;pointer-events:none!important;z-index:5!important;
-  background:${UI10.barCap} center/contain no-repeat!important;filter:drop-shadow(0 2px 4px #000e)}
+${W}#hud .pbars{position:relative!important;grid-area:bars!important;display:flex!important;flex-direction:column!important;gap:5px!important;width:auto!important;margin:2px 0 1px!important}
+${W}#hud .pbars::after{display:none!important;content:none!important}
 ${W}#hud .pb.ex i{background:linear-gradient(180deg,#b8f09c 0%,#46a84c 48%,#1e5c24 100%)!important;box-shadow:inset 0 1px 0 #e6ffd688,0 0 8px #48b85066!important}
 ${W}#hud .lvbadge{position:absolute!important;z-index:6!important;left:50%!important;right:auto!important;top:auto!important;bottom:-14px!important;transform:translateX(-50%)!important;
   min-width:38px!important;height:22px!important;padding:0 10px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
