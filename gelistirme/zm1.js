@@ -15,7 +15,7 @@ function zmLoad(){if(ZM.ready)return ZM.ready;
       for(let k=0;k<L;k++){const im=await img('veri/z_'+ZM.names[k]+'_'+suf+'.webp?v='+v);g.clearRect(0,0,S,S);g.drawImage(im,0,0,S,S);data.set(g.getImageData(0,0,S,S).data,k*S*S*4);await new Promise(r=>setTimeout(r,0));}
       const t=new THREE.DataArrayTexture(data,S,S,L);t.format=THREE.RGBAFormat;t.type=THREE.UnsignedByteType;if(srgb)t.colorSpace=THREE.SRGBColorSpace;
       t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;
-      t.anisotropy=Math.min(Q>=2?8:4,R3.capabilities.getMaxAnisotropy());t.needsUpdate=true;
+      t.anisotropy=Math.min(Q>=2?16:8,R3.capabilities.getMaxAnisotropy());t.needsUpdate=true;
       t.onUpdate=()=>{t.image={width:S,height:S,depth:L,data:null};};return t;};
     try{ZM.C=await mk('c',true);ZM.N=await mk('n',false);ZM.ok=true;}catch(e){console.warn('zemin dokuları yüklenemedi',e);ZM.ok=false;}})();
   return ZM.ready;}
@@ -80,10 +80,14 @@ uniform sampler2DArray zC,zN;uniform sampler2D zW0,zW1,detailMap;uniform vec3 zA
  for(int i=0;i<8;i++){float f=max(sc[i]-mx+.2,0.);if(f<=0.)continue;col+=cs[i]*f;nr+=(ns[i].rg*2.-1.)*f;ref+=zAvg[i]*f;tw+=f;}
  col/=tw;nr/=tw;ref/=tw;
  float cg=clamp(w[0],0.,1.);vec3 tint=clamp(macro/max(ref,vec3(.03)),vec3(.55),vec3(1.6));col*=mix(vec3(1.),tint,mix(.38,.08,cg))*mix(.9+.2*dn,.96+.08*dn,cg);
- col*=1.-w[6]*.14;diffuseColor.rgb=col;zNrm=nr;zCg=cg;}
+ col*=1.-w[6]*.14;
+ // Yongan meydanı taş döşeme içinde zarif dairesel bordür şeritleri (saf taş görünümü korunur)
+ if(w[3]>.72){float vd=length(zWP.xz-vec2(${VCX}.0,${VCY}.0));float r1=1.-smoothstep(.08,.36,abs(vd-5.2));float r2=1.-smoothstep(.08,.38,abs(vd-13.2));
+   float band=max(r1,r2)*.26;col=mix(col,col*vec3(.76,.71,.64),band);}
+ diffuseColor.rgb=col;zNrm=nr;zCg=cg;}
 if(uCS>0.){vec2 wxz=zWP.xz;float cn=texture2D(detailMap,wxz*.0042+uCT*vec2(.0016,.0007)).r*.6+texture2D(detailMap,wxz*.0105+uCT*vec2(.0021,.0011)).r*.4;diffuseColor.rgb*=1.-smoothstep(.5,.68,cn)*uCS;}`)
      .replace('#include <normal_fragment_maps>',Q>=1?`#include <normal_fragment_maps>
-{vec3 gN=normalize(vTN);vec3 T=normalize(vec3(1.,0.,0.)-gN*gN.x);vec3 B=cross(T,gN);vec3 wn=normalize(gN+(T*zNrm.x-B*zNrm.y)*mix(.44,.16,zCg));normal=normalize((viewMatrix*vec4(wn,0.)).xyz);}`:'#include <normal_fragment_maps>');};
+{vec3 gN=normalize(vTN);vec3 T=normalize(vec3(1.,0.,0.)-gN*gN.x);vec3 B=cross(T,gN);vec3 wn=normalize(gN+(T*zNrm.x-B*zNrm.y)*mix(.62,.20,zCg));normal=normalize((viewMatrix*vec4(wn,0.)).xyz);}`:'#include <normal_fragment_maps>');};
   m.customProgramCacheKey=()=>'zmPBR'+Q;return m;}
 {const bt=buildTerrainTexture;buildTerrainTexture=async function(prog){const p=zmLoad();const r=await bt(prog);await p;return r;};}
 {const bt=buildTerrain;buildTerrain=function(){const r=bt.apply(this,arguments);

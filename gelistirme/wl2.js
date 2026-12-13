@@ -49,10 +49,10 @@ function wlTowerMats(){if(_WLTEX)return _WLTEX;
       x+=bw;}}
   // alt kısımda hafif yosun/toprak eskitmesi
   const mg=g.createLinearGradient(0,S*.72,0,S);mg.addColorStop(0,'rgba(52,58,28,0)');mg.addColorStop(1,'rgba(48,54,26,.34)');g.fillStyle=mg;g.fillRect(0,S*.72,S,S*.28);
-  const sMap=new THREE.CanvasTexture(c);sMap.colorSpace=THREE.SRGBColorSpace;sMap.wrapS=sMap.wrapT=THREE.RepeatWrapping;sMap.repeat.set(2.5,2.2);sMap.anisotropy=8;
-  const sNrm=new THREE.CanvasTexture(n);sNrm.wrapS=sNrm.wrapT=THREE.RepeatWrapping;sNrm.repeat.set(2.5,2.2);sNrm.anisotropy=8;
-  const tStone=new THREE.MeshStandardMaterial({map:sMap,normalMap:sNrm,normalScale:new THREE.Vector2(.85,.85),color:0xd8d0c2,roughness:.82,metalness:.04,envMap:typeof ENVMAP!=='undefined'?ENVMAP:null,envMapIntensity:.55});
-  const tStoneD=new THREE.MeshStandardMaterial({map:sMap,normalMap:sNrm,normalScale:new THREE.Vector2(.7,.7),color:0xa89f90,roughness:.86,metalness:.04,envMap:typeof ENVMAP!=='undefined'?ENVMAP:null,envMapIntensity:.45});
+  const sMap=new THREE.CanvasTexture(c);sMap.colorSpace=THREE.SRGBColorSpace;sMap.wrapS=sMap.wrapT=THREE.RepeatWrapping;sMap.repeat.set(2.5,2.2);sMap.anisotropy=16;
+  const sNrm=new THREE.CanvasTexture(n);sNrm.wrapS=sNrm.wrapT=THREE.RepeatWrapping;sNrm.repeat.set(2.5,2.2);sNrm.anisotropy=16;
+  const tStone=new THREE.MeshStandardMaterial({map:sMap,normalMap:sNrm,normalScale:new THREE.Vector2(.95,.95),color:0xdcd4c6,roughness:.80,metalness:.04,envMap:typeof ENVMAP!=='undefined'?ENVMAP:null,envMapIntensity:.58});
+  const tStoneD=new THREE.MeshStandardMaterial({map:sMap,normalMap:sNrm,normalScale:new THREE.Vector2(.82,.82),color:0xaba292,roughness:.84,metalness:.04,envMap:typeof ENVMAP!=='undefined'?ENVMAP:null,envMapIntensity:.48});
   // 2) 512x512 sırlı kiremit çatı dokusu + normal haritası (düz siyah koni yerine gerçekçi kiremit çatı)
   const rc=document.createElement('canvas'),rn=document.createElement('canvas');rc.width=rc.height=rn.width=rn.height=S;
   const rg=rc.getContext('2d'),rng2=rn.getContext('2d');
@@ -63,9 +63,9 @@ function wlTowerMats(){if(_WLTEX)return _WLTEX;
     rg.fillStyle=gr;rg.beginPath();rg.moveTo(xx+1,y+th);rg.lineTo(xx+1,y+5);rg.quadraticCurveTo(xx+tw/2,y-2,xx+tw-1,y+5);rg.lineTo(xx+tw-1,y+th);rg.fill();
     rg.fillStyle='rgba(0,0,0,.48)';rg.fillRect(xx,y+th-5,tw,5);rg.fillStyle='rgba(200,225,235,.14)';rg.fillRect(xx+8,y+4,12,3);
     rng2.fillStyle='#9a88ff';rng2.fillRect(xx+2,y+3,tw/2-2,th-6);rng2.fillStyle='#6688ff';rng2.fillRect(xx+tw/2,y+3,tw/2-2,th-6);rng2.fillStyle='#8048ff';rng2.fillRect(xx,y+th-5,tw,5);}
-  const rMap=new THREE.CanvasTexture(rc);rMap.colorSpace=THREE.SRGBColorSpace;rMap.wrapS=rMap.wrapT=THREE.RepeatWrapping;rMap.repeat.set(3.5,2.2);rMap.anisotropy=8;
-  const rNrm=new THREE.CanvasTexture(rn);rNrm.wrapS=rNrm.wrapT=THREE.RepeatWrapping;rNrm.repeat.set(3.5,2.2);rNrm.anisotropy=8;
-  const tRoof=new THREE.MeshStandardMaterial({map:rMap,normalMap:rNrm,normalScale:new THREE.Vector2(.9,.9),color:0xccd8de,roughness:.56,metalness:.14,envMap:typeof ENVMAP!=='undefined'?ENVMAP:null,envMapIntensity:.85});
+  const rMap=new THREE.CanvasTexture(rc);rMap.colorSpace=THREE.SRGBColorSpace;rMap.wrapS=rMap.wrapT=THREE.RepeatWrapping;rMap.repeat.set(3.5,2.2);rMap.anisotropy=16;
+  const rNrm=new THREE.CanvasTexture(rn);rNrm.wrapS=rNrm.wrapT=THREE.RepeatWrapping;rNrm.repeat.set(3.5,2.2);rNrm.anisotropy=16;
+  const tRoof=new THREE.MeshStandardMaterial({map:rMap,normalMap:rNrm,normalScale:new THREE.Vector2(.98,.98),color:0xd2dee4,roughness:.50,metalness:.16,envMap:typeof ENVMAP!=='undefined'?ENVMAP:null,envMapIntensity:.92});
   const tRed=new THREE.MeshStandardMaterial({color:0x8a241a,roughness:.62,metalness:.06,envMap:typeof ENVMAP!=='undefined'?ENVMAP:null,envMapIntensity:.45});
   const tGold=new THREE.MeshStandardMaterial({color:0xdfb254,emissive:0x3a2606,emissiveIntensity:.35,metalness:.82,roughness:.24,envMap:typeof ENVMAP!=='undefined'?ENVMAP:null,envMapIntensity:1.3});
   const tSlit=new THREE.MeshBasicMaterial({color:0x14110e});

@@ -10,12 +10,12 @@ function crHook(m){if(!m||m.userData.cr)return m;let c=CRM.get(m.uuid);if(c)retu
   c=m.clone();c.userData.cr=1;const prev=m.onBeforeCompile,pk=m.customProgramCacheKey?m.customProgramCacheKey.bind(m):()=>'';
   c.onBeforeCompile=(sh,rd)=>{try{prev&&prev.call(m,sh,rd);}catch(e){}
     if(!sh.fragmentShader.includes('#include <dithering_fragment>')||!sh.fragmentShader.includes('vViewPosition'))return;
-    sh.uniforms.uRim=CR_U.uRim;sh.uniforms.uRimK=CR_U.uRimK;
-    sh.fragmentShader='uniform vec3 uRim;uniform float uRimK;\n'+sh.fragmentShader.replace('#include <dithering_fragment>',`
+    sh.uniforms.uCrRim=CR_U.uRim;sh.uniforms.uCrRimK=CR_U.uRimK;
+    sh.fragmentShader='uniform vec3 uCrRim;uniform float uCrRimK;\n'+sh.fragmentShader.replace('#include <dithering_fragment>',`
       {vec3 nV=normalize(normal);vec3 vd=normalize(vViewPosition);float fr=pow(1.-clamp(dot(nV,vd),0.,1.),3.2);
        vec3 upV=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz);float ao=.68+.32*smoothstep(-.65,.55,dot(nV,upV));
        vec3 wp=-vViewPosition;float n=fract(sin(dot(floor(gl_FragCoord.xy*.5),vec2(12.9898,78.233)))*43758.5453);
-       gl_FragColor.rgb*=ao*(.97+.06*n);gl_FragColor.rgb+=uRim*fr*uRimK*(.4+.6*smoothstep(-.2,.6,dot(nV,upV)));}
+       gl_FragColor.rgb*=ao*(.97+.06*n);gl_FragColor.rgb+=uCrRim*fr*uCrRimK*(.4+.6*smoothstep(-.2,.6,dot(nV,upV)));}
       #include <dithering_fragment>`);};
   c.customProgramCacheKey=()=>pk()+'|cr1';if(c.isMeshStandardMaterial){c.roughness=Math.max(.42,Math.min(.85,c.roughness));}
   CRM.set(m.uuid,c);return c;}

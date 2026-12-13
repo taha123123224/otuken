@@ -118,6 +118,7 @@ function ptOpen(tab){ptStyle();mkExtra();let el=document.getElementById('portal'
       const by=t.closest('[data-buy]');if(by)return ptBuy(by.dataset.buy);const pk=t.closest('[data-pkg]');if(pk)return ptPay(+pk.dataset.pkg);const go=t.closest('[data-go]');if(go){PT.tab=go.dataset.go;ptRender();}});}
   PT.tab=tab||PT.tab||'home';PT.open=true;el.classList.add('on');try{if(state==='play'&&!paused&&typeof togglePause==='function'){}}catch(e){}ptRender();}
 function ptClose(){const el=document.getElementById('portal');if(el)el.classList.remove('on');PT.open=false;if(PT.raf){cancelAnimationFrame(PT.raf);PT.raf=0;}}
+window.ptClose=ptClose;
 function ptRender(){const el=document.getElementById('portal');if(!el)return;el.querySelectorAll('nav [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===PT.tab));
   const tl=document.getElementById('ptTL');if(tl)tl.textContent=tlFmt(ptTL());const B=document.getElementById('ptBody');
   B.innerHTML=({home:ptHome,rank:ptRank,events:ptEvents,guide:ptGuide,market:ptMarket,tl:ptTopup})[PT.tab]();

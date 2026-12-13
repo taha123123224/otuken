@@ -2499,21 +2499,22 @@ function buildTerrain(){
   for(let y=0;y<256;y++)for(let x=0;x<256;x++){const v=(a,b)=>gi[(((b+256)%256)*256+((a+256)%256))*4]/255;const dx=(v(x+1,y)-v(x-1,y))*2.2,dy=(v(x,y+1)-v(x,y-1))*2.2,o=(y*256+x)*4;
     out.data[o]=clamp(128+dx*127,0,255);out.data[o+1]=clamp(128+dy*127,0,255);out.data[o+2]=255;out.data[o+3]=255;}
   ng.putImageData(out,0,0);const nt=new THREE.CanvasTexture(nc);nt.wrapS=nt.wrapT=THREE.RepeatWrapping;nt.repeat.set(MW/5,MH/5);
-  WATER=new THREE.Mesh(new THREE.PlaneGeometry(MW,MH),new THREE.MeshPhongMaterial({color:0x1f5f7a,specular:0xb8d8e8,shininess:110,transparent:true,opacity:.84,normalMap:nt,normalScale:new THREE.Vector2(.45,.45)}));
+  WATER=new THREE.Mesh(new THREE.PlaneGeometry(MW,MH),new THREE.MeshPhongMaterial({color:0x1f5f7a,specular:0xb8d8e8,shininess:110,transparent:true,opacity:.84,normalMap:nt,normalScale:new THREE.Vector2(.56,.56)}));
   {const hb=new Uint8Array(HW*(MH+1));for(let i=0;i<hb.length;i++)hb[i]=clamp(Math.round((HG[i]+3)/6*255),0,255);const ht=new THREE.DataTexture(hb,HW,MH+1,THREE.RedFormat,THREE.UnsignedByteType);ht.magFilter=ht.minFilter=THREE.LinearFilter;ht.needsUpdate=true;WATU.uH.value=ht;
     const ft=new THREE.CanvasTexture(GRAIN);ft.wrapS=ft.wrapT=THREE.RepeatWrapping;WATU.uFoam.value=ft;}
   {const fb=new Uint8Array(MW*MH*4);for(let i=0;i<MW*MH;i++){fb[i*4]=clamp(Math.round(FLOW[i*2]*127+128),0,255);fb[i*4+1]=clamp(Math.round(FLOW[i*2+1]*127+128),0,255);fb[i*4+3]=255;}
     const ft=new THREE.DataTexture(fb,MW,MH,THREE.RGBAFormat,THREE.UnsignedByteType);ft.magFilter=ft.minFilter=THREE.LinearFilter;ft.needsUpdate=true;WATU.uFlow.value=ft;}
   WATERHOOK=wl=>sh=>{sh.uniforms.uSky=WATERU;Object.assign(sh.uniforms,WATU);sh.uniforms.uWL={value:wl};sh.vertexShader='varying vec3 vWP;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvWP=(modelMatrix*vec4(transformed,1.0)).xyz;');
-    sh.fragmentShader='uniform vec3 uSky;uniform float uWT,uDay,uWL;uniform sampler2D uH,uFoam,uFlow;varying vec3 vWP;\n'+sh.fragmentShader.replace('#include <opaque_fragment>',`{float fr=pow(1.0-clamp(dot(normalize(normal),normalize(vViewPosition)),0.0,1.0),3.0);outgoingLight=mix(outgoingLight,uSky,fr*.75);diffuseColor.a=mix(diffuseColor.a,1.0,fr*.6);
-      float th=texture2D(uH,(vWP.xz+.5)/vec2(${HW}.0,${MH+1}.0)).r*6.-3.;float dep=max(0.,uWL-th);float shl=1.-smoothstep(0.,.95,dep);
-      outgoingLight=mix(outgoingLight,outgoingLight*vec3(.8,1.18,1.08)+vec3(.015,.05,.045)*uDay,shl*.65);
+    sh.fragmentShader='uniform vec3 uSky;uniform float uWT,uDay,uWL;uniform sampler2D uH,uFoam,uFlow;varying vec3 vWP;\n'+sh.fragmentShader.replace('#include <opaque_fragment>',`{float fr=pow(1.0-clamp(dot(normalize(normal),normalize(vViewPosition)),0.0,1.0),3.0);
+      float th=texture2D(uH,(vWP.xz+.5)/vec2(${HW}.0,${MH+1}.0)).r*6.-3.;float dep=max(0.,uWL-th);float shl=1.-smoothstep(0.,1.2,dep);
+      outgoingLight=mix(outgoingLight,outgoingLight*vec3(.75,1.25,1.15)+vec3(.06,.14,.14)*uDay,shl*.55);
+      outgoingLight=mix(outgoingLight,uSky,fr*.72);diffuseColor.a=mix(diffuseColor.a,1.0,fr*.55);
       float fn=texture2D(uFoam,vWP.xz*.55+vec2(uWT*.035,uWT*.02)).r*.6+texture2D(uFoam,vWP.xz*1.3-vec2(uWT*.05,uWT*.03)).r*.4;
-      float foam=smoothstep(.5,.78,(1.-smoothstep(0.,.32,dep))*(.45+fn*.95)+.12*sin(uWT*1.6+dep*22.)*(1.-smoothstep(0.,.5,dep)));
+      float foam=smoothstep(.52,.78,(1.-smoothstep(0.,.32,dep))*(.45+fn*.95)+.12*sin(uWT*1.6+dep*22.)*(1.-smoothstep(0.,.5,dep)));
       vec2 fl=texture2D(uFlow,vWP.xz/vec2(${MW}.0,${MH}.0)).rg*2.-1.;float fs=length(fl);
       if(fs>.08){float t1=fract(uWT*.32),t2=fract(uWT*.32+.5),wA=abs(t1-.5)*2.;float s1=texture2D(uFoam,vWP.xz*vec2(.5,.5)-fl*t1*1.8).r,s2=texture2D(uFoam,vWP.xz*vec2(.5,.5)-fl*t2*1.8).r;
-        float st=smoothstep(.52,.8,mix(s1,s2,wA))*min(fs,1.);outgoingLight=mix(outgoingLight,outgoingLight*1.3+vec3(.16,.19,.2)*uDay,st*.55);foam=max(foam,st*.35);}
-      outgoingLight=mix(outgoingLight,vec3(.92,.96,.97)*(.35+uDay*.65),foam*.85);diffuseColor.a=max(diffuseColor.a,foam*.95);diffuseColor.a*=mix(.7,1.,smoothstep(0.,.25,dep));}
+        float st=smoothstep(.54,.8,mix(s1,s2,wA))*min(fs,1.);outgoingLight=mix(outgoingLight,outgoingLight*1.22+vec3(.14,.18,.2)*uDay,st*.5);foam=max(foam,st*.3);}
+      outgoingLight=mix(outgoingLight,vec3(.92,.96,.97)*(.35+uDay*.65),foam*.85);diffuseColor.a=max(diffuseColor.a,foam*.95);diffuseColor.a*=mix(.55,1.,smoothstep(0.,.25,dep));}
       #include <opaque_fragment>`);};
   WATER.material.onBeforeCompile=WATERHOOK(-.42);
   WATER.rotation.x=-Math.PI/2;WATER.position.set(MW/2,-.42,MH/2);WATER.receiveShadow=true;SC.add(WATER);
@@ -2603,28 +2604,28 @@ const ENVMAP=(()=>{try{const sc=new THREE.Scene();const m=new THREE.ShaderMateri
 // Leaf cards break the silhouette; their texture lives in the same atlas as a solid white patch used by trunks/shells.
 const FOL={atlas:null};
 const UV_SOLID=[.535,.08];
-function leafAtlas(){if(FOL.atlas)return FOL.atlas;const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d'),rr=mulberry(77);
-  // broadleaf cluster (left half 512x512): crisp multi-layered botanical leaves with midribs & organic tonal depth
-  for(let i=0;i<520;i++){const a=rr()*TAU,d=Math.pow(rr(),.62)*214,x=256+Math.cos(a)*d,y=256+Math.sin(a)*d*.92,ang=a+(rr()-.5)*1.5,L=18+rr()*22,Wd=L*(.36+rr()*.16);
-    const v=148+rr()*104|0,v2=Math.max(80,v*.74|0),v3=Math.min(255,v*1.08|0);
+function leafAtlas(){if(FOL.atlas)return FOL.atlas;const c=document.createElement('canvas');c.width=2048;c.height=1024;const g=c.getContext('2d'),rr=mulberry(77);g.scale(2,2);
+  // HD broadleaf cluster (1024x1024 effective): crisp layered botanical leaves with veins, highlights & deep canopy contrast
+  for(let i=0;i<640;i++){const a=rr()*TAU,d=Math.pow(rr(),.6)*218,x=256+Math.cos(a)*d,y=256+Math.sin(a)*d*.92,ang=a+(rr()-.5)*1.5,L=16+rr()*22,Wd=L*(.36+rr()*.17);
+    const depth=.65+.35*(d/218),v=Math.min(255,(128+rr()*122)*depth|0),v2=Math.max(66,v*.70|0),v3=Math.min(255,v*1.12|0);
     g.save();g.translate(x,y);g.rotate(ang);
-    const gr=g.createLinearGradient(-L,-Wd,L,Wd);gr.addColorStop(0,`rgb(${v2},${v2},${v2})`);gr.addColorStop(.55,`rgb(${v},${v},${v})`);gr.addColorStop(1,`rgb(${v3},${v3},${v3})`);
-    g.fillStyle=gr;g.beginPath();g.moveTo(-L,0);g.bezierCurveTo(-L*.35,-Wd*1.35,L*.35,-Wd*1.15,L,0);g.bezierCurveTo(L*.35,Wd*1.15,-L*.35,Wd*1.35,-L,0);g.fill();
-    g.strokeStyle='rgba(36,34,28,.28)';g.lineWidth=1.1;g.beginPath();g.moveTo(-L*.88,0);g.lineTo(L*.82,0);g.stroke();
-    if(L>26){g.strokeStyle='rgba(36,34,28,.16)';g.lineWidth=.8;for(const s of [-1,1])for(const t of [-.35,.05,.4]){g.beginPath();g.moveTo(L*t,0);g.lineTo(L*(t+.22),s*Wd*.58);g.stroke();}}
+    const gr=g.createLinearGradient(-L,-Wd,L,Wd);gr.addColorStop(0,`rgb(${v2},${v2},${v2})`);gr.addColorStop(.52,`rgb(${v},${v},${v})`);gr.addColorStop(1,`rgb(${v3},${v3},${v3})`);
+    g.fillStyle=gr;g.beginPath();g.moveTo(-L,0);g.bezierCurveTo(-L*.35,-Wd*1.38,L*.35,-Wd*1.18,L,0);g.bezierCurveTo(L*.35,Wd*1.18,-L*.35,Wd*1.38,-L,0);g.fill();
+    g.strokeStyle='rgba(26,24,18,.32)';g.lineWidth=1.0;g.beginPath();g.moveTo(-L*.88,0);g.lineTo(L*.84,0);g.stroke();
+    if(L>22){g.strokeStyle='rgba(26,24,18,.18)';g.lineWidth=.7;for(const s of [-1,1])for(const t of [-.4,-.05,.32]){g.beginPath();g.moveTo(L*t,0);g.lineTo(L*(t+.24),s*Wd*.62);g.stroke();}}
     g.restore();}
-  // conifer branch (right half top 3/4): detailed feathered pine bough with fine needles
+  // HD conifer branch (1024x768 effective): richly feathered evergreen pine bough with fine needles
   g.save();g.translate(528,192);g.lineCap='round';
-  for(let k=0;k<160;k++){const t=k/160,x=14+t*456,y=t*t*24,len=(1-t)*118+18,v=135+rr()*115|0;g.strokeStyle=`rgb(${v},${v},${v})`;g.lineWidth=3.2+(1-t)*2.6;
-    for(const s of [-1,1]){const jx=(rr()-.5)*12;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+len*.25+jx,y+s*len*.5,x+len*.55+jx,y+s*len*.95+len*.15);g.stroke();}}
-  g.strokeStyle='rgb(112,96,80)';g.lineWidth=7;g.beginPath();g.moveTo(8,0);g.quadraticCurveTo(240,4,480,24);g.stroke();g.restore();
-  // solid patch (small clean square at left) + realistic vertical bark fissure texture (right strip) for trunks
+  for(let k=0;k<220;k++){const t=k/220,x=12+t*460,y=t*t*24,len=(1-t)*122+16,v=118+rr()*134|0;g.strokeStyle=`rgb(${v},${v},${v})`;g.lineWidth=2.4+(1-t)*2.2;
+    for(const s of [-1,1]){const jx=(rr()-.5)*11;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+len*.25+jx,y+s*len*.5,x+len*.58+jx,y+s*len*.96+len*.14);g.stroke();}}
+  g.strokeStyle='rgb(104,84,66)';g.lineWidth=7.5;g.beginPath();g.moveTo(8,0);g.quadraticCurveTo(240,4,482,24);g.stroke();g.restore();
+  // solid patch + deeply fissured HD bark strip for tree trunks & roots
   g.fillStyle='#f4f2ec';g.fillRect(528,408,42,104);
-  g.fillStyle='#d8d2c6';g.fillRect(572,408,452,104);
-  for(let i=0;i<240;i++){const x=574+rr()*448,w=2+rr()*7,v=120+rr()*125|0;g.fillStyle=`rgba(${v},${v*.96|0},${v*.9|0},.45)`;g.fillRect(x,408,w,104);}
-  for(let i=0;i<90;i++){const x=574+rr()*448,y=408+rr()*96;g.fillStyle='rgba(38,30,22,.42)';g.fillRect(x,y,1.5+rr()*3,12+rr()*46);}
-  for(let i=0;i<60;i++){const x=574+rr()*440,y=412+rr()*92;g.fillStyle='rgba(255,248,236,.22)';g.fillRect(x,y,6+rr()*18,1.5+rr()*2.5);}
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=8;return FOL.atlas=t;}
+  g.fillStyle='#cfc6b8';g.fillRect(572,408,452,104);
+  for(let i=0;i<320;i++){const x=574+rr()*448,w=1.5+rr()*6,v=96+rr()*148|0;g.fillStyle=`rgba(${v},${v*.95|0},${v*.88|0},.5)`;g.fillRect(x,408,w,104);}
+  for(let i=0;i<140;i++){const x=574+rr()*448,y=408+rr()*96;g.fillStyle='rgba(28,20,14,.52)';g.fillRect(x,y,1.2+rr()*2.8,14+rr()*54);}
+  for(let i=0;i<85;i++){const x=574+rr()*440,y=412+rr()*92;g.fillStyle='rgba(255,248,236,.26)';g.fillRect(x,y,5+rr()*16,1.2+rr()*2.2);}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=16;return FOL.atlas=t;}
 function _fol(){return {P:[],N:[],C:[],UV:[]};}
 function _push(F,p,n,c,uv){F.P.push(p[0],p[1],p[2]);F.N.push(n[0],n[1],n[2]);F.C.push(c.r,c.g,c.b);F.UV.push(uv[0],uv[1]);}
 function _geo(F){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(F.P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(F.N,3));

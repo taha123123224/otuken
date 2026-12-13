@@ -12,11 +12,11 @@ const GR1={
   gnd:new THREE.Color(.28,.31,.20),
   fog:new THREE.Color(.74,.82,.90),
   tiers:{
-    dusuk:    {exp:.96,sun:1.08,hemi:.93,amb:.14,uIn:.02,bloom:0,  ao:0,  rtgi:0,  rays:0,  sharp:.06,vig:.05,aniso:4, shStep:4},
-    orta:     {exp:.97,sun:1.11,hemi:.95,amb:.14,uIn:.03,bloom:.07,ao:0,  rtgi:0,  rays:.10,sharp:.07,vig:.05,aniso:8, shStep:3},
-    yuksek:   {exp:.98,sun:1.15,hemi:.96,amb:.15,uIn:.04,bloom:.09,ao:.28,rtgi:.40,rays:.18,sharp:.09,vig:.06,aniso:16,shStep:3},
-    ultra:    {exp:.98,sun:1.18,hemi:.97,amb:.15,uIn:.05,bloom:.11,ao:.34,rtgi:.55,rays:.24,sharp:.10,vig:.06,aniso:16,shStep:2},
-    sinematik:{exp:.99,sun:1.21,hemi:.98,amb:.16,uIn:.06,bloom:.12,ao:.38,rtgi:.65,rays:.28,sharp:.11,vig:.07,aniso:16,shStep:2}
+    dusuk:    {exp:.97,sun:1.10,hemi:.94,amb:.14,uIn:.02,bloom:0,  ao:0,  rtgi:0,  rays:0,  sharp:.07,vig:.05,aniso:4, shStep:4},
+    orta:     {exp:.98,sun:1.14,hemi:.96,amb:.14,uIn:.03,bloom:.07,ao:0,  rtgi:0,  rays:.10,sharp:.09,vig:.05,aniso:8, shStep:3},
+    yuksek:   {exp:.99,sun:1.19,hemi:.97,amb:.15,uIn:.05,bloom:.10,ao:.30,rtgi:.40,rays:.20,sharp:.11,vig:.06,aniso:16,shStep:3},
+    ultra:    {exp:1.0,sun:1.22,hemi:.98,amb:.15,uIn:.06,bloom:.11,ao:.35,rtgi:.55,rays:.25,sharp:.12,vig:.06,aniso:16,shStep:2},
+    sinematik:{exp:1.01,sun:1.25,hemi:.99,amb:.16,uIn:.07,bloom:.13,ao:.38,rtgi:.65,rays:.30,sharp:.13,vig:.07,aniso:16,shStep:2}
   },
   hw:null,snowK:0
 };
