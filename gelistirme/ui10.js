@@ -9,24 +9,31 @@ const UI10={};
 <linearGradient id='dk' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2336281c'/><stop offset='.5' stop-color='%2316100a'/><stop offset='1' stop-color='%23281d13'/></linearGradient>
 <radialGradient id='r' cx='.4' cy='.35' r='.7'><stop offset='0' stop-color='%23ffcf88'/><stop offset='.5' stop-color='%23b86e24'/><stop offset='1' stop-color='%23381806'/></radialGradient></defs>`;
   const o=`stroke='%230a0603' stroke-width='1.2' stroke-linejoin='round'`;
-  // 10.55.6: modern keskin mimari bronz-altın köşe çerçeve süsü (88x88)
-  const TL=`<svg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'>${gold}
-<path d='M16 14h70v5H21v67h-5V16a2 2 0 0 1 0-2z' fill='url(%23g)' ${o}/>
-<path d='M25 16.2h59M18.2 25v59' stroke='%23fff5cf' stroke-opacity='.58' stroke-width='.8'/>
-<path d='M23 23h58v2.5H25.5V81H23z' fill='url(%23dk)' stroke='%23b88c46' stroke-opacity='.55' stroke-width='.7'/>
-<polygon points='18,7 29,18 18,29 7,18' fill='url(%23g)' ${o}/>
-<polygon points='18,11.5 24.5,18 18,24.5 11.5,18' fill='url(%23dk)' stroke='%23f6d990' stroke-width='.9'/>
-<polygon points='18,14.5 21.5,18 18,21.5 14.5,18' fill='url(%23g)'/>
-<polygon points='38,12 43,16.5 38,21 33,16.5' fill='url(%23g2)' ${o}/>
-<polygon points='16.5,33 21,38 16.5,43 12,38' fill='url(%23g2)' ${o}/>
-<circle cx='56' cy='16.5' r='2' fill='url(%23g)' ${o}/><circle cx='16.5' cy='56' r='2' fill='url(%23g)' ${o}/></svg>`;
-  // modern alt köşe çerçeve süsü (64x64)
-  const BL=`<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'>${gold}
-<path d='M13 11h50v4.5H17.5V63H13z' fill='url(%23g)' ${o}/>
-<path d='M20 13h41M15 20v41' stroke='%23fff4cc' stroke-opacity='.52' stroke-width='.75'/>
-<polygon points='15,6 23,14 15,22 7,14' fill='url(%23g)' ${o}/>
-<polygon points='15,9.8 19.2,14 15,18.2 10.8,14' fill='url(%23dk)' stroke='%23f4d488' stroke-width='.8'/>
-<circle cx='34' cy='13.2' r='1.7' fill='url(%23g)' ${o}/><circle cx='13.2' cy='34' r='1.7' fill='url(%23g)' ${o}/></svg>`;
+  // 10.55.5 keskin gotik ejderha kanadı / pençe köşeleri (korundu!)
+  const TL=`<svg xmlns='http://www.w3.org/2000/svg' width='92' height='92' viewBox='0 0 92 92'>${gold}
+<path d='M24 19h68v6H29v67h-6V22a3 3 0 0 1 1-3z' fill='url(%23g)' ${o}/>
+<path d='M31 21.2h59M25.2 31v59' stroke='%23fff4cc' stroke-opacity='.55' stroke-width='.75'/>
+<path d='M22 20L3 5c7 1 15 4 21 11z' fill='url(%23g)' ${o}/>
+<path d='M24 19L11 1c8 3 15 8 19 16z' fill='url(%23g2)' ${o}/>
+<path d='M20 24L1 11c3 8 8 15 16 19z' fill='url(%23g2)' ${o}/>
+<path d='M30 18L24 3c7 4 12 9 15 15zM18 30L3 24c4 7 9 12 15 15z' fill='url(%23g)' ${o}/>
+<path d='M42 19c4-7 12-10 19-7-5 1-8 3-9 7zM19 42c-7 4-10 12-7 19 1-5 3-8 7-9z' fill='url(%23g)' ${o}/>
+<path d='M58 19c4-5 10-6 15-3-4 0-7 1-8 3zM19 58c-5 4-6 10-3 15 0-4 1-7 3-8z' fill='url(%23g)' ${o}/>
+<path d='M24 11l10 10-10 10-10-10z' fill='url(%23g)' ${o}/>
+<path d='M24 15.2l5.8 5.8-5.8 5.8-5.8-5.8z' fill='%231c1108' stroke='%23f5d488' stroke-width='.9'/>
+<path d='M24 17.8l3.2 3.2-3.2 3.2-3.2-3.2z' fill='url(%23g)'/>
+<path d='M34 30l4-4 4 4-4 4z' fill='url(%23g)' ${o}/></svg>`;
+  const BL=`<svg xmlns='http://www.w3.org/2000/svg' width='66' height='66' viewBox='0 0 66 66'>${gold}
+<path d='M18 13h48v5H22v48h-5V16a3 3 0 0 1 1-3z' fill='url(%23g)' ${o}/>
+<path d='M17 15L2 3c6 1 13 4 18 10z' fill='url(%23g)' ${o}/>
+<path d='M21 13L11 1c6 2 11 6 14 12zM13 21L1 11c2 6 6 11 12 14z' fill='url(%23g2)' ${o}/>
+<path d='M32 13c3-5 9-7 14-4-4 0-6 2-7 4zM13 32c-5 3-7 9-4 14 0-4 2-6 4-7z' fill='url(%23g)' ${o}/>
+<path d='M18 8l7 7-7 7-7-7z' fill='url(%23g)' ${o}/><path d='M18 11.8l3.2 3.2-3.2 3.2-3.2-3.2z' fill='%231c1108' stroke='%23f2cf84' stroke-width='.7'/></svg>`;
+  const FLAME=`<svg xmlns='http://www.w3.org/2000/svg' width='124' height='124' viewBox='0 0 124 124'>${gold}
+<defs><linearGradient id='fl' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='%23ff5a08'/><stop offset='.45' stop-color='%23ffaa1e'/><stop offset='1' stop-color='%23fff4a8'/></linearGradient></defs>
+<path d='M62 8c22 0 42 13 50 34 5 14 4 30-3 43-6 12-17 21-31 26-14 5-31 4-44-4C20 99 10 84 8 68c-2-17 4-35 16-47C35 11 48 7 62 8z' fill='none' stroke='url(%23fl)' stroke-width='3.5' stroke-opacity='.75'/>
+<path d='M22 92C8 78 6 54 15 36c2 8 6 13 11 16-5-14 0-30 13-39-2 7 1 13 6 16-3-9 2-18 11-22-1 6 3 10 9 11 14-6 31-2 41 11-6-2-12 0-16 4 12 1 22 10 25 22-4-4-10-5-15-3 10 7 14 21 9 33-4-5-10-7-16-6 6 9 4 21-5 28-4-5-11-7-17-5 3 8-4 15-13 16-14 2-27-4-36-15z' fill='url(%23fl)' fill-opacity='.34'/>
+<path d='M16 78c-7-16-3-36 10-49-2 8 2 14 7 18-3-11 2-23 13-29-1 6 3 11 8 13-2-6 2-12 9-15M106 46c7 16 3 36-10 49 2-8-2-14-7-18 3 11-2 23-13 29 1-6-3-11-8-13' fill='none' stroke='%23ffcf54' stroke-width='2.2' stroke-linecap='round' stroke-opacity='.85'/></svg>`;
   // 10.55.6: alt çubuk sol/sağ modern dövme-altın mimari uç çerçeve konsolu (76x92)
   const DOCKL=`<svg xmlns='http://www.w3.org/2000/svg' width='76' height='92' viewBox='0 0 76 92'>${gold}
 <path d='M74 10H28L10 28v48l12 10h52v-8H26l-8-7V31l14-14h42z' fill='url(%23g)' ${o}/>
@@ -47,9 +54,9 @@ const UI10={};
 <path d='M6 5h5.5l6.5 6.5' fill='none' stroke='%23fff4cc' stroke-opacity='.6' stroke-width='.8'/></svg>`;
   const flip=(svg,sx,sy,w,h)=>svg.replace(/<svg ([^>]*)>/,(m,a)=>`<svg ${a}><g transform='translate(${sx<0?w:0} ${sy<0?(h||w):0}) scale(${sx} ${sy})'>`).replace(/<\/svg>$/,'</g></svg>');
   const u=s=>`url("data:image/svg+xml,${s.replace(/\n/g,'').replace(/#/g,'%23').replace(/"/g,"'")}")`;
-  UI10.tl=u(TL);UI10.tr=u(flip(TL,-1,1,88,88));UI10.bl=u(flip(BL,1,-1,64,64));UI10.br=u(flip(BL,-1,-1,64,64));
+  UI10.tl=u(TL);UI10.tr=u(flip(TL,-1,1,92,92));UI10.bl=u(flip(BL,1,-1,66,66));UI10.br=u(flip(BL,-1,-1,66,66));
   UI10.dockL=u(DOCKL);UI10.dockR=u(flip(DOCKL,-1,1,76,92));
-  UI10.barCap=u(BARCAP);
+  UI10.barCap=u(BARCAP);UI10.flame=u(FLAME);
   // bölüm başlığı uç elmas süsü
   UI10.band=u(`<svg xmlns='http://www.w3.org/2000/svg' width='24' height='20' viewBox='0 0 24 20'>${gold}<path d='M2 10l10-8 10 8-10 8z' fill='url(%23g)' ${o}/><path d='M8 10l4-3.5 4 3.5-4 3.5z' fill='%23160d07' stroke='%23f5d488' stroke-width='.8'/></svg>`);
   UI10.noise=u(`<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .25  0 0 0 .08 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>`);
@@ -441,17 +448,17 @@ ${W}.c10-v{min-width:40px!important;padding:3px 6px;text-align:center!important;
 ${W}.c10-plus{width:26px!important;height:26px!important;border-radius:50%!important;background:radial-gradient(circle at 38% 32%,#ffe8a8,#c8923a 58%,#5a3610)!important;
   border:1.5px solid #f0cf80!important;box-shadow:0 0 0 1px #000,0 2px 6px #000c!important;color:#1a0d04!important}
 ${W}.c10-plus:disabled{background:radial-gradient(circle at 38% 32%,#34281e,#16110c)!important;border-color:#4c3926!important;color:#62503c!important}
-/* ---- 10.55.6: modern sıcak altın haleli sol üst portre + pahlı metalik bar çerçevesi ---- */
-@keyframes u10Aura{0%,100%{box-shadow:0 0 14px #e8a43a44,0 0 28px #c86a1822}50%{box-shadow:0 0 22px #f2be5877,0 0 38px #d87a2038}}
+/* ---- 10.55.7: alev halkalı sol üst portre + modern pahlı HP/SP bar ucu ---- */
+@keyframes u10Flame{0%,100%{transform:scale(1) rotate(0deg);opacity:.92}50%{transform:scale(1.04) rotate(2deg);opacity:1}}
 ${W}#hud .plate{position:absolute!important;left:14px!important;top:12px!important;display:flex!important;align-items:center!important;gap:0!important;padding:4px 8px 6px 4px!important;min-width:0!important;width:fit-content!important;
   background:none!important;border:0!important;border-image:none!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
 ${W}#hud .plate::before,${W}#hud .plate::after{display:none!important;content:none!important}
 ${W}#hud .portrait{position:relative!important;z-index:3!important;width:76px!important;height:76px!important;margin:9px!important;flex:none!important;border-radius:50%!important;border:0!important;cursor:pointer;
-  background:radial-gradient(circle at 50% 38%,#2e2116,#0c0806 78%)!important;box-shadow:inset 0 0 12px #000e,0 6px 18px #000c!important;transition:filter .15s,transform .15s}
+  background:radial-gradient(circle at 50% 38%,#2e2116,#0c0806 78%)!important;box-shadow:inset 0 0 12px #000e,0 0 22px #ff6e1a66,0 6px 18px #000c!important;transition:filter .15s,transform .15s}
 ${W}#hud .portrait:hover{filter:brightness(1.1)}
 ${W}#hud .portrait canvas{width:76px!important;height:76px!important;border-radius:50%!important;display:block!important;box-shadow:inset 0 2px 8px #000c}
-${W}#hud .portrait::before{content:""!important;display:block!important;position:absolute!important;inset:-10px!important;border-radius:50%!important;pointer-events:none!important;z-index:2!important;
-  border:1px solid #e6b86855!important;animation:u10Aura 3.4s ease-in-out infinite!important}
+${W}#hud .portrait::before{content:""!important;display:block!important;position:absolute!important;inset:-21px!important;pointer-events:none!important;z-index:3!important;
+  background:${UI10.flame} center/100% 100% no-repeat!important;animation:u10Flame 2.8s ease-in-out infinite!important;filter:drop-shadow(0 0 8px #ff6e1488)}
 ${W}#hud .portrait::after{content:""!important;position:absolute!important;inset:-14px!important;pointer-events:none!important;z-index:4!important;display:block!important;
   background:${UI10.ring} center/100% 100% no-repeat!important;filter:drop-shadow(0 3px 6px #000d)}
 ${W}#hud .pbars{position:relative!important;grid-area:bars!important;display:flex!important;flex-direction:column!important;gap:5px!important;width:auto!important;margin:2px 0 1px!important;padding-right:18px!important}

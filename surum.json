@@ -1,7 +1,7 @@
 {
-  "surum": "10.55.6",
-  "tarih": "2026-12-13T12:47:34.000Z",
-  "notlar": "Arayüz süsleri modern pahlı bronz-altın mimari çerçevelerle yenilendi: alt menü uç başlıkları, HP/SP bar uç kapağı, temiz köşe çerçeveleri, altın takvim simgesi ve taşma yapmayan sohbet kutusu",
+  "surum": "10.55.7",
+  "tarih": "2026-12-13T13:00:00.000Z",
+  "notlar": "10.55.5 ejderha pençeli pencere çerçeveleri ve alev halkalı portre korundu; yalnızca alt çubuk uçları ve HP/SP bar uçları modern pahlı bronz-altın çerçeve başlıklarıyla düzeltildi",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 1991737,
-      "sha256": "d9b4a50b6a1a04cffd083cc6fa067eef8e37c04f202871c446ee3e2fe0b67a77"
+      "boyut": 1993009,
+      "sha256": "99e0eb2440f439e550094b564f769b41d4f431af4ffc7fdc8b7594296e61824b"
     },
     {
       "yol": "site/bg.webp",
@@ -596,5 +596,5 @@
       "sha256": "ce3671075f7d8f1a5eb1695e459d0abfd785df9c152db2f6fef06ec59da64690"
     }
   ],
-  "not": "Arayüz süsleri modern pahlı bronz-altın mimari çerçevelerle yenilendi: alt menü uç başlıkları, HP/SP bar uç kapağı, temiz köşe çerçeveleri, altın takvim simgesi ve taşma yapmayan sohbet kutusu"
+  "not": "10.55.5 ejderha pençeli pencere çerçeveleri ve alev halkalı portre korundu; yalnızca alt çubuk uçları ve HP/SP bar uçları modern pahlı bronz-altın çerçeve başlıklarıyla düzeltildi"
 }
