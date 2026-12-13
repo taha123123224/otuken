@@ -53,7 +53,7 @@ function tkAttach(R,o){const src=TK.src[o.tkf];const sc=SkeletonUtils.clone(src.
       const aT=Math.atan2(pC.z-pT.z,Math.max(.05,pT.y-pC.y));
       const aS=Math.atan2(pF.z-pC.z,Math.max(.05,pC.y-pF.y));
       // Sadece gerçekten dışa ayrık (A-poz) bacakları düzelt; dik gelen modelleri (örn. z_nin_2) bozma
-      const cT=clamp(aT*.95,-.24,.24),cS=clamp(aS*.95,-.24,.24);
+      const cT=clamp(aT*.90,-.24,.24),cS=clamp(aS*.90,-.24,.24);
       if(Math.abs(cT)>.015)legCorr['thigh_'+s]=new THREE.Quaternion().setFromAxisAngle(xAx,cT);
       if(Math.abs(cS)>.015)legCorr['calf_'+s]=new THREE.Quaternion().setFromAxisAngle(xAx,cS);
     }
