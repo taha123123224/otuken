@@ -1,7 +1,7 @@
 {
-  "surum": "10.55.2",
-  "tarih": "2026-12-13T09:35:58.000Z",
-  "notlar": "Savaşçı koşu/yürüyüş animasyonu düzeltildi: Mixamo koşu klibinde paylaşılan zaman dizisi dondurma hatası giderildi, bacaklar tam adım ve doğal dar koşu hattıyla senkronize çalışır, gövde öne eğilme ekseni düzeltildi",
+  "surum": "10.55.3",
+  "tarih": "2026-12-13T09:52:58.000Z",
+  "notlar": "Çanta seçili eşya çakışması giderildi: tıklanan eşya için alt sabit işlem şeridi, sürükle-bırak efsunlama ve tek ekranda tüm efsun seçenekleri eklendi; eşya bilgi kutucukları MMORPG bronz-altın çerçeve, yan yana kıyaslama ve Cinzel Decorative yazı stiliyle yenilendi",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 1960383,
-      "sha256": "c0490e6c187277af78f57c8d5a8d282386395da627b790c0b18bda857b905395"
+      "boyut": 1973745,
+      "sha256": "4b2d8d237ecdbc5d3971209235d69ba3e68bc849195726a288b7cdbef5ec1ede"
     },
     {
       "yol": "site/bg.webp",
@@ -596,5 +596,5 @@
       "sha256": "ce3671075f7d8f1a5eb1695e459d0abfd785df9c152db2f6fef06ec59da64690"
     }
   ],
-  "not": "Savaşçı koşu/yürüyüş animasyonu düzeltildi: Mixamo koşu klibinde paylaşılan zaman dizisi dondurma hatası giderildi, bacaklar tam adım ve doğal dar koşu hattıyla senkronize çalışır, gövde öne eğilme ekseni düzeltildi"
+  "not": "Çanta seçili eşya çakışması giderildi: tıklanan eşya için alt sabit işlem şeridi, sürükle-bırak efsunlama ve tek ekranda tüm efsun seçenekleri eklendi; eşya bilgi kutucukları MMORPG bronz-altın çerçeve, yan yana kıyaslama ve Cinzel Decorative yazı stiliyle yenilendi"
 }

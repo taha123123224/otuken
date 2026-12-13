@@ -69,15 +69,22 @@ renderSmith=function(){const list=upgradables();if(smithSel&&!getRef(smithSel))s
   $('#b-skill').innerHTML=h;};}
 // 5) Enchant bench: every efsun shows the old and new bonuses side by side, with a quick "again" button
 const EFS={el:null};
-function efsShow(it,before,a){if(!EFS.el){EFS.el=document.createElement('div');EFS.el.className='efs-m';EFS.el.hidden=true;document.getElementById('game').appendChild(EFS.el);
-    EFS.el.addEventListener('click',e=>{const b=e.target.closest('[data-efs]');if(!b)return;const k=b.dataset.efs;if(k==='close'){EFS.el.hidden=true;return;}invAction(k);});}
-  const r=Math.max(0,itRar(it)),rc=RAR[r]?RAR[r].c:'#ebe1c8',cnt={efsun:countItem('e_change'),efsunR:countItem('e_rare'),takviye:countItem('e_add')}[a];
+function efsShow(it,before,a){if(typeof hideTip==='function')hideTip();
+  if(!EFS.el){EFS.el=document.createElement('div');EFS.el.className='efs-m';EFS.el.hidden=true;document.getElementById('game').appendChild(EFS.el);
+    EFS.el.addEventListener('click',e=>{if(e.target===EFS.el){EFS.el.hidden=true;return;}const b=e.target.closest('[data-efs]');if(!b)return;const k=b.dataset.efs;if(k==='close'){EFS.el.hidden=true;return;}invAction(k);});}
+  const r=Math.max(0,itRar(it)),rc=RAR[r]?RAR[r].c:'#ebe1c8';
+  const cE=countItem('e_change'),cR=countItem('e_rare'),cA=countItem('e_add');
   const nm={efsun:'Nesne Efsunu',efsunR:'Ejderha Efsunu',takviye:'Nesne Takviyesi'}[a],item={efsun:'e_change',efsunR:'e_rare',takviye:'e_add'}[a];
   const row=(b,isNew)=>`<div class="efs-r${isNew&&!before.some(o=>o.k===b.k&&o.v===b.v)?' nw':''}">${bonusTxt(b)}</div>`;
+  const btns=[];
+  if(cE||a==='efsun')btns.push(`<button class="btn${a==='efsun'?' pri':''}" data-efs="efsun" ${cE?'':'disabled'}>Nesne Efsunu (${cE})</button>`);
+  if(cR||a==='efsunR')btns.push(`<button class="btn${a==='efsunR'?' pri':''}" data-efs="efsunR" ${cR?'':'disabled'}>Ejderha Efsunu (${cR})</button>`);
+  if(it.bonus.length<5&&(cA||a==='takviye'))btns.push(`<button class="btn${a==='takviye'?' pri':''}" data-efs="takviye" ${cA?'':'disabled'}>Takviye Ekle (${cA})</button>`);
+  btns.push(`<button class="btn" data-efs="close">Tamam</button>`);
   EFS.el.innerHTML=`<div class="efs-card" style="--rc:${rc}"><header><img src="${iconUrl(item,0)}" alt=""><span>${nm}</span><button class="x" data-efs="close" aria-label="Kapat">×</button></header>
-    <div class="efs-item"><img src="${iconUrl(it.id,it.plus)}" alt=""><div><b style="color:${rc}">${itName(it)}</b><small>${RAR[r]?RAR[r].n:''} · Güç ${fmt(itPow(it))}</small></div></div>
+    <div class="efs-item"><img src="${iconUrl(it.id,it.plus)}" alt=""><div><b style="color:${rc}">${itName(it)}</b><small>${RAR[r]?RAR[r].n:''} · Güç ${fmt(itPow(it))} · ${it.bonus.length}/5 Efsun</small></div></div>
     <div class="efs-cols"><div><h4>Önce</h4>${before.length?before.map(b=>row(b,false)).join(''):'<div class="efs-r none">Efsun yok</div>'}</div><div class="efs-to">➜</div><div class="new"><h4>Şimdi</h4>${it.bonus.map(b=>row(b,true)).join('')}</div></div>
-    <div class="efs-btns">${a!=='takviye'||it.bonus.length<5?`<button class="btn pri" data-efs="${a}" ${cnt?'':'disabled'}>Tekrar ${a==='takviye'?'ekle':'efsunla'} (${cnt})</button>`:''}<button class="btn" data-efs="close">Tamam</button></div></div>`;
+    <div class="efs-btns">${btns.join('')}</div></div>`;
   EFS.el.hidden=false;EFS.el.firstChild.classList.remove('flash');void EFS.el.firstChild.offsetWidth;EFS.el.firstChild.classList.add('flash');}
 {const ia=invAction;invAction=function(a){if(a==='efsun'||a==='efsunR'||a==='takviye'){const it=getRef(sel);const before=it?it.bonus.map(b=>({...b})):[];const r=ia(a);const it2=getRef(sel);
     if(it2&&JSON.stringify(before)!==JSON.stringify(it2.bonus))efsShow(it2,before,a);return r;}return ia(a);};}
@@ -125,7 +132,7 @@ addEventListener('keydown',e=>{if(e.code==='Escape'&&EFS.el&&!EFS.el.hidden){EFS
 .skc-bar .m i{background:linear-gradient(90deg,#2a6ad8,#9fd0ff)}.skc-bar .g i{background:linear-gradient(90deg,#7a3ad8,#e0c0ff)}
 .skc-meta{display:flex;gap:6px;margin-top:6px}.skc-meta span{font:700 10.5px var(--body);color:#cdbf9c;padding:1px 7px;border-radius:999px;background:#ffffff0d}
 .skc-act .btn{display:flex;align-items:center;gap:4px;min-width:62px;justify-content:center}.skc-act img{width:20px;height:20px}.sk-max{font:800 12px var(--body);color:#e0c0ff}
-.efs-m{position:absolute;inset:0;z-index:70;display:grid;place-items:center;background:#0008;backdrop-filter:blur(2px)}
+.efs-m{position:fixed;inset:0;z-index:100020;display:grid;place-items:center;background:#0009;backdrop-filter:blur(3px)}
 .efs-card{width:min(460px,92vw);border-radius:18px;padding:14px;background:linear-gradient(180deg,#16141aF5,#0a090cF8);border:1px solid var(--rc);box-shadow:0 0 40px -8px var(--rc),0 20px 60px #000c}
 .efs-card.flash{animation:efsf .9s ease-out}@keyframes efsf{0%{box-shadow:0 0 120px 10px var(--rc)}100%{box-shadow:0 0 40px -8px var(--rc),0 20px 60px #000c}}
 .efs-card header{display:flex;align-items:center;gap:8px;font:700 17px var(--display);color:#fff1d0;margin-bottom:10px}.efs-card header img{width:34px;height:34px}.efs-card header .x{margin-left:auto}

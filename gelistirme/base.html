@@ -4684,17 +4684,19 @@ function syncMenu(){if(!P)return;document.querySelectorAll('.menu [data-open]').
 function nameCol(it){const d=ITEMS[it.id];if(d.uq)return '#ffb45a';if(d.type==='box')return '#ffd56b';if(!d.slot)return d.type==='mat'||d.type==='pot'?'#ebe1c8':'#ffd56b';return it.bonus.length>=3?'#c49cff':it.bonus.length?'#8fd8b8':'#ebe1c8';}
 function itemCard(it,extra=''){const d=ITEMS[it.id];let h=`<div class="card"><div class="cn" style="color:${nameCol(it)}">${itName(it)}${it.count>1?' <span class="muted">×'+it.count+'</span>':''}</div>`;
   if(d.slot){h+=`<div class="ct">${SLOT_N[d.slot]} · Seviye ${d.lvl}${d.cls?' · '+d.cls.map(c=>CLS[c].n).join(', '):''}</div>`;
-    if(d.atk){const m=1+it.plus*.11;h+=`<div>Saldırı Değeri ${Math.round(d.atk[0]*m+it.plus*2)} – ${Math.round(d.atk[1]*m+it.plus*2)}</div>`;}
-    if(d.def)h+=`<div>Savunma ${Math.round(d.def*(1+it.plus*.12)+it.plus*2)}</div>`;
-    if(d.base)for(const k in d.base)h+=`<div>${bonusTxt({k,v:Math.round(d.base[k]*(1+it.plus*.1))})}</div>`;
-    if(d.uq){h+=`<div style="color:#ffb45a;font-weight:800;margin-top:3px">${d.story?'Destan Eşyası':'Benzersiz · '+(DG[d.dg]?DG[d.dg].n:'')}</div>`;for(const f of d.fixed||[])h+=`<div style="color:#ffc87a">${bonusTxt(f)}</div>`;}
-    if(it.bonus.length){h+='<hr>';for(const b of it.bonus)h+=`<div class="bo">${bonusTxt(b)}</div>`;}
-    if(it.sock&&it.sock.length){h+='<hr>';for(const s of it.sock)h+=`<div class="so">${s?'◆ '+STONES[s].n+' · '+bonusTxt({k:STONES[s].k,v:STONES[s].v}):'◇ Boş yuva'}</div>`;}
+    let st='';
+    if(d.atk){const m=1+it.plus*.11;st+=`<div class="tp-row"><span>Saldırı Değeri</span><b>${Math.round(d.atk[0]*m+it.plus*2)} – ${Math.round(d.atk[1]*m+it.plus*2)}</b></div>`;}
+    if(d.def)st+=`<div class="tp-row"><span>Savunma</span><b>+${Math.round(d.def*(1+it.plus*.12)+it.plus*2)}</b></div>`;
+    if(d.base)for(const k in d.base){const b=BON[k],v=Math.round(d.base[k]*(1+it.plus*.1));st+=`<div class="tp-row"><span>${b?b.n:k}</span><b>+${v}${b&&b.p?'%':''}</b></div>`;}
+    if(st)h+=`<div class="tp-stats">${st}</div>`;
+    if(d.uq){h+=`<div class="tp-uq">✦ ${d.story?'Destan Eşyası':'Benzersiz · '+(DG[d.dg]?DG[d.dg].n:'')}</div>`;for(const f of d.fixed||[])h+=`<div class="tp-fix">✦ ${bonusTxt(f)}</div>`;}
+    if(it.bonus.length){h+='<hr><div class="tp-sec">Efsunlar</div>';for(const b of it.bonus)h+=`<div class="bo">${bonusTxt(b)}</div>`;}
+    if(it.sock&&it.sock.length){h+='<hr><div class="tp-sec">Ruh Taşı Yuvaları</div>';for(const s of it.sock)h+=`<div class="so${s?'':' so-e'}">${s?'◆ '+STONES[s].n+' · '+bonusTxt({k:STONES[s].k,v:STONES[s].v}):'◇ Boş yuva'}</div>`;}
     if(d.set)h+=setHtml(d);
-    if(d.lvl>P.lvl)h+=`<div style="color:var(--bad)">Seviyen yetersiz (${d.lvl} gerekli)</div>`;
-    if(d.cls&&!d.cls.includes(P.cls))h+=`<div style="color:var(--bad)">Sınıfın bu silahı kullanamaz</div>`;}
-  else{h+=`<div class="ct">${{pot:'İksir',mat:'Yükseltme malzemesi',scroll:'Kağıt',efsun:'Efsun eşyası',book:'Beceri eşyası',stone:'Ruh taşı',horse:'Binek',pet:'Yoldaş',elixir:'Süreli güçlendirme',pbook:'Pasif yetenek kitabı',rbook:'Binicilik',fbook:'Kitap',tele:'Işınlanma',box:'Sandık',gold:'Kese'}[d.type]}</div><div class="ds">${d.d}</div>${d.type==='box'?boxPreview(d.dg):''}`;}
-  h+=`<div class="ct">Satış değeri: ${fmt(sellPrice(it))} Yang</div>${extra}</div>`;return h;}
+    if(d.lvl>P.lvl)h+=`<div class="tp-req">⚠ Seviyen yetersiz (Sv. ${d.lvl} gerekli)</div>`;
+    if(d.cls&&!d.cls.includes(P.cls))h+=`<div class="tp-req">⚠ Sınıfın bu eşyayı kullanamaz</div>`;}
+  else{h+=`<div class="ct">${{pot:'İksir',mat:'Yükseltme malzemesi',scroll:'Kağıt',efsun:'Efsun eşyası',book:'Beceri eşyası',stone:'Ruh taşı',horse:'Binek',pet:'Yoldaş',elixir:'Süreli güçlendirme',pbook:'Pasif yetenek kitabı',rbook:'Binicilik',fbook:'Kitap',tele:'Işınlanma',box:'Sandık',gold:'Kese',tool:'Alet',fish:'Balık'}[d.type]||'Eşya'}</div><div class="ds">${d.d||''}</div>${d.type==='box'?boxPreview(d.dg):''}`;}
+  h+=`<div class="tp-foot"><span>Satış değeri</span><b>${fmt(sellPrice(it))} Yang</b></div>${extra}</div>`;return h;}
 function slotHtml(it,attr,lab,cls=''){const c='slot'+(cls?' '+cls:'')+(it&&it._new?' isnew':'');if(!it)return `<button class="${c}" ${attr}>${lab?`<span class="lab">${lab}</span>`:''}</button>`;
   const rc=nameCol(it),rar=rc&&!/ebe1c8/i.test(rc);let at=attr;if(rar)at=at.includes('style="')?at.replace('style="',`style="--rc:${rc};`):at+` style="--rc:${rc}"`;return `<button class="${c}${rar?' rar':''}" ${at}><img src="${iconUrl(it.id,it.plus)}" alt="">${it._new?'<span class="newdot" aria-hidden="true">YENİ</span>':''}${it.count>1?`<span class="cnt">${it.count}</span>`:''}${it.plus?`<span class="plus">+${it.plus}</span>`:''}</button>`;}
 function renderInv(){
@@ -4825,7 +4827,8 @@ function equipIdx(i){const it=P.inv[i];if(!it)return;const d=ITEMS[it.id];if(!d.
   if(d.lvl>P.lvl){log(`Bu eşya için seviye ${d.lvl} gerekli.`,'bad');AU.play('err');return;}if(d.cls&&!d.cls.includes(P.cls)){log('Sınıfın bu silahı kullanamaz.','bad');AU.play('err');return;}
   const old=P.eq[d.slot];P.eq[d.slot]=it;P.inv[i]=old||null;sel={w:'eq',k:d.slot};calc();AU.play(d.type==='weapon'?'swing':'pick');refreshUI();}
 function unequip(k){const idx=freeSlot();if(idx<0){log('Envanterde yer yok.','bad');AU.play('err');return;}P.inv[idx]=P.eq[k];P.eq[k]=null;sel={w:'inv',i:idx};calc();refreshUI();}
-function invAction(a){if(a==='buybag'){if((P.bagPages||3)>=4||P.gold<BAG4_PRICE){AU.play('err');return;}P.gold-=BAG4_PRICE;P.bagPages=4;AU.play('upOk');toast('IV. çanta sayfası açıldı','45 yeni yuva');log('Çantanın IV. sayfası açıldı.','gold');save();refreshUI();return;}
+function invAction(a){if(a==='desel'){sel=null;dropConfirm=false;if(isOpen('inv'))renderInv();return;}
+  if(a==='buybag'){if((P.bagPages||3)>=4||P.gold<BAG4_PRICE){AU.play('err');return;}P.gold-=BAG4_PRICE;P.bagPages=4;AU.play('upOk');toast('IV. çanta sayfası açıldı','45 yeni yuva');log('Çantanın IV. sayfası açıldı.','gold');save();refreshUI();return;}
   if(a==='sort'){sortInv();AU.play('click');renderInv();return;}
   if(a==='quick'){const it0=getRef(sel);if(it0)assignQuick(it0.id);return;}
   const it=getRef(sel);if(!it)return;const d=ITEMS[it.id];
@@ -5253,11 +5256,18 @@ function handleDrop(ref,el){const it=getRef(ref);if(!it||!el)return;const d=ITEM
     let j=-1;for(let i=pg*INV_PAGE;i<pg*INV_PAGE+INV_PAGE;i++)if(!P.inv[i]){j=i;break;}if(j<0){log('O sayfada yer yok.','bad');AU.play('err');return;}P.inv[j]=it;setRef(ref,null);if(ref.w==='eq')calc();sel={w:'inv',i:j};AU.play('pick',{v:.4});refreshUI();return;}
   const si=el.closest('[data-inv]'),se=el.closest('[data-eq]'),sq=el.closest('[data-hot^="f"]');
   if(si){const j=+si.dataset.inv;if(ref.w==='inv'){const i=ref.i;if(i===j)return;const o=P.inv[j];
+      if(o&&ITEMS[o.id]&&ITEMS[o.id].slot&&(d.type==='efsun'||d.type==='stone')){sel={w:'inv',i:j};
+        if(d.type==='efsun'){const act=it.id==='e_rare'?'efsunR':it.id==='e_add'?'takviye':'efsun';invAction(act);return;}
+        if(d.type==='stone'&&STONES[it.id]){invAction('stone:'+it.id);return;}}
       if(o&&o.id===it.id&&d.stack&&o.count<200){const a=Math.min(200-o.count,it.count);o.count+=a;it.count-=a;if(it.count<=0)P.inv[i]=null;}else{P.inv[j]=it;P.inv[i]=o||null;}
       sel={w:'inv',i:j};AU.play('pick',{v:.4});refreshUI();return;}
     const o=P.inv[j];if(!o){P.inv[j]=it;P.eq[ref.k]=null;sel={w:'inv',i:j};calc();AU.play('pick',{v:.4});refreshUI();return;}
     if(ITEMS[o.id].slot===ref.k){equipIdx(j);return;}log('Önce boş bir yuvaya bırak.','bad');AU.play('err');return;}
-  if(se){const k=se.dataset.eq;if(ref.w==='eq'){return;}if(d.slot!==k){log('Bu eşya oraya takılamaz.','bad');AU.play('err');return;}equipIdx(ref.i);return;}
+  if(se){const k=se.dataset.eq;if(ref.w==='eq'){return;}
+    if(P.eq[k]&&(d.type==='efsun'||d.type==='stone')){sel={w:'eq',k};
+      if(d.type==='efsun'){const act=it.id==='e_rare'?'efsunR':it.id==='e_add'?'takviye':'efsun';invAction(act);return;}
+      if(d.type==='stone'&&STONES[it.id]){invAction('stone:'+it.id);return;}}
+    if(d.slot!==k){log('Bu eşya oraya takılamaz.','bad');AU.play('err');return;}equipIdx(ref.i);return;}
   if(sq){const k=+sq.dataset.hot[1];if(d.type!=='pot'&&d.type!=='elixir'){log('Hızlı slota yalnızca iksir ve güçlendirme konabilir.','bad');AU.play('err');return;}P.qs=P.qs||[null,null,null,null];
     const ex=P.qs.indexOf(it.id);if(ex>=0)P.qs[ex]=null;P.qs[k]=it.id;hotbar();AU.play('click');log(`${d.name} F${k+1} hızlı slotuna atandı.`,'sys');return;}
   if(el.closest('#p-shop')&&ref.w==='inv'){sel=ref;invAction('sell');return;}
@@ -5947,11 +5957,24 @@ document.addEventListener('pointerdown',e=>{const h=e.target.closest('.panel>hea
   const mv=ev=>{p.style.left=clamp(ev.clientX-ox,0,innerWidth-120)+'px';p.style.top=clamp(ev.clientY-oy,0,innerHeight-50)+'px';p.style.right='auto';};
   const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);};addEventListener('pointermove',mv);addEventListener('pointerup',up);});
 document.addEventListener('pointerdown',e=>{const p=e.target.closest('.panel');if(p)p.style.zIndex=nextZ();},true);
-document.addEventListener('mouseover',e=>{if(!P||state!=='play'||!CTX.hidden||DRG){if(tip.dataset.src!=='world')hideTip();return;}if(e.target.id==='world'||e.target.id==='gl')return;const s=e.target.closest('[data-inv],[data-eq],[data-hot]');if(!s){hideTip();return;}let html='';
-  if(s.dataset.hot){const h=s.dataset.hot;if(h[0]!=='s'){hideTip();return;}const i=+h[1],sk=SKILLS[P.cls][i];html=`<div class="card"><div class="cn">${sk.n} <span style="color:var(--jade);font-family:var(--body);font-weight:800">${skLabel(P.skills[i])}</span></div><div class="ds">${sk.d}</div><div class="ct">${sk.mp} SP · ${sk.cd} sn bekleme · Tuş ${i+1}</div></div>`;}
-  else{const it=s.dataset.inv!=null?P.inv[+s.dataset.inv]:P.eq[s.dataset.eq];if(!it){hideTip();return;}html=itemCard(it);const d0=ITEMS[it.id],eq=s.dataset.inv!=null&&d0.slot?P.eq[d0.slot]:null;if(eq)html+=`<div class="cmpl">Şu an kuşanılan</div>`+itemCard(eq);}
-  tip.innerHTML=html;tip.hidden=false;tip.dataset.src='slot';const r=s.getBoundingClientRect();let x=r.left-270;if(x<8)x=r.right+10;if(s.dataset.hot)x=clamp(r.left-100,8,innerWidth-270);
-  let y=s.dataset.hot?r.top-tip.offsetHeight-10:Math.min(r.top,innerHeight-tip.offsetHeight-10);tip.style.left=x+'px';tip.style.top=Math.max(8,y)+'px';});
+document.addEventListener('mouseover',e=>{const efsOpen=typeof EFS!=='undefined'&&EFS.el&&!EFS.el.hidden;
+  if(!P||state!=='play'||!CTX.hidden||DRG||efsOpen){if(tip.dataset.src!=='world')hideTip();return;}
+  if(e.target.id==='world'||e.target.id==='gl')return;
+  const s=e.target.closest('[data-inv],[data-eq],[data-hot]');if(!s){hideTip();return;}
+  let html='',hasCmp=false;
+  if(s.dataset.hot){const h=s.dataset.hot;if(h[0]!=='s'){hideTip();return;}const i=+h[1],sk=SKILLS[P.cls][i];html=`<div class="card tpc" style="--rc:${sk.col||'#d8a85c'}"><div class="tp-skh"><span class="cn" style="color:#ffe8b4">${sk.n}</span><span class="tp-sklv">${skLabel(P.skills[i])}</span></div><div class="ds">${sk.d}</div><div class="tp-foot"><span>${sk.mp} SP · ${sk.cd} sn bekleme</span><b>Tuş ${i+1}</b></div></div>`;}
+  else{const it=s.dataset.inv!=null?P.inv[+s.dataset.inv]:P.eq[s.dataset.eq];if(!it){hideTip();return;}const d0=ITEMS[it.id],eq=s.dataset.inv!=null&&d0.slot?P.eq[d0.slot]:null;
+    if(eq){hasCmp=true;html=`<div class="tip-pair"><div class="tip-col">${itemCard(it)}</div><div class="tip-col tip-eq"><div class="tip-eqtag">ŞU AN KUŞANILAN</div>${itemCard(eq)}</div></div>`;}
+    else html=itemCard(it);}
+  tip.className='tip'+(hasCmp?' has-cmp':'');tip.innerHTML=html;tip.hidden=false;tip.dataset.src='slot';
+  const r=s.getBoundingClientRect(),invEl=s.closest('#p-inv'),pr=invEl?invEl.getBoundingClientRect():null;
+  const tw=tip.offsetWidth||280,th=tip.offsetHeight||160;
+  let x,y;
+  if(s.dataset.hot){x=clamp(r.left+r.width/2-tw/2,10,innerWidth-tw-10);y=r.top-th-12;}
+  else if(pr){x=pr.left-tw-14;if(x<10)x=pr.right+14;if(x+tw>innerWidth-10)x=Math.max(10,innerWidth-tw-10);
+    y=clamp(r.top-16,10,Math.max(10,innerHeight-th-10));}
+  else{x=r.left-tw-12;if(x<10)x=r.right+12;y=clamp(r.top,10,Math.max(10,innerHeight-th-10));}
+  tip.style.left=x+'px';tip.style.top=Math.max(10,y)+'px';});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='chkB'){smithChk.b=t.checked;renderSmith();}if(t.id==='chkM'){smithChk.m=t.checked;renderSmith();}
   if(t.dataset.cfg&&t.type==='checkbox'){CFG[t.dataset.cfg]=t.checked;CFG.quality='ozel';applyCfg(t.dataset.cfg);renderSettings();AU.play('click');}});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.cfg&&t.type==='range'){const k=t.dataset.cfg;CFG[k]=+t.value;if(['scale','particles'].includes(k))CFG.quality='ozel';const o=t.parentElement.querySelector('output');if(o)o.textContent=k==='pitch'?Math.round(CFG[k]*57.3)+'°':pctF(CFG[k]);applyCfg(k);

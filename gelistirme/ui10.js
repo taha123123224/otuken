@@ -52,7 +52,7 @@ ${ticks}
 <polygon points='9.6,3.8 38.4,3.8 43.8,13 38.4,22.2 9.6,22.2 4.2,13' fill='url(%23r)' stroke='%231a0804' stroke-width='1'/>
 <polyline points='10.2,4.8 37.8,4.8 42.6,13' fill='none' stroke='%23fff2c6' stroke-opacity='.45' stroke-width='.8'/></svg>`);
 }
-{const W='html body ';const P=`${W}.panel,${W}.mbox,${W}#pzP,${W}#pzHud,${W}.efs-card,${W}#tip,${W}#charsBody .slotc:not(.empty)`;
+{const W='html body ';const P=`${W}.panel,${W}.mbox,${W}#pzP,${W}#pzHud,${W}.efs-card,${W}#charsBody .slotc:not(.empty)`;
 const css=`
 :root{--u10b:#765a3a;--u10t:#ebd9b4;--u10d:#0d0a08;--u10f:'Alegreya SC','Cinzel',serif}
 ${P}{background:${UI10.grid},${UI10.noise},linear-gradient(180deg,#1c1611 0%,#130f0b 55%,#0e0b08 100%)!important;border:1px solid var(--u10b)!important;border-radius:3px!important;
@@ -246,15 +246,103 @@ ${W}.tog input:checked+span{background:linear-gradient(90deg,#6e2415,#983822)!im
 ${W}.tog input:checked+span::after{transform:translateX(20px)!important;background:linear-gradient(180deg,#fff4d4,#deb062)!important;box-shadow:0 0 6px #ffd87888!important}
 ${W}.rng input{accent-color:#c9944c!important}
 ${W}details.adv{border-radius:3px!important;border:1px solid #000!important;box-shadow:inset 0 0 0 1px #332619!important;background:#0c0a08!important}
-/* ipucu ve eşya kartı */
-${W}#tip,${W}#hvTip .tx{border-radius:3px!important;padding:10px 12px!important}
-${W}#tip::after{content:"";position:absolute;inset:-7px;pointer-events:none;background:${UI10.tl} left top/30px 30px no-repeat,${UI10.tr} right top/30px 30px no-repeat,${UI10.bl} left bottom/22px 22px no-repeat,${UI10.br} right bottom/22px 22px no-repeat}
-${W}.card.tpc,${W}#invPop .card,${W}#hvTip .card{border-radius:4px!important;background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--rc) 20%,transparent),transparent 62%),linear-gradient(180deg,#1b1510,#0d0a07)!important;
-  border:1px solid #000!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--rc) 60%,#6e5436),inset 0 1px 0 #ffffff14,0 18px 40px #000e!important}
-${W}.card .tp-ic{clip-path:none!important;border-radius:3px!important}
-${W}.tp-hd::after{height:1px!important;bottom:-1px!important;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--rc,#c99a52) 65%,#6e5436),transparent)!important}
-${W}.m2 .det .card.tpc{box-shadow:none!important;border:0!important;background:none!important}
+/* ---- 10.55.3: MMORPG bilgi kutucuğu, yan yana kıyaslama ve envanter alt işlem şeridi ---- */
+${W}#tip{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;width:auto!important;max-width:calc(100vw - 20px)!important;overflow:visible!important}
+${W}#tip::after,${W}#tip::before{display:none!important;content:none!important}
+${W}#tip .tip-pair{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:12px}
+${W}#tip .tip-col{width:292px;max-width:calc(100vw - 24px);position:relative}
+${W}#tip .tip-col.tip-eq{width:274px;opacity:.96}
+${W}#tip .tip-eqtag{margin:0 0 5px;padding:3px 10px;text-align:center;font:700 10.5px/1.2 'Alegreya SC','Cinzel',serif;letter-spacing:.18em;color:#f4d694;
+  background:linear-gradient(90deg,transparent,#2c2013ee 20%,#2c2013ee 80%,transparent);border-top:1px solid #8c6a3e88;border-bottom:1px solid #8c6a3e88;text-shadow:0 1px 2px #000}
+@media (max-width:880px){${W}#tip .tip-pair{flex-direction:column;gap:8px}${W}#tip .tip-col,${W}#tip .tip-col.tip-eq{width:min(292px,calc(100vw - 20px))}}
+${W}#hvTip{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important;max-width:316px!important}
+${W}#hvTip .tx{position:relative;border-radius:4px!important;padding:10px 14px!important;
+  background:${UI10.grid},${UI10.noise},linear-gradient(180deg,#211912f7,#120d09fa 65%,#0b0806fc)!important;
+  border:1px solid #8c6b42!important;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000,inset 0 0 0 2px #443220,0 14px 32px #000e!important;
+  font:500 13.5px/1.45 'Alegreya Sans',Georgia,serif!important;color:#efe2c6!important}
+${W}#hvTip .tx b{font:700 14.5px/1.25 'Cinzel Decorative','Cinzel','Alegreya SC',serif!important;color:#ffe29a!important;letter-spacing:.03em;text-shadow:0 1px 4px #000}
+${W}#tip .card,${W}.card.tpc,${W}#hvTip .card{--rc:#c8a464;position:relative!important;width:292px;max-width:100%;border-radius:4px!important;overflow:visible!important;padding:0 0 11px!important;margin:0!important;
+  background:${UI10.grid},${UI10.noise},radial-gradient(130% 55% at 50% 0%,color-mix(in srgb,var(--rc) 22%,transparent),transparent 60%),linear-gradient(180deg,#1e1711f8 0%,#120d09fb 58%,#0b0806fd 100%)!important;
+  border:1px solid color-mix(in srgb,var(--rc) 52%,#85653d)!important;
+  box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000,inset 0 0 0 2px color-mix(in srgb,var(--rc) 28%,#3b2c1d),inset 0 1px 0 #fff1c81a,0 0 26px -6px color-mix(in srgb,var(--rc) 42%,transparent),0 18px 42px #000e!important;
+  font:500 13.5px/1.45 'Alegreya Sans',Georgia,serif!important;color:#efe3c8!important;font-variant-numeric:tabular-nums}
+${W}#tip .tip-eq .card{width:100%!important}
+${W}#tip .card::after,${W}#hvTip .card::after{content:""!important;position:absolute!important;inset:-7px!important;pointer-events:none!important;z-index:5!important;display:block!important;
+  background:${UI10.tl} left top/28px 28px no-repeat,${UI10.tr} right top/28px 28px no-repeat,${UI10.bl} left bottom/20px 20px no-repeat,${UI10.br} right bottom/20px 20px no-repeat!important;filter:drop-shadow(0 2px 3px #000c)}
+${W}.card.tpc>*:not(.tp-hd),${W}#tip .card>*:not(.tp-hd){margin-left:0!important;margin-right:0!important;padding-left:14px!important;padding-right:14px!important}
+${W}.card .tp-hd{position:relative;display:flex;align-items:center;gap:11px;padding:12px 14px 10px!important;margin:0 0 7px!important;
+  background:radial-gradient(100% 130% at 12% 50%,color-mix(in srgb,var(--rc) 26%,transparent),transparent 65%),linear-gradient(180deg,#2a1f16cc,#140f0a88)!important;
+  border-bottom:1px solid color-mix(in srgb,var(--rc) 42%,#4e3b26)!important;border-radius:3px 3px 0 0}
+${W}.card .tp-hd::after{content:""!important;position:absolute!important;left:14px!important;right:14px!important;bottom:-1px!important;height:1px!important;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--rc) 75%,#d8b068),transparent)!important;opacity:.95!important}
+${W}.card .tp-ic{flex:none;width:52px!important;height:52px!important;display:grid;place-items:center;clip-path:none!important;border-radius:4px!important;
+  background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--rc) 34%,#2a2016),#090705 78%)!important;
+  border:1px solid color-mix(in srgb,var(--rc) 65%,#7a5c38)!important;
+  box-shadow:0 0 0 1px #000,inset 0 0 14px color-mix(in srgb,var(--rc) 32%,#000),0 4px 12px #000b!important}
+${W}.card .tp-ic img{width:46px!important;height:46px!important;filter:drop-shadow(0 2px 3px #000c)}
+${W}.card .tp-nm{min-width:0;flex:1}
+${W}.card .cn{font:700 16px/1.22 'Cinzel Decorative','Cinzel','Alegreya SC',Georgia,serif!important;letter-spacing:.025em!important;
+  text-shadow:0 1px 0 #000,0 2px 6px #000d,0 0 14px color-mix(in srgb,var(--rc) 48%,transparent)!important}
+${W}.card .tp-skh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px 8px!important;margin-bottom:6px;
+  border-bottom:1px solid color-mix(in srgb,var(--rc) 40%,#4c3824);background:linear-gradient(180deg,#2a1f16bb,transparent)}
+${W}.card .tp-sklv{font:700 11.5px 'Alegreya SC','Cinzel',serif;letter-spacing:.08em;color:#7ef0c4;padding:1px 8px;border-radius:2px;background:#0c221b;border:1px solid #3c9c7c88}
+${W}.card .ct{font:700 11.5px/1.35 'Alegreya SC','Marcellus SC',Georgia,serif!important;letter-spacing:.07em!important;color:#bda986!important;margin-bottom:4px}
+${W}.card .rarline{display:flex;align-items:center;gap:7px;margin:2px 0 6px!important;flex-wrap:wrap}
+${W}.card .rchip{padding:1px 8px!important;border-radius:2px!important;clip-path:none!important;
+  border:1px solid color-mix(in srgb,var(--rc) 70%,#6e5230)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 24%,#1a130c),#0d0906)!important;
+  color:var(--rc)!important;font:700 10.5px/1.3 'Alegreya SC','Cinzel',serif!important;letter-spacing:.12em!important;text-transform:uppercase;text-shadow:0 1px 2px #000}
+${W}.card .rarline .pow{font:600 12.5px 'Alegreya Sans',sans-serif!important;color:#bfa982!important}
+${W}.card .rarline .pow b{color:#ffe6a8!important;font:700 13.5px 'Cinzel',serif!important}
+${W}.card .rarline .lkc{font:700 11px 'Alegreya SC',serif;color:#f4cf7a}
+${W}.card .tp-stats{display:flex;flex-direction:column;gap:2px;margin:4px 0 2px;padding-top:5px!important;padding-bottom:5px!important;
+  background:linear-gradient(90deg,#00000044,#1b140d55 50%,#00000044);border-top:1px solid #3c2d1d88;border-bottom:1px solid #3c2d1d88}
+${W}.card .tp-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13.5px}
+${W}.card .tp-row span{color:#c4b290;font-weight:500}
+${W}.card .tp-row b{color:#fff2d0;font-weight:700;letter-spacing:.02em;text-shadow:0 1px 2px #000}
+${W}.card .tp-row:first-child b{color:#ffd97c;font-size:14px}
+${W}.card .tp-uq{margin-top:5px;font:700 12.5px 'Alegreya SC','Cinzel',serif;letter-spacing:.07em;color:#ffba60;text-shadow:0 1px 4px #000}
+${W}.card .tp-fix{font:600 13px 'Alegreya Sans',sans-serif;color:#ffd48f;padding-left:18px!important}
+${W}.card hr{border:0!important;height:1px!important;margin:6px 14px!important;width:auto!important;
+  background:linear-gradient(90deg,transparent,#85643c88 20%,#d8b068aa 50%,#85643c88 80%,transparent)!important}
+${W}.card .tp-sec{font:700 10.5px/1.2 'Alegreya SC','Cinzel',serif;letter-spacing:.16em;text-transform:uppercase;color:#a8916b;margin:0 0 3px}
+${W}.card .bo{position:relative;color:#7cf2ca!important;font:600 13.5px/1.45 'Alegreya Sans',sans-serif!important;text-shadow:0 1px 2px #000;
+  padding-left:24px!important;margin:1px 0}
+${W}.card .bo::before{content:"◆";position:absolute;left:12px;top:1px;font-size:9px;color:#4fdcb2;text-shadow:0 0 6px #4fdcb288}
+${W}.card .so{color:#f2c972!important;font:600 13px/1.42 'Alegreya Sans',sans-serif!important;text-shadow:0 1px 2px #000}
+${W}.card .so.so-e{color:#86765f!important;font-style:italic;font-weight:500}
+${W}.card .ds{color:#d8cbb0!important;font:italic 500 13px/1.45 'Alegreya Sans',Georgia,serif!important;margin:3px 0 4px}
+${W}.card .tp-req{margin:5px 12px 0!important;padding:4px 8px!important;border-radius:2px;background:#3a1210aa;border:1px solid #a83c3088;color:#ff9486;font:700 12px 'Alegreya Sans',sans-serif}
+${W}.card .cmp{margin:5px 12px 4px!important;padding:6px 10px!important;border-radius:3px!important;background:#0a0806cc!important;
+  border:1px solid #3b2d1d!important;box-shadow:inset 2px 0 0 #48cfb8!important;font-size:12.5px!important}
+${W}.card .cmp .cmph{font:700 10.5px 'Alegreya SC','Cinzel',serif!important;letter-spacing:.1em!important;color:#b29c76!important;margin-bottom:3px}
+${W}.card .cmp b.up{color:#74ec90!important}${W}.card .cmp b.dn{color:#ff7868!important}
+${W}.card .tp-foot{display:flex;align-items:center;justify-content:space-between;margin-top:7px;padding-top:6px!important;
+  border-top:1px solid #3a2b1c88;font:600 12px 'Alegreya SC','Alegreya Sans',serif;color:#9d8b6b}
+${W}.card .tp-foot b{color:#f0ca72;font:700 13px 'Cinzel',serif;letter-spacing:.02em;text-shadow:0 1px 2px #000}
+${W}.m2 .det .card.tpc{width:100%!important;box-shadow:none!important;border:0!important;background:none!important}
+${W}.m2 .det .card.tpc::after{display:none!important}
 ${W}.m2 .det .tp-ic{display:none!important}${W}.m2 .det .tp-hd{justify-content:center;text-align:center;padding:4px 6px 8px!important}
+/* ---- envanter alt seçili eşya işlem şeridi (asla bilgi kutucuğunu kapatmaz) ---- */
+${W}#p-inv .inv-selbar{flex:none;margin-top:8px;padding:8px 10px 9px;border-radius:3px;
+  background:radial-gradient(110% 140% at 0% 0%,color-mix(in srgb,var(--rc,#c99a52) 18%,transparent),transparent 58%),linear-gradient(180deg,#201811,#100c08);
+  border:1px solid #000;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc,#c99a52) 48%,#4c3926),inset 0 2px 0 color-mix(in srgb,var(--rc,#c99a52) 65%,transparent),0 4px 12px #000a}
+${W}#p-inv .inv-selbar .sb-top{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+${W}#p-inv .inv-selbar .sb-ic{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:3px;
+  background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--rc) 32%,#221a12),#090705 78%);
+  border:1px solid color-mix(in srgb,var(--rc) 62%,#6e5436);box-shadow:0 0 0 1px #000}
+${W}#p-inv .inv-selbar .sb-ic img{width:32px;height:32px}
+${W}#p-inv .inv-selbar .sb-info{min-width:0;flex:1}
+${W}#p-inv .inv-selbar .sb-nm{font:700 14px/1.18 'Cinzel Decorative','Cinzel','Alegreya SC',serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #000}
+${W}#p-inv .inv-selbar .sb-nm small{font:700 12px 'Alegreya Sans',sans-serif;color:#cbb894}
+${W}#p-inv .inv-selbar .sb-sub{font:600 11px/1.25 'Alegreya SC','Alegreya Sans',serif;letter-spacing:.06em;color:#b29f7e;margin-top:1px}
+${W}#p-inv .inv-selbar .sb-x{flex:none;width:22px;height:22px;display:grid;place-items:center;padding:0;border-radius:2px;cursor:pointer;
+  background:linear-gradient(180deg,#3a2d22,#1a130e);border:1px solid #7c5f3d;color:#efe0be;font:700 14px/1 Arial,sans-serif;box-shadow:0 0 0 1px #000}
+${W}#p-inv .inv-selbar .sb-x:hover{background:linear-gradient(180deg,#7a3220,#3e160c);border-color:#d8965e;color:#fff}
+${W}#p-inv .inv-selbar .sb-acts .btns{display:flex;flex-wrap:wrap;gap:5px;margin:0!important}
+${W}#p-inv .inv-selbar .sb-acts .btn{padding:5px 9px!important;font-size:12px!important;line-height:1.15!important}
+${W}.efs-item b{font:700 15.5px/1.2 'Cinzel Decorative','Cinzel',serif!important}
+${W}.efs-r{font:600 13px/1.4 'Alegreya Sans',sans-serif!important}
+${W}.efs-btns{flex-wrap:wrap!important}
 /* modal arka planı */
 ${W}.modal{background:radial-gradient(ellipse at center,#0006,#000a)!important}
 /* alt çubuk, portre, mini harita */
