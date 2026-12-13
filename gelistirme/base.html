@@ -1749,8 +1749,8 @@ function initWorld(){
   for(const z of [1,2,3,4,9,10])for(let k=0;k<4;k++)spawnMetin(z);
   for(const k in BOSS_AT){const [bx,by]=BOSS_AT[k];mobs.push(mkMob(k,(bx+.5)*T,(by+.5)*T));}
 }
-function spawnMetin(z){for(let t=0;t<15;t++){const sp=pick(spawnPts[z]);const [x,y]=freeSpotNear(sp.x,sp.y,40,26);
-  if(mobs.some(m=>m.metin&&!m.dead&&hyp(m.x-x,m.y-y)<400))continue;if(P&&state==='play'&&hyp(P.x-x,P.y-y)<150)continue;mobs.push(mkMetin(z,x,y));return;}}
+function spawnMetin(z){for(let t=0;t<15;t++){const sp=pick(spawnPts[z]);if(!sp)return;const [x,y]=freeSpotNear(sp.x,sp.y,40,26);
+  if(mobs.some(m=>m.metin&&!m.dead&&hyp(m.x-x,m.y-y)<400))continue;if(P&&state==='play'&&hyp(P.x-x,P.y-y)<150)continue;const m=mkMetin(z,x,y);mobs.push(m);if(typeof mpPushNew==='function')mpPushNew(m);return m;}}
 
 // ================= COLLISION =================
 function blocked(x,y,r){
@@ -1781,7 +1781,7 @@ function hurtMob(m,d,crit,pen,o={}){
   if(S.steal>0)P.hp=Math.min(S.maxHp,P.hp+d*S.steal/100*.3);
   if(m.metin){m.shake=.25;
     if(m.waves.length&&m.hp/m.maxHp<m.waves[0]){m.waves.shift();const t=waveType(m);
-      for(let k=0;k<3;k++)later(k*.07,()=>{const [x,y]=freeSpotNear(m.x,m.y,90);const s=mkMob(t,x,y,{temp:1,aggro:1});mobs.push(s);burst(x,y-10,METIN_COL[m.zone],6,90,.45);});
+      for(let k=0;k<3;k++)later(k*.07,()=>{const [x,y]=freeSpotNear(m.x,m.y,90);const s=mkMob(t,x,y,{temp:1,aggro:1});mobs.push(s);if(typeof mpPushNew==='function')mpPushNew(s);burst(x,y-10,METIN_COL[m.zone],6,90,.45);});
       sfxAt('whoosh',m.x,m.y);log(`${m.name} titredi, canavarlar beliriyor!`,'bad');}
   }else{if(!m.aggro&&m.d.kind==='beast'&&_hmSfx<=2)sfxAt('growl',m.x,m.y,{v:.7});
     const wasAg=m.aggro;m.aggro=true;m.ret=false;
@@ -4998,10 +4998,13 @@ function socLobbyPeers(ch){const c=[0,0,0,0,0];for(const pe of ch.peers){if(pe.k
   SOC.chCount=c;if(!SOC.chRoom)socPeers(ch);if(!$('#chanM').hidden)renderChan();renderNet();}
 async function joinChannel(n){n=clamp(n|0,1,4);if(!SOC.room){SOC.ch=0;renderNet();return;}if(SOC.chJoining)return;SOC.chJoining=true;
   if(SOC.chRoom){try{await SOC.chRoom.leave();}catch(e){}SOC.chRoom=null;}
-  SOC.others.clear();for(let i=drops.length-1;i>=0;i--)if(drops[i].gid)drops.splice(i,1);if(SOC.party)partyLeave(true);lastPres='';
+  SOC.others.clear();for(let i=drops.length-1;i>=0;i--)if(drops[i].gid)drops.splice(i,1);if(SOC.party)partyLeave(true);lastPres='';presAcc=9;
   try{const r=await SOC.room.join('ch'+n);SOC.chRoom=r;
-    r.onPeers(c=>{for(const pe of c.peers)if(pe.isMe&&pe.sameTab)SOC.myPeer=pe.peer;socPeers(c);},()=>{if(SOC.chRoom===r){SOC.chRoom=null;SOC.others.clear();renderNet();}});
-    r.on('chat',m=>socChatIn(m),()=>{});r.on('party',m=>socPartyIn(m),()=>{});r.on('pxp',m=>socPxpIn(m),()=>{});}
+    if(typeof mpAttach==='function')mpAttach(r);
+    r.onPeers(c=>{for(const pe of c.peers)if(pe.isMe&&pe.sameTab)SOC.myPeer=pe.peer;socPeers(c);if(typeof mpOnHost==='function')mpOnHost(r);},()=>{if(SOC.chRoom===r){SOC.chRoom=null;SOC.others.clear();renderNet();}});
+    r.on('chat',m=>socChatIn(m),()=>{});r.on('party',m=>socPartyIn(m),()=>{});r.on('pxp',m=>socPxpIn(m),()=>{});
+    if(typeof socPushPresNow==='function')socPushPresNow();
+    if(typeof mpOnHost==='function')mpOnHost(r);}
   catch(e){SOC.chRoom=null;}
   SOC.ch=n;SOC.room.presence({ch:n}).catch(()=>{});SOC.chJoining=false;renderNet();log(`Kanal ${n}'e bağlandın.`,'sys');}
 function socPeers(ch){for(const pe of ch.left)SOC.others.delete(pe.peer);
@@ -5146,17 +5149,18 @@ async function sendChat(text,ch){text=cleanName(text,120);if(!text)return;if(ch=
   try{await (ch==='clan'?SOC.room:CR()).emit('chat',{ch,k:ch==='clan'?P.clan.id:ch==='party'?SOC.party.id:null,n:P.name,t:text});}catch(e){if(e&&e.code==='not_permitted'&&!SOC.chatWarned){SOC.chatWarned=1;log('Sohbet göndermek için oyunda "Katkıda bulunan" erişimin olmalı.','bad');}}}
 // ---- per-frame
 let presAcc=0,lastPres='',flushAcc=0;
+function socPushPresNow(){if(!SOC.room||state!=='play'||!P)return;
+  const w=P.eq.weapon?ITEMS[P.eq.weapon.id]:null,a=P.eq.armor?ITEMS[P.eq.armor.id]:null;
+  const pr={u:SOC.uid,n:P.name,c:P.cls,l:P.lvl,x:Math.round(P.x),y:Math.round(P.y),f:Math.round(P.face*100)/100,m:P.moving?1:0,mt:P.mounted?1:0,sw:P.swingN||0,an:P.anim?P.anim.k+':'+(P.animN||0):null,d:P.dead?1:0,hv:P.effects&&P.effects.some(e=>e.id==='x_hava')?1:0,up:[P.eq.armor?P.eq.armor.plus:0,P.eq.helmet?P.eq.helmet.plus:0],
+    w:w?[w.sub,w.tier,P.eq.weapon.plus,a?a.tier:0]:null,k:P.clan&&!P.clan.local?P.clan.id:null,pt:SOC.party?SOC.party.id:null,hp:Math.round(P.hp/S.maxHp*100)};
+  const key=JSON.stringify(pr);if(key===lastPres)return;lastPres=key;CR().presence({p:pr}).catch(()=>{});}
 function socTick(dt){if(SOC.tpT>0)SOC.tpT-=dt;if(P&&P.sayT>0)P.sayT-=dt;
   for(const o of SOC.others.values()){const dx=o.tx-o.x,dy=o.ty-o.y,d=hyp(dx,dy);if(d>500){o.x=o.tx;o.y=o.ty;}else{const k=Math.min(1,dt*10);o.x+=dx*k;o.y+=dy*k;}
     o.moving=o.m||d>3;if(o.moving)o.walk+=dt*(o.mt?11:9);if(o.swing>0)o.swing=Math.max(0,o.swing-dt*4.5);if(o.anim){o.anim.t+=dt;if(o.anim.t>(ANIM_DUR[o.anim.k]||.5))o.anim=null;}if(o.sayT>0)o.sayT-=dt;}
   if(socRT){socRT=0;socRecalc();}
   flushAcc+=dt;if(flushAcc>1){flushAcc=0;socFlush();}
   SOC.pxpT+=dt;if(SOC.pxpT>1.5){SOC.pxpT=0;if(SOC.pxpAcc>0&&SOC.party&&CR()){CR().emit('pxp',{pid:SOC.party.id,xp:SOC.pxpAcc,x:Math.round(SOC.pxpX),y:Math.round(SOC.pxpY)}).catch(()=>{});}SOC.pxpAcc=0;if(SOC.party)renderParty();}
-  if(!SOC.room||state!=='play')return;presAcc+=dt;if(presAcc<.20)return;presAcc=0;
-  const w=P.eq.weapon?ITEMS[P.eq.weapon.id]:null,a=P.eq.armor?ITEMS[P.eq.armor.id]:null;
-  const pr={u:SOC.uid,n:P.name,c:P.cls,l:P.lvl,x:Math.round(P.x),y:Math.round(P.y),f:Math.round(P.face*100)/100,m:P.moving?1:0,mt:P.mounted?1:0,sw:P.swingN||0,an:P.anim?P.anim.k+':'+(P.animN||0):null,d:P.dead?1:0,hv:P.effects&&P.effects.some(e=>e.id==='x_hava')?1:0,up:[P.eq.armor?P.eq.armor.plus:0,P.eq.helmet?P.eq.helmet.plus:0],
-    w:w?[w.sub,w.tier,P.eq.weapon.plus,a?a.tier:0]:null,k:P.clan&&!P.clan.local?P.clan.id:null,pt:SOC.party?SOC.party.id:null,hp:Math.round(P.hp/S.maxHp*100)};
-  const key=JSON.stringify(pr);if(key===lastPres)return;lastPres=key;CR().presence({p:pr}).catch(()=>{});}
+  if(!SOC.room||state!=='play')return;presAcc+=dt;if(presAcc<.15)return;presAcc=0;socPushPresNow();}
 function socLeave(){lastPres='';partyLeave(true);if(SOC.chRoom){SOC.chRoom.leave().catch(()=>{});SOC.chRoom=null;}SOC.others.clear();SOC.ch=0;if(SOC.room)SOC.room.presence({p:null,ch:0}).catch(()=>{});renderNet();}
 // ---- panel
 function socRow(uid,p,o,acts){const c=CLS[p&&p.c]||CLS[o&&o.c]||CLS.war;const n=cleanName((p&&p.n)||(o&&o.n),14)||'Oyuncu';const l=(o&&o.l)||(p&&p.l)||1;const cl=p&&p.k?SOC.clans.get(p.k):null;
@@ -5372,7 +5376,7 @@ let pendingOres=[];
 function mkOre(z,x,y){const o=ORE_Z[z];const hp=Math.round(260+Math.pow(o[2],1.6)*14);
   return {metin:true,ore:o[0],type:'ore',name:o[1],zone:z,lvl:o[2],x,y,sx:x,sy:y,hp,maxHp:hp,def:Math.round(o[2]*.6),size:20,waves:[],shake:0,hitF:0,dead:false,deadT:0,exp:Math.round(40+Math.pow(o[2],1.5)*6),dots:[],seed:R(),slow:0,aggro:false,spawnT:1};}
 function spawnOre(z){for(let t=0;t<20;t++){const sp=pick(spawnPts[z]);if(!sp)return;const a=R()*TAU,d=rnd(120,260);const [x,y]=freeSpotNear(sp.x+Math.cos(a)*d,sp.y+Math.sin(a)*d,60,22);
-  if(mobs.some(m=>m.metin&&!m.dead&&hyp(m.x-x,m.y-y)<300))continue;if(P&&state==='play'&&hyp(P.x-x,P.y-y)<150)continue;mobs.push(mkOre(z,x,y));return;}}
+  if(mobs.some(m=>m.metin&&!m.dead&&hyp(m.x-x,m.y-y)<300))continue;if(P&&state==='play'&&hyp(P.x-x,P.y-y)<150)continue;const m=mkOre(z,x,y);mobs.push(m);if(typeof mpPushNew==='function')mpPushNew(m);return m;}}
 {const iw0=initWorld;initWorld=function(){iw0();pendingOres=[];for(const z in ORE_Z)for(let k=0;k<(+z===9||+z===10?5:4);k++)spawnOre(+z);};}
 const _ORM=new Map();
 function buildOre(id){const root=new THREE.Group(),R={root};const col=ITEMS[id].ore,rock=hmat('#5c5854',{r:.9}),rock2=hmat('#46423f',{r:.95}),cm=new THREE.MeshStandardMaterial({color:col,emissive:new THREE.Color(col).multiplyScalar(.35),roughness:.25,metalness:.4});R.mat=cm;
@@ -5602,12 +5606,13 @@ if(window.OTUKEN_SURUM&&!window.claude){
       if(s.kind==='col')s.cb({docs:(m.docs||[]).map(d=>({id:d.id,data:()=>d.data})),metadata:{fromCache:false}});
       else s.cb({exists:!!m.exists,data:()=>m.data});return;}
     const r=NET.rooms.get(m.r);if(!r)return;
-    if(m.t==='peers'){r.peers.clear();for(const p of m.peers||[])r.peers.set(p.peer,p);r.fire({peers:r.list(),left:[]});for(const w of r.wait.splice(0))w();return;}
-    if(m.t==='pj'||m.t==='pp'){const o=r.peers.get(m.peer);r.peers.set(m.peer,{peer:m.peer,by:m.by,pr:m.pr,js:m.js!=null?m.js:(o?o.js:0)});r.fire({peers:r.list(),left:[]});return;}
-    if(m.t==='pl'){if(r.peers.delete(m.peer))r.fire({peers:r.list(),left:[{peer:m.peer}]});return;}
+    if(m.t==='host'){r.host=m.host||null;if(typeof mpOnHost==='function')mpOnHost(r);return;}
+    if(m.t==='peers'){r.peers.clear();if(m.host!==undefined)r.host=m.host;for(const p of m.peers||[])r.peers.set(p.peer,p);r.fire({peers:r.list(),left:[]});for(const w of r.wait.splice(0))w();if(r===SOC.chRoom&&typeof MOB!=='undefined'&&!MOB.host)MOB.hostPeer=null;if(typeof mpOnHost==='function')mpOnHost(r);return;}
+    if(m.t==='pj'||m.t==='pp'){if(m.host!==undefined)r.host=m.host;const o=r.peers.get(m.peer);r.peers.set(m.peer,{peer:m.peer,by:m.by,pr:m.pr,js:m.js!=null?m.js:(o?o.js:0)});r.fire({peers:r.list(),left:[]});if(m.t==='pj'&&typeof mpOnHost==='function')mpOnHost(r);return;}
+    if(m.t==='pl'){if(m.host!==undefined)r.host=m.host;if(r.peers.delete(m.peer))r.fire({peers:r.list(),left:[{peer:m.peer}]});if(typeof mpOnHost==='function')mpOnHost(r);return;}
     if(m.t==='ev'){const L=r.evs.get(m.ev);if(L)for(const f of L)try{f({data:m.d,peer:m.peer,by:m.by,isMe:m.peer===NET.peer,sameTab:m.peer===NET.peer});}catch(_){}}}
-  class Room{constructor(name){this.name=name;this.peers=new Map();this.pcb=[];this.evs=new Map();this.pr={};this.wait=[];}
-    list(){return [...this.peers.values()].map(p=>({peer:p.peer,by:p.by,kind:'viewer',presence:p.pr||{},isMe:p.peer===NET.peer||p.by===NET.uid,sameTab:p.peer===NET.peer}));}
+  class Room{constructor(name){this.name=name;this.peers=new Map();this.pcb=[];this.evs=new Map();this.pr={};this.wait=[];this.host=null;}
+    list(){return [...this.peers.values()].map(p=>({peer:p.peer,by:p.by,kind:'viewer',presence:p.pr||{},isMe:p.peer===NET.peer,sameTab:p.peer===NET.peer}));}
     fire(c){for(const f of this.pcb)try{f(c);}catch(e){console.warn(e);}}
     onPeers(cb){this.pcb.push(cb);if(this.peers.size)cb({peers:this.list(),left:[]});}
     on(ev,cb){if(!this.evs.has(ev))this.evs.set(ev,[]);this.evs.get(ev).push(cb);}
@@ -5638,55 +5643,87 @@ if(window.OTUKEN_SURUM&&!window.claude){
   addEventListener('online',()=>{if(NET.on&&!NET.ws)connect();});
 }
 
-// ================= MP v1: shared monsters, Metin stones, ores and bosses per channel =================
-// One player per channel - the one who joined first ("host") - runs the monster AI for everybody. The host streams the state of
-// monsters near any player (position, health, facing, attack swings, death) five times a second; the others mirror it.
-// Hits from other players are sent to the host, which applies them, so everybody sees the same health bar going down and the
-// same death. Monsters chase and attack whichever player is closest or hit them. Everybody who hit a monster in the last
-// 20 seconds gets their own experience and their own loot when it dies. If the host leaves, the next oldest player takes over
-// with the monsters as they are. Alone in a channel (or offline) the game runs exactly as before.
-const MOB={active:false,host:true,hostPeer:null,room:null,byId:new Map(),seq:0,want:new Set(),wantT:0,sendT:0,fullT:0,sig:new Map(),chkT:0,topT:20,known:new Set(),lastRx:0,solo:false,soloUntil:0};
-const MP_R=1800,MP_ZONES=[1,2,3,4,5,6,8,9,10];
+// ================= MP v2: authoritative channel-wide real-time sync for monsters, Metin stones, ores, bosses & combat =================
+const MOB={active:false,host:true,hostPeer:null,room:null,byId:new Map(),seq:0,want:new Set(),wantT:0,sendT:0,fullT:0,hbT:0,sig:new Map(),chkT:0,topT:20,lastRx:0,peerPos:new Map(),syncX:-1e9,syncY:-1e9,resyncT:0,claimT:0};
+const MP_R=2800,MP_ZONES=[1,2,3,4,5,6,8,9,10];
 function mobNid(m){if(!m.nid)m.nid=((typeof NET!=='undefined'&&NET.peer)||'L').slice(0,5)+'.'+(++MOB.seq).toString(36);MOB.byId.set(m.nid,m);return m.nid;}
 function mpEmit(ev,d){if(MOB.room)MOB.room.emit(ev,d).catch(()=>{});}
-function mpTargets(){const L=[];if(P&&state==='play')L.push({me:1,x:P.x,y:P.y,dead:!!P.dead,peer:(typeof NET!=='undefined'&&NET.peer)||'me'});
-  if(MOB.active)for(const o of SOC.others.values())if(o.show)L.push({me:0,x:o.x,y:o.y,dead:!!o.d,peer:o.peer});return L;}
-// ---- who simulates: the oldest peer of the current channel with active presence
-function mpHostOf(r){let best=null;for(const p of r.peers.values()){const hasP=!!(p.pr&&p.pr.p),bP=!!(best&&best.pr&&best.pr.p);
-  if(!best||(hasP&&!bP)||(hasP===bP&&((p.js||0)<(best.js||0)||((p.js||0)===(best.js||0)&&p.peer<best.peer))))best=p;}return best?best.peer:null;}
+const mpIsGlobal=m=>!!(m.metin||m.ore||m.boss||m.raid||m.raidBoss);
+function mpTargets(){const L=[],seen=new Set();
+  if(P&&state==='play'){const mp=(typeof NET!=='undefined'&&NET.peer)||'me';L.push({me:1,x:P.x,y:P.y,dead:!!P.dead,peer:mp});seen.add(mp);}
+  if(MOB.active){
+    for(const o of SOC.others.values())if(o.show&&!seen.has(o.peer)){L.push({me:0,x:o.x,y:o.y,dead:!!o.d,peer:o.peer});seen.add(o.peer);}
+    if(MOB.room&&MOB.room.peers)for(const p of MOB.room.peers.values()){if(seen.has(p.peer))continue;
+      const pp=p.pr&&p.pr.p;if(pp&&isFinite(+pp.x)&&isFinite(+pp.y)){L.push({me:0,x:+pp.x,y:+pp.y,dead:!!pp.d,peer:p.peer});seen.add(p.peer);continue;}
+      const mp=MOB.peerPos.get(p.peer);if(mp&&now-mp.t<30){L.push({me:0,x:mp.x,y:mp.y,dead:false,peer:p.peer});seen.add(p.peer);}}}
+  return L;}
+// ---- authoritative host from server (fallback: deterministic oldest join seq)
+function mpHostOf(r){if(!r||!r.peers||!r.peers.size)return null;
+  if(r.host&&r.peers.has(r.host))return r.host;
+  let best=null;for(const p of r.peers.values()){
+    if(!best||(p.js||0)<(best.js||0)||((p.js||0)===(best.js||0)&&p.peer<best.peer))best=p;}
+  return best?best.peer:null;}
+function mpReqSync(full){if(!MOB.room||MOB.host||!P||state!=='play')return;
+  MOB.syncX=P.x;MOB.syncY=P.y;MOB.resyncT=now;
+  mpEmit('msync',{x:Math.round(P.x),y:Math.round(P.y),full:full?1:0});}
+function mpPackState(m){return [mobNid(m),Math.round(m.x),Math.round(m.y),Math.max(0,Math.round(m.hp)),Math.round((m.face||0)*100),(m.dead?1:0)|(m.aggro?2:0)|(m.moving?4:0)|(m.cast?8:0),m._swN||0];}
+function mpSendSnapshot(toPeer,tx,ty){if(!MOB.host||!MOB.active||!toPeer)return;
+  if(isFinite(tx)&&isFinite(ty))MOB.peerPos.set(toPeer,{x:tx,y:ty,t:now});
+  const desc=[],st=[];
+  for(const m of mobs){
+    if(m.duel||(m.dead&&(m.metin||m.temp)))continue;
+    if(!mpIsGlobal(m)&&(!isFinite(tx)||Math.abs(tx-m.x)>=MP_R||Math.abs(ty-m.y)>=MP_R))continue;
+    desc.push(mpDesc(m));st.push(mpPackState(m));}
+  for(let i=0;i<desc.length;i+=35)mpEmit('mn',{to:toPeer,l:desc.slice(i,i+35)});
+  if(st.length){for(let i=0;i<st.length;i+=100)mpEmit('ms',{to:toPeer,e:st.slice(i,i+100),hb:1});}
+  else mpEmit('ms',{to:toPeer,e:[],hb:1});}
+function mpPushNew(m){if(!m||!MOB.active||!MOB.host||!MOB.room)return;
+  mpEmit('mn',{l:[mpDesc(m)]});mpEmit('ms',{e:[mpPackState(m)],hb:1});}
 function mpAttach(r){if(!r||r._mp)return;r._mp=1;
-  r.on('ms',m=>{if(m.peer===MOB.hostPeer&&m.data&&Array.isArray(m.data.e)&&m.data.e.length){
-    if(MOB.waitHost){MOB.waitHost=false;MOB.host=false;mpBecomeMirror();if(state==='play')log('Bu kanalın canavarlarını diğer oyuncularla paylaşıyorsun.','sys');}
-    if(!MOB.host){MOB.lastRx=now;mpStream(m.data);}}});
-  r.on('mn',m=>{if(!MOB.host&&m.peer===MOB.hostPeer&&m.data&&Array.isArray(m.data.l)&&m.data.l.length){MOB.lastRx=now;for(const d of m.data.l)mpNew(d);}});
-  r.on('mq',m=>{if(MOB.host&&MOB.active&&m.data&&Array.isArray(m.data.i))mpAnswer(m.data.i);});
+  r.on('ms',m=>{if(!MOB.host&&m.peer===MOB.hostPeer&&m.data){MOB.lastRx=now;if(Array.isArray(m.data.e)&&m.data.e.length)mpStream(m.data);}});
+  r.on('mn',m=>{if(!MOB.host&&m.peer===MOB.hostPeer&&m.data&&Array.isArray(m.data.l)){MOB.lastRx=now;for(const d of m.data.l)mpNew(d);}});
+  r.on('mq',m=>{if(MOB.host&&MOB.active&&m.data&&Array.isArray(m.data.i))mpAnswer(m.data.i,m.peer);});
+  r.on('msync',m=>{if(MOB.host&&MOB.active&&!m.isMe&&m.data)mpSendSnapshot(m.peer,+m.data.x,+m.data.y);});
   r.on('mx',m=>{if(!MOB.host&&m.peer===MOB.hostPeer&&m.data&&Array.isArray(m.data.i))for(const id of m.data.i){const q=MOB.byId.get(id);if(q){MOB.byId.delete(id);const k=mobs.indexOf(q);if(k>=0)mobs.splice(k,1);if(P&&P.target===q){P.target=null;P.auto=false;}}}});
   r.on('mh',m=>{if(MOB.host&&MOB.active&&!m.isMe&&m.data)mpRemoteHit(m.data,m.peer);});
+  r.on('mfx',m=>{const d=m.data;if(!d||d.by===NET.peer||!P||state!=='play')return;const q=MOB.byId.get(String(d.id));if(!q||q.dead)return;
+    if(hyp(P.x-q.x,P.y-q.y)>900)return;q.hitF=.14;if(q.metin)q.shake=.2;else q.squash=1;
+    const hy=q.y-(q.metin?50:q.size*1.6);ftext(q.x,hy,d.d|0,d.c?'#ffcf8a':'#dcdcdc',d.c?17:13);
+    burst(q.x,q.y-q.size*.7,q.metin?METIN_COL[q.zone]:'#ffe8c0',3,100,.28,2);});
   r.on('ph',m=>{const d=m.data;if(!d||d.to!==NET.peer||!P||P.dead||state!=='play')return;const q=MOB.byId.get(d.id);hurtPlayer(clamp(+d.d||0,0,1e6),q||{d:{n:'Canavar'}});});
   r.on('mc',m=>{const d=m.data;if(MOB.host||!d)return;const x=+d.x,y=+d.y,rr=+d.r,t=+d.t;if(!isFinite(x+y+rr+t))return;fx.push({k:'warn',x,y,r:rr,t,max:t});
     later(t,()=>{fx.push({k:'shock',x,y,r:rr,t:.55,max:.55,col:'#ff6a3a'});fx.push({k:'flash',x,y:y-10,r:rr*.8,t:.25,max:.25,col:'#ffb070'});burst(x,y-10,'#ffb070',26,220,.6,3.4);if(P&&hyp(P.x-x,P.y-y)<700)shake(.2);sfxAt('impact',x,y);});});}
-// ---- descriptors (host -> others) for monsters a player has not seen yet
+// ---- descriptors (host -> others) for exact 1:1 reproduction of monsters, Metins, ores & bosses
 function mpDesc(m){const b={i:mobNid(m),x:Math.round(m.x),y:Math.round(m.y),sx:Math.round(m.sx),sy:Math.round(m.sy),hp:Math.round(m.hp),mh:m.maxHp,l:m.lvl,ex:m.exp,df:m.def,dd:m.dead?1:0};
-  if(m.ore)Object.assign(b,{k:'o',z:m.zone,n:m.name});else if(m.metin)Object.assign(b,{k:'t',z:m.zone,n:m.name});
-  else Object.assign(b,{k:'m',t:m.type,e:m.elite?1:0,tp:m.temp?1:0,sz:m.size,a:m.atk});return b;}
-function mpAnswer(ids){const L=[];for(const id of ids.slice(0,200)){const m=MOB.byId.get(String(id));if(m&&mobs.includes(m))L.push(mpDesc(m));}
-  for(let i=0;i<L.length;i+=40)mpEmit('mn',{l:L.slice(i,i+40)});}
-function mpNew(d){if(!d||typeof d.i!=='string'||MOB.byId.has(d.i))return;let m;const x=+d.x,y=+d.y;if(!isFinite(x)||!isFinite(y))return;
-  try{if(d.k==='o'){if(!ORE_Z[d.z])return;m=mkOre(d.z,x,y);m.name=String(d.n||m.name).slice(0,30);}
-    else if(d.k==='t'){if(!METINS[d.z])return;m=mkMetin(d.z,x,y);m.name=String(d.n||m.name).slice(0,30);m.waves=[];}
-    else{if(!MD[d.t])return;m=mkMob(d.t,x,y,{temp:!!d.tp});m.elite=!!d.e;m.size=+d.sz||m.size;if(Array.isArray(d.a))m.atk=d.a.slice(0,2);}}catch(e){return;}
-  Object.assign(m,{nid:d.i,sx:+d.sx||x,sy:+d.sy||y,lvl:d.l|0||m.lvl,hp:+d.hp,maxHp:+d.mh||m.maxHp,exp:+d.ex||m.exp,def:+d.df||m.def,nx:x,ny:y,mirror:1,spawnT:.4});
+  if(m.ore)Object.assign(b,{k:'o',z:m.zone,o:m.ore,n:m.name});
+  else if(m.metin)Object.assign(b,{k:'t',z:m.zone,n:m.name});
+  else Object.assign(b,{k:'m',t:m.type,e:m.elite?1:0,bs:m.boss?1:0,rd:m.raid?1:0,rb:m.raidBoss?1:0,tp:m.temp?1:0,sz:m.size,a:m.atk});
+  return b;}
+function mpAnswer(ids,toPeer){const L=[];for(const id of ids.slice(0,220)){const m=MOB.byId.get(String(id));if(m&&mobs.includes(m))L.push(mpDesc(m));}
+  for(let i=0;i<L.length;i+=35)mpEmit('mn',toPeer?{to:toPeer,l:L.slice(i,i+35)}:{l:L.slice(i,i+35)});}
+function mpNew(d){if(!d||typeof d.i!=='string')return;
+  if(MOB.byId.has(d.i)){const ex=MOB.byId.get(d.i);ex.nx=+d.x;ex.ny=+d.y;if(hyp(ex.x-+d.x,ex.y-+d.y)>400){ex.x=+d.x;ex.y=+d.y;}
+    if(d.dd&&!ex.dead){ex.dead=true;ex.hp=0;ex.deadT=0;}
+    else if(!d.dd&&ex.dead){ex.dead=false;ex.hp=+d.hp;ex.deadT=0;ex._rwd=false;}
+    else if(!ex.dead)ex.hp=+d.hp;
+    return;}
+  let m;const x=+d.x,y=+d.y;if(!isFinite(x)||!isFinite(y))return;
+  try{if(d.k==='o'){if(!ORE_Z[d.z])return;m=mkOre(d.z,x,y);if(d.o&&ITEMS[d.o])m.ore=d.o;m.name=String(d.n||m.name).slice(0,30);}
+    else if(d.k==='t'){const z=METINS[d.z]?d.z:1;m=mkMetin(z,x,y);m.zone=d.z|0||z;m.name=String(d.n||m.name).slice(0,30);m.waves=[];}
+    else{if(!MD[d.t])return;m=mkMob(d.t,x,y,{temp:!!d.tp,mirror:1});m.elite=!!d.e;m.boss=!!d.bs;m.raid=!!d.rd;m.raidBoss=!!d.rb;m.size=+d.sz||m.size;if(Array.isArray(d.a))m.atk=d.a.slice(0,2);}}catch(e){return;}
+  Object.assign(m,{nid:d.i,sx:+d.sx||x,sy:+d.sy||y,lvl:d.l|0||m.lvl,hp:+d.hp,maxHp:+d.mh||m.maxHp,exp:+d.ex||m.exp,def:+d.df||m.def,nx:x,ny:y,mirror:1,spawnT:.35});
   if(d.dd){m.dead=true;m.deadT=0;m.hp=0;}MOB.byId.set(d.i,m);mobs.push(m);}
-// ---- stream (host -> others): [id,x,y,hp,face*100,flags,swingCount] (zero string/array allocation for idle mobs)
-function mpStreamSend(dt){MOB.sendT-=dt;MOB.fullT-=dt;if(MOB.sendT>0)return;MOB.sendT=.22;const full=MOB.fullT<=0;if(full)MOB.fullT=2.2;
+// ---- stream (host -> others): ~7 Hz delta + 1.2s heartbeat so mirrors never split even in town
+function mpStreamSend(dt){MOB.sendT-=dt;MOB.fullT-=dt;MOB.hbT-=dt;if(MOB.sendT>0)return;MOB.sendT=.14;const full=MOB.fullT<=0;if(full)MOB.fullT=2.0;
   const TL=mpTargets();if(!TL.length)return;const out=[];
-  for(const m of mobs){let near=false;for(const t of TL)if(Math.abs(t.x-m.x)<MP_R&&Math.abs(t.y-m.y)<MP_R){near=true;break;}if(!near)continue;
+  for(const m of mobs){let near=false;for(const t of TL)if(mpIsGlobal(m)||(Math.abs(t.x-m.x)<MP_R&&Math.abs(t.y-m.y)<MP_R)){near=true;break;}if(!near)continue;
     const rx=Math.round(m.x),ry=Math.round(m.y),rh=Math.max(0,Math.round(m.hp)),rf=Math.round((m.face||0)*100),fl=(m.dead?1:0)|(m.aggro?2:0)|(m.moving?4:0)|(m.cast?8:0),sw=m._swN||0;
     if(!full&&m._s0===rx&&m._s1===ry&&m._s2===rh&&m._s3===rf&&m._s4===fl&&m._s5===sw)continue;
     m._s0=rx;m._s1=ry;m._s2=rh;m._s3=rf;m._s4=fl;m._s5=sw;out.push([mobNid(m),rx,ry,rh,rf,fl,sw]);}
-  for(let i=0;i<out.length;i+=120)mpEmit('ms',{e:out.slice(i,i+120)});}
+  if(out.length){MOB.hbT=1.2;for(let i=0;i<out.length;i+=100)mpEmit('ms',{e:out.slice(i,i+100),hb:1});}
+  else if(MOB.hbT<=0){MOB.hbT=1.2;mpEmit('ms',{e:[],hb:1});}}
 function mpStream(d){if(!d||!Array.isArray(d.e))return;for(const e of d.e){if(!Array.isArray(e)||e.length<7)continue;const id=String(e[0]);const m=MOB.byId.get(id);
-  if(!m){MOB.want.add(id);continue;}m.nx=+e[1];m.ny=+e[2];const hp=+e[3];if(!m.dead)m.hp=m._myHitT!=null&&now-m._myHitT<.7?Math.min(m.hp,hp):hp;m.face=(+e[4])/100;const fl=e[5]|0;m.aggro=!!(fl&2);m.netMove=!!(fl&4);
+  if(!m){MOB.want.add(id);continue;}m.nx=+e[1];m.ny=+e[2];const hp=+e[3];if(!m.dead)m.hp=m._myHitT!=null&&now-m._myHitT<.55?Math.min(m.hp,hp):hp;m.face=(+e[4])/100;const fl=e[5]|0;m.aggro=!!(fl&2);m.netMove=!!(fl&4);
     if(m._swN!=null&&e[6]!==m._swN&&!(fl&1)){m.swing=1;if(m.boss&&P&&hyp(P.x-m.x,P.y-m.y)<500)shake(.1);}m._swN=e[6];
     if(fl&1&&!m.dead)mpDied(m);else if(!(fl&1)&&m.dead&&!m.metin&&!m.temp){Object.assign(m,{dead:false,hp,x:m.nx,y:m.ny,spawnT:.6,dots:[]});m._rwd=false;
       if(m.boss&&state==='play'){toast(`${m.d.n} ortaya çıktı!`);log(`${m.d.n} ortaya çıktı!`,'bad');AU.play('roar',{v:.6});}}}}
@@ -5703,7 +5740,7 @@ function killFx(m,host){m.dead=true;m.hp=0;m.deadT=.7;m.dieFl=Math.cos(m.face||0
   else if(m.metin){burst(m.x,m.y-30,METIN_COL[m.zone],46,280,1,3.8);if(P&&hyp(P.x-m.x,P.y-m.y)<600)shake(.35);sfxAt('break',m.x,m.y);if(host)pendingMetins.push({z:m.zone,t:45});fx.push({k:'ring',x:m.x,y:m.y-10,r:170,t:.7,max:.7,col:METIN_COL[m.zone]});}
   else{burst(m.x,m.y-10,'#cbbfa5',10,90,.6);if(!m.temp)m.respawn=m.boss?150:12;}
   if(m.boss){toast(`${m.d.n} yenildi!`,m._myHitT!=null&&now-m._myHitT<20?'Ganimetler yerde seni bekliyor.':'');sfxAt('break',m.x,m.y);}}
-// ---- hits (AoE-throttled SFX/particles + microtask-batched WebSocket hit packets so multi-hit skills never stutter online)
+// ---- hits (AoE-throttled SFX/particles + microtask-batched WebSocket hit packets + real-time visual hit broadcast)
 {const hm0=hurtMob;let _mpF=-1,_mpN=0,_mhQ=[],_mhFl=false;
   const flushMh=()=>{_mhFl=false;if(!_mhQ.length)return;const q=_mhQ.splice(0);if(q.length===1)mpEmit('mh',q[0]);else mpEmit('mh',{b:q});};
   hurtMob=function(m,d,crit,pen,o={}){if(m.dead)return;m._myHitT=now;
@@ -5716,19 +5753,21 @@ function killFx(m,host){m.dead=true;m.hp=0;m.deadT=.7;m.dieFl=Math.cos(m.face||0
       if(crit&&hn===1)CAMK.k=Math.max(CAMK.k,.22);if(S.steal>0)P.hp=Math.min(S.maxHp,P.hp+d*S.steal/100*.3);
       if(m.metin)m.shake=.25;else{m.squash=1;if(hn<=3){const a=Math.atan2(m.y-P.y,m.x-P.x);fx.push({k:'spark',x:m.x,y:m.y-m.size*.8,a,t:crit?.26:.18,max:crit?.26:.18,crit,col:crit?'#ffd38a':'#ffffff'});}}
       _mhQ.push({id:m.nid,d:Math.round(d),c:crit?1:0});if(!_mhFl){_mhFl=true;queueMicrotask(flushMh);}return;}
-    if(MOB.active&&MOB.host&&!m.tgt)m.tgt=NET.peer;hm0(m,d,crit,pen,o);};}
+    if(MOB.active&&MOB.host){if(!m.tgt)m.tgt=NET.peer;mpEmit('mfx',{id:mobNid(m),d:Math.round(d),c:crit?1:0,by:NET.peer});}
+    hm0(m,d,crit,pen,o);};}
 {const km0=killMob;killMob=function(m){if(MOB.active&&MOB.host&&!(m._myHitT!=null&&now-m._myHitT<20)){killFx(m,true);if(isOpen('quest'))renderQuest();return;}km0(m);};}
 let _rhF=-1,_rhN=0;
 function mpRemoteHit(d,peer){if(d&&Array.isArray(d.b)){for(let i=0;i<d.b.length&&i<32;i++)mpRemoteHit(d.b[i],peer);return;}
   const m=MOB.byId.get(String(d.id));if(!m||m.dead)return;const dmg=clamp(d.d|0,0,5e6);if(!dmg)return;
   if(FRAME!==_rhF){_rhF=FRAME;_rhN=0;}const rn=++_rhN;
   m.hp-=dmg;m.hitF=.14;const hy=m.y-(m.metin?50:m.size*1.6);if(rn<=6)ftext(m.x,hy,dmg,d.c?'#ffcf8a':'#d8d8d8',d.c?18:13);if(rn<=3)burst(m.x,m.y-m.size*.7,m.metin?METIN_COL[m.zone]:'#ffe8c0',3,100,.3,2.2);
+  if(rn<=4)mpEmit('mfx',{id:mobNid(m),d:dmg,c:d.c?1:0,by:peer});
   if(m.metin){m.shake=.25;while(m.waves&&m.waves.length&&m.hp/m.maxHp<m.waves[0]){m.waves.shift();const t=waveType(m),mx0=m.x,my0=m.y,mz0=m.zone;
-      for(let k=0;k<3;k++)later(k*.09,()=>{const [x,y]=freeSpotNear(mx0,my0,90);const s=mkMob(t,x,y,{temp:1,aggro:1});s.tgt=peer;mobs.push(s);burst(x,y-10,METIN_COL[mz0],6,90,.45);});sfxAt('whoosh',m.x,m.y);}}
+      for(let k=0;k<3;k++)later(k*.09,()=>{const [x,y]=freeSpotNear(mx0,my0,90);const s=mkMob(t,x,y,{temp:1,aggro:1});s.tgt=peer;mobs.push(s);mpPushNew(s);burst(x,y-10,METIN_COL[mz0],6,90,.45);});sfxAt('whoosh',m.x,m.y);}}
   else{m.aggro=true;m.ret=false;if(!m.tgt||R()<.35)m.tgt=peer;m.squash=1;
     if(!m.boss)for(const q of mobs)if(!q.dead&&!q.metin&&!q.aggro&&q.group&&q.group===m.group&&hyp(q.x-m.x,q.y-m.y)<260){q.aggro=true;q.tgt=peer;}}
   if(m.hp<=0)killMob(m);}
-// ---- host AI: same as single player, but every player in the channel can be chased and hit
+// ---- host AI: same as single player, every player in channel is tracked + pendingMetins ticks live
 function mpHit(t,dmg,m){if(t.me)hurtPlayer(dmg,m);else mpEmit('ph',{to:t.peer,d:Math.round(dmg),id:mobNid(m)});}
 function hostUpdate(dt){const TG=mpTargets();const near=(m)=>{let b=null,bd=1e9;for(const t of TG){if(t.dead)continue;const d=hyp(t.x-m.x,t.y-m.y);if(d<bd){bd=d;b=t;}}return [b,bd];};
   for(let k=mobs.length-1;k>=0;k--){const m=mobs[k];
@@ -5741,12 +5780,11 @@ function hostUpdate(dt){const TG=mpTargets();const near=(m)=>{let b=null,bd=1e9;
     if(m.dots.length){for(const d of m.dots){d.t-=dt;d.acc+=dt;if(d.acc>=.5){d.acc-=.5;hitMob(m,d.pow,{magic:true,silent:true});}}m.dots=m.dots.filter(d=>d.t>0);if(m.dead)continue;}
     if(m.metin){if(m.shake>0)m.shake-=dt;continue;}
     const [nb,nd]=near(m);
-    if(!m.aggro&&!m.ret&&nd>2400)continue;
+    if(!m.aggro&&!m.ret&&nd>MP_R+200)continue;
     if(m.anim){m.anim.t+=dt;if(m.anim.t>(ANIM_DUR[m.anim.k]||.5))m.anim=null;}if(m.squash>0)m.squash-=dt*5;if(m.slow>0)m.slow-=dt;if(m.atkCd>0)m.atkCd-=dt;if(m.swing>0)m.swing=Math.max(0,m.swing-dt*4);
     const spd=m.spd*(m.slow>0?.5:1);let mv=false;
     const go=(tx,ty,sp)=>{const dx=tx-m.x,dy=ty-m.y,l=hyp(dx,dy);if(l<2)return;m.face=Math.atan2(dy,dx);const s=Math.min(l,sp*dt);
       const ok=moveEnt(m,dx/l*s,dy/l*s,m.size*.5);if(!ok){m.stuck+=dt;const a=m.face+Math.PI/2*(m.stuck%2<1?1:-1);moveEnt(m,Math.cos(a)*sp*dt,Math.sin(a)*sp*dt,m.size*.5);}else m.stuck=0;mv=true;};
-    // current target: the player who hit it / it chose, while alive and in this channel; otherwise the closest one
     let TT=null;if(m.tgt){TT=TG.find(t=>t.peer===m.tgt&&!t.dead)||null;if(!TT)m.tgt=null;}if(!TT&&m.aggro&&nb){TT=nb;m.tgt=nb.peer;}
     const alive=!!TT||(!m.aggro&&!!nb);const tt=TT||nb;const dP=tt?hyp(tt.x-m.x,tt.y-m.y):1e9;
     if(nb&&!m.aggro&&!m.ret&&m.d.aggro&&nd<(m.boss?220:170)){m.aggro=true;m.tgt=nb.peer;TT=nb;if(m.boss)AU.play('roar',{v:.8});else if(m.d.kind==='beast')sfxAt('growl',m.x,m.y,{v:.7});}
@@ -5767,44 +5805,53 @@ function hostUpdate(dt){const TG=mpTargets();const near=(m)=>{let b=null,bd=1e9;
   }
   for(let a=0;a<mobs.length;a++){const m=mobs[a];if(m.dead||!m.aggro)continue;for(let b=a+1;b<mobs.length;b++){const o=mobs[b];if(o.dead||!o.aggro||o.metin)continue;
     const dx=o.x-m.x,dy=o.y-m.y,d=hyp(dx,dy),min=(m.size+o.size)*.7;if(d>0&&d<min){const p=(min-d)/2/d;if(!blocked(m.x-dx*p,m.y-dy*p,m.size*.5)){m.x-=dx*p;m.y-=dy*p;}if(!blocked(o.x+dx*p,o.y+dy*p,o.size*.5)){o.x+=dx*p;o.y+=dy*p;}}}}
-  // keep the world full: Metin stones and ore veins (also after a host change)
-  MOB.topT-=dt;if(MOB.topT<=0){MOB.topT=30;mpTopUp();}}
-// ---- mirror update (non-host): follow the stream smoothly
+  for(let k=pendingMetins.length-1;k>=0;k--){const p=pendingMetins[k];p.t-=dt;if(p.t<=0){pendingMetins.splice(k,1);spawnMetin(p.z);}}
+  MOB.topT-=dt;if(MOB.topT<=0){MOB.topT=25;mpTopUp();}}
+// ---- mirror update (non-host): smooth interpolation + instant area resync on movement/teleport
 function mirrorUpdate(dt){for(let k=mobs.length-1;k>=0;k--){const m=mobs[k];
     if(m.hitF>0)m.hitF-=dt;if(m.spawnT>0)m.spawnT-=dt;if(m.squash>0)m.squash-=dt*5;if(m.swing>0)m.swing=Math.max(0,m.swing-dt*4);if(m.anim){m.anim.t+=dt;if(m.anim.t>(ANIM_DUR[m.anim.k]||.5))m.anim=null;}
     if(m.metin&&m.shake>0)m.shake-=dt;
     if(m.dead){m.deadT-=dt;continue;}
     if(m.dots&&m.dots.length){for(const d of m.dots){d.t-=dt;d.acc+=dt;if(d.acc>=.5){d.acc-=.5;hitMob(m,d.pow,{magic:true,silent:true});}}m.dots=m.dots.filter(d=>d.t>0);}
     if(m.slow>0)m.slow-=dt;
-    if(m.nx!=null){const dx=m.nx-m.x,dy=m.ny-m.y,d=hyp(dx,dy);if(d>400){m.x=m.nx;m.y=m.ny;}else{const kk=Math.min(1,dt*9);m.x+=dx*kk;m.y+=dy*kk;}
+    if(m.nx!=null){const dx=m.nx-m.x,dy=m.ny-m.y,d=hyp(dx,dy);if(d>400){m.x=m.nx;m.y=m.ny;}else{const kk=Math.min(1,dt*11);m.x+=dx*kk;m.y+=dy*kk;}
       m.moving=m.netMove||d>2;if(m.moving)m.walk+=dt*(m.spd||60)*.09;}}
-  MOB.wantT-=dt;if(MOB.want.size&&MOB.wantT<=0){MOB.wantT=.35;const ids=[...MOB.want].filter(id=>!MOB.byId.has(id)).slice(0,120);MOB.want.clear();if(ids.length)mpEmit('mq',{i:ids});}}
+  if(P&&state==='play'){
+    if(hyp(P.x-MOB.syncX,P.y-MOB.syncY)>350)mpReqSync(false);
+    else if(mobs.length===0&&now-MOB.resyncT>1.1)mpReqSync(true);}
+  MOB.wantT-=dt;if(MOB.want.size&&MOB.wantT<=0){MOB.wantT=.2;const ids=[...MOB.want].filter(id=>!MOB.byId.has(id)).slice(0,140);MOB.want.clear();if(ids.length)mpEmit('mq',{i:ids});}}
 function mpTopUp(){for(const z of [1,2,3,4,9,10]){const n=mobs.filter(m=>m.metin&&!m.ore&&!m.dead&&m.zone===z).length+pendingMetins.filter(p=>p.z===z).length;for(let k=n;k<4;k++)spawnMetin(z);}
   if(typeof ORE_Z!=='undefined')for(const z in ORE_Z){const want=+z===9||+z===10?5:4;const n=mobs.filter(m=>m.ore&&!m.dead&&m.zone===+z).length+pendingOres.filter(p=>p.z===+z).length;for(let k=n;k<want;k++)spawnOre(+z);}}
-// becoming host after mirroring: monsters we never saw are filled back in where their camps are empty
+// becoming host after mirroring: preserve every synced entity and only fill truly empty camps across ALL zones (incl. 11-15)
 function mpTakeover(){for(const m of mobs){m.mirror=0;m.tgt=null;m.ret=false;if(m.nx!=null){m.x=m.nx;m.y=m.ny;}m.wT=m.wT||R()*3;m.tx=m.tx||m.x;m.ty=m.ty||m.y;m.atkCd=0;m.dots=m.dots||[];
     if(m.dead&&!m.metin&&!m.temp&&!(m.respawn>0))m.respawn=8;}
-  for(const z of MP_ZONES)for(const sp of spawnPts[z]||[]){let has=false;for(const m of mobs)if(!m.metin&&Math.abs(m.sx-sp.x)<160&&Math.abs(m.sy-sp.y)<160){has=true;if(!m.group)m.group=sp;}
+  const allZ=Object.keys(spawnPts).map(Number);
+  for(const z of allZ)for(const sp of spawnPts[z]||[]){let has=false;for(const m of mobs)if(!m.metin&&Math.abs(m.sx-sp.x)<160&&Math.abs(m.sy-sp.y)<160){has=true;if(!m.group)m.group=sp;}
     if(has)continue;const type=typeFor(z,sp.d),n=z===9||z===10?3:z>=5?4:z>=3?3:4;for(let k=0;k<n;k++){const [x,y]=freeSpotNear(sp.x,sp.y,70);const m=mkMob(type,x,y);m.group=sp;m.spawnT=.8;mobs.push(m);}}
   for(const k in BOSS_AT)if(!mobs.some(m=>m.type===k)){const [bx,by]=BOSS_AT[k];mobs.push(mkMob(k,(bx+.5)*T,(by+.5)*T));}
-  MOB.topT=2;}
-// becoming a mirror: drop our own world, the host's monsters stream in around us within a moment
-function mpBecomeMirror(){mobs.length=0;MOB.byId.clear();MOB.sig.clear();MOB.lastRx=now;pendingMetins.length=0;if(typeof pendingOres!=='undefined')pendingOres.length=0;if(P){P.target=null;P.auto=false;}}
+  MOB.topT=2;MOB.fullT=0;MOB.sendT=0;}
+// becoming a mirror: immediately clear local world so zero ghost local mobs exist; host snapshot arrives in <50ms
+function mpBecomeMirror(){mobs.length=0;MOB.byId.clear();MOB.sig.clear();MOB.want.clear();MOB.lastRx=now;MOB.syncX=-1e9;MOB.syncY=-1e9;pendingMetins.length=0;if(typeof pendingOres!=='undefined')pendingOres.length=0;if(P){P.target=null;P.auto=false;}}
+function mpOnHost(r){if(!r||r!==SOC.chRoom||state!=='play'||!NET.ready||!NET.peer)return;
+  mpAttach(r);MOB.room=r;const pCnt=r.peers?r.peers.size:0;
+  const act0=!!(pCnt>1&&r.peers.has(NET.peer));
+  if(!act0){if(!MOB.host){MOB.host=true;mpTakeover();}MOB.active=false;MOB.hostPeer=null;return;}
+  const hp=mpHostOf(r);const isHost=!hp||hp===NET.peer;
+  if(isHost){const wasMirror=!MOB.host;MOB.active=true;MOB.host=true;MOB.hostPeer=NET.peer;
+    if(wasMirror){mpTakeover();log('Bu kanalın sunucu eşitlemesini devraldın.','sys');}
+    else{MOB.fullT=0;MOB.sendT=0;}
+    return;}
+  const changed=MOB.host||MOB.hostPeer!==hp||!MOB.active;
+  MOB.active=true;MOB.host=false;MOB.hostPeer=hp;
+  if(changed){mpBecomeMirror();mpReqSync(true);log('Kanal canlıları ve Metinler diğer oyuncularla senkronize edildi.','sys');}}
 {const um0=updateMobs;updateMobs=function(dt){mpTick(dt);if(MOB.active&&!MOB.host)return mirrorUpdate(dt);if(MOB.active){hostUpdate(dt);mpStreamSend(dt);return;}return um0(dt);};}
 function mpTick(dt){MOB.chkT-=dt;if(MOB.chkT>0)return;MOB.chkT=.25;
-  const r=typeof NET!=='undefined'&&NET.ready&&state==='play'?SOC.chRoom:null;if(r)mpAttach(r);
-  const pCnt=r&&r.peers?r.peers.size:0;
-  if(MOB.host&&pCnt>(MOB._pCnt||0)){MOB.fullT=0;MOB.sendT=0;}MOB._pCnt=pCnt;
-  const act0=!!(r&&r.peers&&pCnt>1&&NET.peer&&r.peers.has(NET.peer));
-  // Failover: if a synced host stops streaming monsters for >3.5s (or world is empty >1.5s), refill local monsters immediately!
-  if(act0&&!MOB.host&&((mobs.length===0&&now-MOB.lastRx>1.5)||(now-MOB.lastRx>4.0))){MOB.host=true;MOB.waitHost=true;MOB.active=false;mpTakeover();return;}
-  const hp=act0?mpHostOf(r):null;const isHost=!act0||hp===NET.peer;
-  if(!act0){if(!MOB.host){MOB.host=true;mpTakeover();}MOB.waitHost=false;MOB.active=false;MOB.hostPeer=null;MOB.room=r;return;}
-  if(isHost){if(!MOB.host)mpTakeover();MOB.waitHost=false;MOB.active=true;MOB.host=true;MOB.hostPeer=hp;MOB.room=r;return;}
-  // Non-host in a multi-player channel: keep local monsters alive until the host actually sends a live non-empty stream!
-  if(MOB.host&&!MOB.waitHost){MOB.waitHost=true;MOB.hostPeer=hp;MOB.room=r;MOB.active=false;return;}
-  if(MOB.waitHost){MOB.hostPeer=hp;MOB.room=r;MOB.active=false;return;}
-  MOB.active=true;MOB.host=false;MOB.hostPeer=hp;MOB.room=r;}
+  const r=typeof NET!=='undefined'&&NET.ready&&state==='play'?SOC.chRoom:null;
+  if(!r){if(!MOB.host){MOB.host=true;mpTakeover();}MOB.active=false;MOB.hostPeer=null;MOB.room=null;return;}
+  mpOnHost(r);
+  // Coordinated server-side failover ONLY if host stops sending heartbeats for >6.5s (never split locally!)
+  if(MOB.active&&!MOB.host&&MOB.hostPeer&&now-MOB.lastRx>6.5&&now-MOB.claimT>3.5){
+    MOB.claimT=now;NET.send({t:'hclaim',r:r.name,stale:MOB.hostPeer});}}
 if(/[?&]mptest\b/.test(location.search))window.__mp={MOB,get mobs(){return mobs;},get P(){return P;},hitMobAt(id,d){const m=MOB.byId.get(id);if(m)hitMob(m,d);return !!m;},get NETp(){return NET.peer;}};
 
 // ================= ONLINE v1: update notice ("Yeni sürüm hazır"), live player heartbeat for the admin panel, announcements =================

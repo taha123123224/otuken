@@ -82,17 +82,18 @@ function evTick(){if(!P||state!=='play'){document.body.classList.remove('inplay'
   if(EV.cur){el.className='on';el.style.setProperty('--ec',EV.cur.col);el.innerHTML=`<i style="color:${EV.cur.col}">${EV.cur.ic}</i><b style="color:${EV.cur.col}">${EV.cur.n}</b><small>${EV.raid?'Kalan canavar: '+EV.raid.left()+' · ':''}${mm((EV_LEN-into)/1000)}</small>`;}
   else{const nx=evOf(slot+1);el.className='';el.innerHTML=`<small>Sıradaki etkinlik</small><b style="color:${nx.col}">${nx.n}</b><small>${mm((EV_SLOT-into)/1000)}</small>`;}}
 function evStart(e){EV.cur=e;const f=e.f||{};toast(e.n,e.d);try{AU.play('gong',{v:.8});}catch(x){}log(`Etkinlik başladı: ${e.n} — ${e.d}`,'good');
+  const isMir=typeof MOB!=='undefined'&&MOB.active&&!MOB.host;
   const Z=[1,2,3,4,9,10,11,12,13];
-  if(f.metin)for(const z of Z)for(let k=0;k<f.metin;k++)try{spawnMetin(z);}catch(x){}
-  if(f.ore&&typeof spawnOre==='function'&&typeof ORE_Z!=='undefined')for(const z in ORE_Z)for(let k=0;k<f.ore;k++)try{spawnOre(+z);}catch(x){}
-  if(f.elite)for(const z of Z){const pts=spawnPts[z]||[];for(let k=0;k<f.elite&&pts.length;k++){const sp=pick(pts);try{const m=mkMob(typeFor(z,sp.d),sp.x+rnd(-40,40),sp.y+rnd(-40,40),{temp:1});m.elite=true;m.hp=m.maxHp=m.maxHp*3;m.atk=m.atk.map(v=>Math.round(v*1.4));m.size*=1.14;m.exp*=3;mobs.push(m);}catch(x){}}}
+  if(!isMir&&f.metin)for(const z of Z)for(let k=0;k<f.metin;k++)try{spawnMetin(z);}catch(x){}
+  if(!isMir&&f.ore&&typeof spawnOre==='function'&&typeof ORE_Z!=='undefined')for(const z in ORE_Z)for(let k=0;k<f.ore;k++)try{spawnOre(+z);}catch(x){}
+  if(!isMir&&f.elite)for(const z of Z){const pts=spawnPts[z]||[];for(let k=0;k<f.elite&&pts.length;k++){const sp=pick(pts);try{const m=mkMob(typeFor(z,sp.d),sp.x+rnd(-40,40),sp.y+rnd(-40,40),{temp:1});m.elite=true;m.hp=m.maxHp=m.maxHp*3;m.atk=m.atk.map(v=>Math.round(v*1.4));m.size*=1.14;m.exp*=3;mobs.push(m);if(typeof mpPushNew==='function')mpPushNew(m);}catch(x){}}}
   if(f.up&&typeof UP_RATE!=='undefined'){EV.upSave=UP_RATE.slice();for(let i=0;i<UP_RATE.length;i++)UP_RATE[i]=Math.min(100,UP_RATE[i]+f.up);}
-  if(f.raid)evRaid(f.raid[0],f.raid[1]);}
+  if(!isMir&&f.raid)evRaid(f.raid[0],f.raid[1]);}
 function evEnd(){if(EV.cur)log(`Etkinlik sona erdi: ${EV.cur.n}`,'');if(EV.upSave){for(let i=0;i<EV.upSave.length;i++)UP_RATE[i]=EV.upSave[i];EV.upSave=null;}EV.cur=null;EV.raid=null;}
-function evRaid(where,types0){const [gx,gy]=(EVR[where]||EVR.yongan)();const types=types0.filter(t=>MD[t]);if(!types.length)types.push('wolf');const list=[];
-  const wave=(n,lv)=>{for(let k=0;k<n;k++){const t=types[Math.min(types.length-1,lv+(k%2))];const a=R()*TAU,r=rnd(2,7);const m=mkMob(t,(gx+Math.cos(a)*r)*T,(gy+Math.sin(a)*r)*T,{temp:1,aggro:0});m.raid=1;mobs.push(m);list.push(m);}};
+function evRaid(where,types0){if(typeof MOB!=='undefined'&&MOB.active&&!MOB.host)return;const [gx,gy]=(EVR[where]||EVR.yongan)();const types=types0.filter(t=>MD[t]);if(!types.length)types.push('wolf');const list=[];
+  const wave=(n,lv)=>{if(typeof MOB!=='undefined'&&MOB.active&&!MOB.host)return;for(let k=0;k<n;k++){const t=types[Math.min(types.length-1,lv+(k%2))];const a=R()*TAU,r=rnd(2,7);const m=mkMob(t,(gx+Math.cos(a)*r)*T,(gy+Math.sin(a)*r)*T,{temp:1,aggro:0});m.raid=1;mobs.push(m);if(typeof mpPushNew==='function')mpPushNew(m);list.push(m);}};
   const same=()=>EV.cur&&EV.cur.f&&EV.cur.f.raid&&EV.cur.f.raid[0]===where;
-  wave(8,0);setTimeout(()=>{if(same())wave(8,1);},90e3);setTimeout(()=>{if(same()){wave(6,2);const L=mkMob(types[types.length-1],gx*T,gy*T,{temp:1});L.elite=true;L.hp=L.maxHp=L.maxHp*6;L.size*=1.3;L.raid=1;L.raidBoss=1;mobs.push(L);list.push(L);toast('Baskın Lideri','Elit lider saldırıyor!');}},180e3);
+  wave(8,0);setTimeout(()=>{if(same())wave(8,1);},90e3);setTimeout(()=>{if(same()&&!(typeof MOB!=='undefined'&&MOB.active&&!MOB.host)){wave(6,2);const L=mkMob(types[types.length-1],gx*T,gy*T,{temp:1});L.elite=true;L.hp=L.maxHp=L.maxHp*6;L.size*=1.3;L.raid=1;L.raidBoss=1;mobs.push(L);if(typeof mpPushNew==='function')mpPushNew(L);list.push(L);toast('Baskın Lideri','Elit lider saldırıyor!');}},180e3);
   EV.raid={list,left:()=>list.filter(m=>!m.dead).length};}
 // ganimet / altın / tecrübe çarpanları
 {const rl=rollLoot;rollLoot=function(m){const f=EV.cur&&EV.cur.f||{};const db=S.dropB||0,gb=S.goldB||0;if(!m.ore&&(f.drop||f.gold)){S.dropB=(1+db)*(f.drop||1)-1;S.goldB=gb+((f.gold||1)-1)*100;}
@@ -100,7 +101,7 @@ function evRaid(where,types0){const [gx,gy]=(EVR[where]||EVR.yongan)();const typ
   if(!m.boss&&!m.metin&&!m.raidBoss)out=out.filter(o=>!(o.item&&ITEMS[o.item.id]&&(ITEMS[o.item.id].slot)&&R()<.3));
   if(m.raidBoss){out.push({item:genEquip(m.lvl+4,true)});out.push({gold:Math.round(m.lvl*120)});}return out;};}
 {const ge=gainExp;gainExp=function(n){const f=EV.cur&&EV.cur.f||{};let k=(f.exp||1);if(f.zx&&P&&f.zx[0].includes(zoneW(P.x,P.y)))k*=f.zx[1];return ge(Math.max(1,Math.round(n*k)));};}
-// zorluk
-{const mm=mkMob;mkMob=function(type,x,y,o={}){const m=mm(type,x,y,o);try{if(!m.boss&&!(m.d&&m.d.dg)){if(!m.elite&&!o.temp&&R()<.025){m.elite=true;m.hp=m.maxHp=m.maxHp*3;m.atk=m.atk.map(v=>Math.round(v*1.4));m.size*=1.14;m.exp*=3;}
+// zorluk (mirrored mobs keep Host's exact stats without random local mutations!)
+{const mm=mkMob;mkMob=function(type,x,y,o={}){const m=mm(type,x,y,o);if(o&&o.mirror)return m;try{if(!m.boss&&!(m.d&&m.d.dg)){if(!m.elite&&!o.temp&&R()<.025){m.elite=true;m.hp=m.maxHp=m.maxHp*3;m.atk=m.atk.map(v=>Math.round(v*1.4));m.size*=1.14;m.exp*=3;}
     m.hp=m.maxHp=Math.round(m.maxHp*1.15);m.atk=m.atk.map(v=>Math.round(v*1.2));}}catch(e){}return m;};}
 setInterval(()=>{try{evTick();}catch(e){}},1000);

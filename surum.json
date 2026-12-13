@@ -1,7 +1,7 @@
 {
-  "surum": "10.57.0",
+  "surum": "10.58.0",
   "tarih": "2026-12-13T13:01:58.000Z",
-  "notlar": "v10.57.0: Daha dengeli EXP eğrisi, canavarlardan dengeli efsun düşüşü, yenilenen AAA Portal (Ana Sayfa, Sıralama, Etkinlikler, TL Yükle) ve üst seviye Nesne Market ikon & açıklamaları",
+  "notlar": "v10.58.0: Gerçek zamanlı çok oyunculu canlı, Metin, patron, cevher ve savaş senkronizasyonu (MP v2)",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2041438,
-      "sha256": "5c3e6d560f9a95c060a247a4cb538745971d11c75d740acaac840eebe50af838"
+      "boyut": 2045547,
+      "sha256": "da5c9f7a17372603d46b9a3cb5d500bd869c41fa53ca813545f941a250275a2b"
     },
     {
       "yol": "site/bg.webp",

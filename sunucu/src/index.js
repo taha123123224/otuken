@@ -5,8 +5,8 @@
 // WebSocket Hibernation API kullanılır: kimse yokken nesne uyur ve ücret işlemez.
 
 const ROOMS = new Set(['lobby', 'ch1', 'ch2', 'ch3', 'ch4']);
-const MAX_MSG = 65536;             // bytes per incoming message (monster snapshots & shared drops)
-const RATE = 140, BURST = 360;     // messages per second per connection (no drops during intense AoE/host sync)
+const MAX_MSG = 131072;            // bytes per incoming message (full monster/Metin snapshots & shared drops)
+const RATE = 180, BURST = 480;     // messages per second per connection (smooth real-time sync + AoE combat)
 const UID_RE = /^[A-Za-z0-9_-]{8,48}$/;
 const COLS = { players: 300, clans: 300 };
 
@@ -165,8 +165,17 @@ export class Dunya {
   conn(ws) { const st = ws.deserializeAttachment(); let c = st && this.conns.get(st.peer); if (!c && st) { c = { ws, st }; this.conns.set(st.peer, c); } return c; }
   inRoom(r) { const out = []; for (const c of this.conns.values()) if (c.st.uid && c.st.rooms[r] !== undefined) out.push(c); return out; }
   bcast(r, o, except) { const s = JSON.stringify(o); for (const c of this.inRoom(r)) if (c.st.peer !== except) this.send(c.ws, s); }
-  // js = join order; the oldest peer in a channel simulates its monsters ("host")
+  // js = join order; the oldest peer in a channel is the single authoritative host for monsters/Metins/ores
   peerOf(c, r) { return { peer: c.st.peer, by: c.st.uid, pr: c.st.rooms[r] || {}, js: (c.st.js && c.st.js[r]) || 0 }; }
+  roomHost(r) {
+    if (r === 'lobby') return null;
+    let best = null;
+    for (const c of this.inRoom(r)) {
+      const js = (c.st.js && c.st.js[r]) || 0;
+      if (!best || js < best.js || (js === best.js && c.st.peer < best.peer)) best = { peer: c.st.peer, js };
+    }
+    return best ? best.peer : null;
+  }
 
   async webSocketMessage(ws, msg) {
     const c = this.conn(ws); if (!c) return;
@@ -198,7 +207,8 @@ export class Dunya {
         if (r !== 'lobby') for (const o of Object.keys(st.rooms)) if (o !== 'lobby' && o !== r) this.leaveRoom(c, o);
         const pr = m.pr && typeof m.pr === 'object' ? m.pr : {};
         st.rooms[r] = pr; st.js = st.js || {}; st.js[r] = ++this.jseq; this.save(c);
-        this.send(c.ws, { t: 'peers', r, peers: this.inRoom(r).map(x => this.peerOf(x, r)) });
+        const host = this.roomHost(r);
+        this.send(c.ws, { t: 'peers', r, host, peers: this.inRoom(r).map(x => this.peerOf(x, r)) });
         if (r !== 'lobby') {
           const gm = this.gdrops.get(r);
           if (gm && gm.size) {
@@ -207,10 +217,22 @@ export class Dunya {
             if (list.length) this.send(c.ws, { t: 'gdl', r, l: list });
           }
         }
-        this.bcast(r, { t: 'pj', r, ...this.peerOf(c, r) }, st.peer);
+        this.bcast(r, { t: 'pj', r, host, ...this.peerOf(c, r) }, st.peer);
         return;
       }
       case 'leave': { const r = String(m.r); if (st.rooms[r] !== undefined) this.leaveRoom(c, r); return; }
+      case 'hclaim': {
+        const r = String(m.r || ''); if (!ROOMS.has(r) || r === 'lobby' || st.rooms[r] === undefined) return;
+        const cur = this.roomHost(r), stale = String(m.stale || '');
+        if (!cur || cur !== stale || cur === st.peer) return;
+        const now = Date.now(); this._hct = this._hct || {};
+        if (now - (this._hct[r] || 0) < 3000) return;
+        this._hct[r] = now;
+        const old = this.conns.get(cur);
+        if (old && old.st.rooms[r] !== undefined) { old.st.js = old.st.js || {}; old.st.js[r] = ++this.jseq; this.save(old); }
+        this.bcast(r, { t: 'host', r, host: this.roomHost(r) });
+        return;
+      }
       case 'pres': {
         const r = String(m.r); if (st.rooms[r] === undefined || !m.pr || typeof m.pr !== 'object') return;
         const cur = st.rooms[r]; for (const k in m.pr) { if (m.pr[k] === null) delete cur[k]; else cur[k] = m.pr[k]; }
@@ -220,12 +242,22 @@ export class Dunya {
       }
       case 'emit': {
         const r = String(m.r), ev = String(m.ev || '').slice(0, 24); if (st.rooms[r] === undefined || !ev) return;
-        if (ev === 'ph' && m.d && m.d.to) {
+        // Direct unicast to a target peer (ph, tailored mn/ms sync replies)
+        if ((ev === 'ph' || ev === 'mn' || ev === 'ms') && m.d && m.d.to) {
           const tc = this.conns.get(String(m.d.to));
           if (tc && tc.st.rooms[r] !== undefined) this.send(tc.ws, { t: 'ev', r, ev, d: m.d, peer: st.peer, by: st.uid });
           return;
         }
-        const noSelf = ev === 'ms' || ev === 'mn' || ev === 'mq' || ev === 'mx' || ev === 'mh' || ev === 'mc' || ev === 'chat';
+        // Mirror -> Host unicast (zero wasted fan-out to other mirrors)
+        if (ev === 'mq' || ev === 'mh' || ev === 'msync') {
+          const hp = this.roomHost(r);
+          if (hp && hp !== st.peer) {
+            const hc = this.conns.get(hp);
+            if (hc && hc.st.rooms[r] !== undefined) this.send(hc.ws, { t: 'ev', r, ev, d: m.d, peer: st.peer, by: st.uid });
+          }
+          return;
+        }
+        const noSelf = ev === 'ms' || ev === 'mn' || ev === 'mx' || ev === 'mc' || ev === 'mfx' || ev === 'chat';
         this.bcast(r, { t: 'ev', r, ev, d: m.d, peer: st.peer, by: st.uid }, noSelf ? st.peer : undefined);
         return;
       }
@@ -357,14 +389,14 @@ export class Dunya {
     } catch (e) { this.send(c.ws, { t: 'nabiz', j: null }); }
   }
 
-  leaveRoom(c, r) { delete c.st.rooms[r]; if (c.st.js) delete c.st.js[r]; this.save(c); this.bcast(r, { t: 'pl', r, peer: c.st.peer }); }
+  leaveRoom(c, r) { delete c.st.rooms[r]; if (c.st.js) delete c.st.js[r]; this.save(c); this.bcast(r, { t: 'pl', r, host: this.roomHost(r), peer: c.st.peer }); }
 
   async webSocketClose(ws) { this.drop(ws); }
   async webSocketError(ws) { this.drop(ws); }
   drop(ws) {
     let st; try { st = ws.deserializeAttachment(); } catch (e) { }
     if (!st) return; this.conns.delete(st.peer);
-    for (const r of Object.keys(st.rooms || {})) this.bcast(r, { t: 'pl', r, peer: st.peer });
+    for (const r of Object.keys(st.rooms || {})) { delete st.rooms[r]; this.bcast(r, { t: 'pl', r, host: this.roomHost(r), peer: st.peer }); }
     try { ws.close(1000, 'bye'); } catch (e) { }
   }
 

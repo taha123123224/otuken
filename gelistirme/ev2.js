@@ -59,7 +59,7 @@ function ev2HuntTick(){if(!EV2.chests.length)return;const px=P.x/T,py=P.y/T;let 
     #evCmp i{display:inline-block;font-style:normal;font-size:18px;transition:transform .2s}body:not(.inplay) #evCmp{display:none}`;document.head.appendChild(st);}
   el.hidden=false;const fw=new THREE.Vector3();CAM3.getWorldDirection(fw);const a=Math.atan2(best.y-py,best.x-px)-Math.atan2(fw.z,fw.x);el.innerHTML=`<i style="transform:rotate(${a}rad)">⬆</i>Hazine · ${Math.round(bd)} adım · ${EV2.chests.filter(x=>!x.done).length} kaldı`;}
 // ---- gök taşı
-function ev2Meteor(){if(!P||state!=='play'||P.dead)return;const s=ev2Spot(18,40);if(!s)return;const z=zoneW(s[0]*T,s[1]*T);
+function ev2Meteor(){if(!P||state!=='play'||P.dead||(typeof MOB!=='undefined'&&MOB.active&&!MOB.host))return;const s=ev2Spot(18,40);if(!s)return;const z=zoneW(s[0]*T,s[1]*T);
   const types=[...new Set(mobs.filter(m=>!m.dead&&!m.boss&&!m.metin&&!m.d.dg&&zoneW(m.x,m.y)===z).map(m=>m.type))];if(!types.length)types.push('wolf');
   ev2Ban({n:'Gök Taşı Düştü!',d:'Kuzeyden parlayan izi takip et — muhafızları yen.',col:'#9fd8ff',ic:'☄'},'GÖKYÜZÜNDEN');
   // iz: gökten inen parlak küre
@@ -69,12 +69,12 @@ function ev2Meteor(){if(!P||state!=='play'||P.dead)return;const s=ev2Spot(18,40)
     SC.remove(G);burst(s[0]*T,s[1]*T,'rgba(255,190,110,.95)',60,260,1.2);try{sfxAt('boom',s[0]*T,s[1]*T,{v:1});}catch(e){try{AU.play('boom');}catch(x){}}try{shakeT=Math.max(shakeT,.35);}catch(e){}
     const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(1.1,0),new THREE.MeshLambertMaterial({color:0x3a3440,emissive:0x5a2a10}));rock.position.set(s[0],y0+.4,s[1]);rock.castShadow=true;SC.add(rock);
     const glow=typeof glowSprite==='function'?glowSprite('#ff8a3a',4,rock,.6):null;const list=[];for(let k=0;k<6;k++){const a=k/6*TAU,t=types[k%types.length];const m=mkMob(t,(s[0]+Math.cos(a)*3.5)*T,(s[1]+Math.sin(a)*3.5)*T,{temp:1,aggro:1});
-      m.hp=m.maxHp=Math.round(m.maxHp*1.8);m.size*=1.1;m.elite=k===0;if(m.elite){m.hp=m.maxHp=m.maxHp*3;m.size*=1.15;}mobs.push(m);list.push(m);}
+      m.hp=m.maxHp=Math.round(m.maxHp*1.8);m.size*=1.1;m.elite=k===0;if(m.elite){m.hp=m.maxHp=m.maxHp*3;m.size*=1.15;}m.raid=1;mobs.push(m);if(typeof mpPushNew==='function')mpPushNew(m);list.push(m);}
     EV2.met={x:s[0],y:s[1],list,rock,glow,t:0};log('Gök taşı düştü! Muhafızları yen ve kristali al.','gold');};requestAnimationFrame(step);}
 function ev2MetTick(){const M=EV2.met;if(!M)return;M.t++;if(M.t>480||M.list.every(m=>m.dead)){const won=M.list.every(m=>m.dead);SC.remove(M.rock);EV2.met=null;
     if(won){const near=Math.hypot(P.x/T-M.x,P.y/T-M.y)<30;if(near){const g=Math.round(800+P.lvl*P.lvl*30);P.gold+=g;const id=R()<.5?'m_soul':'s_bless';if(ITEMS[id]&&freeCount()>0)addItem(mkItem(id,{count:R()<.3?2:1}));gainExp(Math.round(100+P.lvl*P.lvl*6));
       toast('Gök Taşı Kristali','+'+fmt(g)+' Yang ve '+(ITEMS[id]?ITEMS[id].name:''));AU.play('level');log(`Gök taşından ödül: +${fmt(g)} Yang`,'gold');refreshUI&&refreshUI();}}}}
 // ---- dünya patronu
-function ev2WBoss(){const s=ev2Spot(20,45);if(!s)return;const z=zoneW(s[0]*T,s[1]*T);const types=mobs.filter(m=>!m.dead&&!m.boss&&!m.metin&&!m.d.dg&&zoneW(m.x,m.y)===z).map(m=>m.type).sort((a,b)=>MD[b].lvl-MD[a].lvl);const t=types[0]||'wolf';
-  const m=mkMob(t,s[0]*T,s[1]*T,{temp:1,aggro:1});m.elite=true;m.raidBoss=1;m.hp=m.maxHp=m.maxHp*14;m.atk=m.atk.map(v=>Math.round(v*1.8));m.size*=1.7;m.exp*=12;mobs.push(m);EV2.wb=m;
+function ev2WBoss(){if(typeof MOB!=='undefined'&&MOB.active&&!MOB.host)return;const s=ev2Spot(20,45);if(!s)return;const z=zoneW(s[0]*T,s[1]*T);const types=mobs.filter(m=>!m.dead&&!m.boss&&!m.metin&&!m.d.dg&&zoneW(m.x,m.y)===z).map(m=>m.type).sort((a,b)=>MD[b].lvl-MD[a].lvl);const t=types[0]||'wolf';
+  const m=mkMob(t,s[0]*T,s[1]*T,{temp:1,aggro:1});m.elite=true;m.raid=1;m.raidBoss=1;m.hp=m.maxHp=m.maxHp*14;m.atk=m.atk.map(v=>Math.round(v*1.8));m.size*=1.7;m.exp*=12;mobs.push(m);if(typeof mpPushNew==='function')mpPushNew(m);EV2.wb=m;
   ev2Ban({n:'Ejder Gölgesi: '+MD[t].n,d:'Dev bir elit belirdi — haritada kırmızı işaret.',col:'#ff5a5a',ic:'🐉'},'BÖLGENDE');}
