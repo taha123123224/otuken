@@ -2,8 +2,8 @@
 // Her ürün için tek bir sahne çizilir: kategori renginde ışık huzmeli fon, Türk motifli desen, parlayan kaide,
 // ana eşya büyük ve keskin (boyalı simgeler vektörel olarak 3 kat çözünürlükte çizilir), yan eşyalar arkada, adet rozetleri.
 const MKA=new Map();
-const MK_COL={paket:'#c48cff',guc:'#5ac8ff',iksir:'#ff5a5a',binek:'#ffb040',kolay:'#9fe08a',tas:'#8fd0ff'};
-function mkArt(m){if(MKA.has(m.id))return MKA.get(m.id);const W=480,H=270,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),col=MK_COL[m.c]||'#e8c063';
+const MK_COL={efsun:'#e08aff',paket:'#c48cff',guc:'#5ac8ff',iksir:'#ff5a5a',binek:'#ffb040',kolay:'#9fe08a',tas:'#8fd0ff'};
+function mkArt(m){if(MKA.has(m.id))return MKA.get(m.id);const W=480,H=270,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),it0=m.items&&m.items[0]&&ITEMS[m.items[0][0]],col=(m.c==='efsun'&&it0&&it0.col)||MK_COL[m.c]||'#e8c063';
   const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#1c150e');bg.addColorStop(1,'#0b0806');g.fillStyle=bg;g.fillRect(0,0,W,H);
   // ışık huzmeleri
   g.save();g.translate(W/2,H*.58);for(let k=0;k<14;k++){g.rotate(TAU/14);const gr=g.createLinearGradient(0,0,0,-H);gr.addColorStop(0,col+'40');gr.addColorStop(1,col+'00');g.fillStyle=gr;g.beginPath();g.moveTo(0,0);g.lineTo(-22,-H);g.lineTo(22,-H);g.closePath();g.fill();}g.restore();

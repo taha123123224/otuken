@@ -101,7 +101,7 @@ if(XM.on){
   defItem('xm_gift',{name:'Yılbaşı Hediyesi',type:'box',dg:'xmas',d:'Kar tanesi desenli bir hediye kutusu. İçinden Yang, iksir, efsun, taş ve şansın varsa güçlü bir eşya çıkar.',price:500,stack:1});
   {const ob=openBox;openBox=function(k){if(k!=='xmas')return ob(k);const L=P.lvl,got=[];const gold=Math.round(rint(L*60,L*160)+300);P.gold+=gold;
     const add=it=>{if(addItem(it))got.push(it);};add(mkItem(L<14?'p_red_m':'p_red_l',{count:rint(3,6)}));
-    const r=Math.random();if(r<.35)add(mkItem(Math.random()<.7?'e_change':'e_add'));else if(r<.6)add(mkItem('s_bless'));else if(r<.8)add(mkItem(pick(Object.keys(STONES))));else if(r<.93)add(genEquip(L+2,true));else add(mkItem(Math.random()<.5?'e_rare':'b_skill'));
+    const r=Math.random();if(r<.04)add(mkItem('e_change'));else if(r<.42)add(mkItem('s_bless'));else if(r<.72)add(mkItem(pick(Object.keys(STONES))));else if(r<.92)add(genEquip(L+2,true));else add(mkItem(Math.random()<.15?'e_rare':'b_skill'));
     AU.play('upOk');burst(P.x,P.y-30,'#ff5a4a',24,200,.9,3.4);burst(P.x,P.y-30,'#ffffff',30,160,1.1,2.6);fx.push({k:'pillar',x:P.x,y:P.y,t:.9,max:.9,col:'#ffd56b'});
     toast('Yılbaşı Hediyesi',got.map(itName).join(' · '));log(`Hediyeden: ${fmt(gold)} Yang${got.length?', '+got.map(itName).join(', '):''}`,'gold');refreshUI();};}
   {const bp=boxPreview;boxPreview=function(k){return k==='xmas'?'<div class="ct" style="margin-top:4px">Yılbaşı etkinliği · 20 Ocak\'a kadar</div>':bp(k);};}

@@ -9,10 +9,24 @@ const MK=[
  {id:'pk_start',c:'paket',n:'Başlangıç Paketi',tl:49,items:[['s_bless',3],['e_change',5],['p_red_l',50],['p_blue_m',50],['x_dg_atk',2]],d:'Yeni maceracılar için: kutsama, efsun, iksir ve saldırı eliksiri.',hot:1},
  {id:'pk_smith',c:'paket',n:'Demirci Paketi',tl:99,items:[['s_bless',10],['s_manual',10]],d:'+9 yolunda 10 Kutsama Kağıdı ve 10 Demirci El Kitabı.',hot:1},
  {id:'pk_war',c:'paket',n:'Savaş Paketi',tl:79,items:[['x_dg_atk',5],['x_dg_def',5],['x_dg_life',5],['x_crit',5]],d:'Zindan ve patron savaşları için eliksir seti.'},
- {id:'pk_efsun',c:'paket',n:'Efsuncu Paketi',tl:119,items:[['e_change',20],['e_add',10],['e_rare',1]],d:'20 Nesne Efsunu, 10 Takviye ve 1 Ejderha Efsunu.'},
- {id:'m_erare',c:'guc',n:'Ejderha Efsunu',tl:49,items:[['e_rare',1]],d:'Eşyaya nadir efsun ekler.',hot:1},
- {id:'m_echange',c:'guc',n:'Nesne Efsunu ×10',tl:29,items:[['e_change',10]],d:'Eşyanın efsunlarını yeniden dağıtır.'},
- {id:'m_eadd',c:'guc',n:'Nesne Takviyesi ×5',tl:25,items:[['e_add',5]],d:'Eşyaya yeni bir efsun satırı ekler.'},
+ {id:'pk_efsun',c:'paket',n:'Usta Efsuncu Paketi',tl:129,items:[['e_change',15],['e_add',8],['e_kutsama',3],['e_rare',2],['e_kilit',2]],d:'15 Nesne Efsunu, 8 Takviye, 3 Kutsama Küresi, 2 Ejderha Efsunu ve 2 Mühürlü Efsun.',hot:1},
+ {id:'pk_efs_war',c:'paket',n:'Savaşçı & Avcı Efsun Seti',tl:149,items:[['e_savas',3],['e_avci',3],['e_yukselt',2],['e_kutsama',2]],d:'PvP ve PvM ustaları için özel odaklı efsun kağıtları ve yükseltme seti.'},
+ {id:'pk_efs_tengri',c:'paket',n:'Gök Tengri Efsun Sandığı',tl:229,items:[['e_gokturk',2],['e_yukselt',3],['e_kilit',3],['e_kutsama',3],['e_sil',2]],d:'2 Gök Tengri Mührü, 3 Yükseltme, 3 Mühürlü Efsun, 3 Kutsama Küresi ve 2 Arındırma.'},
+ // ---- Efsun Kağıtları (12 çeşit)
+ {id:'m_echange',c:'efsun',n:'Nesne Efsunu ×10',tl:29,items:[['e_change',10]],d:'Eşyanın tüm efsunlarını rastgele yeniden belirler.',hot:1},
+ {id:'m_echange25',c:'efsun',n:'Nesne Efsunu ×25',tl:59,items:[['e_change',25]],d:'Avantajlı 25\'li paket · eşyalarını dilediğince yeniden efsunla.'},
+ {id:'m_eadd',c:'efsun',n:'Nesne Takviyesi ×5',tl:25,items:[['e_add',5]],d:'Eşyaya yeni bir efsun satırı ekler (1–4. efsun).'},
+ {id:'m_ekutsama',c:'efsun',n:'Kutsama Küresi ×3',tl:49,items:[['e_kutsama',3]],d:'Güçlü aralıktan yeni efsun ekler — 5. efsun yuvasını açabilen tek küre!',hot:1},
+ {id:'m_erare',c:'efsun',n:'Ejderha Efsunu ×3',tl:59,items:[['e_rare',3]],d:'Tüm efsunları (en az 2) güçlü aralıkta (%55–%100) yeniden basar.',hot:1},
+ {id:'m_eyukselt',c:'efsun',n:'Efsun Yükseltme Kağıdı ×3',tl:69,items:[['e_yukselt',3]],d:'Mevcut efsun türlerini bozmadan her değerini üst sınıra doğru +%24–%40 güçlendirir.',hot:1},
+ {id:'m_ekilit',c:'efsun',n:'Mühürlü Efsun Kağıdı ×3',tl:55,items:[['e_kilit',3]],d:'1. efsunu kilitleyip korur, diğer tüm efsunları yeniden belirler.'},
+ {id:'m_esavas',c:'efsun',n:'Savaşçı Efsun Kağıdı ×3',tl:59,items:[['e_savas',3]],d:'Güç, Çeviklik, Kritik, Delici, Saldırı Hızı ve Beceri odaklı güçlü efsun.'},
+ {id:'m_eavci',c:'efsun',n:'Avcı & Metin Efsun Kağıdı ×3',tl:59,items:[['e_avci',3]],d:'Canavar, Metin, Patron, HP Emme ve EXP odaklı kasılma efsunu.'},
+ {id:'m_ezirh',c:'efsun',n:'Kale & Savunma Efsun Kağıdı ×3',tl:59,items:[['e_zirh',3]],d:'Max. HP, Canlılık, Savunma, Bloklama ve Kaçınma odaklı savunma efsunu.'},
+ {id:'m_ebuyu',c:'efsun',n:'Bilge & Büyü Efsun Kağıdı ×3',tl:59,items:[['e_buyu',3]],d:'Zeka, Büyü Saldırısı, Beceri Hasarı ve SP odaklı büyü efsunu.'},
+ {id:'m_egokturk',c:'efsun',n:'Gök Tengri Efsun Mührü',tl:99,items:[['e_gokturk',1]],d:'Efsanevi mühür: en az 4 efsunu kusursuz (%80–%100) aralıkta yeniden basar!',hot:1},
+ {id:'m_esil',c:'efsun',n:'Arındırma Kağıdı ×3',tl:29,items:[['e_sil',3]],d:'Eşyadaki en zayıf efsun satırını siler; yerine yeni efsun eklemek için.'},
+ // ---- Güçlendirme
  {id:'m_bless',c:'guc',n:'Kutsama Kağıdı ×5',tl:35,items:[['s_bless',5]],d:'Başarısız yükseltmede eşyan kırılmaz.',hot:1},
  {id:'m_manual',c:'guc',n:'Demirci El Kitabı ×5',tl:39,items:[['s_manual',5]],d:'Yükseltme başarısı +%10.'},
  {id:'m_bskill',c:'guc',n:'Beceri Kitabı ×3',tl:45,items:[['b_skill',3]],d:'Becerilerini ustalık seviyesine taşır.'},
@@ -30,7 +44,7 @@ const MK=[
  {id:'m_bag4',c:'kolay',n:'4. Çanta Sayfası',tl:99,bag:4,d:'Çantana kalıcı olarak 45 yuvalık yeni bir sayfa ekler.',hot:1},
  {id:'m_tele',c:'kolay',n:'Köye Dönüş Kağıdı ×10',tl:9,items:[['s_tele',10]],d:'Anında köye döner.'},
  {id:'m_rod',c:'kolay',n:'Bambu Olta + Demir Kazma',tl:19,items:[['tool_rod',1],['tool_pick',1]],d:'Balık tut, maden kaz.'}];
-const MK_CAT=[['one','Öne Çıkanlar'],['paket','Paketler'],['guc','Güçlendirme'],['iksir','İksir & Eliksir'],['binek','Binek & Yoldaş'],['kolay','Kolaylık'],['tas','Taşlar & Kitaplar']];
+const MK_CAT=[['one','Öne Çıkanlar'],['efsun','Efsun Kağıtları'],['paket','Paketler'],['guc','Güçlendirme'],['iksir','İksir & Eliksir'],['binek','Binek & Yoldaş'],['kolay','Kolaylık'],['tas','Taşlar & Kitaplar']];
 function mkExtra(){if(PT.mx)return;PT.mx=1;try{for(const k in STONES)MK.push({id:'m_'+k,c:'tas',n:STONES[k].n,tl:15,items:[[k,1]],d:'Silah/zırh yuvasına takılan güç taşı.'});
   for(const pv of PASSIVES)if(ITEMS[pv.book])MK.push({id:'m_'+pv.book,c:'tas',n:pv.bn,tl:35,items:[[pv.book,1]],d:pv.d?pv.d+' (pasif kitap)':'Pasif yetenek kitabı.'});}catch(e){}}
 const tlFmt=n=>Number(n||0).toLocaleString('tr-TR');

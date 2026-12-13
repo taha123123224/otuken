@@ -33,8 +33,8 @@ function mk3Mount(m,base){const it=m.items&&m.items[0]&&ITEMS[m.items[0][0]];con
     for(const [i2,n] of m.items){if(ITEMS[i2].stack)addItem(mkItem(i2,{count:n*q}));else for(let k=0;k<n*q;k++)addItem(mkItem(i2));}
     P.tl-=tl;P.tlLog=(P.tlLog||[]).concat([[Date.now(),-tl,m.id+'x'+q]]).slice(-50);try{AU.play('coin');}catch(e){}ptToast(m.n+' ×'+q+' çantana eklendi');try{save();}catch(e){}try{if(typeof renderInv==='function')renderInv();}catch(e){}PT.mq[id]=1;ptRender();ptBtns();};};}
 // ---- Nesne Market düzeni (v10.23): pencere başlığı, turkuaz üst şerit, gruplu kategori listesi, öne çıkan vitrin afişi, kurdeleli ürün kartları
-const MK3_GR=[['ÖNE ÇIKANLAR',[['tum','Tümü'],['paket','Paketler']]],['GÖRÜNÜM',[['binek','Binek & Yoldaş']]],['GÜÇLENDİRME',[['guc','Güçlendirme'],['tas','Taşlar & Kitaplar']]],['TÜKETİM',[['iksir','İksir & Eliksir']]],['HİZMET',[['kolay','Kolaylık']]]];
-const MK3_REP={tum:'box_gold',paket:'box_gold',binek:'x_pet',guc:'s_bless',tas:'b_skill',iksir:'p_red_l',kolay:'s_tele'};
+const MK3_GR=[['ÖNE ÇIKANLAR',[['tum','Tümü'],['efsun','Efsun Kağıtları'],['paket','Paketler']]],['GÖRÜNÜM',[['binek','Binek & Yoldaş']]],['GÜÇLENDİRME',[['guc','Güçlendirme'],['tas','Taşlar & Kitaplar']]],['TÜKETİM',[['iksir','İksir & Eliksir']]],['HİZMET',[['kolay','Kolaylık']]]];
+const MK3_REP={tum:'box_gold',efsun:'e_gokturk',paket:'box_gold',binek:'x_pet',guc:'s_bless',tas:'b_skill',iksir:'p_red_l',kolay:'s_tele'};
 function mk3IsNew(m){return MK.indexOf(m)>=MK.length-10;}
 function mk3List(t){const s=(PT.ms||'').toLocaleLowerCase('tr');let L=t==='tum'?MK.slice():t==='one'?MK.filter(m=>m.hot):t==='new'?MK.slice(-10).reverse():t==='deal'?MK.filter(m=>m.tl<=20).sort((a,b)=>a.tl-b.tl):MK.filter(m=>m.c===t);
   if(s)L=MK.filter(m=>(m.n+' '+m.d).toLocaleLowerCase('tr').includes(s));return L;}

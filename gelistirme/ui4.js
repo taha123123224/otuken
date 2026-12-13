@@ -69,24 +69,30 @@ renderSmith=function(){const list=upgradables();if(smithSel&&!getRef(smithSel))s
   $('#b-skill').innerHTML=h;};}
 // 5) Enchant bench: every efsun shows the old and new bonuses side by side, with a quick "again" button
 const EFS={el:null};
+function efsActId(a){if(a==='efsun')return 'e_change';if(a==='efsunR')return 'e_rare';if(a==='takviye')return 'e_add';if(a&&a.startsWith('efsun:'))return a.slice(6);return null;}
 function efsShow(it,before,a){if(typeof hideTip==='function')hideTip();
   if(!EFS.el){EFS.el=document.createElement('div');EFS.el.className='efs-m';EFS.el.hidden=true;document.getElementById('game').appendChild(EFS.el);
     EFS.el.addEventListener('click',e=>{if(e.target===EFS.el){EFS.el.hidden=true;return;}const b=e.target.closest('[data-efs]');if(!b)return;const k=b.dataset.efs;if(k==='close'){EFS.el.hidden=true;return;}invAction(k);});}
   const r=Math.max(0,itRar(it)),rc=RAR[r]?RAR[r].c:'#ebe1c8';
-  const cE=countItem('e_change'),cR=countItem('e_rare'),cA=countItem('e_add');
-  const nm={efsun:'Nesne Efsunu',efsunR:'Ejderha Efsunu',takviye:'Nesne Takviyesi'}[a],item={efsun:'e_change',efsunR:'e_rare',takviye:'e_add'}[a];
-  const row=(b,isNew)=>`<div class="efs-r${isNew&&!before.some(o=>o.k===b.k&&o.v===b.v)?' nw':''}">${bonusTxt(b)}</div>`;
+  const eid=efsActId(a)||'e_change',ed=ITEMS[eid]||{name:'Efsun'};
+  const row=(b,i,isNew)=>{const locked=eid==='e_kilit'&&i===0;
+    const isNw=isNew&&!before.some(o=>o.k===b.k&&o.v===b.v);
+    const upVal=isNew&&before.some(o=>o.k===b.k&&b.v>o.v);
+    return `<div class="efs-r${isNw?' nw':''}${upVal?' upv':''}">${locked?'🔒 ':''}${bonusTxt(b)}${upVal?' ▲':''}</div>`;};
   const btns=[];
-  if(cE||a==='efsun')btns.push(`<button class="btn${a==='efsun'?' pri':''}" data-efs="efsun" ${cE?'':'disabled'}>Nesne Efsunu (${cE})</button>`);
-  if(cR||a==='efsunR')btns.push(`<button class="btn${a==='efsunR'?' pri':''}" data-efs="efsunR" ${cR?'':'disabled'}>Ejderha Efsunu (${cR})</button>`);
-  if(it.bonus.length<5&&(cA||a==='takviye'))btns.push(`<button class="btn${a==='takviye'?' pri':''}" data-efs="takviye" ${cA?'':'disabled'}>Takviye Ekle (${cA})</button>`);
+  const ids=typeof EFSUN_IDS!=='undefined'?EFSUN_IDS:['e_change','e_rare','e_add'];
+  for(const id of ids){const cnt=countItem(id);const cur=id===eid;
+    if(!cur&&!cnt)continue;
+    const can=typeof efsunCanUse==='function'?efsunCanUse(it,id):true;
+    if(!cur&&!can)continue;
+    btns.push(`<button class="btn${cur?' pri':''}" data-efs="efsun:${id}" ${cnt&&can?'':'disabled'}><img src="${iconUrl(id,0)}" alt="" style="width:16px;height:16px;vertical-align:-3px;margin-right:4px">${ITEMS[id].name} (${cnt})</button>`);}
   btns.push(`<button class="btn" data-efs="close">Tamam</button>`);
-  EFS.el.innerHTML=`<div class="efs-card" style="--rc:${rc}"><header><img src="${iconUrl(item,0)}" alt=""><span>${nm}</span><button class="x" data-efs="close" aria-label="Kapat">×</button></header>
+  EFS.el.innerHTML=`<div class="efs-card" style="--rc:${rc}"><header><img src="${iconUrl(eid,0)}" alt=""><span>${ed.name}</span><button class="x" data-efs="close" aria-label="Kapat">×</button></header>
     <div class="efs-item"><img src="${iconUrl(it.id,it.plus)}" alt=""><div><b style="color:${rc}">${itName(it)}</b><small>${RAR[r]?RAR[r].n:''} · Güç ${fmt(itPow(it))} · ${it.bonus.length}/5 Efsun</small></div></div>
-    <div class="efs-cols"><div><h4>Önce</h4>${before.length?before.map(b=>row(b,false)).join(''):'<div class="efs-r none">Efsun yok</div>'}</div><div class="efs-to">➜</div><div class="new"><h4>Şimdi</h4>${it.bonus.map(b=>row(b,true)).join('')}</div></div>
+    <div class="efs-cols"><div><h4>Önce</h4>${before.length?before.map((b,i)=>row(b,i,false)).join(''):'<div class="efs-r none">Efsun yok</div>'}</div><div class="efs-to">➜</div><div class="new"><h4>Şimdi</h4>${it.bonus.length?it.bonus.map((b,i)=>row(b,i,true)).join(''):'<div class="efs-r none">Efsun yok</div>'}</div></div>
     <div class="efs-btns">${btns.join('')}</div></div>`;
   EFS.el.hidden=false;EFS.el.firstChild.classList.remove('flash');void EFS.el.firstChild.offsetWidth;EFS.el.firstChild.classList.add('flash');}
-{const ia=invAction;invAction=function(a){if(a==='efsun'||a==='efsunR'||a==='takviye'){const it=getRef(sel);const before=it?it.bonus.map(b=>({...b})):[];const r=ia(a);const it2=getRef(sel);
+{const ia=invAction;invAction=function(a){if(efsActId(a)){const it=getRef(sel);const before=it?it.bonus.map(b=>({...b})):[];const r=ia(a);const it2=getRef(sel);
     if(it2&&JSON.stringify(before)!==JSON.stringify(it2.bonus))efsShow(it2,before,a);return r;}return ia(a);};}
 addEventListener('keydown',e=>{if(e.code==='Escape'&&EFS.el&&!EFS.el.hidden){EFS.el.hidden=true;e.stopPropagation();}},true);
 {const st=document.createElement('style');st.textContent=`
@@ -140,8 +146,9 @@ addEventListener('keydown',e=>{if(e.code==='Escape'&&EFS.el&&!EFS.el.hidden){EFS
 .efs-cols{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}.efs-cols h4{margin:0 0 4px;font:800 10px var(--body);letter-spacing:.12em;text-transform:uppercase;color:#9a8f78}
 .efs-to{color:#ffd56b;font-size:20px}.efs-r{padding:5px 8px;margin-bottom:4px;border-radius:8px;background:#ffffff0a;font-size:12.5px;color:#9fd0ff}.efs-r.none{color:#7a7468}
 .efs-cols .new .efs-r{color:#cfe8ff}.efs-r.nw{background:linear-gradient(90deg,#2a6ad844,#ffffff08);color:#fff;box-shadow:inset 2px 0 0 #9fd0ff;animation:efsn .6s ease-out both}
+.efs-r.upv{background:linear-gradient(90deg,#2a8a4844,#ffffff08);color:#b8ffcf;box-shadow:inset 2px 0 0 #5ad07a}
 @keyframes efsn{from{opacity:0;transform:translateX(10px)}}
-.efs-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.efs-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
 `;document.head.appendChild(st);}
 // 6) Player card (top-left): the real 3D face of your hero in a class-coloured ring, level crest, gradient name, HP/SP/EXP bars
 const PCARD={img:null,sig:'',t:0,busy:false};

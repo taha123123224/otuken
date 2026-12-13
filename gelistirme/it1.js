@@ -93,7 +93,7 @@ function ico3Obj(d,plus){const t=d.tier||0,col=TIER_COL[t]||'#c0c6cc',dk=TIER_DA
       g.scale.setScalar(sz);spin(g,.4,.15);return root;}
     case 'stone':{const c=d.col,g=new THREE.Group();const gm=IMesh(new THREE.OctahedronGeometry(.62,0),IM(c,{metalness:.05,roughness:.08,flatShading:true,emissive:new THREE.Color(c).multiplyScalar(.28),envMapIntensity:1.8}),g);gm.scale.set(.85,1.3,.85);
       spin(g,.5,.2);return root;}
-    case 'efsun':{const c=d.id==='e_change'?'#2fd4a0':d.id==='e_rare'?'#ff5a3a':'#f0b030',g=new THREE.Group();
+    case 'efsun':{const c=d.col||(d.id==='e_change'?'#2fd4a0':d.id==='e_rare'?'#ff5a3a':'#f0b030'),g=new THREE.Group();
       IMesh(new THREE.SphereGeometry(.42,28,18),IM(c,{metalness:0,roughness:.15,emissive:new THREE.Color(c).multiplyScalar(.9)}),g);
       const sh=IMesh(new THREE.SphereGeometry(.62,32,20),IM('#ffffff',{metalness:0,roughness:.02,transparent:true,opacity:.22,depthWrite:false,envMapIntensity:2.4}),g);sh.renderOrder=2;
       for(const [rx,ry] of [[1.2,.3],[.3,1.1]]){const r=IMesh(new THREE.TorusGeometry(.78,.03,8,48),gold,g);r.rotation.set(rx,ry,0);}

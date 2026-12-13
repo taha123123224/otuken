@@ -1,7 +1,7 @@
 {
-  "surum": "10.55.8",
+  "surum": "10.56.0",
   "tarih": "2026-12-13T13:01:58.000Z",
-  "notlar": "HP/SP barlarının sağ ucundaki gereksiz kapak süsü kaldırıldı",
+  "notlar": "v10.56.0: Dengeli seviye atlama eğrisi, nadir efsun düşüşü, 12 çeşit efsun kağıdı ve Nesne Market Efsun kategorisi",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 1992747,
-      "sha256": "153fd7347df5f53be4b9d5f1a730c007d16393bbcc3487bf3ae9ea907e3f0045"
+      "boyut": 2006026,
+      "sha256": "cf7646a6b23d3f3b6094767a227b22206a47f2a1e418f115bfbe2e7141dc8926"
     },
     {
       "yol": "site/bg.webp",

@@ -875,8 +875,19 @@ defItem('m_orc',{name:'Ork Dişi',type:'mat',stack:1,price:200,d:'Demircide +7 y
 defItem('m_soul',{name:'Ruh Kristali',type:'mat',stack:1,price:400,d:'Demircide +8 ve +9 yükseltmeleri için gerekir. Metin taşlarından ve lanetli yaratıklardan düşer.'});
 defItem('s_bless',{name:'Kutsama Kağıdı',type:'scroll',stack:1,price:2500,d:'Yükseltme başarısız olursa eşya yok olmaz, bir seviye düşer.'});
 defItem('s_manual',{name:'Demirci El Kitabı',type:'scroll',stack:1,price:4000,d:'Yükseltme başarı şansını %10 artırır.'});
-defItem('e_change',{name:'Nesne Efsunu',type:'efsun',stack:1,price:8000,d:'Bir eşyanın tüm efsunlarını rastgele yeniden belirler.'});
-defItem('e_add',{name:'Nesne Takviyesi',type:'efsun',stack:1,price:15000,d:'Eşyaya yeni bir efsun ekler (en fazla 5).'});
+defItem('e_change',{name:'Nesne Efsunu',type:'efsun',stack:1,price:18000,col:'#38d8b0',ecat:'reroll',d:'Bir eşyanın tüm efsunlarını rastgele yeniden belirler.'});
+defItem('e_add',{name:'Nesne Takviyesi',type:'efsun',stack:1,price:24000,col:'#f2b840',ecat:'add',d:'Eşyaya yeni bir efsun ekler (en fazla 4 efsun). 5. yuva için Kutsama Küresi gerekir.'});
+defItem('e_kutsama',{name:'Kutsama Küresi',type:'efsun',stack:1,price:65000,col:'#48e5ff',ecat:'add5',d:'Eşyaya güçlü aralıktan yeni bir efsun ekler. 5. efsun yuvasını açabilen tek küredir.'});
+defItem('e_rare',{name:'Ejderha Efsunu',type:'efsun',stack:1,price:55000,col:'#ff5a3a',ecat:'strong',d:'Eşyanın tüm efsunlarını (en az 2) güçlü aralıktan (%55–%100) yeniden belirler.'});
+defItem('e_yukselt',{name:'Efsun Yükseltme Kağıdı',type:'efsun',stack:1,price:75000,col:'#ffaa28',ecat:'up',d:'Mevcut efsun türlerini bozmadan her efsunun değerini üst sınıra doğru %24–%40 güçlendirir.'});
+defItem('e_kilit',{name:'Mühürlü Efsun Kağıdı',type:'efsun',stack:1,price:60000,col:'#c98cff',ecat:'lock',d:'Eşyanın 1. (en üstteki) efsununu mühürleyip korur, diğer tüm efsunları yeniden belirler.'});
+defItem('e_savas',{name:'Savaşçı Efsun Kağıdı',type:'efsun',stack:1,price:68000,col:'#e83848',ecat:'spec',pref:['str','dex','crit','pen','aspd','skill'],d:'Saldırı ve PvP efsunlarına (Güç, Çeviklik, Kritik, Delici, Saldırı Hızı, Beceri) öncelik vererek güçlü aralıktan yeniden efsunlar.'});
+defItem('e_avci',{name:'Avcı & Metin Efsun Kağıdı',type:'efsun',stack:1,price:68000,col:'#4cd964',ecat:'spec',pref:['mon','metin','boss','steal','expb','hp','gold'],d:'Canavar, Metin, Patron, HP Emme ve EXP efsunlarına öncelik vererek güçlü aralıktan yeniden efsunlar.'});
+defItem('e_zirh',{name:'Kale & Savunma Efsun Kağıdı',type:'efsun',stack:1,price:68000,col:'#6ba4ff',ecat:'spec',pref:['hp','vit','defb','block','dodge','regen','mspd'],d:'Max. HP, Canlılık, Savunma, Bloklama ve Kaçınma efsunlarına öncelik vererek güçlü aralıktan yeniden efsunlar.'});
+defItem('e_buyu',{name:'Bilge & Büyü Efsun Kağıdı',type:'efsun',stack:1,price:68000,col:'#9b6bff',ecat:'spec',pref:['int','magatk','skill','sp','crit','aspd'],d:'Zeka, Büyü Saldırısı, Beceri Hasarı ve SP efsunlarına öncelik vererek güçlü aralıktan yeniden efsunlar.'});
+defItem('e_gokturk',{name:'Gök Tengri Efsun Mührü',type:'efsun',stack:1,price:140000,col:'#ffe478',ecat:'perfect',d:'Efsanevi mühür: eşyaya en az 4 efsunu kusursuz (%80–%100) değer aralığında yeniden basar.'});
+defItem('e_sil',{name:'Arındırma Kağıdı',type:'efsun',stack:1,price:32000,col:'#b8c8d8',ecat:'clean',d:'Eşyadaki en zayıf efsun satırını temizler; yerine yeni efsun ekleyebilmek için kullanılır.'});
+const EFSUN_IDS=['e_change','e_add','e_kutsama','e_rare','e_yukselt','e_kilit','e_savas','e_avci','e_zirh','e_buyu','e_gokturk','e_sil'];
 defItem('b_skill',{name:'Beceri Kitabı',type:'book',stack:1,price:12000,d:'M1–M9 seviyesindeki bir beceriyi geliştirir. Beceriler penceresinden okunur. Başarı %60.'});
 defItem('b_soul',{name:'Ruh Taşı',type:'book',stack:1,price:30000,d:'M10 ve G seviyesindeki becerileri bir üst kademeye taşır. Başarı %45.'});
 for(const k in STONES){const s=STONES[k];defItem(k,{name:s.n,type:'stone',stack:1,price:3000,col:s.c,d:`Silah veya zırhtaki boş yuvaya takılır: ${bonusTxt({k:s.k,v:s.v})}.`});}
@@ -927,17 +938,16 @@ UNIQ.push(['u_asena',{name:'Asena\'nın Gümüş Kolyesi',type:'equip',slot:'nec
   ['u_otuken',{name:'Ötüken Tacı',type:'equip',slot:'helmet',idx:4,lvl:50,tier:7,def:72,fixed:[{k:'hp',v:1200},{k:'boss',v:12},{k:'expb',v:10}],story:1}]);
 for(const [id,o] of UNIQ)defItem(id,Object.assign({uq:1,price:priceFor(o.lvl)*3},o));
 defItem('s_tele',{name:'Köye Dönüş Kağıdı',type:'tele',stack:1,price:600,d:'Okuyunca anında Yongan Köyü\'ne ışınlanırsın.'});
-defItem('e_rare',{name:'Ejderha Efsunu',type:'efsun',stack:1,price:40000,d:'Eşyanın efsunlarını yeniden belirler; değerler her zaman güçlü aralıktan gelir.'});
 defItem('m_mfur',{name:'Altın Maymun Kılı',type:'mat',stack:1,price:900,d:'Maymun Zindanı\'ndan düşer. Demircide +6 ve +7 yükseltmelerinde Ayı Pençesi ve Ork Dişi yerine kullanılabilir; tüccarlar iyi para verir.'});
 defItem('m_silk',{name:'Kraliçe İpeği',type:'mat',stack:1,price:1600,d:'Örümcek Mağarası\'ndan düşer. Demircide +8 ve +9 yükseltmelerinde Ruh Kristali yerine kullanılabilir.'});
-defItem('box_mk',{name:'Maymun Lordu Sandığı',type:'box',dg:'monkey',stack:1,price:5000,col:'#ffd56b',d:'Aç: Maymun Zindanı benzersiz eşyaları, efsunlar, taşlar ve Yang çıkabilir.'});
-defItem('box_sp',{name:'Örümcek Kraliçe Sandığı',type:'box',dg:'spider',stack:1,price:9000,col:'#e070ff',d:'Aç: Örümcek Mağarası benzersiz eşyaları, Ejderha Efsunu, kitaplar ve Yang çıkabilir.'});
+defItem('box_mk',{name:'Maymun Lordu Sandığı',type:'box',dg:'monkey',stack:1,price:5000,col:'#ffd56b',d:'Aç: Maymun Zindanı benzersiz eşyaları, taşlar, nadir efsunlar ve Yang çıkabilir.'});
+defItem('box_sp',{name:'Örümcek Kraliçe Sandığı',type:'box',dg:'spider',stack:1,price:9000,col:'#e070ff',d:'Aç: Örümcek Mağarası benzersiz eşyaları, kitaplar, nadir efsunlar ve Yang çıkabilir.'});
 // dungeon drop tables: [item, chance from normal mobs, chance from the boss]
 const DG_DROPS={
   monkey:[['u_mk_sword',.003,.22],['u_mk_big',.003,.18],['u_mk_dagger',.003,.22],['u_mk_fan',.003,.22],['u_mk_neck',.003,.2],['u_mk_helm',.003,.2],['m_mfur',.12,1],
-    ['e_change',.03,.7],['e_add',.015,.45],['e_rare',.002,.15],['st_boss',.008,.3],['st_hp',.008,.3],['st_dodge',.006,.25],['b_skill',.01,.45],['s_tele',.04,.5],['box_mk',0,1]],
+    ['e_change',0,.06],['e_add',0,.03],['e_rare',0,.01],['st_boss',.008,.3],['st_hp',.008,.3],['st_dodge',.006,.25],['b_skill',.01,.45],['s_tele',.04,.5],['box_mk',0,1]],
   spider:[['u_sp_sword',.003,.2],['u_sp_big',.003,.16],['u_sp_dagger',.003,.2],['u_sp_fan',.003,.2],['u_sp_armor',.003,.18],['u_sp_ear',.003,.18],['m_silk',.12,1],
-    ['e_add',.025,.6],['e_rare',.006,.3],['st_skill',.008,.3],['st_boss',.008,.3],['b_soul',.006,.35],['b_skill',.012,.5],['s_tele',.04,.5],['box_sp',0,1]],
+    ['e_change',0,.05],['e_add',0,.035],['e_rare',0,.015],['st_skill',.008,.3],['st_boss',.008,.3],['b_soul',.006,.35],['b_skill',.012,.5],['s_tele',.04,.5],['box_sp',0,1]],
 };
 const MD={
   wolf:{n:'Vahşi Kurt',lvl:2,kind:'beast',col:'#7b7e83',col2:'#c4c2bb',size:15,spd:92,mat:'m_fur'},
@@ -978,23 +988,23 @@ const ZONE_LV=['Güvenli bölge','Sv. 1–10','Sv. 10–22','Sv. 25–38','Sv. 4
 const QUESTS=[
   {n:'Kurt Avı',lvl:1,t:'wolf',c:10,txt:'Köyün etrafındaki vahşi kurtlar çobanlara saldırıyor. Ormana çık ve 10 Vahşi Kurt avla.',r:{exp:500,gold:400,items:[['p_red_s',10]]}},
   {n:'Boğa Belası',lvl:3,t:'boar',c:12,txt:'Yaban boğaları tarlaları talan ediyor. Ormanın dış halkasında 12 Yaban Boğası avla.',r:{exp:1800,gold:900,items:[['s_bless',2],['p_blue_s',10]]}},
-  {n:'Hüzün Taşları',lvl:5,t:'metin',c:2,txt:'Gökten düşen Metin taşları canavarları azdırıyor. 2 Metin taşını parçala.',r:{exp:4000,gold:2000,items:[['e_change',2],['e_add',1]]}},
+  {n:'Hüzün Taşları',lvl:5,t:'metin',c:2,txt:'Gökten düşen Metin taşları canavarları azdırıyor. 2 Metin taşını parçala.',r:{exp:4000,gold:2000,items:[['e_change',1],['s_bless',1]]}},
   {n:'Alfa Sürüsü',lvl:9,t:'awolf',c:15,txt:'Derin Orman\'ın girişinde alfa kurtlar sürü kurmuş. 15 Alfa Kurt avla.',r:{exp:9000,gold:3500,items:[['WEAPON',10]]}},
   {n:'Kurt Lideri',lvl:11,t:'wolfking',c:1,txt:'Sürüleri yöneten beyaz Kurt Lideri, köyün kuzeydoğusundaki açıklıkta dolaşıyor. Onu yen.',r:{exp:16000,gold:6000,items:[['x_horse',1],['s_manual',2]]}},
   {n:'Boz Ayılar',lvl:13,t:'bear',c:20,txt:'Boz ayılar odunculara saldırıyor. 20 Boz Ayı avla.',r:{exp:30000,gold:9000,items:[['b_skill',2],['x_pet',1]]}},
   {n:'Ork İstilası',lvl:17,t:'orc',c:25,txt:'Orklar Derin Orman\'ın dış sınırına kamp kurdu. 25 Ork Savaşçısı yen.',r:{exp:62000,gold:14000,items:[['s_manual',3],['ARMOR',18]]}},
   {n:'Ork Reisi',lvl:22,t:'orcchief',c:1,txt:'Ork Reisi güneybatıdaki kampında. Onu yenersen istila dağılır.',r:{exp:110000,gold:25000,items:[['WEAPON',22],['b_soul',1]]}},
-  {n:'Lanetli Askerler',lvl:25,t:'ghost',c:30,txt:'Kızıl Vadi\'de ölmüş askerlerin ruhları uyanmış. 30 Lanetli Asker yen.',r:{exp:200000,gold:40000,items:[['e_add',2],['m_soul',5]]}},
+  {n:'Lanetli Askerler',lvl:25,t:'ghost',c:30,txt:'Kızıl Vadi\'de ölmüş askerlerin ruhları uyanmış. 30 Lanetli Asker yen.',r:{exp:200000,gold:40000,items:[['s_bless',2],['m_soul',5]]}},
   {n:'Kızıl Şeytanlar',lvl:30,t:'demon',c:30,txt:'Vadinin derinliklerinden şeytanlar çıkıyor. 30 Kızıl Şeytan yen.',r:{exp:360000,gold:60000,items:[['WEAPON',30],['b_soul',2]]}},
   {n:'Dokuz Kuyruk',lvl:35,t:'ninetail',c:1,txt:'Efsanevi Dokuz Kuyruk güneydoğu ucunda uyandı. Diyarın kaderi senin kılıcında.',r:{exp:700000,gold:150000,items:[['WEAPON',40],['ARMOR',34]]}},
-  {n:'Buz Kurtları',lvl:40,t:'icewolf',c:30,txt:'Buzul Dağları\'na giden yolu buz kurtları kesiyor. Haritanın en dış halkasına çık ve 30 Buz Kurdu avla.',r:{exp:1100000,gold:200000,items:[['ARMOR',45],['e_add',2]]}},
+  {n:'Buz Kurtları',lvl:40,t:'icewolf',c:30,txt:'Buzul Dağları\'na giden yolu buz kurtları kesiyor. Haritanın en dış halkasına çık ve 30 Buz Kurdu avla.',r:{exp:1100000,gold:200000,items:[['ARMOR',45],['s_manual',3]]}},
   {n:'Yeti Avı',lvl:44,t:'yeti',c:30,txt:'Karlı tepelerde yetiler kervanları dağıtıyor. 30 Yeti avla.',r:{exp:1600000,gold:260000,items:[['b_life',2],['b_hunt',2]]}},
   {n:'Buz Cadıları',lvl:48,t:'icewitch',c:30,txt:'Buz cadıları ejderi uyandırmak için ayin yapıyor. 30 Buz Cadısı yen.',r:{exp:2400000,gold:350000,items:[['WEAPON',50],['x_dg_atk',3]]}},
   {n:'Buz Ejderi',lvl:52,t:'icedragon',c:1,txt:'Buz Ejderi kuzeybatı zirvesinde uyandı. Ötüken\'in kutsal ormanını o donduruyor; onu yenen efsane olur.',r:{exp:4000000,gold:500000,items:[['WEAPON',60],['ARMOR',55]]}},
 ];
 for(const [qi,id] of [[4,'u_asena'],[7,'u_umay'],[10,'u_tengri'],[14,'u_otuken']])QUESTS[qi].r.items.push([id,1]);
 const SHOPS={
-  shop:{n:'Bakkal',items:()=>['p_red_s','p_red_m','p_red_l','p_red_xl','p_blue_s','p_blue_m','p_blue_l','p_white','x_green','x_purple','x_hava','s_tele','s_bless','s_manual','e_change','e_add','x_dg_atk','x_dg_def','x_dg_life','x_crit','x_pen','x_expring','x_glove','b_forget','x_pet']},
+  shop:{n:'Bakkal',items:()=>['p_red_s','p_red_m','p_red_l','p_red_xl','p_blue_s','p_blue_m','p_blue_l','p_white','x_green','x_purple','x_hava','s_tele','s_bless','s_manual','x_dg_atk','x_dg_def','x_dg_life','x_crit','x_pen','x_expring','x_glove','b_forget','x_pet']},
   books:{n:'Kütüphaneci',items:()=>['b_skill','b_hunt','b_metin','b_skin','b_eye','b_life','b_lead','b_ride','b_forget']},
   arms:{n:'Silahçı',items:()=>{const w=Object.values(ITEMS).filter(d=>d.type==='weapon'&&d.cls.includes(P.cls)&&d.lvl<=15).map(d=>d.id);return w.concat(['armorx0','helmetx0','shieldx0','shoesx0','neckx0','earx0','bracex0','armor0','armor1','armor2','helmet0','helmet1','shield0','shield1','shoes0','shoes1','neck0','ear0','brace0']);}},
 };
@@ -1057,7 +1067,7 @@ const UNIQ2=[
   ['u_tp_neck',{name:'Erlik\'in Mührü',type:'equip',slot:'neck',idx:4,lvl:62,tier:8,def:0,base:{hp:900},fixed:[{k:'boss',v:15},{k:'expb',v:15}],dg:'temple'}]];
 for(const [id,o] of UNIQ2)defItem(id,Object.assign({uq:1,price:priceFor(o.lvl)*3},o));
 DG_DROPS.temple=[['u_tp_sword',.0005,.07],['u_tp_big',.0005,.06],['u_tp_dagger',.0005,.07],['u_tp_fan',.0005,.07],['u_tp_armor',.0005,.06],['u_tp_neck',.0005,.06],['m_erlik',.045,.55],['m_bone',.09,.75],
-  ['e_rare',.002,.14],['e_add',.008,.25],['b_soul',.003,.18],['x_wolf',.003,.16],['x_shield',.003,.16],['st_boss',.003,.14],['st_skill',.003,.14],['box_gold',.02,.5],['s_tele',.015,.22],['box_tp',0,.65]];
+  ['e_rare',0,.02],['e_add',0,.04],['b_soul',.003,.18],['x_wolf',.003,.16],['x_shield',.003,.16],['st_boss',.003,.14],['st_skill',.003,.14],['box_gold',.02,.5],['s_tele',.015,.22],['box_tp',0,.65]];
 // world drops: rare extras from regular monsters (by level band)
 const WORLD_EXTRA=[['m_bone',.018,22,99],['box_gold',.006,1,99],['x_green',.003,8,99],['x_purple',.003,12,99],['p_white',.006,20,99],['p_red_xl',.007,45,99],['p_blue_l',.005,35,99]];
 Object.assign(MD,{
@@ -1066,11 +1076,11 @@ Object.assign(MD,{
   darkmonk:{n:'Kara Rahip',lvl:61,kind:'hum',skin:'#8a7a8a',body:'#1a0e14',trim:'#c0202a',hair:'#0a0608',hs:'hood',robe:1,wsub:'fan',wt:7,size:18,spd:94,aggro:1,mat:'m_erlik',dg:'temple',cape:'#3a0608'},
   erlikhan:{n:'Erlik Han\'ın Gölgesi',lvl:68,kind:'hum',skin:'#4a2a2a',body:'#140808',trim:'#ff3a2a',hair:'#0a0404',hs:'topknot',horns:1,crown:1,cape:'#5a0a06',wsub:'big',wt:8,size:34,spd:96,boss:1,aggro:1,mat:'m_erlik',dg:'temple'}});
 ZONE_N[8]='Kara Tapınak';ZONE_LV[8]='Zindan · Sv. 55–70';ZONE_N[9]='Kurgan Bozkırı';ZONE_LV[9]='Sv. 60–75';ZONE_N[10]='Sis Bataklığı';ZONE_LV[10]='Sv. 45–58';
-QUESTS.push({n:'Sisin İçinden',lvl:45,t:'bogfox',c:30,txt:'Buzulların doğusundaki Sis Bataklığı\'nda tilkiler yolcuları pusuya düşürüyor. 30 Bataklık Tilkisi avla.',r:{exp:2600000,gold:260000,items:[['p_white',20],['e_rare',1]]}});
+QUESTS.push({n:'Sisin İçinden',lvl:45,t:'bogfox',c:30,txt:'Buzulların doğusundaki Sis Bataklığı\'nda tilkiler yolcuları pusuya düşürüyor. 30 Bataklık Tilkisi avla.',r:{exp:2600000,gold:260000,items:[['p_white',20],['s_bless',2]]}});
 QUESTS.push({n:'Bataklık Ruhu',lvl:52,t:'bogspirit',c:1,txt:'Sisin kalbinde yaşayan Bataklık Ruhu\'nu yen ve bataklığı arındır.',r:{exp:6000000,gold:500000,items:[['x_wolf',1],['box_gold',1]]}});
-QUESTS.push({n:'Kurgan Bekçileri',lvl:60,t:'kurganguard',c:35,txt:'Kuzeydoğudaki Kurgan Bozkırı\'nda ataların mezarlarını uyanmış bekçiler koruyor. 35 Kurgan Bekçisi yen.',r:{exp:14000000,gold:1200000,items:[['e_rare',2],['box_gold',1]]}});
+QUESTS.push({n:'Kurgan Bekçileri',lvl:60,t:'kurganguard',c:35,txt:'Kuzeydoğudaki Kurgan Bozkırı\'nda ataların mezarlarını uyanmış bekçiler koruyor. 35 Kurgan Bekçisi yen.',r:{exp:14000000,gold:1200000,items:[['e_rare',1],['box_gold',1]]}});
 QUESTS.push({n:'Kurgan Hanı',lvl:68,t:'kurganhan',c:1,txt:'Bozkırın en büyük kurganında uyanan Kurgan Hanı\'nı yen.',r:{exp:30000000,gold:3000000,items:[['box_gold',2],['x_shield',2]]}});
-QUESTS.push({n:'Kara Tapınak',lvl:55,t:'skelwar',c:40,txt:'Erlik Han\'ın hizmetkârları güneybatıdaki Kara Tapınak\'ta toplanıyor. Kapıdan gir ve 40 İskelet Savaşçı yok et.',r:{exp:9000000,gold:900000,items:[['x_wolf',2],['e_rare',2]]}},
+QUESTS.push({n:'Kara Tapınak',lvl:55,t:'skelwar',c:40,txt:'Erlik Han\'ın hizmetkârları güneybatıdaki Kara Tapınak\'ta toplanıyor. Kapıdan gir ve 40 İskelet Savaşçı yok et.',r:{exp:9000000,gold:900000,items:[['x_wolf',2],['b_soul',2]]}},
   {n:'Erlik\'in Gölgesi',lvl:62,t:'erlikhan',c:1,txt:'Tapınağın en dibinde Erlik Han\'ın gölgesi yeryüzüne çıkmak için bekliyor. Onu yen ve Ötüken\'i sonsuza dek koru.',r:{exp:20000000,gold:2000000,items:[['WEAPON',65],['ARMOR',60],['box_tp',1]]}});
 
 // ================= AUDIO =================
@@ -1514,10 +1524,12 @@ function drawIcon(g,d,plus){
       else{g.fillStyle='#6a3a1e';g.fillRect(14,12,36,42);g.fillStyle='#e8d6a8';g.fillRect(46,14,4,38);g.strokeStyle='#d9b45a';g.lineWidth=2;g.strokeRect(17,15,27,36);
         g.fillStyle='#c0c6cc';g.fillRect(24,26,16,7);g.fillRect(30,32,4,14);}
       break;
-    case 'efsun':{const c=d.id==='e_change'?['#d8fff2','#2fb48c','#0a3a5a']:['#fff4c8','#e0a030','#6a3a0a'];
-      g.shadowColor=c[1];g.shadowBlur=14;const gr=g.createRadialGradient(26,24,3,32,32,22);gr.addColorStop(0,c[0]);gr.addColorStop(.55,c[1]);gr.addColorStop(1,c[2]);g.fillStyle=gr;circ(g,32,32,20);g.shadowBlur=0;
-      g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=2.5;g.beginPath();
-      if(d.id==='e_change'){g.arc(32,32,11,.3,Math.PI*1.3);g.stroke();g.beginPath();g.arc(32,32,5,Math.PI*1.2,Math.PI*2.4);}else{g.moveTo(32,22);g.lineTo(32,42);g.moveTo(22,32);g.lineTo(42,32);}g.stroke();break;}
+    case 'efsun':{const mc=d.col||'#38d8b0';
+      g.shadowColor=mc;g.shadowBlur=14;const gr=g.createRadialGradient(26,24,3,32,32,22);gr.addColorStop(0,'#ffffff');gr.addColorStop(.5,mc);gr.addColorStop(1,'#140c08');g.fillStyle=gr;circ(g,32,32,20);g.shadowBlur=0;
+      g.strokeStyle='rgba(255,255,255,.78)';g.lineWidth=2.5;g.beginPath();
+      if(d.ecat==='add'||d.ecat==='add5'){g.moveTo(32,21);g.lineTo(32,43);g.moveTo(21,32);g.lineTo(43,32);}
+      else if(d.ecat==='clean'){g.moveTo(22,32);g.lineTo(42,32);}
+      else{g.arc(32,32,11,.3,Math.PI*1.3);g.stroke();g.beginPath();g.arc(32,32,5,Math.PI*1.2,Math.PI*2.4);}g.stroke();break;}
     case 'book':
       if(d.id==='b_skill'){g.fillStyle='#8a1e1a';g.fillRect(14,10,34,46);g.fillStyle='#e8d6a8';g.fillRect(44,12,6,42);g.strokeStyle='#e3b95a';g.lineWidth=2;g.strokeRect(17,13,24,40);
         g.fillStyle='#e3b95a';g.beginPath();g.moveTo(29,22);g.lineTo(35,33);g.lineTo(29,44);g.lineTo(23,33);g.closePath();g.fill();}
@@ -1644,8 +1656,57 @@ const countItem=id=>P.inv.reduce((s,it)=>s+(it&&it.id===id?it.count:0),0);
 function takeItem(id,n){if(countItem(id)<n)return false;for(let i=0;i<INV_MAX&&n>0;i++){const it=P.inv[i];if(it&&it.id===id){const t=Math.min(n,it.count);it.count-=t;n-=t;if(it.count<=0)P.inv[i]=null;}}return true;}
 const getRef=r=>!r?null:r.w==='inv'?P.inv[r.i]:P.eq[r.k];
 function setRef(r,v){if(r.w==='inv')P.inv[r.i]=v;else P.eq[r.k]=v;}
-function rollBonus(slot,ex,strong){let pool=BON_BY[slot].filter(k=>!ex.includes(k));if(!pool.length)pool=BON_BY[slot];const k=pick(pool);const b=BONUS[k];
-  return {k,v:Math.max(b.r[0],Math.round(b.r[0]+(b.r[1]-b.r[0])*(strong?.55+R()*.45:Math.pow(R(),1.7))))};}
+function rollBonus(slot,ex,mode){let pool=BON_BY[slot].filter(k=>!ex.includes(k));if(!pool.length)pool=BON_BY[slot];
+  let k;
+  if(mode&&typeof mode==='object'&&mode.pref){const pp=pool.filter(x=>mode.pref.includes(x));k=(pp.length&&R()<.78)?pick(pp):pick(pool);}
+  else k=pick(pool);
+  const b=BONUS[k];let q;
+  if(mode==='perfect')q=.8+R()*.2;
+  else if(mode===true||mode==='strong')q=.55+R()*.45;
+  else if(mode&&typeof mode==='object'&&mode.min!=null)q=mode.min+R()*(1-mode.min);
+  else q=Math.pow(R(),1.7);
+  return {k,v:Math.max(b.r[0],Math.round(b.r[0]+(b.r[1]-b.r[0])*q))};}
+function efsunCanUse(it,eid){if(!it)return false;const d=ITEMS[it.id],ed=ITEMS[eid];if(!d||!d.slot||!ed||ed.type!=='efsun')return false;
+  if(eid==='e_add')return it.bonus.length<4;
+  if(eid==='e_kutsama')return it.bonus.length<5;
+  if(eid==='e_yukselt')return it.bonus.length>0&&it.bonus.some(b=>BONUS[b.k]&&b.v<BONUS[b.k].r[1]);
+  if(eid==='e_kilit')return it.bonus.length>=2;
+  if(eid==='e_sil')return it.bonus.length>=1;
+  return true;}
+function applyEfsun(it,eid){const d=ITEMS[it.id],ed=ITEMS[eid];if(!d||!d.slot||!ed||ed.type!=='efsun')return false;
+  const fix=(d.fixed||[]).map(f=>f.k),col=ed.col||'#6cf0c4';
+  if(eid==='e_add'){if(it.bonus.length>=4){log('Nesne Takviyesi en fazla 4 efsun ekler. 5. yuva için Kutsama Küresi kullan!','bad');AU.play('err');return false;}
+    if(!takeItem(eid,1))return false;it.bonus.push(rollBonus(d.slot,it.bonus.map(b=>b.k).concat(fix)));
+    log(`${itName(it)} yeni bir efsun kazandı (${it.bonus.length}/4).`,'item');AU.play('upOk',{v:.6});burst(P.x,P.y-30,col,18,120,.6);}
+  else if(eid==='e_kutsama'){if(it.bonus.length>=5){log('Bu eşya zaten 5/5 efsuna sahip.','bad');AU.play('err');return false;}
+    if(!takeItem(eid,1))return false;it.bonus.push(rollBonus(d.slot,it.bonus.map(b=>b.k).concat(fix),'strong'));
+    log(`${itName(it)} Kutsama Küresi ile güçlü bir efsun kazandı (${it.bonus.length}/5)!`,'gold');AU.play('upOk');burst(P.x,P.y-30,col,26,150,.75);}
+  else if(eid==='e_yukselt'){if(!it.bonus.length){log('Yükseltilecek efsun yok.','bad');AU.play('err');return false;}
+    if(!it.bonus.some(b=>BONUS[b.k]&&b.v<BONUS[b.k].r[1])){log('Tüm efsunlar zaten en üst değerde!','sys');AU.play('err');return false;}
+    if(!takeItem(eid,1))return false;
+    for(const b of it.bonus){const bd=BONUS[b.k];if(!bd||b.v>=bd.r[1])continue;const inc=Math.max(1,Math.round((bd.r[1]-b.v)*rnd(.24,.40)));b.v=Math.min(bd.r[1],b.v+inc);}
+    log(`${itName(it)} efsun değerleri yükseldi!`,'gold');AU.play('upOk');burst(P.x,P.y-30,col,24,140,.7);}
+  else if(eid==='e_kilit'){if(it.bonus.length<2){log('1. efsunu korumak için eşyada en az 2 efsun olmalı.','bad');AU.play('err');return false;}
+    if(!takeItem(eid,1))return false;const keep=it.bonus[0],n=it.bonus.length;it.bonus=[keep];
+    for(let k=1;k<n;k++)it.bonus.push(rollBonus(d.slot,it.bonus.map(b=>b.k).concat(fix)));
+    log(`${itName(it)}: 1. efsun korundu, diğer ${n-1} efsun yenilendi.`,'item');AU.play('buff');burst(P.x,P.y-30,col,22,130,.65);}
+  else if(eid==='e_sil'){if(!it.bonus.length){log('Temizlenecek efsun yok.','bad');AU.play('err');return false;}
+    if(!takeItem(eid,1))return false;let wi=0,wq=2;
+    it.bonus.forEach((b,i)=>{const bd=BONUS[b.k];const q=bd?(b.v-bd.r[0])/Math.max(1,bd.r[1]-bd.r[0]):0;if(q<wq){wq=q;wi=i;}});
+    const rm=it.bonus.splice(wi,1)[0];log(`${itName(it)}: en zayıf efsun (${bonusTxt(rm)}) arındırıldı.`,'sys');AU.play('whoosh');burst(P.x,P.y-30,col,16,110,.55);}
+  else if(eid==='e_gokturk'){if(!takeItem(eid,1))return false;const n=Math.max(4,it.bonus.length);it.bonus=[];
+    for(let k=0;k<n;k++)it.bonus.push(rollBonus(d.slot,it.bonus.map(b=>b.k).concat(fix),'perfect'));
+    log(`${itName(it)} Gök Tengri Efsun Mührü ile kusursuz güçlendi!`,'gold');AU.play('level');burst(P.x,P.y-30,col,34,180,.9);}
+  else if(eid==='e_rare'){if(!takeItem(eid,1))return false;const n=Math.max(2,it.bonus.length);it.bonus=[];
+    for(let k=0;k<n;k++)it.bonus.push(rollBonus(d.slot,it.bonus.map(b=>b.k).concat(fix),'strong'));
+    log(`${itName(it)} Ejderha Efsunu ile güçlendi.`,'gold');AU.play('upOk');burst(P.x,P.y-30,col,26,150,.7);}
+  else if(ed.pref){if(!takeItem(eid,1))return false;const n=Math.max(2,it.bonus.length);it.bonus=[];
+    for(let k=0;k<n;k++)it.bonus.push(rollBonus(d.slot,it.bonus.map(b=>b.k).concat(fix),{pref:ed.pref,min:.5}));
+    log(`${itName(it)} ${ed.name} ile yeniden efsunlandı.`,'gold');AU.play('upOk');burst(P.x,P.y-30,col,24,140,.7);}
+  else{if(!takeItem(eid,1))return false;const n=Math.max(1,it.bonus.length);it.bonus=[];
+    for(let k=0;k<n;k++)it.bonus.push(rollBonus(d.slot,it.bonus.map(b=>b.k).concat(fix)));
+    log(`${itName(it)} yeniden efsunlandı.`,'item');AU.play('buff');burst(P.x,P.y-30,col,18,120,.6);}
+  calc();refreshUI();return true;}
 function bestFor(slot,L,cls){let c=Object.values(ITEMS).filter(d=>d.slot===slot&&!d.uq&&d.lvl<=Math.max(1,L)&&(slot!=='weapon'||d.cls.includes(cls)));
   if(!c.length)c=Object.values(ITEMS).filter(d=>d.slot===slot&&!d.uq&&(slot!=='weapon'||d.cls.includes(cls)));c.sort((a,b)=>b.lvl-a.lvl);return c;}
 function genEquip(L,good){const slot=pick(['weapon','weapon','weapon','armor','helmet','shield','shoes','neck','ear','brace']);
@@ -1755,7 +1816,7 @@ function rollLoot(m){if(m.ore){const o=[{item:mkItem(m.ore,{count:rint(1,2)})}];
   if(R()<(m.metin?.24:m.boss?.65:el?.11:.009))out.push({item:genEquip(L+(big?1:0),el||m.boss)});
   if(m.zone===4||(m.d&&m.d.mat==='m_ice'))if(R()<(big?.65:.07))out.push({item:mkItem('m_ice',{count:big?rint(1,3):1})});
   if(m.boss&&R()<.18)out.push({item:genEquip(L+2,true)});
-  if(R()<(m.metin?.10:m.boss?.32:el?.02:.0018))out.push({item:mkItem(R()<.75?'e_change':'e_add')});
+  if(R()<(m.boss?.04:(m.metin&&L>=20)?.008:0))out.push({item:mkItem(R()<.70?'e_change':R()<.92?'e_add':'e_kutsama')});
   if(R()<(m.metin?.08:m.boss?.26:el?.02:.002))out.push({item:mkItem(R()<.65?'s_bless':'s_manual')});
   if(R()<(m.metin?.07:m.boss?.24:el?.008:.0005))out.push({item:mkItem('b_skill')});
   if(L>=18&&R()<(m.metin?.025:m.boss?.14:0))out.push({item:mkItem('b_soul')});
@@ -4619,7 +4680,7 @@ function teleHtml(){let h=`<p class="say">"Ruh kapılarını açabilirim. Bir be
 function boxPreview(k){if(!DG_DROPS[k])return '';return `<div class="ct" style="margin-top:4px">İçinden çıkabilir: ${DG_DROPS[k].filter(e=>e[0]!=='box_mk'&&e[0]!=='box_sp').map(e=>ITEMS[e[0]].name).join(', ')}</div>`;}
 function openBox(k){const pool=DG_DROPS[k].filter(e=>!ITEMS[e[0]].type.startsWith('box'));const got=[];const L=MD[DG[k].boss].lvl;
   const gold=Math.round(rint(L*120,L*260));P.gold+=gold;
-  const n=rint(2,3);for(let i=0;i<n;i++){let tot=0;for(const e of pool)tot+=e[2]+.05;let r=R()*tot,pickE=pool[0];for(const e of pool){r-=e[2]+.05;if(r<=0){pickE=e;break;}}
+  const n=rint(2,3);for(let i=0;i<n;i++){let tot=0;const wt=e=>ITEMS[e[0]].type==='efsun'?e[2]*.5:e[2]+.05;for(const e of pool)tot+=wt(e);let r=R()*tot,pickE=pool[0];for(const e of pool){r-=wt(e);if(r<=0){pickE=e;break;}}
     const id=pickE[0],d=ITEMS[id];const it=d.slot?genUnique(id):mkItem(id,{count:d.type==='mat'?rint(2,5):1});if(addItem(it))got.push(it);}
   AU.play('upOk');burst(P.x,P.y-30,'#ffd56b',36,200,.9,3.4);fx.push({k:'pillar',x:P.x,y:P.y,t:.9,max:.9,col:'#ffd56b'});
   toast(ITEMS[k==='monkey'?'box_mk':k==='temple'?'box_tp':'box_sp'].name,got.map(itName).join(' · ')||'Boş çıktı');log(`Sandıktan: ${fmt(gold)} Yang${got.length?', '+got.map(itName).join(', '):''}`,'gold');refreshUI();}
@@ -4717,9 +4778,7 @@ function renderInv(){
     if(d.type==='pbook')acts.push(`<button class="btn pri" data-act="use">Oku</button>`);
     if((d.type==='pot'||d.type==='elixir')&&sel.w==='inv')acts.push(`<button class="btn" data-act="quick">Hızlı slota koy</button>`);
     if(d.type==='book')acts.push(`<button class="btn" data-open="skill">Beceriler penceresinde oku</button>`);
-    if(d.slot){const ec=countItem('e_change'),ea=countItem('e_add'),er=countItem('e_rare');
-      if(ec)acts.push(`<button class="btn" data-act="efsun">Nesne Efsunu (${ec})</button>`);if(er)acts.push(`<button class="btn" data-act="efsunR">Ejderha Efsunu (${er})</button>`);
-      if(ea&&it.bonus.length<5)acts.push(`<button class="btn" data-act="takviye">Nesne Takviyesi (${ea})</button>`);
+    if(d.slot){for(const eid of EFSUN_IDS){const c=countItem(eid);if(c&&efsunCanUse(it,eid))acts.push(`<button class="btn" data-act="efsun:${eid}">${ITEMS[eid].name} (${c})</button>`);}
       if(it.sock&&it.sock.includes(null))for(const s in STONES){const n=countItem(s);if(n)acts.push(`<button class="btn" data-act="stone:${s}">${STONES[s].n} tak (${n})</button>`);}}
     if(isOpen('shop')&&sel.w==='inv')acts.push(`<button class="btn" data-act="sell">Sat · ${fmt(sellPrice(it))} Yang</button>`);
     if(isOpen('smith')&&d.slot)acts.push(`<button class="btn" data-act="tosmith">Demirciye koy</button>`);
@@ -4845,9 +4904,10 @@ function invAction(a){if(a==='desel'){sel=null;dropConfirm=false;if(isOpen('inv'
     else if(d.type==='gold'){takeItem(it.id,1);const g=Math.round(rint(800,2400)*(1+P.lvl/12));P.gold+=g;AU.play('coin');burst(P.x,P.y-20,'#ffd56b',16,90,.5);log(`Keseden ${fmt(g)} Yang çıktı.`,'gold');}
     else if(d.type==='pet'){if(P.pet){log('Zaten bir yoldaşın var.','sys');return;}takeItem(it.id,1);P.pet=true;PET.x=P.x-30;PET.y=P.y;toast('Ruh tilkisi seninle','Yerdeki ganimetleri senin için toplayacak');AU.play('heal');}
     refreshUI();return;}
-  if(a==='efsun'){if(!takeItem('e_change',1))return;const n=Math.max(1,it.bonus.length);it.bonus=[];for(let k=0;k<n;k++)it.bonus.push(rollBonus(d.slot,it.bonus.map(b=>b.k)));log(`${itName(it)} yeniden efsunlandı.`,'item');AU.play('buff');burst(P.x,P.y-30,'#6cf0c4',18,120,.6);calc();refreshUI();return;}
-  if(a==='efsunR'){if(!takeItem('e_rare',1))return;const n=Math.max(2,it.bonus.length);it.bonus=[];for(let k=0;k<n;k++)it.bonus.push(rollBonus(d.slot,it.bonus.map(b=>b.k).concat((d.fixed||[]).map(f=>f.k)),true));log(`${itName(it)} Ejderha Efsunu ile güçlendi.`,'gold');AU.play('upOk');burst(P.x,P.y-30,'#ffb45a',26,150,.7);calc();refreshUI();return;}
-  if(a==='takviye'){if(it.bonus.length>=5||!takeItem('e_add',1))return;it.bonus.push(rollBonus(d.slot,it.bonus.map(b=>b.k)));log(`${itName(it)} yeni bir efsun kazandı.`,'item');AU.play('upOk',{v:.6});burst(P.x,P.y-30,'#ffd56b',18,120,.6);calc();refreshUI();return;}
+  if(a==='efsun'){applyEfsun(it,'e_change');return;}
+  if(a==='efsunR'){applyEfsun(it,'e_rare');return;}
+  if(a==='takviye'){applyEfsun(it,'e_add');return;}
+  if(a.startsWith('efsun:')){applyEfsun(it,a.slice(6));return;}
   if(a.startsWith('stone:')){const s=a.slice(6);const idx=it.sock?it.sock.indexOf(null):-1;if(idx<0||!takeItem(s,1))return;it.sock[idx]=s;log(`${STONES[s].n} yuvaya takıldı.`,'item');AU.play('stone',{v:.6});calc();refreshUI();return;}
   if(a==='sell'){P.gold+=sellPrice(it);log(`${itName(it)} satıldı: ${fmt(sellPrice(it))} Yang`,'gold');AU.play('coin');setRef(sel,null);sel=null;refreshUI();return;}
   if(a==='tosmith'){smithSel={...sel};smithMsg={t:'',ok:true};renderSmith();return;}
@@ -5194,9 +5254,8 @@ function itemActions(ref){const it=getRef(ref);if(!it)return [];const d=ITEMS[it
   if(['pot','horse','pet','elixir','rbook','fbook','tele','box','pbook','gold'].includes(d.type))A.push([d.type==='box'||d.type==='gold'?'Aç':/book|tele/.test(d.type)?'Oku':'Kullan','use','pri']);
   if((d.type==='pot'||d.type==='elixir')&&ref.w==='inv')A.push(['Hızlı slota koy','quick']);
   if(d.type==='book')A.push(['Beceriler penceresini aç','open:skill']);
-  if(d.slot){const ec=countItem('e_change'),ea=countItem('e_add'),er=countItem('e_rare');
-    A.push([`Nesne Efsunu${ec?' ('+ec+')':''}`,ec?'efsun':'',ec?'':'off']);if(er)A.push([`Ejderha Efsunu (${er})`,'efsunR']);
-    A.push([`Nesne Takviyesi${ea?' ('+ea+')':''}`,ea&&it.bonus.length<5?'takviye':'',ea&&it.bonus.length<5?'':'off']);
+  if(d.slot){let anyE=0;for(const eid of EFSUN_IDS){const c=countItem(eid);if(c){anyE=1;const ok=efsunCanUse(it,eid);A.push([`${ITEMS[eid].name} (${c})`,ok?'efsun:'+eid:'',ok?'':'off']);}}
+    if(!anyE)A.push(['Efsun Kağıdı yok (Marketten al)','','off']);
     if(it.sock&&it.sock.includes(null))for(const s in STONES){const n=countItem(s);if(n)A.push([`${STONES[s].n} tak (${n})`,'stone:'+s]);}
     if(isOpen('smith'))A.push(['Demirciye koy (yükselt)','tosmith']);}
   if(isOpen('shop')&&ref.w==='inv')A.push([`Sat · ${fmt(sellPrice(it))} Yang`,'sell']);
@@ -5257,7 +5316,7 @@ function handleDrop(ref,el){const it=getRef(ref);if(!it||!el)return;const d=ITEM
   const si=el.closest('[data-inv]'),se=el.closest('[data-eq]'),sq=el.closest('[data-hot^="f"]');
   if(si){const j=+si.dataset.inv;if(ref.w==='inv'){const i=ref.i;if(i===j)return;const o=P.inv[j];
       if(o&&ITEMS[o.id]&&ITEMS[o.id].slot&&(d.type==='efsun'||d.type==='stone')){sel={w:'inv',i:j};
-        if(d.type==='efsun'){const act=it.id==='e_rare'?'efsunR':it.id==='e_add'?'takviye':'efsun';invAction(act);return;}
+        if(d.type==='efsun'){invAction('efsun:'+it.id);return;}
         if(d.type==='stone'&&STONES[it.id]){invAction('stone:'+it.id);return;}}
       if(o&&o.id===it.id&&d.stack&&o.count<200){const a=Math.min(200-o.count,it.count);o.count+=a;it.count-=a;if(it.count<=0)P.inv[i]=null;}else{P.inv[j]=it;P.inv[i]=o||null;}
       sel={w:'inv',i:j};AU.play('pick',{v:.4});refreshUI();return;}
@@ -5265,7 +5324,7 @@ function handleDrop(ref,el){const it=getRef(ref);if(!it||!el)return;const d=ITEM
     if(ITEMS[o.id].slot===ref.k){equipIdx(j);return;}log('Önce boş bir yuvaya bırak.','bad');AU.play('err');return;}
   if(se){const k=se.dataset.eq;if(ref.w==='eq'){return;}
     if(P.eq[k]&&(d.type==='efsun'||d.type==='stone')){sel={w:'eq',k};
-      if(d.type==='efsun'){const act=it.id==='e_rare'?'efsunR':it.id==='e_add'?'takviye':'efsun';invAction(act);return;}
+      if(d.type==='efsun'){invAction('efsun:'+it.id);return;}
       if(d.type==='stone'&&STONES[it.id]){invAction('stone:'+it.id);return;}}
     if(d.slot!==k){log('Bu eşya oraya takılamaz.','bad');AU.play('err');return;}equipIdx(ref.i);return;}
   if(sq){const k=+sq.dataset.hot[1];if(d.type!=='pot'&&d.type!=='elixir'){log('Hızlı slota yalnızca iksir ve güçlendirme konabilir.','bad');AU.play('err');return;}P.qs=P.qs||[null,null,null,null];
@@ -5351,8 +5410,8 @@ function fishTick(dt){if(!FISH.on)return;if(P.dead||P.moving||P.mounted||state!=
     const HR=heroOf(P);const p=FISH.line.geometry.attributes.position;let hx,hy,hz;if(HR&&HR.hR){HR.hR.grip.getWorldPosition(_uv2);hx=_uv2.x;hy=_uv2.y+.9;hz=_uv2.z;}else{hx=P.x*U;hy=hW(P.x,P.y)+1.6;hz=P.y*U;}
     for(let i=0;i<9;i++){const t=i/8;p.setXYZ(i,lerp(hx,wx,t),lerp(hy,wy+.05,t)-Math.sin(Math.PI*t)*(FISH.bite?.05:.35),lerp(hz,wz,t));}p.needsUpdate=true;}}
 // ---- daily login chest (7-day streak)
-const DAILY=[{gold:20000,t:'20.000 Yang'},{items:[['p_red_l',10],['p_blue_l',10]],t:'10 Büyük Kırmızı + 10 Büyük Mavi İksir'},{items:[['e_change',3]],t:'3 Efsun Nesnesi'},{items:[['s_bless',2]],t:'2 Kutsama Kâğıdı'},
-  {gold:80000,items:[['e_add',2]],t:'80.000 Yang + 2 Takviye Nesnesi'},{items:[['x_purple',2],['x_green',2]],t:'Hız iksirleri'},{items:[['box_gold',1],['e_rare',1]],t:'Altın Sandık + Ejderha Efsunu'}];
+const DAILY=[{gold:20000,t:'20.000 Yang'},{items:[['p_red_l',10],['p_blue_l',10]],t:'10 Büyük Kırmızı + 10 Büyük Mavi İksir'},{items:[['s_manual',2]],t:'2 Demirci El Kitabı'},{items:[['s_bless',2]],t:'2 Kutsama Kâğıdı'},
+  {gold:80000,items:[['s_bless',2]],t:'80.000 Yang + 2 Kutsama Kâğıdı'},{items:[['x_purple',2],['x_green',2]],t:'Hız iksirleri'},{items:[['box_gold',1],['e_change',1]],t:'Altın Kese + 1 Nesne Efsunu'}];
 function dayKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function dailyCheck(){if(!P||state!=='play')return;const k=dayKey();P.daily=P.daily||{last:null,streak:0};if(P.daily.last===k)return;
   const y=new Date(Date.now()-864e5),yk=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();P.daily.streak=P.daily.last===yk?(P.daily.streak%7)+1:1;P.daily.last=k;

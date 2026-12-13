@@ -94,12 +94,12 @@ function evRaid(where,types0){const [gx,gy]=(EVR[where]||EVR.yongan)();const typ
   const same=()=>EV.cur&&EV.cur.f&&EV.cur.f.raid&&EV.cur.f.raid[0]===where;
   wave(8,0);setTimeout(()=>{if(same())wave(8,1);},90e3);setTimeout(()=>{if(same()){wave(6,2);const L=mkMob(types[types.length-1],gx*T,gy*T,{temp:1});L.elite=true;L.hp=L.maxHp=L.maxHp*6;L.size*=1.3;L.raid=1;L.raidBoss=1;mobs.push(L);list.push(L);toast('Baskın Lideri','Elit lider saldırıyor!');}},180e3);
   EV.raid={list,left:()=>list.filter(m=>!m.dead).length};}
-// ganimet / altın / tecrübe çarpanları + 10.14 zorluk: eşya düşme şansı %30 daha az, tecrübe %20 daha az (marketin değeri için)
+// ganimet / altın / tecrübe çarpanları
 {const rl=rollLoot;rollLoot=function(m){const f=EV.cur&&EV.cur.f||{};const db=S.dropB||0,gb=S.goldB||0;if(!m.ore&&(f.drop||f.gold)){S.dropB=(1+db)*(f.drop||1)-1;S.goldB=gb+((f.gold||1)-1)*100;}
   let out;try{out=rl(m);}finally{S.dropB=db;S.goldB=gb;}
   if(!m.boss&&!m.metin&&!m.raidBoss)out=out.filter(o=>!(o.item&&ITEMS[o.item.id]&&(ITEMS[o.item.id].slot)&&R()<.3));
   if(m.raidBoss){out.push({item:genEquip(m.lvl+4,true)});out.push({gold:Math.round(m.lvl*120)});}return out;};}
-{const ge=gainExp;gainExp=function(n){const f=EV.cur&&EV.cur.f||{};let k=.8*(f.exp||1);if(f.zx&&P&&f.zx[0].includes(zoneW(P.x,P.y)))k*=f.zx[1];return ge(Math.max(1,Math.round(n*k)));};}
+{const ge=gainExp;gainExp=function(n){const f=EV.cur&&EV.cur.f||{};let k=(f.exp||1);if(f.zx&&P&&f.zx[0].includes(zoneW(P.x,P.y)))k*=f.zx[1];return ge(Math.max(1,Math.round(n*k)));};}
 // zorluk
 {const mm=mkMob;mkMob=function(type,x,y,o={}){const m=mm(type,x,y,o);try{if(!m.boss&&!(m.d&&m.d.dg)){if(!m.elite&&!o.temp&&R()<.025){m.elite=true;m.hp=m.maxHp=m.maxHp*3;m.atk=m.atk.map(v=>Math.round(v*1.4));m.size*=1.14;m.exp*=3;}
     m.hp=m.maxHp=Math.round(m.maxHp*1.15);m.atk=m.atk.map(v=>Math.round(v*1.2));}}catch(e){}return m;};}
