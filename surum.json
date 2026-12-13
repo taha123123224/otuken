@@ -1,7 +1,7 @@
 {
-  "surum": "10.55.4",
-  "tarih": "2026-12-13T10:24:10.000Z",
-  "notlar": "Alt menü ve tüm açılan pencereler tek tip üst seviye bronz-altın MMORPG standardına yükseltildi: 128px boyamalı yüksek detaylı menü ve başlık simgeleri, kabartma beceri/hızlı erişim konsolu, Envanter, Karakter, Beceriler, Görevler/Destan, Demirci, Dükkânlar, Topluluk ve Yardım pencerelerinde tek tip Cinzel Decorative başlıklar, dövme bronz kartlar ve dengeli yerleşim",
+  "surum": "10.55.5",
+  "tarih": "2026-12-13T10:46:19.000Z",
+  "notlar": "Referans Metin2 koyu ejderha-altın arayüz temasına yükseltildi: alt menü iki yanında alevli döküm ejderha başları, oyma antik-altın simgeler, keskin ejderha pençesi pencere ve sohbet çerçeveleri, alev halkalı portre, kanatlı bar/mini harita ve gömme değer kutuları",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 1991367,
-      "sha256": "044bd1d4dfffb139708187a55edd17ad820d4ff4511c3ece7175d4c30fcb8980"
+      "boyut": 1992807,
+      "sha256": "0dd39d54c74f436410e3b53447059584ce3228ecf5131c65d251d879da65079c"
     },
     {
       "yol": "site/bg.webp",
@@ -596,5 +596,5 @@
       "sha256": "ce3671075f7d8f1a5eb1695e459d0abfd785df9c152db2f6fef06ec59da64690"
     }
   ],
-  "not": "Alt menü ve tüm açılan pencereler tek tip üst seviye bronz-altın MMORPG standardına yükseltildi: 128px boyamalı yüksek detaylı menü ve başlık simgeleri, kabartma beceri/hızlı erişim konsolu, Envanter, Karakter, Beceriler, Görevler/Destan, Demirci, Dükkânlar, Topluluk ve Yardım pencerelerinde tek tip Cinzel Decorative başlıklar, dövme bronz kartlar ve dengeli yerleşim"
+  "not": "Referans Metin2 koyu ejderha-altın arayüz temasına yükseltildi: alt menü iki yanında alevli döküm ejderha başları, oyma antik-altın simgeler, keskin ejderha pençesi pencere ve sohbet çerçeveleri, alev halkalı portre, kanatlı bar/mini harita ve gömme değer kutuları"
 }
