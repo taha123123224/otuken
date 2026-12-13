@@ -42,7 +42,25 @@ function tkAttach(R,o){const src=TK.src[o.tkf];const sc=SkeletonUtils.clone(src.
   if(R.CL){for(const s of ['hR','hL'])if(R[s]&&R[s].grip)R[s].grip.removeFromParent();for(const s of ['hR','hL'])if(R[s])for(const j of R[s].J)j.b.quaternion.copy(j.q0);
     R.root.updateMatrixWorld(true);R.hR=handRig(R,1);R.hL=handRig(R,-1);try{ualHeroRest(R);}catch(e){}}
   R.root.updateMatrixWorld(true);R.root.getWorldQuaternion(_tkq).invert();const pairs=[];let nb=0;
-  for(const [u,h] of HC_MAP){const ub=bones[u],hh=hb(h);if(!ub||!hh)continue;const h0i=_tkq.clone().multiply(hh.getWorldQuaternion(new THREE.Quaternion())).invert(),u0=_tkq.clone().multiply(ub.getWorldQuaternion(new THREE.Quaternion()));pairs.push({u:ub,h:hh,h0i,u0});if(!/_0\d_[lr]$/.test(u))nb=pairs.length;}
+  // Tripo gövdeleri geniş A-pozuyla (uyluk/kaval 7-11° dışa ayrık) gelir; u0 dinlenme açısı düzeltilerek bacaklar doğal dik hizaya getirilir
+  const legCorr={};
+  try{
+    const xAx=new THREE.Vector3(1,0,0);
+    for(const s of ['l','r']){
+      const th=bones['thigh_'+s],ca=bones['calf_'+s],ft=bones['foot_'+s];
+      if(!th||!ca||!ft)continue;
+      const pT=rl(th),pC=rl(ca),pF=rl(ft);
+      const aT=Math.atan2(pC.z-pT.z,Math.max(.05,pT.y-pC.y));
+      const aS=Math.atan2(pF.z-pC.z,Math.max(.05,pC.y-pF.y));
+      // Sadece gerçekten dışa ayrık (A-poz) bacakları düzelt; dik gelen modelleri (örn. z_nin_2) bozma
+      const cT=clamp(aT*.95,-.24,.24),cS=clamp(aS*.95,-.24,.24);
+      if(Math.abs(cT)>.015)legCorr['thigh_'+s]=new THREE.Quaternion().setFromAxisAngle(xAx,cT);
+      if(Math.abs(cS)>.015)legCorr['calf_'+s]=new THREE.Quaternion().setFromAxisAngle(xAx,cS);
+    }
+  }catch(e){}
+  for(const [u,h] of HC_MAP){const ub=bones[u],hh=hb(h);if(!ub||!hh)continue;const h0i=_tkq.clone().multiply(hh.getWorldQuaternion(new THREE.Quaternion())).invert();
+    let u0=_tkq.clone().multiply(ub.getWorldQuaternion(new THREE.Quaternion()));if(legCorr[u])u0.premultiply(legCorr[u]);
+    pairs.push({u:ub,h:hh,h0i,u0});if(!/_0\d_[lr]$/.test(u))nb=pairs.length;}
   R.body.visible=false;if(R.head)R.head.visible=false;if(R._bf)for(const f of Object.values(R._bf))f.traverse(m=>{if(m.isMesh)m.visible=false;});
   R.hc={sc,holder,bones,pairs,mats,skinned,pel:bones.pelvis,sx:'m',nb,tk:1};
   hcHead(R,Object.assign({},o,{cls:'tk'}),{sx:'m'});

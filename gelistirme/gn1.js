@@ -18,5 +18,7 @@ function gnGait(R,st,dt){if(!R||!R.hc||!R.bones||!R.bones.Hips||st.mount||st.dea
     gnRot(R,b.LeftArm,0,0,-.08*m-.05*id);gnRot(R,b.RightArm,0,0,.08*m+.05*id);}
   else{const yw=Math.cos(ph);
     gnRot(R,b.Spine,.05*m,-yw*.05*m,0);gnRot(R,b.Spine2||b.Spine1,0,-yw*.09*m,0);
-    gnRot(R,b.LeftArm,0,0,.06*m+.04*id);gnRot(R,b.RightArm,0,0,-.06*m-.04*id);}}
+    gnRot(R,b.LeftArm,0,0,.06*m+.04*id);gnRot(R,b.RightArm,0,0,-.06*m-.04*id);}
+  // Koşarken/yürürken uylukları çok hafif merkez çizgisine toplayarak doğal dar adımlı koşu hattı sağla
+  if(m>.02&&b.LeftUpLeg&&b.RightUpLeg){const tuck=.028*m;gnRot(R,b.LeftUpLeg,-tuck,0,0);gnRot(R,b.RightUpLeg,tuck,0,0);}}
 {const ah=animHero;animHero=function(R,st,dt){const r=ah(R,st,dt);try{gnGait(R,st,Math.min(.05,typeof FRAMEDT!=='undefined'&&FRAMEDT>0?FRAMEDT:.016));}catch(e){}return r;};}
