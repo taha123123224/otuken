@@ -136,58 +136,89 @@ function ic2Gift(g){g.save();g.translate(32,36);g.fillStyle=ic2Lin(g,-16,0,16,0,
   g.fillStyle=ic2Lin(g,-3,0,3,0,[[0,'#ffe080'],[1,'#c08a18']]);g.fillRect(-3,-12,6,27);g.beginPath();g.rect(-3,-12,6,27);ic2Ink(g,.8);
   for(const s of [-1,1]){g.beginPath();g.moveTo(0,-12);g.bezierCurveTo(s*14,-24,s*16,-12,0,-12);g.fillStyle='#f0c040';g.fill();ic2Ink(g,1);}g.restore();ic2Spark(g,46,18,3.5);}
 function ic2Efsun(g,id,col){const c=col||'#38d8b0';
-  if(id==='e_change'){ic2Halo(g,'#38d8b0',.55);ic2Coin(g,'#38d8b0','#d8a03a');return;}
-  if(id==='e_rare'){ic2Halo(g,'#ff5a3a',.62);ic2Coin(g,'#ff5a3a','#f0c050');
-    g.save();g.translate(32,33);g.fillStyle='#fff4c8';g.shadowColor='#ff4a20';g.shadowBlur=6;
-    g.beginPath();g.moveTo(0,-8);g.bezierCurveTo(6,-3,6,4,0,8);g.bezierCurveTo(-6,4,-6,-3,0,-8);g.closePath();g.fill();g.restore();return;}
-  if(id==='e_kutsama'){ic2Halo(g,'#48e5ff',.65);g.save();g.translate(32,33);
-    // dış altın halka
-    g.strokeStyle=ic2Lin(g,-18,-18,18,18,[[0,'#fff2b0'],[.5,'#e0a83a'],[1,'#7a4a12']]);g.lineWidth=2.4;
-    g.beginPath();g.ellipse(0,0,20,10,-.55,0,TAU);g.stroke();
-    // parlayan küre
-    g.shadowColor='#48e5ff';g.shadowBlur=12;
-    g.fillStyle=ic2Rad(g,-4,-5,2,16,[[0,'#ffffff'],[.35,'#7ef2ff'],[.75,'#1e88c8'],[1,'#0a2848']]);
-    g.beginPath();g.arc(0,0,14.5,0,TAU);g.fill();g.shadowBlur=0;ic2Ink(g,1.3);
-    // ön halka yayı + 4 uçlu yıldız
-    g.strokeStyle='#ffe28a';g.lineWidth=2;g.beginPath();g.ellipse(0,0,20,10,.55,0,Math.PI);g.stroke();
-    g.fillStyle='#ffffff';g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?2.4:7.5;i?g.lineTo(Math.cos(a)*r,Math.sin(a)*r):g.moveTo(Math.cos(a)*r,Math.sin(a)*r);}g.closePath();g.fill();
-    g.restore();ic2Spark(g,47,16,3.8);return;}
-  if(id==='e_gokturk'){ic2Halo(g,'#ffe478',.72);g.save();g.translate(32,33);
-    // güneş ışını tacı
-    g.shadowColor='#ffd24a';g.shadowBlur=10;g.fillStyle=ic2Rad(g,0,0,4,23,[[0,'#fff8d0'],[.6,'#e8b43a'],[1,'#7a4a10']]);
-    g.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8,r=i%2?15.5:22;i?g.lineTo(Math.cos(a)*r,Math.sin(a)*r):g.moveTo(Math.cos(a)*r,Math.sin(a)*r);}g.closePath();g.fill();g.shadowBlur=0;ic2Ink(g,1.2);
-    // koyu obsidyen merkez + altın Göktürk güneş mührü
-    g.fillStyle=ic2Rad(g,-2,-2,1,12,[[0,'#3a2818'],[1,'#100a06']]);g.beginPath();g.arc(0,0,12,0,TAU);g.fill();ic2Ink(g,1);
-    g.strokeStyle='#ffe896';g.lineWidth=1.8;g.beginPath();g.arc(0,0,7.5,0,TAU);g.stroke();
-    g.fillStyle='#fff4c0';g.beginPath();g.moveTo(0,-7);g.lineTo(4.5,0);g.lineTo(0,7);g.lineTo(-4.5,0);g.closePath();g.fill();
-    g.restore();ic2Spark(g,49,15,4);ic2Spark(g,15,49,2.8);return;}
-  // Parşömen efsun kağıtları: her çeşide özel renkli mühür + parlak amblem
-  ic2Halo(g,c,.58);ic2Scroll(g,c,ic2Shade(c,-.15));
+  if(id==='e_change'){ic2Halo(g,'#38d8b0',.68);ic2Coin(g,'#38d8b0','#e5b548');
+    g.save();g.translate(32,33);g.rotate(-.2);
+    g.strokeStyle='rgba(255,255,255,.78)';g.lineWidth=1.5;g.beginPath();g.arc(0,0,15.5,0,TAU);g.stroke();
+    g.restore();ic2Spark(g,17,47,2.6,'#9effe6');return;}
+  if(id==='e_rare'){ic2Halo(g,'#ff5a3a',.72);ic2Coin(g,'#ff4a28','#f2c352');
+    g.save();g.translate(32,33);
+    g.fillStyle=ic2Lin(g,0,-10,0,9,[[0,'#fff8d6'],[.45,'#ffbe48'],[1,'#d82818']]);
+    g.shadowColor='#ff4a18';g.shadowBlur=9;
+    g.beginPath();g.moveTo(0,-10.5);g.bezierCurveTo(7,-4.5,7.5,4,0,9.5);g.bezierCurveTo(-7.5,4,-7,-4.5,0,-10.5);g.closePath();g.fill();
+    g.fillStyle='#ffffff';g.beginPath();g.moveTo(0,-5.5);g.bezierCurveTo(3,-1.5,3,2.5,0,5);g.bezierCurveTo(-3,2.5,-3,-1.5,0,-5.5);g.closePath();g.fill();
+    g.restore();ic2Spark(g,48,16,3.8,'#ffe29a');ic2Spark(g,16,48,2.5,'#ff9468');return;}
+  if(id==='e_kutsama'){ic2Halo(g,'#48e5ff',.78);g.save();g.translate(32,33);
+    // arka altın usturlap halkası
+    g.strokeStyle=ic2Lin(g,-20,-12,20,12,[[0,'#fff5c0'],[.5,'#e0a83a'],[1,'#7a4a12']]);g.lineWidth=2.6;
+    g.beginPath();g.ellipse(0,0,22,10.5,-.52,0,TAU);g.stroke();
+    g.strokeStyle='rgba(255,232,160,.65)';g.lineWidth=1.2;g.beginPath();g.ellipse(0,0,22,10.5,.52,Math.PI,TAU);g.stroke();
+    // parlayan kristal küre
+    g.shadowColor='#48e5ff';g.shadowBlur=16;
+    g.fillStyle=ic2Rad(g,-4,-5,1.5,16,[[0,'#ffffff'],[.28,'#b6fbff'],[.62,'#28b8e8'],[.88,'#105c96'],[1,'#061c36']]);
+    g.beginPath();g.arc(0,0,15,0,TAU);g.fill();g.shadowBlur=0;ic2Ink(g,1.3);
+    // iç ışık kıvrımı
+    g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.1;g.beginPath();g.arc(0,0,11.5,-.9,.5);g.stroke();
+    // ön usturlap halkası
+    g.strokeStyle=ic2Lin(g,-20,4,20,-4,[[0,'#ffe89a'],[.5,'#fff7d6'],[1,'#b87c24']]);g.lineWidth=2.4;
+    g.beginPath();g.ellipse(0,0,22,10.5,.52,0,Math.PI);g.stroke();
+    // 8 köşeli kutsal yıldız
+    g.fillStyle='#ffffff';g.shadowColor='#9ef6ff';g.shadowBlur=8;
+    g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?2.4:8.8;i?g.lineTo(Math.cos(a)*r,Math.sin(a)*r):g.moveTo(Math.cos(a)*r,Math.sin(a)*r);}g.closePath();g.fill();
+    ic2Shine(g,-6,-6,4.5,2.2,-.7,.85);
+    g.restore();ic2Spark(g,49,15,4.2,'#d6fbff');ic2Spark(g,15,49,2.8,'#fff4c0');return;}
+  if(id==='e_gokturk'){ic2Halo(g,'#ffe478',.85);g.save();g.translate(32,33);
+    // 16 ışınlı imparatorluk güneş tacı
+    g.shadowColor='#ffd24a';g.shadowBlur=14;
+    g.fillStyle=ic2Rad(g,-2,-2,4,24,[[0,'#fffce0'],[.45,'#f7c952'],[.8,'#b87c1c'],[1,'#5e3808']]);
+    g.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8,r=i%2?15.5:23.5;i?g.lineTo(Math.cos(a)*r,Math.sin(a)*r):g.moveTo(Math.cos(a)*r,Math.sin(a)*r);}g.closePath();g.fill();g.shadowBlur=0;ic2Ink(g,1.2);
+    // çift altın çerçeve + obsidyen merkez
+    g.fillStyle=ic2Rad(g,-3,-3,1,13,[[0,'#42301e'],[.7,'#1a110a'],[1,'#090604']]);g.beginPath();g.arc(0,0,13,0,TAU);g.fill();ic2Ink(g,1.1);
+    g.strokeStyle='#ffe896';g.lineWidth=1.6;g.beginPath();g.arc(0,0,10.5,0,TAU);g.stroke();
+    g.strokeStyle='rgba(255,224,120,.55)';g.lineWidth=.9;g.beginPath();g.arc(0,0,7.2,0,TAU);g.stroke();
+    // Göktürk güneş kristali
+    g.fillStyle=ic2Lin(g,-5,-8,5,8,[[0,'#ffffff'],[.45,'#ffe888'],[1,'#c88418']]);g.shadowColor='#ffe066';g.shadowBlur=8;
+    g.beginPath();g.moveTo(0,-8.5);g.lineTo(5.2,0);g.lineTo(0,8.5);g.lineTo(-5.2,0);g.closePath();g.fill();
+    g.fillStyle='#ffffff';g.beginPath();g.moveTo(0,-4.2);g.lineTo(2.4,0);g.lineTo(0,4.2);g.lineTo(-2.4,0);g.closePath();g.fill();
+    g.restore();ic2Spark(g,50,14,4.5,'#fff8d6');ic2Spark(g,14,50,3.2,'#ffd86b');ic2Spark(g,50,48,2.4,'#fff');return;}
+  // Özel kraliyet parşömen efsun kağıtları: renkli rün çerçevesi, kabartmalı mühür rozeti ve benzersiz amblem
+  ic2Halo(g,c,.68);ic2Scroll(g,c,ic2Shade(c,-.12));
   g.save();g.translate(32,33);g.rotate(-.18);
-  // merkez rozet yuvası
-  g.fillStyle='rgba(18,12,8,.76)';g.beginPath();g.arc(0,0,9.5,0,TAU);g.fill();
-  g.strokeStyle=ic2Shade(c,.45);g.lineWidth=1.4;g.stroke();
-  g.strokeStyle=ic2Shade(c,.65);g.fillStyle=ic2Shade(c,.65);g.lineWidth=2.1;g.lineCap='round';g.lineJoin='round';
-  g.shadowColor=c;g.shadowBlur=7;
-  if(id==='e_add'){// + işareti
-    g.beginPath();g.moveTo(0,-5.5);g.lineTo(0,5.5);g.moveTo(-5.5,0);g.lineTo(5.5,0);g.stroke();}
-  else if(id==='e_yukselt'){// çift yukarı ok
-    g.beginPath();g.moveTo(-4.8,1);g.lineTo(0,-4.5);g.lineTo(4.8,1);g.moveTo(-4.8,5.5);g.lineTo(0,0);g.lineTo(4.8,5.5);g.stroke();}
-  else if(id==='e_kilit'){// kilit sembolü
-    g.beginPath();g.arc(0,-2.2,3.2,Math.PI,0);g.stroke();
-    g.fillRect(-4.5,-1.5,9,6.8);g.fillStyle='#1a0e24';g.beginPath();g.arc(0,1.6,1.3,0,TAU);g.fill();}
-  else if(id==='e_savas'){// çapraz kılıçlar
-    g.beginPath();g.moveTo(-5.2,5.2);g.lineTo(5.2,-5.2);g.moveTo(5.2,5.2);g.lineTo(-5.2,-5.2);
-    g.moveTo(-4.5,2.5);g.lineTo(-2.5,4.5);g.moveTo(4.5,2.5);g.lineTo(2.5,4.5);g.stroke();}
-  else if(id==='e_avci'){// avcı pençe / hedef
-    g.beginPath();g.arc(0,0,5.2,0,TAU);g.moveTo(0,-7);g.lineTo(0,-3.5);g.moveTo(0,3.5);g.lineTo(0,7);g.moveTo(-7,0);g.lineTo(-3.5,0);g.moveTo(3.5,0);g.lineTo(7,0);g.stroke();}
-  else if(id==='e_zirh'){// kalkan
-    g.beginPath();g.moveTo(0,-6);g.lineTo(5.5,-3.2);g.lineTo(4.5,2.4);g.lineTo(0,6.2);g.lineTo(-4.5,2.4);g.lineTo(-5.5,-3.2);g.closePath();g.stroke();}
-  else if(id==='e_buyu'){// 6 köşeli büyü yıldızı
-    g.beginPath();g.moveTo(0,-6);g.lineTo(5.2,3);g.lineTo(-5.2,3);g.closePath();g.moveTo(0,6);g.lineTo(5.2,-3);g.lineTo(-5.2,-3);g.closePath();g.lineWidth=1.4;g.stroke();}
-  else if(id==='e_sil'){// arındırma hilali / X temizleme
-    g.beginPath();g.moveTo(-4.5,-4.5);g.lineTo(4.5,4.5);g.moveTo(4.5,-4.5);g.lineTo(-4.5,4.5);g.stroke();}
-  g.restore();ic2Spark(g,46,18,3.2);}
+  // iç parlak kenar süsü
+  g.strokeStyle=hexA(ic2Shade(c,.35),.75);g.lineWidth=1.1;g.strokeRect(-13.5,-11.5,27,23);
+  // 8 köşeli altın-obsidyen mühür rozeti
+  g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=6;
+  g.fillStyle=ic2Rad(g,-2,-2,1,11.5,[[0,'#2e2218'],[.65,'#150e0a'],[1,'#090604']]);
+  g.beginPath();g.arc(0,0,10.8,0,TAU);g.fill();g.shadowBlur=0;
+  g.strokeStyle=ic2Lin(g,-10,-10,10,10,[[0,'#fff2c0'],[.45,ic2Shade(c,.45)],[1,ic2Shade(c,-.35)]]);g.lineWidth=1.8;g.stroke();
+  g.strokeStyle=hexA(ic2Shade(c,.6),.45);g.lineWidth=.8;g.beginPath();g.arc(0,0,8.4,0,TAU);g.stroke();
+  // amblem
+  g.strokeStyle=ic2Shade(c,.72);g.fillStyle=ic2Shade(c,.72);g.lineWidth=2.2;g.lineCap='round';g.lineJoin='round';
+  g.shadowColor=c;g.shadowBlur=9;
+  if(id==='e_add'){// kabartmalı altın +
+    g.beginPath();g.moveTo(0,-6);g.lineTo(0,6);g.moveTo(-6,0);g.lineTo(6,0);g.stroke();
+    g.fillStyle='#fff';g.beginPath();g.arc(0,0,1.6,0,TAU);g.fill();}
+  else if(id==='e_yukselt'){// çift yükselme oku + kıvılcım
+    g.beginPath();g.moveTo(-5.2,1);g.lineTo(0,-5);g.lineTo(5.2,1);g.moveTo(-5.2,5.8);g.lineTo(0,-.2);g.lineTo(5.2,5.8);g.stroke();}
+  else if(id==='e_kilit'){// detaylı altın asma kilit
+    g.beginPath();g.arc(0,-2.6,3.4,Math.PI,0);g.stroke();
+    g.fillStyle=ic2Lin(g,-5,-2,5,6,[[0,'#fff2c8'],[.5,ic2Shade(c,.4)],[1,ic2Shade(c,-.3)]]);
+    g.beginPath();g.roundRect(-4.8,-1.8,9.6,7.4,1.6);g.fill();g.fillStyle='#140a1e';g.beginPath();g.arc(0,1.4,1.4,0,TAU);g.fill();g.fillRect(-.6,1.8,1.2,2.4);}
+  else if(id==='e_savas'){// çapraz savaşçı kılıçları + kabza
+    g.beginPath();g.moveTo(-5.6,5.6);g.lineTo(5.6,-5.6);g.moveTo(5.6,5.6);g.lineTo(-5.6,-5.6);g.stroke();
+    g.lineWidth=1.8;g.strokeStyle='#ffe496';g.beginPath();g.moveTo(-5,2.2);g.lineTo(-2.2,5);g.moveTo(5,2.2);g.lineTo(2.2,5);g.stroke();}
+  else if(id==='e_avci'){// avcı nişangahı + merkez parlama
+    g.lineWidth=1.7;g.beginPath();g.arc(0,0,5.2,0,TAU);g.moveTo(0,-7.4);g.lineTo(0,-3.2);g.moveTo(0,3.2);g.lineTo(0,7.4);g.moveTo(-7.4,0);g.lineTo(-3.2,0);g.moveTo(3.2,0);g.lineTo(7.4,0);g.stroke();
+    g.fillStyle='#fff';g.beginPath();g.arc(0,0,1.5,0,TAU);g.fill();}
+  else if(id==='e_zirh'){// kale kalkanı + orta kabartma
+    g.beginPath();g.moveTo(0,-6.4);g.lineTo(5.8,-3.4);g.lineTo(4.8,2.6);g.lineTo(0,6.6);g.lineTo(-4.8,2.6);g.lineTo(-5.8,-3.4);g.closePath();g.stroke();
+    g.lineWidth=1.2;g.beginPath();g.moveTo(0,-4.5);g.lineTo(0,4.8);g.moveTo(-3.5,-1);g.lineTo(3.5,-1);g.stroke();}
+  else if(id==='e_buyu'){// 6 köşeli büyü mührü + merkez kristal
+    g.lineWidth=1.45;g.beginPath();g.moveTo(0,-6.5);g.lineTo(5.6,3.2);g.lineTo(-5.6,3.2);g.closePath();g.moveTo(0,6.5);g.lineTo(5.6,-3.2);g.lineTo(-5.6,-3.2);g.closePath();g.stroke();
+    g.fillStyle='#fff';g.beginPath();g.arc(0,0,1.6,0,TAU);g.fill();}
+  else if(id==='e_sil'){// arındırma hilali & temizleme çarpısı
+    g.lineWidth=1.9;g.beginPath();g.moveTo(-4.8,-4.8);g.lineTo(4.8,4.8);g.moveTo(4.8,-4.8);g.lineTo(-4.8,4.8);g.stroke();
+    g.lineWidth=1.1;g.beginPath();g.arc(0,0,6.8,-.5,2.2);g.stroke();}
+  g.restore();ic2Spark(g,47,16,3.6,'#fff');ic2Spark(g,16,46,2.2,ic2Shade(c,.5));}
 // ---------- dağıtıcı ----------
 const IC2_STONE=id=>typeof STONES!=='undefined'&&STONES[id]?STONES[id].c:'#8fd0ff';
 function ic2Draw(g,d){const id=d.id,t=d.type;
