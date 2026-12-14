@@ -6,7 +6,7 @@
 
 const ROOMS = new Set(['lobby', 'ch1', 'ch2', 'ch3', 'ch4']);
 const MAX_MSG = 131072;            // bytes per incoming message (full monster/Metin snapshots & shared drops)
-const RATE = 240, BURST = 600;     // messages per second per connection (18 Hz fast delta movement + 12 Hz mob sync + AoE combat)
+const RATE = 180, BURST = 480;     // messages per second per connection (smooth real-time sync + AoE combat)
 const UID_RE = /^[A-Za-z0-9_-]{8,48}$/;
 const COLS = { players: 300, clans: 300 };
 
@@ -98,7 +98,7 @@ export class Dunya {
     if (url.pathname.startsWith('/hesap/')) { await this.ensureMigrated(); return this.hesap(req, url); }
     if (url.pathname.startsWith('/admin/')) { await this.ensureMigrated(); return this.admin(req, url); }
     const pair = new WebSocketPair(); const [client, server] = Object.values(pair);
-    const st = { peer: rid(), uid: null, name: '', hid: false, rooms: {}, subs: {}, tk: BURST, tt: Date.now() };
+    const st = { peer: rid(), uid: null, name: '', rooms: {}, subs: {}, tk: BURST, tt: Date.now() };
     this.ctx.acceptWebSocket(server);
     server.serializeAttachment(st);
     this.conns.set(st.peer, { ws: server, st });
@@ -175,14 +175,14 @@ export class Dunya {
   conn(ws) { const st = ws.deserializeAttachment(); let c = st && this.conns.get(st.peer); if (!c && st) { c = { ws, st }; this.conns.set(st.peer, c); } return c; }
   inRoom(r) { const out = []; for (const c of this.conns.values()) if (c.st.uid && c.st.rooms[r] !== undefined) out.push(c); return out; }
   bcast(r, o, except) { const s = JSON.stringify(o); for (const c of this.inRoom(r)) if (c.st.peer !== except) this.send(c.ws, s); }
-  // js = join order; always prefer an active (visible/foreground) peer as authoritative host so background/throttled tabs NEVER freeze mobs
-  peerOf(c, r) { return { peer: c.st.peer, by: c.st.uid, pr: c.st.rooms[r] || {}, js: (c.st.js && c.st.js[r]) || 0, hid: c.st.hid ? 1 : 0 }; }
+  // js = join order; the oldest peer in a channel is the single authoritative host for monsters/Metins/ores
+  peerOf(c, r) { return { peer: c.st.peer, by: c.st.uid, pr: c.st.rooms[r] || {}, js: (c.st.js && c.st.js[r]) || 0 }; }
   roomHost(r) {
     if (r === 'lobby') return null;
     let best = null;
     for (const c of this.inRoom(r)) {
-      const js = (c.st.js && c.st.js[r]) || 0, hid = c.st.hid ? 1 : 0;
-      if (!best || hid < best.hid || (hid === best.hid && (js < best.js || (js === best.js && c.st.peer < best.peer)))) best = { peer: c.st.peer, js, hid };
+      const js = (c.st.js && c.st.js[r]) || 0;
+      if (!best || js < best.js || (js === best.js && c.st.peer < best.peer)) best = { peer: c.st.peer, js };
     }
     return best ? best.peer : null;
   }
@@ -238,22 +238,12 @@ export class Dunya {
         return;
       }
       case 'leave': { const r = String(m.r); if (st.rooms[r] !== undefined) this.leaveRoom(c, r); return; }
-      case 'vis': {
-        const hid = !!m.hid;
-        if (st.hid === hid) return;
-        st.hid = hid; this.save(c);
-        for (const r of Object.keys(st.rooms || {})) {
-          if (r === 'lobby') continue;
-          this.bcast(r, { t: 'host', r, host: this.roomHost(r) });
-        }
-        return;
-      }
       case 'hclaim': {
         const r = String(m.r || ''); if (!ROOMS.has(r) || r === 'lobby' || st.rooms[r] === undefined) return;
         const cur = this.roomHost(r), stale = String(m.stale || '');
         if (!cur || cur !== stale || cur === st.peer) return;
         const now = Date.now(); this._hct = this._hct || {};
-        if (now - (this._hct[r] || 0) < 1500) return;
+        if (now - (this._hct[r] || 0) < 3000) return;
         this._hct[r] = now;
         const old = this.conns.get(cur);
         if (old && old.st.rooms[r] !== undefined) { old.st.js = old.st.js || {}; old.st.js[r] = ++this.jseq; this.save(old); }
@@ -265,17 +255,6 @@ export class Dunya {
         const cur = st.rooms[r]; for (const k in m.pr) { if (m.pr[k] === null) delete cur[k]; else cur[k] = m.pr[k]; }
         const tNow = Date.now(); if (tNow - (st._sv || 0) > 10000) { st._sv = tNow; this.save(c); }
         this.bcast(r, { t: 'pp', r, peer: st.peer, by: st.uid, pr: cur }, st.peer);
-        return;
-      }
-      case 'mv': {
-        const r = String(m.r || '');
-        const cur = st.rooms[r];
-        if (cur === undefined) return;
-        const x = Math.round(+m.x), y = Math.round(+m.y);
-        if (!isFinite(x) || !isFinite(y)) return;
-        const f = Math.round((+m.f || 0) * 100) / 100, mv = m.m ? 1 : 0;
-        if (cur.p && typeof cur.p === 'object') { cur.p.x = x; cur.p.y = y; cur.p.f = f; cur.p.m = mv; }
-        this.bcast(r, { t: 'pmv', r, p: st.peer, x, y, f, m: mv }, st.peer);
         return;
       }
       case 'emit': {
