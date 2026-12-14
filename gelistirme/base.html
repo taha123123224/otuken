@@ -5167,16 +5167,16 @@ async function sendChat(text,ch){text=cleanName(text,120);if(!text)return;if(ch=
   if(!SOC.room){if(!SOC.chatWarned){SOC.chatWarned=1;log(window.OTUKEN_SURUM?'Sunucuya bağlı değilsin; mesajın diğer oyunculara ulaşmadı.':'Sohbet diğer oyunculara yalnızca oyun claude.ai\'de paylaşıldığında ulaşır.','sys');}return;}
   try{await (ch==='clan'?SOC.room:CR()).emit('chat',{ch,k:ch==='clan'?P.clan.id:ch==='party'?SOC.party.id:null,n:P.name,t:text});}catch(e){if(e&&e.code==='not_permitted'&&!SOC.chatWarned){SOC.chatWarned=1;log('Sohbet göndermek için oyunda "Katkıda bulunan" erişimin olmalı.','bad');}}}
 // ---- per-frame (split fast 18 Hz delta movement `mv` + event-driven full presence `pres`)
-let presAcc=0,mvAcc=0,presKa=0,lastPres='',lastMv='',flushAcc=0;
+let presAcc=0,mvAcc=0,presKa=0,lastPres='',lastPresMv='',lastMv='',flushAcc=0;
 function socPushPresNow(){if(!SOC.room||state!=='play'||!P)return;
   const w=P.eq.weapon?ITEMS[P.eq.weapon.id]:null,a=P.eq.armor?ITEMS[P.eq.armor.id]:null;
   const rx=Math.round(P.x),ry=Math.round(P.y),rf=Math.round(P.face*100)/100,rm=P.moving?1:0;
   const pr={u:SOC.uid,n:P.name,c:P.cls,l:P.lvl,x:rx,y:ry,f:rf,m:rm,mt:P.mounted?1:0,pet:P.pet?1:0,pk:P.pet?(P.petK||'tilki'):null,sw:P.swingN||0,an:P.anim?P.anim.k+':'+(P.animN||0):null,d:P.dead?1:0,hv:P.effects&&P.effects.some(e=>e.id==='x_hava')?1:0,up:[P.eq.armor?P.eq.armor.plus:0,P.eq.helmet?P.eq.helmet.plus:0],
     w:w?[w.sub,w.tier,P.eq.weapon.plus,a?a.tier:0]:null,k:P.clan&&!P.clan.local?P.clan.id:null,pt:SOC.party?SOC.party.id:null,hp:Math.round(P.hp/S.maxHp*100)};
   const meta=Object.assign({},pr,{x:0,y:0,f:0,m:0});
-  const mKey=JSON.stringify(meta);
-  if(mKey===lastPres)return;
-  lastPres=mKey;lastMv=rx+','+ry+','+rf+','+rm;CR().presence({p:pr}).catch(()=>{});}
+  const mKey=JSON.stringify(meta),mk=rx+','+ry+','+rf+','+rm;
+  if(mKey===lastPres&&(mk===lastPresMv||presKa<.9))return;
+  lastPres=mKey;lastPresMv=mk;lastMv=mk;presKa=0;CR().presence({p:pr}).catch(()=>{});}
 function socPushMvNow(){if(!SOC.room||state!=='play'||!P||!lastPres)return;
   if(typeof NET==='undefined'||!NET.ready||!NET.send)return;
   const rx=Math.round(P.x),ry=Math.round(P.y),rf=Math.round(P.face*100)/100,rm=P.moving?1:0;
@@ -5188,7 +5188,7 @@ function socTick(dt){if(SOC.tpT>0)SOC.tpT-=dt;if(P&&P.sayT>0)P.sayT-=dt;
     const gx=clamp(o.tx+(o.vx||0)*lead,0,MW*T),gy=clamp(o.ty+(o.vy||0)*lead,0,MH*T);
     const dx=gx-o.x,dy=gy-o.y,d=hyp(dx,dy);
     if(d>480){o.x=o.tx;o.y=o.ty;o.vx=0;o.vy=0;}else{const k=Math.min(1,dt*16);o.x+=dx*k;o.y+=dy*k;}
-    if(o.tf!=null){const df=typeof angDiff==='function'?angDiff(o.f||0,o.tf):(o.tf-(o.f||0));o.f=(o.f||0)+df*Math.min(1,dt*16);}
+    if(o.tf!=null){const df=typeof angDiff==='function'?angDiff(o.tf,o.f||0):(o.tf-(o.f||0));o.f=(o.f||0)+df*Math.min(1,dt*16);}
     o.moving=o.m||d>2.5;if(o.moving)o.walk+=dt*(o.mt?11:9);if(o.swing>0)o.swing=Math.max(0,o.swing-dt*4.5);if(o.anim){o.anim.t+=dt;if(o.anim.t>(ANIM_DUR[o.anim.k]||.5))o.anim=null;}if(o.sayT>0)o.sayT-=dt;
     if(o.pet){const ptx=o.x-Math.cos(o.f||0)*34-Math.sin(o.f||0)*18,pty=o.y-Math.sin(o.f||0)*34+Math.cos(o.f||0)*18;
       if(o.px==null||hyp(ptx-o.px,pty-o.py)>360){o.px=ptx;o.py=pty;o.pface=o.f||0;o.pwalk=0;o.pmv=false;}
@@ -5714,7 +5714,7 @@ function mpReqSync(full){if(!MOB.room||MOB.host||!P||state!=='play')return;
   mpEmit('msync',{x:Math.round(P.x),y:Math.round(P.y),full:full?1:0});}
 function mpPackState(m){return [mobNid(m),Math.round(m.x),Math.round(m.y),Math.max(0,Math.round(m.hp)),Math.round((m.face||0)*100),(m.dead?1:0)|(m.aggro?2:0)|(m.moving?4:0)|(m.cast?8:0),m._swN||0];}
 function mpSendSnapshot(toPeer,tx,ty){if(!MOB.host||!MOB.active||!toPeer)return;
-  if(isFinite(tx)&&isFinite(ty))MOB.peerPos.set(toPeer,{x:tx,y:ty,t:now});
+  if(isFinite(tx)&&isFinite(ty)){MOB.peerPos.set(toPeer,{x:tx,y:ty,t:now});const o=typeof SOC!=='undefined'&&SOC.others&&SOC.others.get(toPeer);if(o&&hyp(o.tx-tx,o.ty-ty)>80){o.tx=tx;o.ty=ty;o.x=tx;o.y=ty;}}
   const desc=[],st=[];
   for(const m of mobs){
     if(m.duel||(m.dead&&(m.metin||m.temp)))continue;
@@ -5861,7 +5861,7 @@ function mirrorUpdate(dt){for(let k=mobs.length-1;k>=0;k--){const m=mobs[k];
     if(m.dots&&m.dots.length){for(const d of m.dots){d.t-=dt;d.acc+=dt;if(d.acc>=.5){d.acc-=.5;hitMob(m,d.pow,{magic:true,silent:true});}}m.dots=m.dots.filter(d=>d.t>0);}
     if(m.slow>0)m.slow-=dt;
     if(m.nx!=null){const dx=m.nx-m.x,dy=m.ny-m.y,d=hyp(dx,dy);if(d>400){m.x=m.nx;m.y=m.ny;}else{const kk=Math.min(1,dt*15);m.x+=dx*kk;m.y+=dy*kk;}
-      if(m.nf!=null){const df=typeof angDiff==='function'?angDiff(m.face||0,m.nf):(m.nf-(m.face||0));m.face=(m.face||0)+df*Math.min(1,dt*15);}
+      if(m.nf!=null){const df=typeof angDiff==='function'?angDiff(m.nf,m.face||0):(m.nf-(m.face||0));m.face=(m.face||0)+df*Math.min(1,dt*15);}
       m.moving=m.netMove||d>2;if(m.moving)m.walk+=dt*(m.spd||60)*.09;}}
   if(P&&state==='play'){
     if(hyp(P.x-MOB.syncX,P.y-MOB.syncY)>350)mpReqSync(false);
@@ -5884,9 +5884,9 @@ function mpOnHost(r){if(!r||r!==SOC.chRoom||state!=='play'||!NET.ready||!NET.pee
   const act0=!!(pCnt>1&&r.peers.has(NET.peer));
   if(!act0){if(!MOB.host){MOB.host=true;mpTakeover();}MOB.active=false;MOB.hostPeer=null;return;}
   const hp=mpHostOf(r);const isHost=!hp||hp===NET.peer;
-  if(isHost){const wasMirror=!MOB.host;MOB.active=true;MOB.host=true;MOB.hostPeer=NET.peer;
+  if(isHost){const wasMirror=!MOB.host,wasOff=!MOB.active;MOB.active=true;MOB.host=true;MOB.hostPeer=NET.peer;
     if(wasMirror){mpTakeover();log('Bu kanalın sunucu eşitlemesini devraldın.','sys');}
-    else{MOB.fullT=0;MOB.sendT=0;}
+    else if(wasOff||MOB._pc!==pCnt){MOB._pc=pCnt;MOB.fullT=0;MOB.sendT=0;}
     return;}
   const changed=MOB.host||MOB.hostPeer!==hp||!MOB.active;
   MOB.active=true;MOB.host=false;MOB.hostPeer=hp;
