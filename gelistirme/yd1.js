@@ -22,6 +22,12 @@ function ydBuild(k){const Y=YD[k]||YD.tilki;if(!Y.m||typeof ANI==='undefined'||!
 function ydDraw(){const k=P.petK||'tilki';const PR=useModel(PET,'pet:'+k+'#'+(typeof BN!=='undefined'?BN.v:0)+(ANI.ready?'a':''),()=>ydBuild(k));place3(PR,PET.x,PET.y);
   if(PR.ydK){const mv=Math.hypot(PET.x-(PET._px||PET.x),PET.y-(PET._py||PET.y))>.3;PET._walk=(PET._walk||0)+(mv?FRAMEDT*9:0);try{PR.ydAnim({face:PET.face,walk:PET._walk,moving:mv});}catch(e){}}else animPet(PR,{face:PET.face});
   PET._px=PET.x;PET._py=PET.y;}
+// çizim (diğer çevrimiçi oyuncuların yoldaşları)
+function ydDrawOther(o){if(!o||!o.pet||o.d||typeof OPET==='undefined')return;const k=(o.pk&&YD[o.pk])?o.pk:'tilki';
+  let pk=OPET.get(o);if(!pk){pk={};OPET.set(o,pk);}
+  const PR=useModel(pk,'pet:'+k+'#'+(typeof BN!=='undefined'?BN.v:0)+(ANI.ready?'a':''),()=>ydBuild(k));
+  const px=o.px!=null?o.px:o.x-30,py=o.py!=null?o.py:o.y;place3(PR,px,py);
+  if(PR.ydK){try{PR.ydAnim({face:o.pface!=null?o.pface:(o.f||0),walk:o.pwalk||0,moving:!!o.pmv});}catch(e){}}else animPet(PR,{face:o.pface!=null?o.pface:(o.f||0)});}
 // yön: hareket yönüne döner
 {const up=updatePet;updatePet=function(dt){const x0=PET.x,y0=PET.y;up(dt);const dx=PET.x-x0,dy=PET.y-y0;if(Math.hypot(dx,dy)>.4)PET.face=Math.atan2(dy,dx);};}
 // pasif güçler
@@ -32,7 +38,7 @@ function ydDraw(){const k=P.petK||'tilki';const PR=useModel(PET,'pet:'+k+'#'+(ty
 {const ia=invAction;invAction=function(a){try{if(a==='use'){const it=getRef(sel),d=it&&ITEMS[it.id];if(d&&d.type==='pet'){const k=d.petK||'tilki';P.pets=P.pets||[];
       if(!P.pets.includes(k))P.pets.push(k);
       takeItem(it.id,1);sel=null;
-      P.pet=true;P.petK=k;PET.x=P.x-30;PET.y=P.y;calc();toast(YD[k].n+' seninle',YD[k].bt+' · ganimetleri toplar');AU.play('heal');try{save();}catch(e){}try{renderInv();}catch(e){}return;}}}catch(e){console.warn('yd',e);}return ia(a);};}
+      P.pet=true;P.petK=k;PET.x=P.x-30;PET.y=P.y;calc();toast(YD[k].n+' seninle',YD[k].bt+' · ganimetleri toplar');AU.play('heal');lastPres='';if(typeof socPushPresNow==='function')socPushPresNow();try{save();}catch(e){}try{renderInv();}catch(e){}return;}}}catch(e){console.warn('yd',e);}return ia(a);};}
 // Market: yoldaş satın alınınca hemen açılır ve çağrılır; sahip olunan yoldaşlar "Çağır / Aktif" gösterir
 {const pb=ptBuy;ptBuy=function(id){const m=MK.find(x=>x.id===id);
   if(!m||!(id==='m_pet'||id.startsWith('m_pet_'))||!P)return pb.apply(this,arguments);
@@ -49,9 +55,10 @@ function ydDraw(){const k=P.petK||'tilki';const PR=useModel(PET,'pet:'+k+'#'+(ty
     try{AU.play('heal');}catch(e){}
     ptToast(YD[k].n+' alındı ve çağrıldı! ('+YD[k].bt+')');
     log(`${YD[k].n} yoldaşın oldu! B veya Y tuşuyla yoldaş değiştirebilirsin.`,'gold');
+    lastPres='';if(typeof socPushPresNow==='function')socPushPresNow();
     try{save();ptRender();ptBtns();if(typeof refreshUI==='function')refreshUI();}catch(e){}};};}
 // yoldaş değiştirme: karakter penceresinde küçük liste (sahip olunanlar)
-function ydSwitch(k){if(!P.pets||!P.pets.includes(k))return;P.petK=k;P.pet=true;calc();toast(YD[k].n+' çağrıldı',YD[k].bt);try{save();}catch(e){}}
+function ydSwitch(k){if(!P.pets||!P.pets.includes(k))return;P.petK=k;P.pet=true;calc();toast(YD[k].n+' çağrıldı',YD[k].bt);lastPres='';if(typeof socPushPresNow==='function')socPushPresNow();try{save();}catch(e){}}
 addEventListener('keydown',e=>{if(e.code!=='KeyY'||!P||state!=='play'||(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)))return;const L=P.pets&&P.pets.length?P.pets:(P.pet?['tilki']:[]);if(L.length<2)return;
   const i=L.indexOf(P.petK||'tilki');ydSwitch(L[(i+1)%L.length]);});
 // eski kayıtlar: yoldaşı olan herkes Ruh Tilkisi'ne sahip

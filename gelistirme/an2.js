@@ -12,10 +12,16 @@ const A2_MELEE={sword:1,big:1,saber:1,axe:1,gaxe:1,dagger:1,gdag:1,spear:1,blade
 // kök uzayında (x ileri, y yukarı) bir yönü dünya yönüne çevir
 function a2Dir(R,x,y,z,out){return out.set(x,y,z).normalize().applyQuaternion(R.root.getWorldQuaternion(_a2q2));}
 function a2Ride(R,st,isMe){const b=R.bones;if(!b||!b.LeftUpLeg||!b.Hips)return;R.root.updateMatrixWorld(true);
-  // binici yüksekliği: kalça eyerin hemen üstünde
-  if(isMe){const H=typeof HORSEK!=='undefined'&&LIVE.get(HORSEK);const sd=H&&H.R&&H.R.saddle;if(sd){sd.getWorldPosition(_a2v);b.Hips.getWorldPosition(_a2v2);
-      const ly=_a2v.y+.17-_a2v2.y;R.root.worldToLocal(_a2v);const hl=R.root.worldToLocal(_a2v2.clone());A2.seatDy+=(ly-A2.seatDy)*.5;A2.seatDx+=(clamp(_a2v.x-hl.x+.04,-.9,.9)-A2.seatDx)*.5;A2.seatDz=(A2.seatDz||0)+(clamp(_a2v.z-hl.z,-.4,.4)-(A2.seatDz||0))*.5;}}
-  R.pose.position.y+=A2.seatDy;R.pose.position.x+=A2.seatDx;R.pose.position.z+=(A2.seatDz||0);R.root.updateMatrixWorld(true);
+  // binici yüksekliği: yerel ve diğer tüm oyuncular kendi bineklerinin eyerine tam oturur
+  const H=st&&st.mountR?st.mountR:(isMe&&typeof HORSEK!=='undefined'&&LIVE.get(HORSEK)?LIVE.get(HORSEK).R:null);
+  const sd=H&&H.saddle;
+  if(sd){sd.updateMatrixWorld(true);sd.getWorldPosition(_a2v);b.Hips.getWorldPosition(_a2v2);
+    const ly=_a2v.y+.17-_a2v2.y;R.root.worldToLocal(_a2v);const hl=R.root.worldToLocal(_a2v2.clone());
+    if(R._sDy==null){R._sDy=ly;R._sDx=clamp(_a2v.x-hl.x+.04,-.9,.9);R._sDz=clamp(_a2v.z-hl.z,-.4,.4);}
+    else{R._sDy+=(ly-R._sDy)*.5;R._sDx+=(clamp(_a2v.x-hl.x+.04,-.9,.9)-R._sDx)*.5;R._sDz+=(clamp(_a2v.z-hl.z,-.4,.4)-R._sDz)*.5;}
+    if(isMe){A2.seatDy=R._sDy;A2.seatDx=R._sDx;A2.seatDz=R._sDz;}}
+  const sdy=R._sDy!=null?R._sDy:(A2.seatDy||.56),sdx=R._sDx!=null?R._sDx:(A2.seatDx||0),sdz=R._sDz!=null?R._sDz:(A2.seatDz||0);
+  R.pose.position.y+=sdy;R.pose.position.x+=sdx;R.pose.position.z+=sdz;R.root.updateMatrixWorld(true);
   const lz=(bn)=>{bn.getWorldPosition(_a2v);R.root.worldToLocal(_a2v);return _a2v.z>=0?1:-1;};const sL=lz(b.LeftUpLeg),sR=-sL;
   const bob=st.moving?Math.sin((st.walk||0)*1.1)*.05:0;
   for(const [u,l,f,s] of [[b.LeftUpLeg,b.LeftLeg,b.LeftFoot,sL],[b.RightUpLeg,b.RightLeg,b.RightFoot,sR]]){

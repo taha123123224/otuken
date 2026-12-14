@@ -58,8 +58,8 @@ function mtSelect(k,mountNow){
   if(k!=='horse'&&MOUNTS[k]&&MOUNTS[k].glb&&typeof bnLoad==='function')bnLoad(MOUNTS[k].glb);
   if(k==='horse'&&typeof bnLoad==='function')bnLoad('horse');
   if(mountNow){if(!P.mounted)toggleMount();else{P.mounted=false;toggleMount();}}
-  else if(P.mounted){try{if(typeof LIVE!=='undefined'&&typeof HORSEK!=='undefined')LIVE.delete(HORSEK);}catch(e){}}
-  lastPres='';
+  else if(P.mounted){try{if(typeof relModel==='function'&&typeof HORSEK!=='undefined')relModel(HORSEK);}catch(e){}}
+  lastPres='';if(typeof socPushPresNow==='function')socPushPresNow();
   toast('Binek Seçildi',mtName(k)+(P.mounted?' · Biniyorsun!':' · H tuşuyla bin'));
   try{if(typeof refreshUI==='function')refreshUI();if(typeof mtRenderStable==='function')mtRenderStable();save();}catch(e){}
 }
@@ -87,6 +87,7 @@ function mtSelect(k,mountNow){
     ptToast(m.n+' açıldı ve seçildi! H ile bin, B ile değiştir.');
     log(`${MOUNTS[k].n} bineğin oldu! B tuşuyla binek değiştirebilir, H ile binebilirsin.`,'gold');
     if(!P.mounted)try{toggleMount();}catch(e){}
+    lastPres='';if(typeof socPushPresNow==='function')socPushPresNow();
     try{save();ptRender();ptBtns();if(typeof refreshUI==='function')refreshUI();}catch(e){}};};}
 
 // ---- Binek & Yoldaş Ahırı (Binek Değiştirme Paneli — B Tuşu) ----

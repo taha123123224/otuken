@@ -23,7 +23,14 @@ export default {
       return new Response(await r.text(), { headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*' } });
     }
     if (url.pathname.startsWith('/hesap/') || url.pathname.startsWith('/admin/')) {
-      return getDunya(env).fetch(req);
+      try {
+        return await getDunya(env).fetch(req);
+      } catch (e) {
+        return new Response(JSON.stringify({ ok: false, code: 'sunucu_hatasi', err: String(e && e.message || e) }), {
+          status: 500,
+          headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type, authorization', 'access-control-allow-methods': 'GET, POST, PUT, OPTIONS', 'cache-control': 'no-store' }
+        });
+      }
     }
     if (url.pathname === '/ws') {
       if (req.headers.get('Upgrade') !== 'websocket') return new Response('WebSocket bekleniyor', { status: 426 });
@@ -390,14 +397,12 @@ export class Dunya {
     if (ks) await this.ctx.storage.delete('pzk:' + u);
   }
 
-  // heartbeat for the admin panel, relayed to Supabase (the desktop app runs from file:// where direct calls can be blocked)
+  // heartbeat for announcements directly from Durable Object storage (no dead external Supabase dependency)
   async nabiz(c, m) {
-    const now = Date.now(); if (now - (c.st.nb || 0) < 20000 || !this.env.SUPA_URL || !this.env.SUPA_KEY) return; c.st.nb = now;
-    const b = m.b && typeof m.b === 'object' ? m.b : null; if (!b) return;
-    const body = {}; for (const k of ['p_id', 'p_oturum', 'p_ad', 'p_sinif', 'p_sv', 'p_bolge', 'p_durum', 'p_surum', 'p_platform', 'p_sure']) if (b[k] !== undefined) body[k] = b[k];
+    const now = Date.now(); if (now - (c.st.nb || 0) < 15000) return; c.st.nb = now;
     try {
-      const r = await fetch(this.env.SUPA_URL.replace(/\/$/, '') + '/rest/v1/rpc/nabiz', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: this.env.SUPA_KEY }, body: JSON.stringify(body) });
-      const j = r.ok ? await r.json() : null; this.send(c.ws, { t: 'nabiz', j });
+      const duy = await this.ctx.storage.get('_adm_duyuru');
+      this.send(c.ws, { t: 'nabiz', j: { ok: true, duyuru: duy && duy.metin ? duy : null } });
     } catch (e) { this.send(c.ws, { t: 'nabiz', j: null }); }
   }
 
@@ -569,6 +574,8 @@ export class Dunya {
     if (p === '/admin/ozet' && req.method === 'GET') {
       const ch = { lobby: 0, ch1: 0, ch2: 0, ch3: 0, ch4: 0 };
       const byUid = new Map();
+      const clans = await this.col('clans');
+      const clanName = cid => { const c = cid && clans.get(cid); return c && c.name ? String(c.name) : ''; };
       const ensure = uid => {
         let o = byUid.get(uid);
         if (!o) { o = { uid, hesap: '', karakter: '', sinif: '', sv: 0, bolge: '', kanal: '', cevrimici: false, yasak: null, bekleyen: 0, olusturma: 0, son: 0, klan: '' }; byUid.set(uid, o); }
@@ -587,23 +594,27 @@ export class Dunya {
         const o = ensure(uid);
         o.karakter = o.karakter || d.n || '';
         o.sinif = o.sinif || d.c || '';
-        o.sv = Math.max(o.sv, d.lv | 0);
-        o.klan = o.klan || d.clan || '';
-        o.son = Math.max(o.son, d.t || 0);
+        o.sv = Math.max(o.sv, (d.l != null ? d.l : d.lv) | 0);
+        o.klan = o.klan || clanName(d.k) || d.clan || '';
+        o.son = Math.max(o.son, d.seen || d.t || 0);
       }
-      // 3) Şu an çevrimiçi bağlantılar
+      // 3) Şu an çevrimiçi bağlantılar (pr.p içinde gerçek oyun varlığı bulunur)
       for (const { st: cs } of this.conns.values()) {
+        if (!cs || !cs.rooms) continue;
         for (const r in cs.rooms) ch[r] = (ch[r] || 0) + 1;
         if (!cs.uid) continue;
         const o = ensure(cs.uid);
         o.cevrimici = true; o.son = now;
         for (const r of ['ch1', 'ch2', 'ch3', 'ch4', 'lobby']) {
           if (cs.rooms[r] !== undefined) {
-            const pr = cs.rooms[r] || {};
+            const raw = cs.rooms[r] || {};
+            const pr = (raw.p && typeof raw.p === 'object') ? raw.p : raw;
             if (!o.kanal || o.kanal === 'lobby') o.kanal = r;
             if (pr.n) o.karakter = pr.n;
             if (pr.c) o.sinif = pr.c;
-            if (pr.lv) o.sv = pr.lv | 0;
+            const lv = pr.l != null ? pr.l : pr.lv;
+            if (lv) o.sv = lv | 0;
+            if (pr.k) o.klan = clanName(pr.k) || o.klan;
             if (pr.z !== undefined) o.bolge = pr.z;
           }
         }
@@ -641,7 +652,12 @@ export class Dunya {
       if (!uid && hesap) {
         const low = hesap.toLocaleLowerCase('tr');
         for (const { st: cs } of this.conns.values()) {
-          for (const r in cs.rooms) if (cs.rooms[r] && String(cs.rooms[r].n || '').toLocaleLowerCase('tr') === low) { uid = cs.uid; break; }
+          if (!cs || !cs.rooms) continue;
+          for (const r in cs.rooms) {
+            const raw = cs.rooms[r] || {};
+            const pr = (raw.p && typeof raw.p === 'object') ? raw.p : raw;
+            if (String(pr.n || '').toLocaleLowerCase('tr') === low) { uid = cs.uid; break; }
+          }
           if (uid) break;
         }
         if (!uid) {

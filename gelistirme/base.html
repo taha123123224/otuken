@@ -1943,7 +1943,7 @@ function pickupNear(r){let n=0;for(const dr of drops.slice())if(hyp(dr.x-P.x,dr.
 function toggleMount(){if(!P.horse&&!(P.mounts&&P.mounts.length)){log('Bir bineğin yok. Seyis\'ten At Mührü veya Market\'ten Binek alabilirsin.','bad');AU.play('err');return;}if(P.dead)return;
   if(!P.horse&&P.mounts&&P.mounts.length)P.horse=true;
   P.mounted=!P.mounted;const mn=(P.mountK&&typeof MOUNTS!=='undefined'&&MOUNTS[P.mountK])?MOUNTS[P.mountK].n:'At';
-  burst(P.x,P.y-10,'#d9c4a0',16,90,.5);if(P.mounted)AU.play('mount');log(P.mounted?`${mn} bineğine bindin.`:`${mn} bineğinden indin.`);syncMenu();}
+  burst(P.x,P.y-10,'#d9c4a0',16,90,.5);if(P.mounted)AU.play('mount');log(P.mounted?`${mn} bineğine bindin.`:`${mn} bineğinden indin.`);lastPres='';if(typeof socPushPresNow==='function')socPushPresNow();syncMenu();}
 
 // ================= QUESTS =================
 function questKill(t){const q=QUESTS[P.q.i];if(!q||!P.q.active||P.q.c>=q.c)return;if(q.t===t){P.q.c++;if(P.q.c>=q.c){toast('Görev tamamlandı',`${q.n} · Köy Muhafızı'na dön`);AU.play('quest');log(`Görev tamamlandı: ${q.n}. Ödül için Köy Muhafızı'na dön.`,'gold');}}}
@@ -3889,7 +3889,7 @@ function updFrustum(){CAM3.updateMatrixWorld();_fm.multiplyMatrices(CAM3.project
 function inView(x,y,r=3){if(!near(x,y,38))return false;_fs.center.set(x*U,hW(x,y)+1,y*U);_fs.radius=r;return FRUS.intersectsSphere(_fs);}
 function relModel(obj){const L=LIVE.get(obj);if(!L)return;L.R.root.visible=false;if(L.R._trail){L.R._trail.mesh.visible=false;L.R._trail.n=0;}if(!POOL.has(L.sig))POOL.set(L.sig,[]);POOL.get(L.sig).push(L.R);LIVE.delete(obj);}
 function sweepModels(){for(const [o,L] of LIVE)if(L.f!==FRAME)relModel(o);}
-const HORSEK={},OH=new WeakMap();
+const HORSEK={},OH=new WeakMap(),OPET=new WeakMap();
 function appearP(){const c=CLS[P.cls],eg=P.cls==='sura'?'#c890ff':null,w=P.eq.weapon?ITEMS[P.eq.weapon.id]:null,a=P.eq.armor?ITEMS[P.eq.armor.id]:null,h=P.eq.helmet?ITEMS[P.eq.helmet.id]:null,wp=P.eq.weapon?P.eq.weapon.plus:0;
   return {cls:P.cls,eyeGlow:eg,body:c.body,trim:a&&a.tier>=3?TIER_COL[a.tier]:c.trim,skin:c.skin,hair:c.hair,hs:c.hs,cape:c.cape,scarf:c.scarf,robe:c.robe,pants:c.pants,wsub:w?w.sub:null,wid:w?w.id:null,wtier:w?w.tier:0,wplus:wp,
     pauld:a&&a.tier>=1?a.tier:null,plate:a&&a.tier>=2?a.tier:null,helm:h?(h.tier>=2?2:1):0,helmCol:h?TIER_COL[h.tier]:null,aura:wp>=9&&w?TIER_COL[w.tier]:null,aplus:P.eq.armor?P.eq.armor.plus:0,aglow:P.eq.armor&&P.eq.armor.plus>=7?(P.eq.armor.plus-6)*.55:P.eq.armor&&P.eq.armor.plus>=4?(P.eq.armor.plus-3)*.08:0};}
@@ -3925,9 +3925,11 @@ function syncEntities(){FRAME++;updFrustum();
 
     if(P.mounted&&!P.dead){const H=useModel(HORSEK,'horse'+(ANI.ready?'#a':''),buildHorse);place3(H,P.x,P.y);animHorse(H,{face:P.face,walk:P.walk,moving:P.moving});R.body.position.y+=.0;}
     if(P.pet){const PR=useModel(PET,'pet',buildPet);place3(PR,PET.x,PET.y);animPet(PR,{face:PET.face});}
-    if(typeof SOC!=='undefined'&&CFG.others)for(const o of SOC.others.values()){if(!o.show||!inView(o.x,o.y))continue;const ap2=appearO(o);const R2=useModel(o,'O:'+o.c+JSON.stringify(ap2),()=>buildHuman(ap2));place3(R2,o.x,o.y);
-      updTrail(R2,o.swing>.12||(o.anim&&TRAIL_ANIMS.includes(o.anim.k)),o.hv?'#48ffc8':'#dfe9f5');animHuman(R2,{face:o.f||0,walk:o.walk,moving:o.moving,swing:o.swing,combo:o.combo,combo3:(o.lastSw||0)%3,anim:o.anim,mount:o.mt,dead:o.d?1:0,hava:!!o.hv,upW:o.w?o.w[2]||0:0,upA:o.up?o.up[0]||0:0,upH:o.up?o.up[1]||0:0,seed:o.seed});
-      if(o.mt){let hk=OH.get(o);if(!hk){hk={};OH.set(o,hk);}const H=useModel(hk,'horse'+(ANI.ready?'#a':''),buildHorse);place3(H,o.x,o.y);animHorse(H,{face:o.f||0,walk:o.walk,moving:o.moving});}}}
+    if(typeof SOC!=='undefined'&&CFG.others)for(const o of SOC.others.values()){if(!o.show||!inView(o.x,o.y))continue;try{const ap2=appearO(o);const R2=useModel(o,'O:'+o.c+JSON.stringify(ap2),()=>buildHuman(ap2));place3(R2,o.x,o.y);
+      let H2=null;
+      if(o.mt&&!o.d){let hk=OH.get(o);if(!hk){hk={};OH.set(o,hk);}const H=useModel(hk,'horse'+(ANI.ready?'#a':''),buildHorse);place3(H,o.x,o.y);animHorse(H,{face:o.f||0,walk:o.walk,moving:o.moving});H2=H;}
+      updTrail(R2,o.swing>.12||(o.anim&&TRAIL_ANIMS.includes(o.anim.k)),o.hv?'#48ffc8':'#dfe9f5');animHuman(R2,{face:o.f||0,walk:o.walk,moving:o.moving,swing:o.swing,combo:o.combo,combo3:(o.lastSw||0)%3,anim:o.anim,mount:!!(o.mt&&!o.d),mountR:H2,dead:o.d?1:0,hava:!!o.hv,upW:o.w?o.w[2]||0:0,upA:o.up?o.up[0]||0:0,upH:o.up?o.up[1]||0:0,seed:o.seed});
+      if(o.pet&&!o.d){if(typeof ydDrawOther==='function')ydDrawOther(o);else{let pk=OPET.get(o);if(!pk){pk={};OPET.set(o,pk);}const PR2=useModel(pk,'pet',buildPet);place3(PR2,o.px!=null?o.px:o.x-30,o.py!=null?o.py:o.y);animPet(PR2,{face:o.pface||o.f||0});}}}catch(e){}}}
   else if(state==='create'){const c=CLS[selCls],w=ITEMS[c.start.replace('0','5')]||ITEMS[c.start];const ap={cls:selCls,body:c.body,trim:c.trim,skin:c.skin,hair:c.hair,hs:c.hs,cape:c.cape,scarf:c.scarf,robe:c.robe,pants:c.pants,wsub:w.sub,wtier:w.tier,wplus:7,pauld:3,plate:3,aura:TIER_COL[w.tier]};
     const R=useModel(SHOWK,'S:'+selCls,()=>buildHuman(ap));R.root.position.set(VCX,0,VCY+1.6);const cyc=now%2.6,sw=cyc>1.7&&cyc<2.05?1-(cyc-1.7)/.35:0;
     animHuman(R,{face:Math.PI/2+Math.sin(now*.5)*.5,walk:0,moving:false,swing:sw,combo:0,cast:0,seed:2});}
@@ -5026,7 +5028,8 @@ function socPeers(ch){for(const pe of ch.left)SOC.others.delete(pe.peer);
     const x=+p.x,y=+p.y;if(!isFinite(x)||!isFinite(y))continue;let o=SOC.others.get(pe.peer);
     if(!o){o={x,y,walk:0,swing:0,combo:0,seed:R()*10,say:null,sayT:0};SOC.others.set(pe.peer,o);}
     o.peer=pe.peer;o.tx=clamp(x,0,MW*T);o.ty=clamp(y,0,MH*T);o.u=typeof pe.by==='string'?pe.by:(typeof p.u==='string'?p.u:null);o.n=cleanName(p.n,14)||'Oyuncu';o.c=CLS[p.c]?p.c:'war';o.l=clamp(p.l|0,1,99);
-    o.f=+p.f||0;o.m=!!p.m;o.mt=!!p.mt;o.d=!!p.d;o.hv=!!p.hv;o.up=Array.isArray(p.up)?[clamp(p.up[0]|0,0,9),clamp(p.up[1]|0,0,9)]:null;o.hp=clamp(+p.hp||0,0,100);o.pt=typeof p.pt==='string'?p.pt.slice(0,40):null;
+    o.f=+p.f||0;o.m=!!p.m;o.mt=!!p.mt;o.d=!!p.d;o.pet=!!p.pet;o.pk=typeof p.pk==='string'&&p.pk?p.pk.slice(0,16):'tilki';o.hv=!!p.hv;o.up=Array.isArray(p.up)?[clamp(p.up[0]|0,0,9),clamp(p.up[1]|0,0,9)]:null;o.hp=clamp(+p.hp||0,0,100);o.pt=typeof p.pt==='string'?p.pt.slice(0,40):null;
+    if(typeof bnLoad==='function'){if(o.mt){const mg=p.mk&&typeof MOUNTS!=='undefined'&&MOUNTS[p.mk]&&MOUNTS[p.mk].glb;bnLoad(mg||'horse');}if(o.pet&&typeof YD!=='undefined'&&YD[o.pk]&&YD[o.pk].m&&typeof MOUNTS!=='undefined'&&MOUNTS[YD[o.pk].m]&&MOUNTS[YD[o.pk].m].glb)bnLoad(MOUNTS[YD[o.pk].m].glb);}
     o.w=Array.isArray(p.w)&&W_SETS[p.w[0]]?[p.w[0],clamp(p.w[1]|0,0,8),clamp(p.w[2]|0,0,9),clamp(p.w[3]|0,0,8)]:null;
     if(p.sw!==o.lastSw){if(o.lastSw!=null){o.swing=1;o.combo^=1;}o.lastSw=p.sw;}
     if(typeof p.an==='string'&&p.an!==o.lastAn){const k=p.an.split(':')[0];if(o.lastAn!==undefined&&POSES[k])o.anim={k,t:0};o.lastAn=p.an;}
@@ -5164,12 +5167,15 @@ async function sendChat(text,ch){text=cleanName(text,120);if(!text)return;if(ch=
 let presAcc=0,lastPres='',flushAcc=0;
 function socPushPresNow(){if(!SOC.room||state!=='play'||!P)return;
   const w=P.eq.weapon?ITEMS[P.eq.weapon.id]:null,a=P.eq.armor?ITEMS[P.eq.armor.id]:null;
-  const pr={u:SOC.uid,n:P.name,c:P.cls,l:P.lvl,x:Math.round(P.x),y:Math.round(P.y),f:Math.round(P.face*100)/100,m:P.moving?1:0,mt:P.mounted?1:0,sw:P.swingN||0,an:P.anim?P.anim.k+':'+(P.animN||0):null,d:P.dead?1:0,hv:P.effects&&P.effects.some(e=>e.id==='x_hava')?1:0,up:[P.eq.armor?P.eq.armor.plus:0,P.eq.helmet?P.eq.helmet.plus:0],
+  const pr={u:SOC.uid,n:P.name,c:P.cls,l:P.lvl,x:Math.round(P.x),y:Math.round(P.y),f:Math.round(P.face*100)/100,m:P.moving?1:0,mt:P.mounted?1:0,pet:P.pet?1:0,pk:P.pet?(P.petK||'tilki'):null,sw:P.swingN||0,an:P.anim?P.anim.k+':'+(P.animN||0):null,d:P.dead?1:0,hv:P.effects&&P.effects.some(e=>e.id==='x_hava')?1:0,up:[P.eq.armor?P.eq.armor.plus:0,P.eq.helmet?P.eq.helmet.plus:0],
     w:w?[w.sub,w.tier,P.eq.weapon.plus,a?a.tier:0]:null,k:P.clan&&!P.clan.local?P.clan.id:null,pt:SOC.party?SOC.party.id:null,hp:Math.round(P.hp/S.maxHp*100)};
   const key=JSON.stringify(pr);if(key===lastPres)return;lastPres=key;CR().presence({p:pr}).catch(()=>{});}
 function socTick(dt){if(SOC.tpT>0)SOC.tpT-=dt;if(P&&P.sayT>0)P.sayT-=dt;
   for(const o of SOC.others.values()){const dx=o.tx-o.x,dy=o.ty-o.y,d=hyp(dx,dy);if(d>500){o.x=o.tx;o.y=o.ty;}else{const k=Math.min(1,dt*10);o.x+=dx*k;o.y+=dy*k;}
-    o.moving=o.m||d>3;if(o.moving)o.walk+=dt*(o.mt?11:9);if(o.swing>0)o.swing=Math.max(0,o.swing-dt*4.5);if(o.anim){o.anim.t+=dt;if(o.anim.t>(ANIM_DUR[o.anim.k]||.5))o.anim=null;}if(o.sayT>0)o.sayT-=dt;}
+    o.moving=o.m||d>3;if(o.moving)o.walk+=dt*(o.mt?11:9);if(o.swing>0)o.swing=Math.max(0,o.swing-dt*4.5);if(o.anim){o.anim.t+=dt;if(o.anim.t>(ANIM_DUR[o.anim.k]||.5))o.anim=null;}if(o.sayT>0)o.sayT-=dt;
+    if(o.pet){const ptx=o.x-Math.cos(o.f||0)*34-Math.sin(o.f||0)*18,pty=o.y-Math.sin(o.f||0)*34+Math.cos(o.f||0)*18;
+      if(o.px==null||hyp(ptx-o.px,pty-o.py)>360){o.px=ptx;o.py=pty;o.pface=o.f||0;o.pwalk=0;o.pmv=false;}
+      else{const pdx=ptx-o.px,pdy=pty-o.py,pd=hyp(pdx,pdy);o.pmv=pd>6;if(pd>4){const pk=Math.min(1,dt*6.5);o.px+=pdx*pk;o.py+=pdy*pk;o.pface=Math.atan2(pdy,pdx);o.pwalk=(o.pwalk||0)+dt*9;}else o.pface=o.f||0;}}}
   if(socRT){socRT=0;socRecalc();}
   flushAcc+=dt;if(flushAcc>1){flushAcc=0;socFlush();}
   SOC.pxpT+=dt;if(SOC.pxpT>1.5){SOC.pxpT=0;if(SOC.pxpAcc>0&&SOC.party&&CR()){CR().emit('pxp',{pid:SOC.party.id,xp:SOC.pxpAcc,x:Math.round(SOC.pxpX),y:Math.round(SOC.pxpY)}).catch(()=>{});}SOC.pxpAcc=0;if(SOC.party)renderParty();}
@@ -5585,8 +5591,8 @@ if(window.OTUKEN_SURUM&&!window.claude){
   NET.send=send;
   // panel heartbeat through the game server (works from the desktop app's file:// page too)
   NET.nabiz=b=>new Promise(res=>{if(!NET.ready)return res(undefined);NET.nbw=res;send({t:'nabiz',b});setTimeout(()=>{if(NET.nbw===res){NET.nbw=null;res(undefined);}},9000);});
-  function connect(){if(!NET.url||(NET.ws&&NET.ws.readyState<2))return;let ws;try{ws=new WebSocket(NET.url.replace(/\/$/,'')+'/ws');}catch(e){return retry();}NET.ws=ws;NET.ready=false;NET.pingAt=0;NET.pingMiss=0;
-    ws.onopen=()=>{ws.send(JSON.stringify({t:'hello',uid:NET.uid,key:NET.key}));setTimeout(sendPing,5000);setTimeout(sendPing,6800);};
+  function connect(){if(NET.dead||!NET.url||(NET.ws&&NET.ws.readyState<2))return;let ws;try{ws=new WebSocket(NET.url.replace(/\/$/,'')+'/ws');}catch(e){return retry();}NET.ws=ws;NET.ready=false;NET.pingAt=0;NET.pingMiss=0;
+    ws.onopen=()=>{ws.send(JSON.stringify({t:'hello',uid:NET.uid,key:NET.key}));setTimeout(sendPing,4000);};
     ws.onmessage=e=>{NET.lastMsg=Date.now();if(e.data==='{"t":"pong"}'){NET.pingMiss=0;if(NET.pingAt>0){const ms=Math.max(1,Math.round(performance.now()-NET.pingAt));NET.pingAt=0;
       if(ms<2500){NET.pWin.push(ms);if(NET.pWin.length>5)NET.pWin.shift();const s=NET.pWin.slice().sort((a,b)=>a-b);NET.ping=s[Math.min(1,s.length-1)];}
       const lb=document.getElementById('lbSrv');if(lb&&lb.parentNode&&lb.parentNode.classList.contains('on'))lb.textContent='Sunucu çevrimiçi · '+NET.ping+' ms';if(typeof renderNet==='function')renderNet();}return;}let m;try{m=JSON.parse(e.data);}catch(_){return;}handle(m);};
@@ -5595,9 +5601,9 @@ if(window.OTUKEN_SURUM&&!window.claude){
       if(was&&state==='play'){clearTimeout(NET.discT);NET.discT=setTimeout(()=>{if(!NET.ready&&state==='play')try{log('Sunucu bağlantısı yenileniyor…','sys');}catch(_){}},3500);}
       retry();};
     ws.onerror=()=>{};}
-  function retry(){NET.tries++;setTimeout(connect,Math.min(3500,350*Math.pow(1.5,Math.min(NET.tries,6)))+Math.random()*250);}
+  function retry(){if(NET.dead)return;NET.tries++;setTimeout(connect,Math.min(3500,350*Math.pow(1.5,Math.min(NET.tries,6)))+Math.random()*250);}
   function handle(m){
-    if(m.t==='welcome'){const re=NET.tries>0&&NET.peer;NET.peer=m.peer;NET.ready=true;NET.tries=0;clearTimeout(NET.discT);
+    if(m.t==='welcome'){const re=NET.tries>0&&NET.peer;NET.peer=m.peer;NET.ready=true;NET.tries=0;clearTimeout(NET.discT);lastPres='';
       // (re)join rooms, presence and subscriptions
       for(const r of NET.rooms.values()){r.peers.clear();send({t:'join',r:r.name,pr:r.pr});}
       for(const [id,s] of NET.subs)send({t:'sub',id,path:s.path,kind:s.kind,ob:s.ob,dir:s.dir,lim:s.lim});
@@ -5936,14 +5942,13 @@ async function onlCheck(){if(!ONL.surum)return;let n=null;
     else if(/^https?:$/.test(location.protocol)){const r=await fetch('surum.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const m=await r.json();if(m&&m.surum&&onlCmp(m.surum,ONL.surum)>0)n=m;}}}catch(e){}
   if(n&&n.surum&&onlCmp(n.surum,ONL.surum)>0&&n.surum!==ONL.gizle){const first=!ONL.yeni||ONL.yeni.surum!==n.surum;ONL.yeni={surum:n.surum,notlar:n.notlar||'',zorunlu:!!n.zorunlu};
     onlBanner();if(first){try{AU.play('quest');}catch(e){}try{log(`Yeni sürüm hazır: ${n.surum}. Üstteki "Şimdi güncelle" butonuna bas.`,'sys');}catch(e){}}}}
-// ---- heartbeat + announcements (Supabase RPC "nabiz")
-async function onlBeat(){const c=ONL.cfg;if(!c||!c.url||!c.key||CFG.stat===false||document.hidden&&state!=='play')return;
+// ---- heartbeat + announcements (via game server WebSocket; avoids dead external Supabase domain)
+async function onlBeat(){if(CFG.stat===false||(document.hidden&&state!=='play'))return;
+  if(typeof NET==='undefined'||!NET.ready||!NET.nabiz)return;
   const play=state==='play'&&P;let bolge='';try{if(play)bolge=ZONE_N[zoneW(P.x,P.y)]||'';}catch(e){}
   const body={p_id:ONL.id,p_oturum:ONL.sid,p_ad:play?String(P.name||'').slice(0,24):'',p_sinif:play?(CLS[P.cls]?CLS[P.cls].n:P.cls):'',p_sv:play?(P.lvl|0):0,
     p_bolge:bolge,p_durum:play?'oyunda':'menu',p_surum:ONL.surum||'',p_platform:onlPlat(),p_sure:Math.round((Date.now()-ONL.t0)/1000)};
-  try{let j;const relay=typeof NET!=='undefined'&&NET.ready&&NET.nabiz?await NET.nabiz(body):undefined;
-    if(relay!==undefined)j=relay;else{const r=await fetch(c.url.replace(/\/$/,'')+'/rest/v1/rpc/nabiz',{method:'POST',headers:Object.assign({'Content-Type':'application/json',apikey:c.key},/^eyJ/.test(c.key)?{Authorization:'Bearer '+c.key}:{}),body:JSON.stringify(body),keepalive:!ONL.app});
-      if(!r.ok)return;j=await r.json();}
+  try{const j=await NET.nabiz(body);
     if(!j)return;const d=j&&j.duyuru;if(d&&d.id){let seen='';try{seen=localStorage.getItem('otk_duyuru')||'';}catch(e){}
       if(String(d.id)!==seen){try{localStorage.setItem('otk_duyuru',String(d.id));}catch(e){}duyuruGoster(d.metin);}}
     if(j&&j.surum&&!ONL.app&&onlCmp(j.surum,ONL.surum||'0')>0&&!ONL.yeni)onlCheck();}catch(e){}}
