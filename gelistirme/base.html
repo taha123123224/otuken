@@ -4394,7 +4394,7 @@ function buildCritter(k){const d=CRIT_D[k];if(d.hen){const S=d.size/16,root=new 
   return R;}
 function lifeSpot(kind,ax,ay){for(let k=0;k<14;k++){const a=R()*TAU,r=kind==='hen'?rnd(1,4):rnd(14,24);const tx=Math.floor(ax/T+Math.cos(a)*r),ty=Math.floor(ay/T+Math.sin(a)*r);
     if(tx<2||ty<2||tx>=MW-2||ty>=MH-2)continue;const i=ty*MW+tx;if(solid[i]||ground[i]===3||ground[i]===4)continue;const z=zoneT(tx,ty);if(kind==='hen'?z!==0:(z<1||z>2))continue;return [(tx+.5)*T,(ty+.5)*T];}return null;}
-function syncAmbLife(){if(!CFG.particles||CFG.particles<.25)return;const dt=Math.min(.05,typeof FRAMEDT!=='undefined'&&FRAMEDT>0?FRAMEDT:.016);const ax=tgX*T,ay=tgZ*T;
+function syncAmbLife(){if(!CFG.particles||CFG.particles<.25)return;const dt=Math.min(.15,typeof AMB_DT==='number'&&AMB_DT>0?AMB_DT:(typeof FRAMEDT!=='undefined'&&FRAMEDT>0?FRAMEDT:.016));const ax=tgX*T,ay=tgZ*T;
   const z0=zoneW(ax,ay);if(!OUTZ(z0))return;const want={deer:z0===1||z0===2?4:z0===9?6:0,fawn:z0===1||z0===9?1:0,hare:z0>=1&&z0<=2||z0===9?4:0,hen:hyp(ax-VCX*T,ay-VCY*T)<16*T?5:0};
   // despawn far critters, spawn new ones out of the way
   LIFE.crit=LIFE.crit.filter(c=>hyp(c.x-ax,c.y-ay)<34*T&&!(c.gone));
@@ -4460,7 +4460,7 @@ function buildAnimal(k,d,opt){const src=ANI.src[k];if(!src)return null;opt=opt||
   return R;}
 function aniOnce(R,clip,ts,hold){if(!clip)return;if(R.one&&R.one.getClip()===clip&&R.one.isRunning())return;if(R.one)R.one.fadeOut(.12);const a=R.mixer.clipAction(clip);a.reset();a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=!!hold;
   a.timeScale=ts||1;a.setEffectiveWeight(1);a.fadeIn(.1);a.play();R.one=a;R.oneHold=!!hold;R.oneT=clip.duration/(ts||1);}
-function animAnimal(R,st,dt0){const dt=Math.min(.05,Math.max(.001,typeof FRAMEDT!=='undefined'&&FRAMEDT>0?FRAMEDT:.016)),A=R.A;R.root.rotation.y=-st.face;
+function animAnimal(R,st,dt0){const dt=Math.min(.12,Math.max(.001,typeof FRAMEDT!=='undefined'&&FRAMEDT>0?FRAMEDT:.016)),A=R.A;R.root.rotation.y=-st.face;
   // measured ground speed (m/s at model scale)
   const rx=R.root.position.x,rz=R.root.position.z;let gv=A.px==null?0:Math.hypot(rx-A.px,rz-A.pz)/dt;A.px=rx;A.pz=rz;if(gv>20)gv=0;
   const tv=st.moving?Math.max(gv,.5):0;A.v+=(tv-A.v)*Math.min(1,dt*(tv>A.v?6:9));const v=A.v,Lr=R.len/1.5;
@@ -5604,6 +5604,7 @@ if(window.OTUKEN_SURUM&&!window.claude){
   function retry(){if(NET.dead)return;NET.tries++;setTimeout(connect,Math.min(3500,350*Math.pow(1.5,Math.min(NET.tries,6)))+Math.random()*250);}
   function handle(m){
     if(m.t==='welcome'){const re=NET.tries>0&&NET.peer;NET.peer=m.peer;NET.ready=true;NET.tries=0;clearTimeout(NET.discT);lastPres='';
+      send({t:'vis',hid:document.hidden?1:0});
       // (re)join rooms, presence and subscriptions
       for(const r of NET.rooms.values()){r.peers.clear();send({t:'join',r:r.name,pr:r.pr});}
       for(const [id,s] of NET.subs)send({t:'sub',id,path:s.path,kind:s.kind,ob:s.ob,dir:s.dir,lim:s.lim});
@@ -5658,7 +5659,7 @@ if(window.OTUKEN_SURUM&&!window.claude){
     if(kind==='room')return lobby;return null;}};
   // keep the connection warm, measure clean trimmed WebSocket RTT and heal silent drops fast
   setInterval(()=>{if(NET.ws&&NET.ready){sendPing();if(!document.hidden&&Date.now()-NET.lastMsg>20000){try{NET.ws.close();}catch(e){}}}},5000);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){NET.lastMsg=Date.now();NET.pingAt=0;NET.pingMiss=0;if(NET.on&&!NET.ws)connect();}});
+  document.addEventListener('visibilitychange',()=>{if(NET.ready)send({t:'vis',hid:document.hidden?1:0});if(!document.hidden){NET.lastMsg=Date.now();NET.pingAt=0;NET.pingMiss=0;if(NET.on&&!NET.ws)connect();}});
   addEventListener('online',()=>{if(NET.on&&!NET.ws)connect();});
 }
 
@@ -5694,13 +5695,13 @@ function mpSendSnapshot(toPeer,tx,ty){if(!MOB.host||!MOB.active||!toPeer)return;
     if(!mpIsGlobal(m)&&(!isFinite(tx)||Math.abs(tx-m.x)>=MP_R||Math.abs(ty-m.y)>=MP_R))continue;
     desc.push(mpDesc(m));st.push(mpPackState(m));}
   for(let i=0;i<desc.length;i+=35)mpEmit('mn',{to:toPeer,l:desc.slice(i,i+35)});
-  if(st.length){for(let i=0;i<st.length;i+=100)mpEmit('ms',{to:toPeer,e:st.slice(i,i+100),hb:1});}
-  else mpEmit('ms',{to:toPeer,e:[],hb:1});}
+  if(st.length){for(let i=0;i<st.length;i+=100)mpEmit('ms',{to:toPeer,e:st.slice(i,i+100),snap:1});}
+  else mpEmit('ms',{to:toPeer,e:[],snap:1});}
 function mpPushNew(m){if(!m||!MOB.active||!MOB.host||!MOB.room)return;
-  mpEmit('mn',{l:[mpDesc(m)]});mpEmit('ms',{e:[mpPackState(m)],hb:1});}
+  mpEmit('mn',{l:[mpDesc(m)]});mpEmit('ms',{e:[mpPackState(m)],snap:1});}
 function mpAttach(r){if(!r||r._mp)return;r._mp=1;
-  r.on('ms',m=>{if(!MOB.host&&m.peer===MOB.hostPeer&&m.data){MOB.lastRx=now;if(Array.isArray(m.data.e)&&m.data.e.length)mpStream(m.data);}});
-  r.on('mn',m=>{if(!MOB.host&&m.peer===MOB.hostPeer&&m.data&&Array.isArray(m.data.l)){MOB.lastRx=now;for(const d of m.data.l)mpNew(d);}});
+  r.on('ms',m=>{if(!MOB.host&&m.peer===MOB.hostPeer&&m.data){if(m.data.hb){MOB.lastRx=now;MOB.rxCnt=(MOB.rxCnt||0)+1;}if(Array.isArray(m.data.e)&&m.data.e.length)mpStream(m.data);}});
+  r.on('mn',m=>{if(!MOB.host&&m.peer===MOB.hostPeer&&m.data&&Array.isArray(m.data.l)){for(const d of m.data.l)mpNew(d);}});
   r.on('mq',m=>{if(MOB.host&&MOB.active&&m.data&&Array.isArray(m.data.i))mpAnswer(m.data.i,m.peer);});
   r.on('msync',m=>{if(MOB.host&&MOB.active&&!m.isMe&&m.data)mpSendSnapshot(m.peer,+m.data.x,+m.data.y);});
   r.on('mx',m=>{if(!MOB.host&&m.peer===MOB.hostPeer&&m.data&&Array.isArray(m.data.i))for(const id of m.data.i){const q=MOB.byId.get(id);if(q){MOB.byId.delete(id);const k=mobs.indexOf(q);if(k>=0)mobs.splice(k,1);if(P&&P.target===q){P.target=null;P.auto=false;}}}});
@@ -5742,7 +5743,7 @@ function mpStreamSend(dt){MOB.sendT-=dt;MOB.fullT-=dt;MOB.hbT-=dt;if(MOB.sendT>0
   if(out.length){MOB.hbT=1.2;for(let i=0;i<out.length;i+=100)mpEmit('ms',{e:out.slice(i,i+100),hb:1});}
   else if(MOB.hbT<=0){MOB.hbT=1.2;mpEmit('ms',{e:[],hb:1});}}
 function mpStream(d){if(!d||!Array.isArray(d.e))return;for(const e of d.e){if(!Array.isArray(e)||e.length<7)continue;const id=String(e[0]);const m=MOB.byId.get(id);
-  if(!m){MOB.want.add(id);continue;}m.nx=+e[1];m.ny=+e[2];const hp=+e[3];if(!m.dead)m.hp=m._myHitT!=null&&now-m._myHitT<.55?Math.min(m.hp,hp):hp;m.face=(+e[4])/100;const fl=e[5]|0;m.aggro=!!(fl&2);m.netMove=!!(fl&4);
+  if(!m){MOB.want.add(id);continue;}const nnx=+e[1],nny=+e[2];if(m.nx==null||Math.abs(nnx-m.nx)>1.2||Math.abs(nny-m.ny)>1.2)m._rxMvT=now;m.nx=nnx;m.ny=nny;const hp=+e[3];if(!m.dead)m.hp=m._myHitT!=null&&now-m._myHitT<.55?Math.min(m.hp,hp):hp;m.face=(+e[4])/100;const fl=e[5]|0;m.aggro=!!(fl&2);m.netMove=!!(fl&4);
     if(m._swN!=null&&e[6]!==m._swN&&!(fl&1)){m.swing=1;if(m.boss&&P&&hyp(P.x-m.x,P.y-m.y)<500)shake(.1);}m._swN=e[6];
     if(fl&1&&!m.dead)mpDied(m);else if(!(fl&1)&&m.dead&&!m.metin&&!m.temp){Object.assign(m,{dead:false,hp,x:m.nx,y:m.ny,spawnT:.6,dots:[]});m._rwd=false;
       if(m.boss&&state==='play'){toast(`${m.d.n} ortaya çıktı!`);log(`${m.d.n} ortaya çıktı!`,'bad');AU.play('roar',{v:.6});}}}}
@@ -5833,8 +5834,8 @@ function mirrorUpdate(dt){for(let k=mobs.length-1;k>=0;k--){const m=mobs[k];
     if(m.dead){m.deadT-=dt;continue;}
     if(m.dots&&m.dots.length){for(const d of m.dots){d.t-=dt;d.acc+=dt;if(d.acc>=.5){d.acc-=.5;hitMob(m,d.pow,{magic:true,silent:true});}}m.dots=m.dots.filter(d=>d.t>0);}
     if(m.slow>0)m.slow-=dt;
-    if(m.nx!=null){const dx=m.nx-m.x,dy=m.ny-m.y,d=hyp(dx,dy);if(d>400){m.x=m.nx;m.y=m.ny;}else{const kk=Math.min(1,dt*11);m.x+=dx*kk;m.y+=dy*kk;}
-      m.moving=m.netMove||d>2;if(m.moving)m.walk+=dt*(m.spd||60)*.09;}}
+    if(m.nx!=null){const dx=m.nx-m.x,dy=m.ny-m.y,d=hyp(dx,dy);if(d>400){m.x=m.nx;m.y=m.ny;}else{const kk=Math.min(1,dt*13);m.x+=dx*kk;m.y+=dy*kk;}
+      m.moving=d>2.5||(m.netMove&&now-(m._rxMvT||0)<.35);if(m.moving)m.walk+=dt*(m.spd||60)*.09;}}
   if(P&&state==='play'){
     if(hyp(P.x-MOB.syncX,P.y-MOB.syncY)>350)mpReqSync(false);
     else if(mobs.length===0&&now-MOB.resyncT>1.1)mpReqSync(true);}
@@ -5850,27 +5851,29 @@ function mpTakeover(){for(const m of mobs){m.mirror=0;m.tgt=null;m.ret=false;if(
   for(const k in BOSS_AT)if(!mobs.some(m=>m.type===k)){const [bx,by]=BOSS_AT[k];mobs.push(mkMob(k,(bx+.5)*T,(by+.5)*T));}
   MOB.topT=2;MOB.fullT=0;MOB.sendT=0;}
 // becoming a mirror: immediately clear local world so zero ghost local mobs exist; host snapshot arrives in <50ms
-function mpBecomeMirror(){mobs.length=0;MOB.byId.clear();MOB.sig.clear();MOB.want.clear();MOB.lastRx=now;MOB.syncX=-1e9;MOB.syncY=-1e9;pendingMetins.length=0;if(typeof pendingOres!=='undefined')pendingOres.length=0;if(P){P.target=null;P.auto=false;}}
+function mpBecomeMirror(){mobs.length=0;MOB.byId.clear();MOB.sig.clear();MOB.want.clear();MOB.lastRx=now;MOB.rxCnt=0;MOB.rxWinT=0;MOB.syncX=-1e9;MOB.syncY=-1e9;pendingMetins.length=0;if(typeof pendingOres!=='undefined')pendingOres.length=0;if(P){P.target=null;P.auto=false;}}
 function mpOnHost(r){if(!r||r!==SOC.chRoom||state!=='play'||!NET.ready||!NET.peer)return;
   mpAttach(r);MOB.room=r;const pCnt=r.peers?r.peers.size:0;
   const act0=!!(pCnt>1&&r.peers.has(NET.peer));
   if(!act0){if(!MOB.host){MOB.host=true;mpTakeover();}MOB.active=false;MOB.hostPeer=null;return;}
   const hp=mpHostOf(r);const isHost=!hp||hp===NET.peer;
-  if(isHost){const wasMirror=!MOB.host;MOB.active=true;MOB.host=true;MOB.hostPeer=NET.peer;
-    if(wasMirror){mpTakeover();log('Bu kanalın sunucu eşitlemesini devraldın.','sys');}
-    else{MOB.fullT=0;MOB.sendT=0;}
+  if(isHost){const wasMirror=!MOB.host,wasOff=!MOB.active;MOB.active=true;MOB.host=true;MOB.hostPeer=NET.peer;
+    if(wasMirror){MOB._pc=pCnt;mpTakeover();log('Bu kanalın sunucu eşitlemesini devraldın.','sys');}
+    else if(wasOff||MOB._pc!==pCnt){MOB._pc=pCnt;MOB.fullT=0;MOB.sendT=0;}
     return;}
   const changed=MOB.host||MOB.hostPeer!==hp||!MOB.active;
   MOB.active=true;MOB.host=false;MOB.hostPeer=hp;
   if(changed){mpBecomeMirror();mpReqSync(true);log('Kanal canlıları ve Metinler diğer oyuncularla senkronize edildi.','sys');}}
 {const um0=updateMobs;updateMobs=function(dt){mpTick(dt);if(MOB.active&&!MOB.host)return mirrorUpdate(dt);if(MOB.active){hostUpdate(dt);mpStreamSend(dt);return;}return um0(dt);};}
-function mpTick(dt){MOB.chkT-=dt;if(MOB.chkT>0)return;MOB.chkT=.25;
+function mpTick(dt){MOB.chkT-=dt;if(MOB.active&&!MOB.host)MOB.rxWinT=(MOB.rxWinT||0)+dt;if(MOB.chkT>0)return;MOB.chkT=.25;
   const r=typeof NET!=='undefined'&&NET.ready&&state==='play'?SOC.chRoom:null;
   if(!r){if(!MOB.host){MOB.host=true;mpTakeover();}MOB.active=false;MOB.hostPeer=null;MOB.room=null;return;}
   mpOnHost(r);
-  // Coordinated server-side failover ONLY if host stops sending heartbeats for >6.5s (never split locally!)
-  if(MOB.active&&!MOB.host&&MOB.hostPeer&&now-MOB.lastRx>6.5&&now-MOB.claimT>3.5){
-    MOB.claimT=now;NET.send({t:'hclaim',r:r.name,stale:MOB.hostPeer});}}
+  // Immediately strip host from any background/throttled/1-FPS tab (<4 live 7Hz ticks per 1.4s or >1.8s silence)
+  if(MOB.active&&!MOB.host&&MOB.hostPeer&&!document.hidden){
+    let slow=now-MOB.lastRx>1.8;
+    if(MOB.rxWinT>=1.4){if((MOB.rxCnt||0)<4)slow=true;MOB.rxWinT=0;MOB.rxCnt=0;}
+    if(slow&&now-MOB.claimT>1.5){MOB.claimT=now;NET.send({t:'hclaim',r:r.name,stale:MOB.hostPeer});}}}
 if(/[?&]mptest\b/.test(location.search))window.__mp={MOB,get mobs(){return mobs;},get P(){return P;},hitMobAt(id,d){const m=MOB.byId.get(id);if(m)hitMob(m,d);return !!m;},get NETp(){return NET.peer;}};
 
 // ================= ONLINE v1: update notice ("Yeni sürüm hazır"), live player heartbeat for the admin panel, announcements =================
@@ -6189,16 +6192,22 @@ function startGame(sv){
   save();}
 
 // ================= LOOP =================
-let last=performance.now(),hudAcc=0,miniAcc=0,saveAcc=0,portAcc=0,ambAcc=0,fpsAcc=0,fpsN=0,lastZone=-1;
-function frame(t){let dt=Math.min(.05,(t-last)/1000);last=t;now+=dt;
+let last=performance.now(),hudAcc=0,miniAcc=0,saveAcc=0,portAcc=0,ambAcc=0,fpsAcc=0,fpsN=0,lastZone=-1,AMB_DT=.016;
+function frame(t){const rawDt=Math.min(.20,Math.max(0,(t-last)/1000));let dt=Math.min(.05,rawDt);last=t;now+=rawDt;AMB_DT=rawDt||.016;
   try{
   if(state!=='loading'){
-    hitStop=0;let gdt=dt;
+    hitStop=0;
     const run=state!=='play'||!paused;
-    if(run){if(state==='play'){WT+=gdt;updatePlayer(gdt);updatePet(gdt);}else{titleCam.a+=dt*.035;titleCam.x=VCX*T+Math.cos(titleCam.a)*220;titleCam.y=VCY*T+Math.sin(titleCam.a*.7)*160;}
-      updateMobs(gdt);updateWorld(gdt);}
-    perfTick(dt);zoomCur+=(CFG.zoom-zoomCur)*Math.min(1,dt*10);ZOOM=ZBASE*zoomCur;socTick(dt);if(state==='play'&&mouse.held){const g=groundAt(mouse.x,mouse.y);mouse.wx=g[0];mouse.wy=g[1];}
-    const env=render(run?dt:0);
+    if(run){
+      const nSt=Math.min(4,Math.max(1,Math.ceil(rawDt/.045))),sdt=rawDt/nSt;
+      for(let si=0;si<nSt;si++){
+        if(state==='play'){WT+=sdt;updatePlayer(sdt);updatePet(sdt);}
+        else if(si===0){titleCam.a+=dt*.035;titleCam.x=VCX*T+Math.cos(titleCam.a)*220;titleCam.y=VCY*T+Math.sin(titleCam.a*.7)*160;}
+        updateMobs(sdt);updateWorld(sdt);
+      }
+    }
+    perfTick(dt);zoomCur+=(CFG.zoom-zoomCur)*Math.min(1,dt*10);ZOOM=ZBASE*zoomCur;socTick(Math.min(.12,rawDt));if(state==='play'&&mouse.held){const g=groundAt(mouse.x,mouse.y);mouse.wx=g[0];mouse.wy=g[1];}
+    const env=render(run?Math.min(.12,rawDt):0);
     AU.musicTick();ambAcc+=dt;if(ambAcc>.25){ambAcc=0;AU.ambTick(env,env.z);}
     if(state==='play'||CINE.menu)cineTick();if(state==='menu')mfxTick(dt);
     if(state==='play'){if(CFG.quality!=="dusuk"||(Math.floor(now*30)&1))drawGlobes(dt);hudAcc+=dt;if(hudAcc>.1){hudAcc=0;hud();}miniAcc+=dt;if(miniAcc>.2){miniAcc=0;drawMini();}saveAcc+=dt;if(saveAcc>15){saveAcc=0;save();}portAcc+=dt;if(portAcc>2){portAcc=0;drawPortrait();}
