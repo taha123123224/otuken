@@ -1,20 +1,18 @@
-Tarih: 2026-12-14T06:52:21Z
+Tarih: 2026-12-14T07:21:14Z
 Sonuc: 0
 Adres: https://otuken-sunucu.layer-son123123.workers.dev
 
 
  ⛅️ wrangler 4.154.0
 ────────────────────
-Total Upload: 46.63 KiB / gzip: 11.87 KiB
+Total Upload: 47.18 KiB / gzip: 12.00 KiB
 Your Worker has access to the following bindings:
-Binding                                                        Resource                  
-env.DUNYA (Dunya)                                              Durable Object            
-env.SUPA_URL ("https://wsdsssdaikdvbnxnkfth.supabase...")      Environment Variable      
-env.SUPA_KEY ("sb_publishable_-JHimwhLN0Ktjh3DSdocWA...")      Environment Variable      
+Binding                Resource            
+env.DUNYA (Dunya)      Durable Object      
 
-Uploaded otuken-sunucu (1.44 sec)
-Deployed otuken-sunucu triggers (0.35 sec)
+Uploaded otuken-sunucu (2.27 sec)
+Deployed otuken-sunucu triggers (0.29 sec)
   https://otuken-sunucu.layer-son123123.workers.dev
-Current Version ID: 540b172a-5dc9-451a-899d-67bba4e7a538
+Current Version ID: 44787f27-cf77-4f86-ae15-5cb6a07c4566
 
 Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
