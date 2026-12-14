@@ -2012,7 +2012,7 @@ function updateMobs(dt){
     if(m.anim){m.anim.t+=dt;if(m.anim.t>(ANIM_DUR[m.anim.k]||.5))m.anim=null;}if(m.squash>0)m.squash-=dt*5;if(m.slow>0)m.slow-=dt;if(m.atkCd>0)m.atkCd-=dt;if(m.swing>0)m.swing=Math.max(0,m.swing-dt*4);
     const spd=m.spd*(m.slow>0?.5:1);let mv=false;
     const go=(tx,ty,sp)=>{const dx=tx-m.x,dy=ty-m.y,l=hyp(dx,dy);if(l<2)return;m.face=Math.atan2(dy,dx);const s=Math.min(l,sp*dt);
-      const ok=moveEnt(m,dx/l*s,dy/l*s,m.size*.5);if(!ok){m.stuck+=dt;const a=m.face+Math.PI/2*(m.stuck%2<1?1:-1);moveEnt(m,Math.cos(a)*sp*dt,Math.sin(a)*sp*dt,m.size*.5);}else m.stuck=0;mv=true;};
+      const ok=moveEnt(m,dx/l*s,dy/l*s,m.size*.5);if(!ok){m.stuck+=dt;const a=m.face+Math.PI/2*(m.stuck%2<1?1:-1);const ok2=moveEnt(m,Math.cos(a)*sp*dt,Math.sin(a)*sp*dt,m.size*.5);if(ok2)mv=true;}else{m.stuck=0;mv=true;}};
     const alive=P&&state==='play'&&!P.dead;const dP=alive?hyp(P.x-m.x,P.y-m.y):1e9;
     if(alive&&!m.aggro&&!m.ret&&m.d.aggro&&dP<(m.boss?220:170)){m.aggro=true;if(m.boss)AU.play('roar',{v:.8});else if(m.d.kind==='beast')sfxAt('growl',m.x,m.y,{v:.7});}
     if(m.aggro&&alive&&m.boss){m.skT=(m.skT==null?3.5:m.skT)-dt;
@@ -5626,6 +5626,7 @@ if(window.OTUKEN_SURUM&&!window.claude){
   function retry(){if(NET.dead)return;NET.tries++;setTimeout(connect,Math.min(3500,350*Math.pow(1.5,Math.min(NET.tries,6)))+Math.random()*250);}
   function handle(m){
     if(m.t==='welcome'){const re=NET.tries>0&&NET.peer;NET.peer=m.peer;NET.ready=true;NET.tries=0;clearTimeout(NET.discT);lastPres='';
+      send({t:'vis',hid:(document.hidden||paused)?1:0});
       // (re)join rooms, presence and subscriptions
       for(const r of NET.rooms.values()){r.peers.clear();send({t:'join',r:r.name,pr:r.pr});}
       for(const [id,s] of NET.subs)send({t:'sub',id,path:s.path,kind:s.kind,ob:s.ob,dir:s.dir,lim:s.lim});
@@ -5685,7 +5686,7 @@ if(window.OTUKEN_SURUM&&!window.claude){
     if(kind==='room')return lobby;return null;}};
   // keep the connection warm, measure clean trimmed WebSocket RTT and heal silent drops fast
   setInterval(()=>{if(NET.ws&&NET.ready){sendPing();if(!document.hidden&&Date.now()-NET.lastMsg>18000){try{NET.ws.close();}catch(e){}}}},3500);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){NET.lastMsg=Date.now();NET.pingAt=0;NET.pingMiss=0;if(NET.on&&!NET.ws)connect();}});
+  document.addEventListener('visibilitychange',()=>{if(NET.ready)send({t:'vis',hid:document.hidden?1:0});if(!document.hidden){NET.lastMsg=Date.now();NET.pingAt=0;NET.pingMiss=0;if(NET.on&&!NET.ws)connect();}});
   addEventListener('online',()=>{if(NET.on&&!NET.ws)connect();});
 }
 
@@ -5721,13 +5722,13 @@ function mpSendSnapshot(toPeer,tx,ty){if(!MOB.host||!MOB.active||!toPeer)return;
     if(!mpIsGlobal(m)&&(!isFinite(tx)||Math.abs(tx-m.x)>=MP_R||Math.abs(ty-m.y)>=MP_R))continue;
     desc.push(mpDesc(m));st.push(mpPackState(m));}
   for(let i=0;i<desc.length;i+=35)mpEmit('mn',{to:toPeer,l:desc.slice(i,i+35)});
-  if(st.length){for(let i=0;i<st.length;i+=100)mpEmit('ms',{to:toPeer,e:st.slice(i,i+100),hb:1});}
-  else mpEmit('ms',{to:toPeer,e:[],hb:1});}
+  if(st.length){for(let i=0;i<st.length;i+=100)mpEmit('ms',{to:toPeer,e:st.slice(i,i+100),snap:1});}
+  else mpEmit('ms',{to:toPeer,e:[],snap:1});}
 function mpPushNew(m){if(!m||!MOB.active||!MOB.host||!MOB.room)return;
-  mpEmit('mn',{l:[mpDesc(m)]});mpEmit('ms',{e:[mpPackState(m)],hb:1});}
+  mpEmit('mn',{l:[mpDesc(m)]});mpEmit('ms',{e:[mpPackState(m)],snap:1});}
 function mpAttach(r){if(!r||r._mp)return;r._mp=1;
-  r.on('ms',m=>{if(!MOB.host&&m.peer===MOB.hostPeer&&m.data){MOB.lastRx=now;if(Array.isArray(m.data.e)&&m.data.e.length)mpStream(m.data);}});
-  r.on('mn',m=>{if(!MOB.host&&m.peer===MOB.hostPeer&&m.data&&Array.isArray(m.data.l)){MOB.lastRx=now;for(const d of m.data.l)mpNew(d);}});
+  r.on('ms',m=>{if(!MOB.host&&m.peer===MOB.hostPeer&&m.data){if(m.data.hb)MOB.lastRx=now;if(Array.isArray(m.data.e)&&m.data.e.length)mpStream(m.data);}});
+  r.on('mn',m=>{if(!MOB.host&&m.peer===MOB.hostPeer&&m.data&&Array.isArray(m.data.l)){for(const d of m.data.l)mpNew(d);}});
   r.on('mq',m=>{if(MOB.host&&MOB.active&&m.data&&Array.isArray(m.data.i))mpAnswer(m.data.i,m.peer);});
   r.on('msync',m=>{if(MOB.host&&MOB.active&&!m.isMe&&m.data)mpSendSnapshot(m.peer,+m.data.x,+m.data.y);});
   r.on('mx',m=>{if(!MOB.host&&m.peer===MOB.hostPeer&&m.data&&Array.isArray(m.data.i))for(const id of m.data.i){const q=MOB.byId.get(id);if(q){MOB.byId.delete(id);const k=mobs.indexOf(q);if(k>=0)mobs.splice(k,1);if(P&&P.target===q){P.target=null;P.auto=false;}}}});
@@ -5769,7 +5770,7 @@ function mpStreamSend(dt){MOB.sendT-=dt;MOB.fullT-=dt;MOB.hbT-=dt;if(MOB.sendT>0
   if(out.length){MOB.hbT=1.0;for(let i=0;i<out.length;i+=100)mpEmit('ms',{e:out.slice(i,i+100),hb:1});}
   else if(MOB.hbT<=0){MOB.hbT=1.0;mpEmit('ms',{e:[],hb:1});}}
 function mpStream(d){if(!d||!Array.isArray(d.e))return;for(const e of d.e){if(!Array.isArray(e)||e.length<7)continue;const id=String(e[0]);const m=MOB.byId.get(id);
-  if(!m){MOB.want.add(id);continue;}m.nx=+e[1];m.ny=+e[2];const hp=+e[3];if(!m.dead)m.hp=m._myHitT!=null&&now-m._myHitT<.55?Math.min(m.hp,hp):hp;m.nf=(+e[4])/100;if(m.face==null)m.face=m.nf;const fl=e[5]|0;m.aggro=!!(fl&2);m.netMove=!!(fl&4);
+  if(!m){MOB.want.add(id);continue;}const nnx=+e[1],nny=+e[2];if(m.nx==null||Math.abs(nnx-m.nx)>1.2||Math.abs(nny-m.ny)>1.2)m._rxMoveT=now;m.nx=nnx;m.ny=nny;const hp=+e[3];if(!m.dead)m.hp=m._myHitT!=null&&now-m._myHitT<.55?Math.min(m.hp,hp):hp;m.nf=(+e[4])/100;if(m.face==null)m.face=m.nf;const fl=e[5]|0;m.aggro=!!(fl&2);m.netMove=!!(fl&4);
     if(m._swN!=null&&e[6]!==m._swN&&!(fl&1)){m.swing=1;if(m.boss&&P&&hyp(P.x-m.x,P.y-m.y)<500)shake(.1);}m._swN=e[6];
     if(fl&1&&!m.dead)mpDied(m);else if(!(fl&1)&&m.dead&&!m.metin&&!m.temp){Object.assign(m,{dead:false,hp,x:m.nx,y:m.ny,spawnT:.6,dots:[]});m._rwd=false;
       if(m.boss&&state==='play'){toast(`${m.d.n} ortaya çıktı!`);log(`${m.d.n} ortaya çıktı!`,'bad');AU.play('roar',{v:.6});}}}}
@@ -5830,7 +5831,7 @@ function hostUpdate(dt){const TG=mpTargets();const near=(m)=>{let b=null,bd=1e9;
     if(m.anim){m.anim.t+=dt;if(m.anim.t>(ANIM_DUR[m.anim.k]||.5))m.anim=null;}if(m.squash>0)m.squash-=dt*5;if(m.slow>0)m.slow-=dt;if(m.atkCd>0)m.atkCd-=dt;if(m.swing>0)m.swing=Math.max(0,m.swing-dt*4);
     const spd=m.spd*(m.slow>0?.5:1);let mv=false;
     const go=(tx,ty,sp)=>{const dx=tx-m.x,dy=ty-m.y,l=hyp(dx,dy);if(l<2)return;m.face=Math.atan2(dy,dx);const s=Math.min(l,sp*dt);
-      const ok=moveEnt(m,dx/l*s,dy/l*s,m.size*.5);if(!ok){m.stuck+=dt;const a=m.face+Math.PI/2*(m.stuck%2<1?1:-1);moveEnt(m,Math.cos(a)*sp*dt,Math.sin(a)*sp*dt,m.size*.5);}else m.stuck=0;mv=true;};
+      const ok=moveEnt(m,dx/l*s,dy/l*s,m.size*.5);if(!ok){m.stuck+=dt;const a=m.face+Math.PI/2*(m.stuck%2<1?1:-1);const ok2=moveEnt(m,Math.cos(a)*sp*dt,Math.sin(a)*sp*dt,m.size*.5);if(ok2)mv=true;}else{m.stuck=0;mv=true;}};
     let TT=null;if(m.tgt){TT=TG.find(t=>t.peer===m.tgt&&!t.dead)||null;if(!TT)m.tgt=null;}if(!TT&&m.aggro&&nb){TT=nb;m.tgt=nb.peer;}
     const alive=!!TT||(!m.aggro&&!!nb);const tt=TT||nb;const dP=tt?hyp(tt.x-m.x,tt.y-m.y):1e9;
     if(nb&&!m.aggro&&!m.ret&&m.d.aggro&&nd<(m.boss?220:170)){m.aggro=true;m.tgt=nb.peer;TT=nb;if(m.boss)AU.play('roar',{v:.8});else if(m.d.kind==='beast')sfxAt('growl',m.x,m.y,{v:.7});}
@@ -5862,7 +5863,7 @@ function mirrorUpdate(dt){for(let k=mobs.length-1;k>=0;k--){const m=mobs[k];
     if(m.slow>0)m.slow-=dt;
     if(m.nx!=null){const dx=m.nx-m.x,dy=m.ny-m.y,d=hyp(dx,dy);if(d>400){m.x=m.nx;m.y=m.ny;}else{const kk=Math.min(1,dt*15);m.x+=dx*kk;m.y+=dy*kk;}
       if(m.nf!=null){const df=typeof angDiff==='function'?angDiff(m.nf,m.face||0):(m.nf-(m.face||0));m.face=(m.face||0)+df*Math.min(1,dt*15);}
-      m.moving=m.netMove||d>2;if(m.moving)m.walk+=dt*(m.spd||60)*.09;}}
+      m.moving=d>2.5||(m.netMove&&now-(m._rxMoveT||0)<.35);if(m.moving)m.walk+=dt*(m.spd||60)*.09;}}
   if(P&&state==='play'){
     if(hyp(P.x-MOB.syncX,P.y-MOB.syncY)>350)mpReqSync(false);
     else if(mobs.length===0&&now-MOB.resyncT>1.1)mpReqSync(true);}
@@ -5896,8 +5897,8 @@ function mpTick(dt){MOB.chkT-=dt;if(MOB.chkT>0)return;MOB.chkT=.25;
   const r=typeof NET!=='undefined'&&NET.ready&&state==='play'?SOC.chRoom:null;
   if(!r){if(!MOB.host){MOB.host=true;mpTakeover();}MOB.active=false;MOB.hostPeer=null;MOB.room=null;return;}
   mpOnHost(r);
-  // Coordinated server-side failover ONLY if host stops sending heartbeats for >5.0s (never split locally!)
-  if(MOB.active&&!MOB.host&&MOB.hostPeer&&now-MOB.lastRx>5.0&&now-MOB.claimT>3.0){
+  // Coordinated server-side failover if host stops sending live AI heartbeats for >2.2s (e.g. backgrounded/throttled tab)
+  if(MOB.active&&!MOB.host&&MOB.hostPeer&&!document.hidden&&now-MOB.lastRx>2.2&&now-MOB.claimT>1.8){
     MOB.claimT=now;NET.send({t:'hclaim',r:r.name,stale:MOB.hostPeer});}}
 if(/[?&]mptest\b/.test(location.search))window.__mp={MOB,get mobs(){return mobs;},get P(){return P;},hitMobAt(id,d){const m=MOB.byId.get(id);if(m)hitMob(m,d);return !!m;},get NETp(){return NET.peer;}};
 

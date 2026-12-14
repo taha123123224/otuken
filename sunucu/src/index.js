@@ -98,7 +98,7 @@ export class Dunya {
     if (url.pathname.startsWith('/hesap/')) { await this.ensureMigrated(); return this.hesap(req, url); }
     if (url.pathname.startsWith('/admin/')) { await this.ensureMigrated(); return this.admin(req, url); }
     const pair = new WebSocketPair(); const [client, server] = Object.values(pair);
-    const st = { peer: rid(), uid: null, name: '', rooms: {}, subs: {}, tk: BURST, tt: Date.now() };
+    const st = { peer: rid(), uid: null, name: '', hid: false, rooms: {}, subs: {}, tk: BURST, tt: Date.now() };
     this.ctx.acceptWebSocket(server);
     server.serializeAttachment(st);
     this.conns.set(st.peer, { ws: server, st });
@@ -175,14 +175,14 @@ export class Dunya {
   conn(ws) { const st = ws.deserializeAttachment(); let c = st && this.conns.get(st.peer); if (!c && st) { c = { ws, st }; this.conns.set(st.peer, c); } return c; }
   inRoom(r) { const out = []; for (const c of this.conns.values()) if (c.st.uid && c.st.rooms[r] !== undefined) out.push(c); return out; }
   bcast(r, o, except) { const s = JSON.stringify(o); for (const c of this.inRoom(r)) if (c.st.peer !== except) this.send(c.ws, s); }
-  // js = join order; the oldest peer in a channel is the single authoritative host for monsters/Metins/ores
-  peerOf(c, r) { return { peer: c.st.peer, by: c.st.uid, pr: c.st.rooms[r] || {}, js: (c.st.js && c.st.js[r]) || 0 }; }
+  // js = join order; always prefer an active (visible/foreground) peer as authoritative host so background/throttled tabs NEVER freeze mobs
+  peerOf(c, r) { return { peer: c.st.peer, by: c.st.uid, pr: c.st.rooms[r] || {}, js: (c.st.js && c.st.js[r]) || 0, hid: c.st.hid ? 1 : 0 }; }
   roomHost(r) {
     if (r === 'lobby') return null;
     let best = null;
     for (const c of this.inRoom(r)) {
-      const js = (c.st.js && c.st.js[r]) || 0;
-      if (!best || js < best.js || (js === best.js && c.st.peer < best.peer)) best = { peer: c.st.peer, js };
+      const js = (c.st.js && c.st.js[r]) || 0, hid = c.st.hid ? 1 : 0;
+      if (!best || hid < best.hid || (hid === best.hid && (js < best.js || (js === best.js && c.st.peer < best.peer)))) best = { peer: c.st.peer, js, hid };
     }
     return best ? best.peer : null;
   }
@@ -238,12 +238,22 @@ export class Dunya {
         return;
       }
       case 'leave': { const r = String(m.r); if (st.rooms[r] !== undefined) this.leaveRoom(c, r); return; }
+      case 'vis': {
+        const hid = !!m.hid;
+        if (st.hid === hid) return;
+        st.hid = hid; this.save(c);
+        for (const r of Object.keys(st.rooms || {})) {
+          if (r === 'lobby') continue;
+          this.bcast(r, { t: 'host', r, host: this.roomHost(r) });
+        }
+        return;
+      }
       case 'hclaim': {
         const r = String(m.r || ''); if (!ROOMS.has(r) || r === 'lobby' || st.rooms[r] === undefined) return;
         const cur = this.roomHost(r), stale = String(m.stale || '');
         if (!cur || cur !== stale || cur === st.peer) return;
         const now = Date.now(); this._hct = this._hct || {};
-        if (now - (this._hct[r] || 0) < 3000) return;
+        if (now - (this._hct[r] || 0) < 1500) return;
         this._hct[r] = now;
         const old = this.conns.get(cur);
         if (old && old.st.rooms[r] !== undefined) { old.st.js = old.st.js || {}; old.st.js[r] = ++this.jseq; this.save(old); }
