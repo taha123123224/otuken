@@ -6,7 +6,7 @@
 
 const ROOMS = new Set(['lobby', 'ch1', 'ch2', 'ch3', 'ch4']);
 const MAX_MSG = 131072;            // bytes per incoming message (full monster/Metin snapshots & shared drops)
-const RATE = 180, BURST = 480;     // messages per second per connection (smooth real-time sync + AoE combat)
+const RATE = 240, BURST = 600;     // messages per second per connection (18 Hz fast delta movement + 12 Hz mob sync + AoE combat)
 const UID_RE = /^[A-Za-z0-9_-]{8,48}$/;
 const COLS = { players: 300, clans: 300 };
 
@@ -255,6 +255,17 @@ export class Dunya {
         const cur = st.rooms[r]; for (const k in m.pr) { if (m.pr[k] === null) delete cur[k]; else cur[k] = m.pr[k]; }
         const tNow = Date.now(); if (tNow - (st._sv || 0) > 10000) { st._sv = tNow; this.save(c); }
         this.bcast(r, { t: 'pp', r, peer: st.peer, by: st.uid, pr: cur }, st.peer);
+        return;
+      }
+      case 'mv': {
+        const r = String(m.r || '');
+        const cur = st.rooms[r];
+        if (cur === undefined) return;
+        const x = Math.round(+m.x), y = Math.round(+m.y);
+        if (!isFinite(x) || !isFinite(y)) return;
+        const f = Math.round((+m.f || 0) * 100) / 100, mv = m.m ? 1 : 0;
+        if (cur.p && typeof cur.p === 'object') { cur.p.x = x; cur.p.y = y; cur.p.f = f; cur.p.m = mv; }
+        this.bcast(r, { t: 'pmv', r, p: st.peer, x, y, f, m: mv }, st.peer);
         return;
       }
       case 'emit': {
