@@ -9,6 +9,7 @@ SHOPS.pz={n:'Pazar Kâhyası',items:()=>[]};
 function pzSite(){const S=(MW/2)/440,r=PZR.r,cand=[];
   const bad=[];if(WL&&WL.rings)for(const g of WL.rings)bad.push([g.x,g.y,g.r+r+4]);if(typeof KS!=='undefined'&&KS.list)for(const k of KS.list)bad.push([k.x,k.y,r+10]);
   for(const g of GATES)bad.push([g.x/T,g.y/T,r+8]);for(const n of NPCS)bad.push([n.x/T,n.y/T,r+3]);
+  if(typeof BOSS_AT!=='undefined')for(const k in BOSS_AT)bad.push([BOSS_AT[k][0],BOSS_AT[k][1],r+16]);
   for(let rr=Math.max(62,(WL.rings[0]?WL.rings[0].r:30)+r+20);rr<120*S+60;rr+=3)for(let a=0;a<360;a+=6){const cx=VCX+Math.cos(a*Math.PI/180)*rr,cy=VCY+Math.sin(a*Math.PI/180)*rr;
     if(bad.some(([x,y,d])=>Math.hypot(cx-x,cy-y)<d))continue;let ok=true,road=0;
     for(let y=Math.floor(cy-r-2);y<=cy+r+2&&ok;y++)for(let x=Math.floor(cx-r-2);x<=cx+r+2;x++){if(Math.hypot(x+.5-cx,y+.5-cy)>r+2)continue;if(x<5||y<5||x>=MW-5||y>=MH-5){ok=false;break;}const i=y*MW+x;

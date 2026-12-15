@@ -246,4 +246,16 @@ function koyFallback(lam){if(KOY.built)return;KOY.built=true;const HV=buildHouse
   if(KOY.fail)koyFallback(lam);else koyWhen(()=>koyBuild(lam));setTimeout(()=>{if(!KOY.built&&(KOY.fail||!KOY.ready))koyFallback(lam);},12000);};}
 villPts=function(){const p=[];for(const h of houses)p.push([(h.door?h.door[0]:h.tx+1.5)*T,(h.door?h.door[1]:h.ty+3.6)*T]);p.push([(VCX-1)*T,(VCY+2.6)*T],[(VCX+2.8)*T,(VCY-.6)*T],[(VCX-2.8)*T,(VCY+.6)*T],[(VCX+.5)*T,(VCY-4.4)*T]);return p;};
 {const hi0=heroInit;heroInit=function(){hi0();koyInit();};}
-if(/[?&]dbg\b/.test(location.search))window.__g={get P(){return P;},get cam(){return cam;},get CFG(){return CFG;},get houses(){return houses;},KOY,tp:(x,y)=>{P.x=x*T;P.y=y*T;cam.x=P.x;cam.y=P.y;},ev:s=>eval(s)};
+if(/[?&]dbg\b/.test(location.search)){window.__g={get P(){return P;},get cam(){return cam;},get CFG(){return CFG;},get houses(){return houses;},KOY,tp:(x,y)=>{P.x=x*T;P.y=y*T;cam.x=P.x;cam.y=P.y;},ev:s=>eval(s)};
+  setInterval(()=>{try{if(!P||state!=='play')return;let el=document.getElementById('dbgSafe');
+    if(!el){el=document.createElement('div');el.id='dbgSafe';el.style.cssText='position:fixed;right:4px;bottom:4px;z-index:9999;font:10px monospace;color:#0f0;background:#000b;padding:2px 6px;border-radius:4px';
+      const b=document.createElement('button');b.id='dbgTpForest';b.textContent='Orman';b.style.cssText='margin-left:6px;font:10px monospace;cursor:pointer';
+      b.onclick=()=>{const Y=(typeof WL!=='undefined'&&WL.rings&&WL.rings[0])||{x:VCX+.5,y:VCY+.5,r:59};P.x=Y.x*T;P.y=(Y.y-Y.r-16)*T;P.face=-Math.PI/2;cam.x=P.x;cam.y=P.y;};
+      document.body.appendChild(el);document.body.appendChild(b);b.style.cssText='position:fixed;right:4px;bottom:24px;z-index:9999;font:10px monospace;cursor:pointer';}
+    let spSafe=0,spTot=0;for(const z in spawnPts)if(!DGZ(+z))for(const p of spawnPts[z]){spTot++;if(inSafeTile(p.tx,p.ty,8))spSafe++;}
+    const mSafe=mobs.filter(m=>!m.dead&&!m.duel&&!DGZ(m.zone||zoneW(m.x,m.y))&&inSafeTown(m.x,m.y,0)).length;
+    const cSafe=(typeof LIFE!=='undefined'&&LIFE.crit?LIFE.crit.filter(c=>inSafeTown(c.x,c.y,0)||c.k==='hen').length:0);
+    const fMobs=mobs.filter(m=>!m.dead&&zoneW(m.x,m.y)===1&&!inSafeTown(m.x,m.y,0)).length;
+    const fCrit=(typeof LIFE!=='undefined'&&LIFE.crit?LIFE.crit.filter(c=>!inSafeTown(c.x,c.y,0)).length:0);
+    const evrBad=typeof EVR!=='undefined'?[EVR.yongan(),EVR.ergene(),EVR.kayi(),EVR.tengri()].filter(([x,y])=>inSafeTile(Math.floor(x),Math.floor(y),8)).length:-1;
+    el.textContent=`mSafe:${mSafe} spSafe:${spSafe}/${spTot} cSafe:${cSafe} fMobs:${fMobs} fCrit:${fCrit} evrBad:${evrBad} z:${zoneW(P.x,P.y)} safe:${inSafeTown(P.x,P.y,0)?1:0}`;}catch(e){}},500);}

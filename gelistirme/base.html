@@ -1296,6 +1296,15 @@ function zoneCalc(tx,ty){const d=hyp(tx+.5-VCX,ty+.5-VCY);if(d<9.5)return 0;if(d
   return 7;}
 const zoneT=(tx,ty)=>tx<0||ty<0||tx>=MW||ty>=MH?7:ZT[ty*MW+tx];
 const zoneW=(x,y)=>zoneT(Math.floor(x/T),Math.floor(y/T));
+function inSafeTile(tx,ty,pad=0){
+  const wx=tx+.5,wy=ty+.5;
+  if(typeof WL!=='undefined'&&WL.rings&&WL.rings.length){for(const g of WL.rings)if(Math.hypot(wx-g.x,wy-g.y)<g.r+pad)return true;}
+  else{if(Math.hypot(wx-(VCX+.5),wy-(VCY+.5))<60+pad)return true;if(typeof VK!=='undefined')for(const v of VK)if(Math.hypot(wx-(v.x+.5),wy-(v.y+.5))<42+pad)return true;}
+  if(typeof PZR!=='undefined'&&PZR.ok&&Math.hypot(wx-PZR.x,wy-PZR.y)<PZR.r+1.5+pad)return true;
+  if(typeof KS!=='undefined'&&KS.list)for(const v of KS.list)if(Math.hypot(wx-v.x,wy-v.y)<11.5+pad)return true;
+  const ix=tx|0,iy=ty|0;if(ix>=0&&iy>=0&&ix<MW&&iy<MH&&ZT[iy*MW+ix]===0)return true;
+  return false;}
+function inSafeTown(x,y,padPx=0){return inSafeTile(x/T-.5,y/T-.5,padPx/T);}
 const LANTERNS=[]; // 10.60: Yongan meydan ortasındaki alçak kırmızı direkler kaldırıldı (yerine yüksek sokak fenerleri & şadırvan fenerleri)
 function addDeco(type,tx,ty,o={}){const d=Object.assign({type,x:(tx+.5)*T,y:(ty+.7)*T,h:hash(tx*13,ty*7),tx,ty},o);decos.push(d);
   const k=Math.floor(tx/CH)+','+Math.floor(ty/CH);if(!decoB.has(k))decoB.set(k,[]);decoB.get(k).push(d);return d;}
@@ -1741,15 +1750,18 @@ function mkMetin(z,x,y){const m=pick(METINS[z]);const hp=Math.round((560+Math.po
 const mobName=m=>m.metin?m.name:(m.elite?'Elit ':'')+m.d.n;
 function waveType(m){const z=m.zone,l=m.lvl;if(z===9)return l>66?'kurganguard':'steppewolf';if(z===10)return l>51?'bogwitch':'bogfox';if(z===1)return l>7?'boar':'wolf';if(z===2)return l>18?'orc':'bear';if(z===3)return l>30?'demon':'ghost';return l>46?'icewitch':'icewolf';}
 function typeFor(z,d){if(z===9)return d<114?'steppewolf':d<126?'blackbull':'kurganguard';if(z===10)return d<114?'bogfox':d<126?'bogspider':'bogwitch';if(z===8)return d<14?'skelwar':d<26?'hellhound':'darkmonk';if(z===5)return d<14?'monkey':d<26?'redmonkey':'monkeyshaman';if(z===6)return d<14?'spider':d<26?'spiderwar':'giantspider';if(z===1)return d<20?'wolf':'boar';if(z===2)return d<36?'awolf':d<42?'bear':'orc';if(z===3)return d<60?'ghost':'demon';return d<80?'icewolf':d<92?'yeti':'icewitch';}
-function freeSpotNear(x,y,rad,r=10){for(let k=0;k<12;k++){const a=R()*TAU,rr2=rnd(0,rad),nx=x+Math.cos(a)*rr2,ny=y+Math.sin(a)*rr2;if(!blocked(nx,ny,r))return [nx,ny];}return [x,y];}
+function freeSpotNear(x,y,rad,r=10,allowTown=false){for(let k=0;k<16;k++){const a=R()*TAU,rr2=rnd(0,rad),nx=x+Math.cos(a)*rr2,ny=y+Math.sin(a)*rr2;
+  if(!allowTown&&(inSafeTown(nx,ny,4*T)||ground[Math.floor(ny/T)*MW+Math.floor(nx/T)]===2))continue;
+  if(!blocked(nx,ny,r))return [nx,ny];}return [x,y];}
 function initWorld(){
   mobs=[];drops=[];projs=[];fx=[];parts=[];texts=[];clouds=[];timers=[];pendingMetins=[];
-  for(const z of [1,2,3,4,5,6,8,9,10])for(const sp of spawnPts[z]){const type=typeFor(z,sp.d);const n=z===9||z===10?3:z>=5?4:z>=3?3:4;
-    for(let k=0;k<n;k++){const [x,y]=freeSpotNear(sp.x,sp.y,70);const m=mkMob(type,x,y);m.group=sp;mobs.push(m);}}
+  for(const z of [1,2,3,4,5,6,8,9,10])for(const sp of spawnPts[z]){if(!DGZ(z)&&inSafeTown(sp.x,sp.y,8*T))continue;const type=typeFor(z,sp.d);const n=z===9||z===10?3:z>=5?4:z>=3?3:4;
+    for(let k=0;k<n;k++){const [x,y]=freeSpotNear(sp.x,sp.y,70);if(!DGZ(z)&&inSafeTown(x,y,4*T))continue;const m=mkMob(type,x,y);m.group=sp;mobs.push(m);}}
   for(const z of [1,2,3,4,9,10])for(let k=0;k<4;k++)spawnMetin(z);
   for(const k in BOSS_AT){const [bx,by]=BOSS_AT[k];mobs.push(mkMob(k,(bx+.5)*T,(by+.5)*T));}
 }
-function spawnMetin(z){for(let t=0;t<15;t++){const sp=pick(spawnPts[z]);if(!sp)return;const [x,y]=freeSpotNear(sp.x,sp.y,40,26);
+function spawnMetin(z){for(let t=0;t<24;t++){const sp=pick(spawnPts[z]);if(!sp)return;const [x,y]=freeSpotNear(sp.x,sp.y,40,26);
+  if(inSafeTown(x,y,8*T)||ground[Math.floor(y/T)*MW+Math.floor(x/T)]===2)continue;
   if(mobs.some(m=>m.metin&&!m.dead&&hyp(m.x-x,m.y-y)<400))continue;if(P&&state==='play'&&hyp(P.x-x,P.y-y)<150)continue;const m=mkMetin(z,x,y);mobs.push(m);if(typeof mpPushNew==='function')mpPushNew(m);return m;}}
 
 // ================= COLLISION =================
@@ -2011,9 +2023,11 @@ function updateMobs(dt){
     if(!m.aggro&&!m.ret&&P&&state==='play'&&Math.abs(m.x-P.x)+Math.abs(m.y-P.y)>2400)continue;
     if(m.anim){m.anim.t+=dt;if(m.anim.t>(ANIM_DUR[m.anim.k]||.5))m.anim=null;}if(m.squash>0)m.squash-=dt*5;if(m.slow>0)m.slow-=dt;if(m.atkCd>0)m.atkCd-=dt;if(m.swing>0)m.swing=Math.max(0,m.swing-dt*4);
     const spd=m.spd*(m.slow>0?.5:1);let mv=false;
-    const go=(tx,ty,sp)=>{const dx=tx-m.x,dy=ty-m.y,l=hyp(dx,dy);if(l<2)return;m.face=Math.atan2(dy,dx);const s=Math.min(l,sp*dt);
-      const ok=moveEnt(m,dx/l*s,dy/l*s,m.size*.5);if(!ok){m.stuck+=dt;const a=m.face+Math.PI/2*(m.stuck%2<1?1:-1);moveEnt(m,Math.cos(a)*sp*dt,Math.sin(a)*sp*dt,m.size*.5);}else m.stuck=0;mv=true;};
-    const alive=P&&state==='play'&&!P.dead;const dP=alive?hyp(P.x-m.x,P.y-m.y):1e9;
+    if(!m.duel&&inSafeTown(m.x,m.y,1.5*T)){if(m.temp&&inSafeTown(m.sx,m.sy,3*T)){m.dead=true;m.deadT=0;continue;}m.aggro=false;m.ret=true;const ba=Math.atan2(m.sy-m.y,m.sx-m.x);moveEnt(m,Math.cos(ba)*spd*1.5*dt,Math.sin(ba)*spd*1.5*dt,m.size*.5);}
+    const go=(tx,ty,sp)=>{const dx=tx-m.x,dy=ty-m.y,l=hyp(dx,dy);if(l<2)return;m.face=Math.atan2(dy,dx);const s=Math.min(l,sp*dt),nx=m.x+dx/l*s,ny=m.y+dy/l*s;
+      if(!m.duel&&!m.ret&&inSafeTown(nx,ny,2.5*T)){m.aggro=false;m.ret=true;m.wT=0;return;}
+      const ok=moveEnt(m,dx/l*s,dy/l*s,m.size*.5);if(!ok){m.stuck+=dt;const a=m.face+Math.PI/2*(m.stuck%2<1?1:-1);const sx2=Math.cos(a)*sp*dt,sy2=Math.sin(a)*sp*dt;if(m.ret||!inSafeTown(m.x+sx2,m.y+sy2,2.5*T))moveEnt(m,sx2,sy2,m.size*.5);}else m.stuck=0;mv=true;};
+    const alive=P&&state==='play'&&!P.dead&&!inSafeTown(P.x,P.y,1.5*T);const dP=alive?hyp(P.x-m.x,P.y-m.y):1e9;
     if(alive&&!m.aggro&&!m.ret&&m.d.aggro&&dP<(m.boss?220:170)){m.aggro=true;if(m.boss)AU.play('roar',{v:.8});else if(m.d.kind==='beast')sfxAt('growl',m.x,m.y,{v:.7});}
     if(m.aggro&&alive&&m.boss){m.skT=(m.skT==null?3.5:m.skT)-dt;
       if(m.cast){m.cast.t-=dt;m.face=Math.atan2(m.cast.y-m.y,m.cast.x-m.x);m.moving=false;
@@ -4392,21 +4406,24 @@ function buildCritter(k){const d=CRIT_D[k];if(d.hen){const S=d.size/16,root=new 
   if(d.hare){R.head.position.y+=L*.05;for(const z of [-1,1]){const e=grp(R.head,-L*.04,L*.12,L*.05*z);e.rotation.set(z*.15,0,-.35);mesh(USPH,mat(d.col),L*.04,L*.26,L*.05,0,L*.18,0,e);}
     for(const l of R.legs)if(l.g.position.x<0)l.g.scale.set(1.2,1.1,1.2);}
   return R;}
-function lifeSpot(kind,ax,ay){for(let k=0;k<14;k++){const a=R()*TAU,r=kind==='hen'?rnd(1,4):rnd(14,24);const tx=Math.floor(ax/T+Math.cos(a)*r),ty=Math.floor(ay/T+Math.sin(a)*r);
-    if(tx<2||ty<2||tx>=MW-2||ty>=MH-2)continue;const i=ty*MW+tx;if(solid[i]||ground[i]===3||ground[i]===4)continue;const z=zoneT(tx,ty);if(kind==='hen'?z!==0:(z<1||z>2))continue;return [(tx+.5)*T,(ty+.5)*T];}return null;}
+function lifeSpot(kind,ax,ay){for(let k=0;k<28;k++){const a=R()*TAU,r=rnd(13,27);const tx=Math.floor(ax/T+Math.cos(a)*r),ty=Math.floor(ay/T+Math.sin(a)*r);
+    if(tx<4||ty<4||tx>=MW-4||ty>=MH-4)continue;const i=ty*MW+tx;if(solid[i]||ground[i]!==0)continue;if(inSafeTile(tx,ty,8))continue;
+    const z=zoneT(tx,ty);if(z!==1&&z!==2&&z!==9&&z!==11)continue;return [(tx+.5)*T,(ty+.5)*T];}return null;}
 function syncAmbLife(){if(!CFG.particles||CFG.particles<.25)return;const dt=Math.min(.15,typeof AMB_DT==='number'&&AMB_DT>0?AMB_DT:(typeof FRAMEDT!=='undefined'&&FRAMEDT>0?FRAMEDT:.016));const ax=tgX*T,ay=tgZ*T;
-  const z0=zoneW(ax,ay);if(!OUTZ(z0))return;const want={deer:z0===1||z0===2?4:z0===9?6:0,fawn:z0===1||z0===9?1:0,hare:z0>=1&&z0<=2||z0===9?4:0,hen:hyp(ax-VCX*T,ay-VCY*T)<16*T?5:0};
-  // despawn far critters, spawn new ones out of the way
-  LIFE.crit=LIFE.crit.filter(c=>hyp(c.x-ax,c.y-ay)<34*T&&!(c.gone));
-  for(const k in want){const have=LIFE.crit.filter(c=>c.k===k).length;if(have<want[k]&&R()<.05){const sp=lifeSpot(k,ax,ay);if(sp){const d=CRIT_D[k];
-      const n=k==='deer'?Math.min(want[k]-have,3):1;for(let j=0;j<n;j++)LIFE.crit.push({k,d,size:d.size,x:sp[0]+rnd(-30,30),y:sp[1]+rnd(-30,30),face:R()*TAU,walk:0,moving:false,t:R()*3,tx:0,ty:0,graze:0,seed:R()*10,flee:0});}}}
+  const z0=zoneW(ax,ay);if(!OUTZ(z0))return;
+  const inTown=inSafeTown(ax,ay,-10*T);
+  const want=inTown?{deer:0,fawn:0,hare:0,hen:0}:{deer:(z0===1||z0===2||z0===11)?5:z0===9?6:0,fawn:(z0===1||z0===2||z0===9||z0===11)?2:0,hare:(z0===1||z0===2||z0===9||z0===11)?5:0,hen:0};
+  // despawn far critters or any critter near town/village/pazar squares; spawn wildlife strictly in forests
+  LIFE.crit=LIFE.crit.filter(c=>hyp(c.x-ax,c.y-ay)<36*T&&!(c.gone)&&!inSafeTown(c.x,c.y,3*T)&&ground[Math.floor(c.y/T)*MW+Math.floor(c.x/T)]!==2);
+  for(const k in want){const have=LIFE.crit.filter(c=>c.k===k).length;if(have<want[k]&&R()<.08){const sp=lifeSpot(k,ax,ay);if(sp){const d=CRIT_D[k];
+      const n=k==='deer'?Math.min(want[k]-have,3):1;for(let j=0;j<n;j++){const cx0=sp[0]+rnd(-26,26),cy0=sp[1]+rnd(-26,26);if(!inSafeTown(cx0,cy0,6*T)&&ground[Math.floor(cy0/T)*MW+Math.floor(cx0/T)]===0)LIFE.crit.push({k,d,size:d.size,x:cx0,y:cy0,face:R()*TAU,walk:0,moving:false,t:R()*3,tx:0,ty:0,graze:0,seed:R()*10,flee:0});}}}}
   const pl=inPlay()&&P?P:null;
   for(const c of LIFE.crit){const d=c.d;c.t-=dt;let spd=0;
     if(pl&&hyp(pl.x-c.x,pl.y-c.y)<d.flee){c.flee=2.5;}
     if(c.flee>0){c.flee-=dt;const a=Math.atan2(c.y-(pl?pl.y:c.y),c.x-(pl?pl.x:c.x));c.face=lerpAng(c.face,a,Math.min(1,dt*6));spd=d.spd*2.2;}
     else if(c.t<=0){if(c.moving){c.moving=false;c.graze=R()<.6?rnd(2,5):0;c.t=c.graze||rnd(1,3);}else{const a=R()*TAU,r=rnd(30,110);c.tx=c.x+Math.cos(a)*r;c.ty=c.y+Math.sin(a)*r;c.moving=true;c.t=6;c.graze=0;}}
     if(c.flee<=0&&c.moving){const dx=c.tx-c.x,dy=c.ty-c.y,dd=hyp(dx,dy);if(dd<6){c.t=0;}else{c.face=lerpAng(c.face,Math.atan2(dy,dx),Math.min(1,dt*4));spd=d.spd*.45;}}
-    if(spd>0){const nx=c.x+Math.cos(c.face)*spd*dt,ny=c.y+Math.sin(c.face)*spd*dt;const ti=Math.floor(ny/T)*MW+Math.floor(nx/T);if(!solid[ti]&&ground[ti]!==3){c.x=nx;c.y=ny;}else{c.face+=1.6;c.t=0;}c.walk+=spd*dt*(d.hare?.11:d.hen?.35:.06);}
+    if(spd>0){const nx=c.x+Math.cos(c.face)*spd*dt,ny=c.y+Math.sin(c.face)*spd*dt;const ti=Math.floor(ny/T)*MW+Math.floor(nx/T);if(!solid[ti]&&ground[ti]===0&&!inSafeTown(nx,ny,5*T)){c.x=nx;c.y=ny;}else{c.face+=1.8;c.t=0;}c.walk+=spd*dt*(d.hare?.11:d.hen?.35:.06);}
     c.moving2=spd>0;if(c.flee>0&&hyp(c.x-ax,c.y-ay)>26*T)c.gone=true;
     if(!inView(c.x,c.y,1.5))continue;const Rm=useModel(c,'crit:'+c.k+(ANI.ready?'#a':''),()=>buildCritter(c.k));place3(Rm,c.x,c.y);
     if(d.hen){Rm.root.rotation.y=-c.face;const w=c.walk;for(const l of Rm.legs)l.g.rotation.z=c.moving2?Math.sin(w*2+l.ph)*.7:0;Rm.tor.position.y=Rm.L*.55+(c.moving2?Math.abs(Math.sin(w*2))*Rm.L*.05:0);
@@ -5394,7 +5411,8 @@ const ORE_Z={2:['m_copper','Bakır Damarı',14],3:['m_silver','Gümüş Damarı'
 let pendingOres=[];
 function mkOre(z,x,y){const o=ORE_Z[z];const hp=Math.round(260+Math.pow(o[2],1.6)*14);
   return {metin:true,ore:o[0],type:'ore',name:o[1],zone:z,lvl:o[2],x,y,sx:x,sy:y,hp,maxHp:hp,def:Math.round(o[2]*.6),size:20,waves:[],shake:0,hitF:0,dead:false,deadT:0,exp:Math.round(40+Math.pow(o[2],1.5)*6),dots:[],seed:R(),slow:0,aggro:false,spawnT:1};}
-function spawnOre(z){for(let t=0;t<20;t++){const sp=pick(spawnPts[z]);if(!sp)return;const a=R()*TAU,d=rnd(120,260);const [x,y]=freeSpotNear(sp.x+Math.cos(a)*d,sp.y+Math.sin(a)*d,60,22);
+function spawnOre(z){for(let t=0;t<28;t++){const sp=pick(spawnPts[z]);if(!sp)return;const a=R()*TAU,d=rnd(120,260);const [x,y]=freeSpotNear(sp.x+Math.cos(a)*d,sp.y+Math.sin(a)*d,60,22);
+  if(inSafeTown(x,y,8*T)||ground[Math.floor(y/T)*MW+Math.floor(x/T)]===2)continue;
   if(mobs.some(m=>m.metin&&!m.dead&&hyp(m.x-x,m.y-y)<300))continue;if(P&&state==='play'&&hyp(P.x-x,P.y-y)<150)continue;const m=mkOre(z,x,y);mobs.push(m);if(typeof mpPushNew==='function')mpPushNew(m);return m;}}
 {const iw0=initWorld;initWorld=function(){iw0();pendingOres=[];for(const z in ORE_Z)for(let k=0;k<(+z===9||+z===10?5:4);k++)spawnOre(+z);};}
 const _ORM=new Map();
@@ -5664,7 +5682,7 @@ if(window.OTUKEN_SURUM&&!window.claude){
 }
 
 // ================= MP v2: authoritative channel-wide real-time sync for monsters, Metin stones, ores, bosses & combat =================
-const MOB={active:false,host:true,hostPeer:null,room:null,byId:new Map(),seq:0,want:new Set(),wantT:0,sendT:0,fullT:0,hbT:0,sig:new Map(),chkT:0,topT:20,lastRx:0,peerPos:new Map(),syncX:-1e9,syncY:-1e9,resyncT:0,claimT:0};
+const MOB={active:false,host:true,hostPeer:null,room:null,byId:new Map(),ban:new Set(),seq:0,want:new Set(),wantT:0,sendT:0,fullT:0,hbT:0,sig:new Map(),chkT:0,topT:20,lastRx:0,peerPos:new Map(),syncX:-1e9,syncY:-1e9,resyncT:0,claimT:0};
 const MP_R=2800,MP_ZONES=[1,2,3,4,5,6,8,9,10];
 function mobNid(m){if(!m.nid)m.nid=((typeof NET!=='undefined'&&NET.peer)||'L').slice(0,5)+'.'+(++MOB.seq).toString(36);MOB.byId.set(m.nid,m);return m.nid;}
 function mpEmit(ev,d){if(MOB.room)MOB.room.emit(ev,d).catch(()=>{});}
@@ -5722,12 +5740,16 @@ function mpDesc(m){const b={i:mobNid(m),x:Math.round(m.x),y:Math.round(m.y),sx:M
 function mpAnswer(ids,toPeer){const L=[];for(const id of ids.slice(0,220)){const m=MOB.byId.get(String(id));if(m&&mobs.includes(m))L.push(mpDesc(m));}
   for(let i=0;i<L.length;i+=35)mpEmit('mn',toPeer?{to:toPeer,l:L.slice(i,i+35)}:{l:L.slice(i,i+35)});}
 function mpNew(d){if(!d||typeof d.i!=='string')return;
-  if(MOB.byId.has(d.i)){const ex=MOB.byId.get(d.i);ex.nx=+d.x;ex.ny=+d.y;if(hyp(ex.x-+d.x,ex.y-+d.y)>400){ex.x=+d.x;ex.y=+d.y;}
+  const x=+d.x,y=+d.y,sx0=+d.sx||x,sy0=+d.sy||y;if(!isFinite(x)||!isFinite(y))return;
+  const zz=d.z|0||zoneW(sx0,sy0);
+  if(!DGZ(zz)&&(inSafeTown(x,y,1.5*T)||inSafeTown(sx0,sy0,3*T))){MOB.ban.add(d.i);const ex=MOB.byId.get(d.i);if(ex){MOB.byId.delete(d.i);const k=mobs.indexOf(ex);if(k>=0)mobs.splice(k,1);}return;}
+  MOB.ban.delete(d.i);
+  if(MOB.byId.has(d.i)){const ex=MOB.byId.get(d.i);ex.nx=x;ex.ny=y;if(hyp(ex.x-x,ex.y-y)>400){ex.x=x;ex.y=y;}
     if(d.dd&&!ex.dead){ex.dead=true;ex.hp=0;ex.deadT=0;}
     else if(!d.dd&&ex.dead){ex.dead=false;ex.hp=+d.hp;ex.deadT=0;ex._rwd=false;}
     else if(!ex.dead)ex.hp=+d.hp;
     return;}
-  let m;const x=+d.x,y=+d.y;if(!isFinite(x)||!isFinite(y))return;
+  let m;
   try{if(d.k==='o'){if(!ORE_Z[d.z])return;m=mkOre(d.z,x,y);if(d.o&&ITEMS[d.o])m.ore=d.o;m.name=String(d.n||m.name).slice(0,30);}
     else if(d.k==='t'){const z=METINS[d.z]?d.z:1;m=mkMetin(z,x,y);m.zone=d.z|0||z;m.name=String(d.n||m.name).slice(0,30);m.waves=[];}
     else{if(!MD[d.t])return;m=mkMob(d.t,x,y,{temp:!!d.tp,mirror:1});m.elite=!!d.e;m.boss=!!d.bs;m.raid=!!d.rd;m.raidBoss=!!d.rb;m.size=+d.sz||m.size;if(Array.isArray(d.a))m.atk=d.a.slice(0,2);}}catch(e){return;}
@@ -5742,8 +5764,10 @@ function mpStreamSend(dt){MOB.sendT-=dt;MOB.fullT-=dt;MOB.hbT-=dt;if(MOB.sendT>0
     m._s0=rx;m._s1=ry;m._s2=rh;m._s3=rf;m._s4=fl;m._s5=sw;out.push([mobNid(m),rx,ry,rh,rf,fl,sw]);}
   if(out.length){MOB.hbT=1.2;for(let i=0;i<out.length;i+=100)mpEmit('ms',{e:out.slice(i,i+100),hb:1});}
   else if(MOB.hbT<=0){MOB.hbT=1.2;mpEmit('ms',{e:[],hb:1});}}
-function mpStream(d){if(!d||!Array.isArray(d.e))return;for(const e of d.e){if(!Array.isArray(e)||e.length<7)continue;const id=String(e[0]);const m=MOB.byId.get(id);
-  if(!m){MOB.want.add(id);continue;}const nnx=+e[1],nny=+e[2];if(m.nx==null||Math.abs(nnx-m.nx)>1.2||Math.abs(nny-m.ny)>1.2)m._rxMvT=now;m.nx=nnx;m.ny=nny;const hp=+e[3];if(!m.dead)m.hp=m._myHitT!=null&&now-m._myHitT<.55?Math.min(m.hp,hp):hp;m.face=(+e[4])/100;const fl=e[5]|0;m.aggro=!!(fl&2);m.netMove=!!(fl&4);
+function mpStream(d){if(!d||!Array.isArray(d.e))return;for(const e of d.e){if(!Array.isArray(e)||e.length<7)continue;const id=String(e[0]);if(MOB.ban.has(id))continue;const m=MOB.byId.get(id);
+  if(!m){MOB.want.add(id);continue;}const nnx=+e[1],nny=+e[2];
+  if(!m.duel&&!DGZ(m.zone||zoneW(nnx,nny))&&inSafeTown(nnx,nny,1.5*T)){MOB.ban.add(id);MOB.byId.delete(id);const ix=mobs.indexOf(m);if(ix>=0)mobs.splice(ix,1);continue;}
+  if(m.nx==null||Math.abs(nnx-m.nx)>1.2||Math.abs(nny-m.ny)>1.2)m._rxMvT=now;m.nx=nnx;m.ny=nny;const hp=+e[3];if(!m.dead)m.hp=m._myHitT!=null&&now-m._myHitT<.55?Math.min(m.hp,hp):hp;m.face=(+e[4])/100;const fl=e[5]|0;m.aggro=!!(fl&2);m.netMove=!!(fl&4);
     if(m._swN!=null&&e[6]!==m._swN&&!(fl&1)){m.swing=1;if(m.boss&&P&&hyp(P.x-m.x,P.y-m.y)<500)shake(.1);}m._swN=e[6];
     if(fl&1&&!m.dead)mpDied(m);else if(!(fl&1)&&m.dead&&!m.metin&&!m.temp){Object.assign(m,{dead:false,hp,x:m.nx,y:m.ny,spawnT:.6,dots:[]});m._rwd=false;
       if(m.boss&&state==='play'){toast(`${m.d.n} ortaya çıktı!`);log(`${m.d.n} ortaya çıktı!`,'bad');AU.play('roar',{v:.6});}}}}
@@ -5789,7 +5813,7 @@ function mpRemoteHit(d,peer){if(d&&Array.isArray(d.b)){for(let i=0;i<d.b.length&
   if(m.hp<=0)killMob(m);}
 // ---- host AI: same as single player, every player in channel is tracked + pendingMetins ticks live
 function mpHit(t,dmg,m){if(t.me)hurtPlayer(dmg,m);else mpEmit('ph',{to:t.peer,d:Math.round(dmg),id:mobNid(m)});}
-function hostUpdate(dt){const TG=mpTargets();const near=(m)=>{let b=null,bd=1e9;for(const t of TG){if(t.dead)continue;const d=hyp(t.x-m.x,t.y-m.y);if(d<bd){bd=d;b=t;}}return [b,bd];};
+function hostUpdate(dt){const TG=mpTargets();const near=(m)=>{let b=null,bd=1e9;for(const t of TG){if(t.dead||inSafeTown(t.x,t.y,1.5*T))continue;const d=hyp(t.x-m.x,t.y-m.y);if(d<bd){bd=d;b=t;}}return [b,bd];};
   for(let k=mobs.length-1;k>=0;k--){const m=mobs[k];
     if(m.hitF>0)m.hitF-=dt;if(m.spawnT>0)m.spawnT-=dt;
     if(m.dead){m.deadT-=dt;
@@ -5803,9 +5827,11 @@ function hostUpdate(dt){const TG=mpTargets();const near=(m)=>{let b=null,bd=1e9;
     if(!m.aggro&&!m.ret&&nd>MP_R+200)continue;
     if(m.anim){m.anim.t+=dt;if(m.anim.t>(ANIM_DUR[m.anim.k]||.5))m.anim=null;}if(m.squash>0)m.squash-=dt*5;if(m.slow>0)m.slow-=dt;if(m.atkCd>0)m.atkCd-=dt;if(m.swing>0)m.swing=Math.max(0,m.swing-dt*4);
     const spd=m.spd*(m.slow>0?.5:1);let mv=false;
-    const go=(tx,ty,sp)=>{const dx=tx-m.x,dy=ty-m.y,l=hyp(dx,dy);if(l<2)return;m.face=Math.atan2(dy,dx);const s=Math.min(l,sp*dt);
-      const ok=moveEnt(m,dx/l*s,dy/l*s,m.size*.5);if(!ok){m.stuck+=dt;const a=m.face+Math.PI/2*(m.stuck%2<1?1:-1);moveEnt(m,Math.cos(a)*sp*dt,Math.sin(a)*sp*dt,m.size*.5);}else m.stuck=0;mv=true;};
-    let TT=null;if(m.tgt){TT=TG.find(t=>t.peer===m.tgt&&!t.dead)||null;if(!TT)m.tgt=null;}if(!TT&&m.aggro&&nb){TT=nb;m.tgt=nb.peer;}
+    if(!m.duel&&inSafeTown(m.x,m.y,1.5*T)){if(m.temp&&inSafeTown(m.sx,m.sy,3*T)){mobs.splice(k,1);if(m.nid){MOB.byId.delete(m.nid);mpEmit('mx',{i:[m.nid]});}continue;}m.aggro=false;m.ret=true;m.tgt=null;const ba=Math.atan2(m.sy-m.y,m.sx-m.x);moveEnt(m,Math.cos(ba)*spd*1.5*dt,Math.sin(ba)*spd*1.5*dt,m.size*.5);}
+    const go=(tx,ty,sp)=>{const dx=tx-m.x,dy=ty-m.y,l=hyp(dx,dy);if(l<2)return;m.face=Math.atan2(dy,dx);const s=Math.min(l,sp*dt),nx=m.x+dx/l*s,ny=m.y+dy/l*s;
+      if(!m.duel&&!m.ret&&inSafeTown(nx,ny,2.5*T)){m.aggro=false;m.ret=true;m.tgt=null;m.wT=0;return;}
+      const ok=moveEnt(m,dx/l*s,dy/l*s,m.size*.5);if(!ok){m.stuck+=dt;const a=m.face+Math.PI/2*(m.stuck%2<1?1:-1);const sx2=Math.cos(a)*sp*dt,sy2=Math.sin(a)*sp*dt;if(m.ret||!inSafeTown(m.x+sx2,m.y+sy2,2.5*T))moveEnt(m,sx2,sy2,m.size*.5);}else m.stuck=0;mv=true;};
+    let TT=null;if(m.tgt){TT=TG.find(t=>t.peer===m.tgt&&!t.dead&&!inSafeTown(t.x,t.y,1.5*T))||null;if(!TT)m.tgt=null;}if(!TT&&m.aggro&&nb){TT=nb;m.tgt=nb.peer;}
     const alive=!!TT||(!m.aggro&&!!nb);const tt=TT||nb;const dP=tt?hyp(tt.x-m.x,tt.y-m.y):1e9;
     if(nb&&!m.aggro&&!m.ret&&m.d.aggro&&nd<(m.boss?220:170)){m.aggro=true;m.tgt=nb.peer;TT=nb;if(m.boss)AU.play('roar',{v:.8});else if(m.d.kind==='beast')sfxAt('growl',m.x,m.y,{v:.7});}
     if(m.aggro&&TT&&m.boss){m.skT=(m.skT==null?3.5:m.skT)-dt;
@@ -5829,6 +5855,7 @@ function hostUpdate(dt){const TG=mpTargets();const near=(m)=>{let b=null,bd=1e9;
   MOB.topT-=dt;if(MOB.topT<=0){MOB.topT=25;mpTopUp();}}
 // ---- mirror update (non-host): smooth interpolation + instant area resync on movement/teleport
 function mirrorUpdate(dt){for(let k=mobs.length-1;k>=0;k--){const m=mobs[k];
+    if(!m.duel&&!DGZ(m.zone||zoneW(m.x,m.y))&&inSafeTown(m.x,m.y,1*T)){if(m.nid){MOB.ban.add(m.nid);MOB.byId.delete(m.nid);}mobs.splice(k,1);continue;}
     if(m.hitF>0)m.hitF-=dt;if(m.spawnT>0)m.spawnT-=dt;if(m.squash>0)m.squash-=dt*5;if(m.swing>0)m.swing=Math.max(0,m.swing-dt*4);if(m.anim){m.anim.t+=dt;if(m.anim.t>(ANIM_DUR[m.anim.k]||.5))m.anim=null;}
     if(m.metin&&m.shake>0)m.shake-=dt;
     if(m.dead){m.deadT-=dt;continue;}
@@ -5843,15 +5870,17 @@ function mirrorUpdate(dt){for(let k=mobs.length-1;k>=0;k--){const m=mobs[k];
 function mpTopUp(){for(const z of [1,2,3,4,9,10]){const n=mobs.filter(m=>m.metin&&!m.ore&&!m.dead&&m.zone===z).length+pendingMetins.filter(p=>p.z===z).length;for(let k=n;k<4;k++)spawnMetin(z);}
   if(typeof ORE_Z!=='undefined')for(const z in ORE_Z){const want=+z===9||+z===10?5:4;const n=mobs.filter(m=>m.ore&&!m.dead&&m.zone===+z).length+pendingOres.filter(p=>p.z===+z).length;for(let k=n;k<want;k++)spawnOre(+z);}}
 // becoming host after mirroring: preserve every synced entity and only fill truly empty camps across ALL zones (incl. 11-15)
-function mpTakeover(){for(const m of mobs){m.mirror=0;m.tgt=null;m.ret=false;if(m.nx!=null){m.x=m.nx;m.y=m.ny;}m.wT=m.wT||R()*3;m.tx=m.tx||m.x;m.ty=m.ty||m.y;m.atkCd=0;m.dots=m.dots||[];
+function mpTakeover(){MOB.ban.clear();
+  for(let k=mobs.length-1;k>=0;k--){const m=mobs[k];if(!m.duel&&!DGZ(m.zone||zoneW(m.sx,m.sy))&&(inSafeTown(m.sx,m.sy,4*T)||inSafeTown(m.x,m.y,1.5*T))){if(m.nid)MOB.byId.delete(m.nid);mobs.splice(k,1);}}
+  for(const m of mobs){m.mirror=0;m.tgt=null;m.ret=false;if(m.nx!=null){m.x=m.nx;m.y=m.ny;}m.wT=m.wT||R()*3;m.tx=m.tx||m.x;m.ty=m.ty||m.y;m.atkCd=0;m.dots=m.dots||[];
     if(m.dead&&!m.metin&&!m.temp&&!(m.respawn>0))m.respawn=8;}
   const allZ=Object.keys(spawnPts).map(Number);
-  for(const z of allZ)for(const sp of spawnPts[z]||[]){let has=false;for(const m of mobs)if(!m.metin&&Math.abs(m.sx-sp.x)<160&&Math.abs(m.sy-sp.y)<160){has=true;if(!m.group)m.group=sp;}
-    if(has)continue;const type=typeFor(z,sp.d),n=z===9||z===10?3:z>=5?4:z>=3?3:4;for(let k=0;k<n;k++){const [x,y]=freeSpotNear(sp.x,sp.y,70);const m=mkMob(type,x,y);m.group=sp;m.spawnT=.8;mobs.push(m);}}
+  for(const z of allZ)for(const sp of spawnPts[z]||[]){if(!DGZ(z)&&inSafeTown(sp.x,sp.y,8*T))continue;let has=false;for(const m of mobs)if(!m.metin&&Math.abs(m.sx-sp.x)<160&&Math.abs(m.sy-sp.y)<160){has=true;if(!m.group)m.group=sp;}
+    if(has)continue;const type=typeFor(z,sp.d),n=z===9||z===10?3:z>=5?4:z>=3?3:4;for(let k=0;k<n;k++){const [x,y]=freeSpotNear(sp.x,sp.y,70);if(!DGZ(z)&&inSafeTown(x,y,4*T))continue;const m=mkMob(type,x,y);m.group=sp;m.spawnT=.8;mobs.push(m);}}
   for(const k in BOSS_AT)if(!mobs.some(m=>m.type===k)){const [bx,by]=BOSS_AT[k];mobs.push(mkMob(k,(bx+.5)*T,(by+.5)*T));}
   MOB.topT=2;MOB.fullT=0;MOB.sendT=0;}
 // becoming a mirror: immediately clear local world so zero ghost local mobs exist; host snapshot arrives in <50ms
-function mpBecomeMirror(){mobs.length=0;MOB.byId.clear();MOB.sig.clear();MOB.want.clear();MOB.lastRx=now;MOB.rxCnt=0;MOB.rxWinT=0;MOB.syncX=-1e9;MOB.syncY=-1e9;pendingMetins.length=0;if(typeof pendingOres!=='undefined')pendingOres.length=0;if(P){P.target=null;P.auto=false;}}
+function mpBecomeMirror(){mobs.length=0;MOB.byId.clear();MOB.ban.clear();MOB.sig.clear();MOB.want.clear();MOB.lastRx=now;MOB.rxCnt=0;MOB.rxWinT=0;MOB.syncX=-1e9;MOB.syncY=-1e9;pendingMetins.length=0;if(typeof pendingOres!=='undefined')pendingOres.length=0;if(P){P.target=null;P.auto=false;}}
 function mpOnHost(r){if(!r||r!==SOC.chRoom||state!=='play'||!NET.ready||!NET.peer)return;
   mpAttach(r);MOB.room=r;const pCnt=r.peers?r.peers.size:0;
   const act0=!!(pCnt>1&&r.peers.has(NET.peer));

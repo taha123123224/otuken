@@ -43,8 +43,14 @@ setInterval(()=>{try{if(!P||state!=='play')return;ev2Cal();const t=Date.now(),s=
   for(const [ms,tag] of [[180e3,'3 DAKİKA SONRA'],[60e3,'1 DAKİKA SONRA']]){const key=s*10+(ms===60e3?1:0);if(left<ms&&left>ms-5e3&&EV2.warn!==key){EV2.warn=key;ev2Ban(nx,tag);log(`⏳ ${tag.toLowerCase()}: ${nx.n} — ${nx.d}`,'sys');try{AU.play('quest',{v:.5});}catch(e){}}}
   const p=document.getElementById('evCal');if(p&&!p.hidden)ev2CalR();ev2HuntTick();ev2MetTick();}catch(e){}},1000);
 // ---- hazine avı
-function ev2Spot(minD,maxD){const z0=zoneW(P.x,P.y);for(let k=0;k<400;k++){const a=R()*TAU,d=rnd(minD,maxD),x=P.x/T+Math.cos(a)*d,y=P.y/T+Math.sin(a)*d,tx=Math.floor(x),ty=Math.floor(y);if(tx<6||ty<6||tx>=MW-6||ty>=MH-6)continue;const i=ty*MW+tx;
-    if(solid[i]||ground[i]===3||ground[i]===4)continue;const z=ZT[i];if(!OUTZ(z)||z===0)continue;if(k<250&&z!==z0)continue;return [tx+.5,ty+.5];}return null;}
+function ev2Spot(minD,maxD){
+  const inTown=typeof inSafeTown==='function'&&inSafeTown(P.x,P.y,12*T);
+  const d0=inTown?Math.max(minD,68):minD,d1=inTown?Math.max(maxD,108):maxD;
+  let z0=zoneW(P.x,P.y);if(z0===0)z0=1;
+  for(let k=0;k<480;k++){const a=R()*TAU,d=rnd(d0,d1),x=P.x/T+Math.cos(a)*d,y=P.y/T+Math.sin(a)*d,tx=Math.floor(x),ty=Math.floor(y);if(tx<6||ty<6||tx>=MW-6||ty>=MH-6)continue;const i=ty*MW+tx;
+    if(solid[i]||ground[i]===3||ground[i]===4||ground[i]===2)continue;
+    if(typeof inSafeTile==='function'&&inSafeTile(tx,ty,10))continue;
+    const z=ZT[i];if(!OUTZ(z)||z===0)continue;if(k<260&&z!==z0)continue;return [tx+.5,ty+.5];}return null;}
 function ev2ChestMesh(col){const G=new THREE.Group(),w=new THREE.MeshLambertMaterial({color:0x6a3a1a}),g=new THREE.MeshLambertMaterial({color:col||0xe8c063,emissive:0x3a2a08});
   const b=new THREE.Mesh(new THREE.BoxGeometry(.9,.5,.6),w);b.position.y=.25;b.castShadow=true;G.add(b);const l=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.9,10,1,false,0,Math.PI),w);l.rotation.z=Math.PI/2;l.position.y=.5;l.castShadow=true;G.add(l);
   for(const x of [-.32,.32]){const s=new THREE.Mesh(new THREE.BoxGeometry(.08,.82,.64),g);s.position.set(x,.42,0);G.add(s);}const lk=new THREE.Mesh(new THREE.BoxGeometry(.14,.16,.06),g);lk.position.set(0,.45,.32);G.add(lk);
@@ -68,7 +74,9 @@ function ev2Meteor(){if(!P||state!=='play'||P.dead||(typeof MOB!=='undefined'&&M
   const step=()=>{const k=Math.min(1,(performance.now()-t0)/2200);G.position.set(s[0]+30*(1-k),y0+60*(1-k)+.6,s[1]-20*(1-k));if(k<1){requestAnimationFrame(step);return;}
     SC.remove(G);burst(s[0]*T,s[1]*T,'rgba(255,190,110,.95)',60,260,1.2);try{sfxAt('boom',s[0]*T,s[1]*T,{v:1});}catch(e){try{AU.play('boom');}catch(x){}}try{shakeT=Math.max(shakeT,.35);}catch(e){}
     const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(1.1,0),new THREE.MeshLambertMaterial({color:0x3a3440,emissive:0x5a2a10}));rock.position.set(s[0],y0+.4,s[1]);rock.castShadow=true;SC.add(rock);
-    const glow=typeof glowSprite==='function'?glowSprite('#ff8a3a',4,rock,.6):null;const list=[];for(let k=0;k<6;k++){const a=k/6*TAU,t=types[k%types.length];const m=mkMob(t,(s[0]+Math.cos(a)*3.5)*T,(s[1]+Math.sin(a)*3.5)*T,{temp:1,aggro:1});
+    const glow=typeof glowSprite==='function'?glowSprite('#ff8a3a',4,rock,.6):null;const list=[];for(let k=0;k<6;k++){const a=k/6*TAU,t=types[k%types.length],[mx,my]=freeSpotNear((s[0]+Math.cos(a)*3.5)*T,(s[1]+Math.sin(a)*3.5)*T,48,12);
+      if(typeof inSafeTown==='function'&&inSafeTown(mx,my,6*T))continue;
+      const m=mkMob(t,mx,my,{temp:1,aggro:1});
       m.hp=m.maxHp=Math.round(m.maxHp*1.8);m.size*=1.1;m.elite=k===0;if(m.elite){m.hp=m.maxHp=m.maxHp*3;m.size*=1.15;}m.raid=1;mobs.push(m);if(typeof mpPushNew==='function')mpPushNew(m);list.push(m);}
     EV2.met={x:s[0],y:s[1],list,rock,glow,t:0};log('Gök taşı düştü! Muhafızları yen ve kristali al.','gold');};requestAnimationFrame(step);}
 function ev2MetTick(){const M=EV2.met;if(!M)return;M.t++;if(M.t>480||M.list.every(m=>m.dead)){const won=M.list.every(m=>m.dead);SC.remove(M.rock);EV2.met=null;
