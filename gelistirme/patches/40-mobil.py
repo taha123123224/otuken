@@ -18,3 +18,5 @@ R1("const dpr=window.devicePixelRatio||1,cap=","const dpr=window.devicePixelRati
 # Mobilde bağlam kaybolursa kalite bir kademe düşürülüp kaydedilir; kısa sürede 3. kez olursa yeniden yüklemek yerine uyarı gösterilir.
 R1("try{GL.addEventListener('webglcontextlost',e=>{e.preventDefault();try{if(state==='play')save();}catch(_){}setTimeout(()=>location.reload(),600);},false);}catch(e){}",
 "try{GL.addEventListener('webglcontextlost',e=>{e.preventDefault();try{if(state==='play')save();}catch(_){}if(typeof MB!=='undefined'&&MB.on&&typeof mbLost==='function'&&mbLost())return;setTimeout(()=>location.reload(),600);},false);}catch(e){}")
+# 10.68.2: telefonda arazi boya tuvali piksel/kare 2'ye inebilir (880 karelik haritada 2640 yerine 1760 px: ~35 MB daha az)
+R1("PX=Math.max(3,Math.min(PX0,","PX=Math.max((typeof MB!=='undefined'&&MB.on&&!MB.tab)?2:3,Math.min(PX0,")

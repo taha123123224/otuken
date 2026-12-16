@@ -11,7 +11,20 @@ const MB=(()=>{const ua=navigator.userAgent||'';const ios=/iPhone|iPad|iPod/.tes
 // Telefon ekranında fark edilmez, bellek kullanımı ~4 kat düşer; iPhone'da bellek taşıp oyunun baştan açılmasını önler.
 const Q_ORDER0=['dusuk','orta','yuksek','ultra','sinematik'];
 MB.tab=MB.on&&Math.min(screen.width,screen.height)>=700;
-if(MB.on){try{R3.capabilities.maxTextureSize=Math.min(R3.capabilities.maxTextureSize,MB.tab?1024:512);}catch(e){}}
+// three.js en büyük doku boyunu açılışta sakladığı için (capabilities değişikliği işe yaramaz) küçültme, doku
+// yüklemeye işaretlendiği anda yapılır: resim/tuval/ImageBitmap 512 pikselden büyükse küçük bir tuvale çizilip onunla değiştirilir.
+MB.cap=MB.tab?1024:384;MB.kucuk=0;
+// Arazi boya tuvali bu sınıra göre boyutlanır (telefonda 3520 yerine 1760 piksel: ~50 MB daha az bellek)
+if(MB.on){try{R3.capabilities.maxTextureSize=Math.min(R3.capabilities.maxTextureSize,MB.tab?2816:2048);}catch(e){}}
+if(MB.on){try{const TP=THREE.Texture.prototype,d=Object.getOwnPropertyDescriptor(TP,'needsUpdate');
+  if(d&&d.set)Object.defineProperty(TP,'needsUpdate',{configurable:true,get:d.get,set(v){if(v===true)try{mbShrink(this);}catch(e){}d.set.call(this,v);}});}catch(e){console.warn('mb2 doku',e);}}
+function mbShrink(t){if(t.isDataTexture||t.isCompressedTexture||t.isDepthTexture||t.isVideoTexture||t.isRenderTargetTexture||t.isCubeTexture||t.isData3DTexture||t.isDataArrayTexture||t._mbk)return;
+  const im=t.image;if(!im||Array.isArray(im))return;const w=im.naturalWidth||im.videoWidth||im.width||0,h=im.naturalHeight||im.videoHeight||im.height||0;const C=MB.cap;
+  if(!w||!h||Math.max(w,h)<=C)return;if(typeof HTMLImageElement!=='undefined'&&im instanceof HTMLImageElement&&!im.complete)return;
+  if(!(typeof HTMLImageElement!=='undefined'&&im instanceof HTMLImageElement)&&!(typeof HTMLCanvasElement!=='undefined'&&im instanceof HTMLCanvasElement)&&!(typeof ImageBitmap!=='undefined'&&im instanceof ImageBitmap)&&!(typeof OffscreenCanvas!=='undefined'&&im instanceof OffscreenCanvas))return;
+  if(t.isCanvasTexture&&typeof HTMLCanvasElement!=='undefined'&&im instanceof HTMLCanvasElement)return;// canlı çizilen tuvaller (yazılar, haritalar) olduğu gibi kalır
+  const f=C/Math.max(w,h),nw=Math.max(1,Math.round(w*f)),nh=Math.max(1,Math.round(h*f));const c=document.createElement('canvas');c.width=nw;c.height=nh;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,0,0,nw,nh);
+  t.image=c;t._mbk=1;MB.kucuk++;}
 function mbLost(){let n=0;try{const k=JSON.parse(sessionStorage.getItem('mbKayip')||'{}');n=(Date.now()-(k.t||0)<120000?k.n||0:0)+1;sessionStorage.setItem('mbKayip',JSON.stringify({n,t:Date.now()}));}catch(e){}
   try{const i=Q_ORDER.indexOf(CFG.quality);const q=i>0?Q_ORDER[i-1]:'dusuk';if(PRESETS[q])Object.assign(CFG,PRESETS[q]);CFG.quality=q;CFG.scale=Math.min(CFG.scale||1,q==='dusuk'?.6:.75);CFG.autoRes=true;saveCfg();}catch(e){}
   if(n>=3){try{const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:#0b0806f2;color:#f2dca8;font:600 16px sans-serif;text-align:center;padding:28px';
