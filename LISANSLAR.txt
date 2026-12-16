@@ -36,6 +36,10 @@ Oyunda kullanılan hazır varlıkların tamamı ticari kullanıma (Steam dahil) 
 DOKULAR
 - Poly Haven — "Monastery Stone Floor" (şehir döşemesi) ve "Rock Face 03" (dağ/kaya yüzeyi) — CC0 1.0
   polyhaven.com/a/monastery_stone_floor · polyhaven.com/a/rock_face_03
+- Poly Haven — haritalara özel arazi dokuları (veri/ph_*.webp, 1K renk + normal): forest_leaves_02, forest_floor, mossy_rock,
+  brown_mud_leaves_01, forest_ground_04, forrest_ground_01, red_laterite_soil_stones, cracked_red_ground, red_sand, dry_ground_rocks,
+  snow_field_aerial, rock_boulder_dry, grass_path_2, sandstone_cracks, aerial_grass_rock, snow_02, aerial_mud_1, burned_ground_01,
+  rocky_terrain_02 — CC0 1.0 (polyhaven.com/a/<ad>)
 - Ekipman malzemelerindeki çizik, deri gözeneği, kumaş örgüsü, ahşap damarı ve rün desenleri oyun içinde yordamsal
   olarak üretilir (dış dosya yok).
 
