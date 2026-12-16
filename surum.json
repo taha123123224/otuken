@@ -1,7 +1,7 @@
 {
-  "surum": "10.75.0",
-  "tarih": "2026-12-17T01:00:00.000Z",
-  "notlar": "Ayarlar › Grafik: Arayüz teması seçimi (Ötüken / Kahverengi). Kahverengi tema yeni pencere çerçeveleri, başlıklar, düğmeler, yuvalar ve çubuklarla gelir.",
+  "surum": "10.76.0",
+  "tarih": "2026-12-17T01:30:00.000Z",
+  "notlar": "Kahverengi tema setin kendi düzeninde: görev çubuğu (can/SP/tecrübe çubukları, 4 tecrübe topu, ortada yuvalar, sağda menü) ve setin ekipman penceresi düzeninde çanta (I–IV sekmeleri, 5 sütun, Yang çubuğu).",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2251776,
-      "sha256": "7b6c647cd4589d8b12b84dacb42cf4e57ec42654aa7c05a6eed8bc711a8a4357"
+      "boyut": 2259911,
+      "sha256": "55ca0f58efc256a545dd0afbfd1da94d156f5fee4784576cc6aa53bdd4e534d0"
     },
     {
       "yol": "site/bg.webp",
