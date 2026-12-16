@@ -1,7 +1,7 @@
 {
-  "surum": "10.78.0",
-  "tarih": "2026-12-17T02:40:00.000Z",
-  "notlar": "Görev çubuğu v2: temiz hızlı yuvalar (tuş rozeti köşede, beceri seviyesi sağ altta, öğrenilmemişte işaret yok), tuşa basınca ışıma, hazır beceri parıltısı; her menü düğmesi kendi renginde taş, açık pencere ışır.",
+  "surum": "10.79.0",
+  "tarih": "2026-12-16T22:41:52.000Z",
+  "notlar": "Arayüz teması: bilgisayarında Triumph2 paketi kuruluysa Ayarlar › Grafik › Arayüz teması'nda Triumph2 seçeneği çıkar.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2278504,
-      "sha256": "10ff944ec07bc0689c012b568dc75eea08e9bc29152aa816c0a277d879147ea5"
+      "boyut": 2279941,
+      "sha256": "f040849756b2e5e15377c8a5735559a04cd00a3242dfba4b4f943e2820995585"
     },
     {
       "yol": "site/bg.webp",
@@ -362,8 +362,8 @@
     },
     {
       "yol": "LISANSLAR.txt",
-      "boyut": 6804,
-      "sha256": "8bc8917252b63b7ab7cd02e4667e4d26e94deed5ca7f20a67e3bf6a417a26ac5"
+      "boyut": 7426,
+      "sha256": "0a5ded6590e5a73f91da53328696f27e8c87c8191e72872e6f6eb8465236cb48"
     },
     {
       "yol": "fonts/alegreya-sans-latin-400-normal.woff2",
@@ -609,6 +609,396 @@
       "yol": "veri/m_at_m.glb",
       "boyut": 1877388,
       "sha256": "5296244d441ea17dfda8668c99c0df010a1ecdab3eb62fb668f80c03d2bd86f6"
+    },
+    {
+      "yol": "veri/ph_aerial_grass_rock_c.webp",
+      "boyut": 230916,
+      "sha256": "f69af462c6156bd7ed05900021f274bcc4f90f40f569d10ba03be7c8e2c0d5f3"
+    },
+    {
+      "yol": "veri/ph_aerial_grass_rock_n.webp",
+      "boyut": 322066,
+      "sha256": "c5e61e87e38e7b06784cf74cff96c9e119bc658b66c2309924081d5d43927d44"
+    },
+    {
+      "yol": "veri/ph_aerial_mud_1_c.webp",
+      "boyut": 198858,
+      "sha256": "7ea7c414b1845e898ff9f5c982c43e8a702fb23a9acfd3d88ce2ff0ffb8bbbb3"
+    },
+    {
+      "yol": "veri/ph_aerial_mud_1_n.webp",
+      "boyut": 308362,
+      "sha256": "077ceb493c98b150ab24056272256b3f7dbe3cc5369d69c6c86c62b22571b9f8"
+    },
+    {
+      "yol": "veri/ph_brown_mud_leaves_01_c.webp",
+      "boyut": 384676,
+      "sha256": "f927fce6b6225e4dc3e5a4900d61a9cd1598929df638d79e779399d05d9489cd"
+    },
+    {
+      "yol": "veri/ph_brown_mud_leaves_01_n.webp",
+      "boyut": 579308,
+      "sha256": "194b5654a9b151007c64ba3cc87a1a73ed2eb4ccede167f5bcaa8290a2c47044"
+    },
+    {
+      "yol": "veri/ph_burned_ground_01_c.webp",
+      "boyut": 501842,
+      "sha256": "6ee8bf14b21d170f7e7fffc0eea0feae47bce10d140cefa700bc5da047093ed8"
+    },
+    {
+      "yol": "veri/ph_burned_ground_01_n.webp",
+      "boyut": 394782,
+      "sha256": "1799bea67c0ed9a8f896e83e1a4b566bb2507ac7a4aa3adc4be804e1cf483857"
+    },
+    {
+      "yol": "veri/ph_cracked_red_ground_c.webp",
+      "boyut": 91042,
+      "sha256": "cc4ef6474c56774c98001558d39817f6bc83b91e6efee3f00360259542234672"
+    },
+    {
+      "yol": "veri/ph_cracked_red_ground_n.webp",
+      "boyut": 356948,
+      "sha256": "83e7786749aab6a03dfc3e5252c768f0d6bb7412ec67f6037b28fbd342214a28"
+    },
+    {
+      "yol": "veri/ph_dry_ground_rocks_c.webp",
+      "boyut": 373766,
+      "sha256": "4206bfaee59b8f913042cec68104e8732a0297437b1a5292c3e8d2e1976beade"
+    },
+    {
+      "yol": "veri/ph_dry_ground_rocks_n.webp",
+      "boyut": 471886,
+      "sha256": "25e2c0d814ee9c8f21346cfbc0b795bac3492cca97542c2ec135cb355fe9d397"
+    },
+    {
+      "yol": "veri/ph_forest_floor_c.webp",
+      "boyut": 455684,
+      "sha256": "8b34422c68418e8c79dcf655de6265d9db8315779a23264def04293bcd18bde0"
+    },
+    {
+      "yol": "veri/ph_forest_floor_n.webp",
+      "boyut": 508954,
+      "sha256": "3ca3060419ce6d6e6e3b8cdb503aece09fcd88e250f70cccea0b1e534a1a9114"
+    },
+    {
+      "yol": "veri/ph_forest_ground_04_c.webp",
+      "boyut": 363470,
+      "sha256": "802a8fcf68207fa4ede1aae8afd7a58325510df79dc5f5245da2e7f8f274ca62"
+    },
+    {
+      "yol": "veri/ph_forest_ground_04_n.webp",
+      "boyut": 487486,
+      "sha256": "70552782f14d9f25eb83c86ed65013fc9c84d767167237db719ed4966854cdc4"
+    },
+    {
+      "yol": "veri/ph_forest_leaves_02_c.webp",
+      "boyut": 404342,
+      "sha256": "d76f41339018b7ffdfd8da7e1f4eee9b72bd431adedbd2f04d539a049c3130ef"
+    },
+    {
+      "yol": "veri/ph_forest_leaves_02_n.webp",
+      "boyut": 592048,
+      "sha256": "95357707eb6b74d67db3cfadd0451a576b5dc9ef9c7456d509ff89e7893c9299"
+    },
+    {
+      "yol": "veri/ph_forrest_ground_01_c.webp",
+      "boyut": 339298,
+      "sha256": "a3bd991ffd8cbf530d7f20ff464ddba92ede06b1a83db9cd94846fd8838f58ec"
+    },
+    {
+      "yol": "veri/ph_forrest_ground_01_n.webp",
+      "boyut": 553348,
+      "sha256": "77b451239710f7e0f2150eaf7daabc065d0f44b58e110825c70d539092666b5e"
+    },
+    {
+      "yol": "veri/ph_grass_path_2_c.webp",
+      "boyut": 322242,
+      "sha256": "097698225334bf6bd99d2259c3ab200f7f9bba5bdbe63988842de488c227f756"
+    },
+    {
+      "yol": "veri/ph_grass_path_2_n.webp",
+      "boyut": 297580,
+      "sha256": "0636100d6f78a9cb5dd59cda3f854652c46ea581ec66864e57f37effe56bd339"
+    },
+    {
+      "yol": "veri/ph_mossy_rock_c.webp",
+      "boyut": 350118,
+      "sha256": "208ca30fc06ef690c25298ffc2a7586ca372b9979c3dcf4348be3973a8bc3c87"
+    },
+    {
+      "yol": "veri/ph_mossy_rock_n.webp",
+      "boyut": 294156,
+      "sha256": "82b37abed6a098b7421b9ff073ee09f19e01a6f3d1c59d1fa2c0cae37182aca0"
+    },
+    {
+      "yol": "veri/ph_red_laterite_soil_stones_c.webp",
+      "boyut": 201494,
+      "sha256": "74ff15cae789cffc668817b967236ffe7cec35f30da83dca6dd7e2e1edf3e7c8"
+    },
+    {
+      "yol": "veri/ph_red_laterite_soil_stones_n.webp",
+      "boyut": 575354,
+      "sha256": "795fbe3bb7839a53a67176da1656b9ef32ca9ad3f3adf49867fba0e2e2cdf2c7"
+    },
+    {
+      "yol": "veri/ph_red_sand_c.webp",
+      "boyut": 19922,
+      "sha256": "4bb48faf17c4318d50d4ed883d055a4c817000d169ced055ddba964b83330d0d"
+    },
+    {
+      "yol": "veri/ph_red_sand_n.webp",
+      "boyut": 384040,
+      "sha256": "c0aa6b4828d0250b54c62b5e853c17606a0bb2e3d60698fff071318a28a4a862"
+    },
+    {
+      "yol": "veri/ph_rock_boulder_dry_c.webp",
+      "boyut": 227092,
+      "sha256": "59e57194e6f55bc7f5c6b2653fddde6b22d8a6503e18690ac336bbb8060a95ee"
+    },
+    {
+      "yol": "veri/ph_rock_boulder_dry_n.webp",
+      "boyut": 163848,
+      "sha256": "101d19f62f1126b4c9f0fd24ddc1a0559affb0fed08126de188fc9c0d74b707b"
+    },
+    {
+      "yol": "veri/ph_rocky_terrain_02_c.webp",
+      "boyut": 174658,
+      "sha256": "1d1654888d0a5079a9bd8932db1ad4df71c8621dfcb1787c30c8ed9a2a1c1df9"
+    },
+    {
+      "yol": "veri/ph_rocky_terrain_02_n.webp",
+      "boyut": 299004,
+      "sha256": "5b721c64cdc89139ebd043e5abc1e30cd961819911d8067f5faba82659a6bf57"
+    },
+    {
+      "yol": "veri/ph_sandstone_cracks_c.webp",
+      "boyut": 312014,
+      "sha256": "79974a1bff7cd33806f49b85489e75ec40e833cfb461651457c02508388a0d07"
+    },
+    {
+      "yol": "veri/ph_sandstone_cracks_n.webp",
+      "boyut": 483022,
+      "sha256": "393a56baf946aad768104ff5487bdc97762ef047bf159163478fdaa03466292f"
+    },
+    {
+      "yol": "veri/ph_snow_02_c.webp",
+      "boyut": 89420,
+      "sha256": "88493b6c80b33a635d84c47a3c503f245318ab05876f5cbf702ec8a9c84a53ea"
+    },
+    {
+      "yol": "veri/ph_snow_02_n.webp",
+      "boyut": 392834,
+      "sha256": "ca3233b9aadfc2ca75b4285246e178f312f1fec2db0d13e4f92c778145af070b"
+    },
+    {
+      "yol": "veri/ph_snow_field_aerial_c.webp",
+      "boyut": 347236,
+      "sha256": "57aa49a1f7dfd3f55e46c6d0cf400f46585cef59c85a7f3346390197b1e9cb9e"
+    },
+    {
+      "yol": "veri/ph_snow_field_aerial_n.webp",
+      "boyut": 217468,
+      "sha256": "d94f145d089f92a72e9393c01d7b0f11477441ab6e6c37a0770fe3440af61b90"
+    },
+    {
+      "yol": "veri/uik/k_avatar.webp",
+      "boyut": 1768,
+      "sha256": "0697f3059404602bc2ad16f35791c6dadf4315797d0c582ca3e4235444ae747d"
+    },
+    {
+      "yol": "veri/uik/k_baslik.webp",
+      "boyut": 460,
+      "sha256": "2becfddf5bd60a76f55fd0b294ab6a961cd8b927e8cbf0a82e98e15bd0eb9b5e"
+    },
+    {
+      "yol": "veri/uik/k_bolum.webp",
+      "boyut": 4052,
+      "sha256": "251a5ac4680159a289356ed234b00d36763166d75f4a6b038022f2bc8602730b"
+    },
+    {
+      "yol": "veri/uik/k_btn_a.webp",
+      "boyut": 494,
+      "sha256": "a0854048f00203c0c160439d4ecd4d7c0902978984258f97818f3b768973cd68"
+    },
+    {
+      "yol": "veri/uik/k_btn_h.webp",
+      "boyut": 548,
+      "sha256": "d9f5e00fbcc68c87e8aad3bdc81af63713e9ecd0aa1c29f359027ea9cda41ad3"
+    },
+    {
+      "yol": "veri/uik/k_btn_n.webp",
+      "boyut": 524,
+      "sha256": "3f7c6af0f9085129a8e1d32d40529eafb8f60ebb67abd95fcdde045d0640cf82"
+    },
+    {
+      "yol": "veri/uik/k_btnp_a.webp",
+      "boyut": 2704,
+      "sha256": "060ea7ceb374140d577247c6f57d47d651b1c7ce71e454021986b50086e01ea5"
+    },
+    {
+      "yol": "veri/uik/k_btnp_h.webp",
+      "boyut": 2876,
+      "sha256": "db410be32999cd171be432a96f21a10318c889cff111dd0799900a23ebfc0216"
+    },
+    {
+      "yol": "veri/uik/k_btnp_n.webp",
+      "boyut": 2730,
+      "sha256": "be6fa2c783417cbcacb81536aeb41bda8ce40e468d8a951eda07c69b864156a9"
+    },
+    {
+      "yol": "veri/uik/k_cer2.webp",
+      "boyut": 766,
+      "sha256": "f0ae133e639988676cd257811fa0463d1034c338511d22379264bb3dc1dd6621"
+    },
+    {
+      "yol": "veri/uik/k_cer5.webp",
+      "boyut": 822,
+      "sha256": "c6a9fc3b41f80078ba30684a391697d5b798f966b71fd09c9e4f54fce12837e4"
+    },
+    {
+      "yol": "veri/uik/k_cerceve.webp",
+      "boyut": 28446,
+      "sha256": "bd7fba75de96e1cf4a7260f8b91356e3a8ff64f3e3b139b3873c1f03ac99442d"
+    },
+    {
+      "yol": "veri/uik/k_coin.webp",
+      "boyut": 1024,
+      "sha256": "5c48a4b633e9b062ffb25bb06935ef62aed038942699e34cae3362aed0f1343d"
+    },
+    {
+      "yol": "veri/uik/k_doku.webp",
+      "boyut": 3322,
+      "sha256": "8fd54b574b04357a10b9a405f4014e78152606161949602e39f7cb689d71a0dd"
+    },
+    {
+      "yol": "veri/uik/k_girdi.webp",
+      "boyut": 880,
+      "sha256": "39ce8e74a90c152391b8e614229053b7168eb4a7fe14fb804418c75a0e295976"
+    },
+    {
+      "yol": "veri/uik/k_gorev.webp",
+      "boyut": 12412,
+      "sha256": "58ec480761b63c54cd68674a8d10f3a98a7afeba521c9da8e03775f62a4042fd"
+    },
+    {
+      "yol": "veri/uik/k_gorevdoku.webp",
+      "boyut": 2434,
+      "sha256": "cfed644c98e915d4a01c7cacf2c6985c4035682fb04de35d474bf3e7840b47f3"
+    },
+    {
+      "yol": "veri/uik/k_halka.webp",
+      "boyut": 4778,
+      "sha256": "f43db946ef896dbd57713a719aa22e6ea890dc95870a00e00005238c3e465f83"
+    },
+    {
+      "yol": "veri/uik/k_hp.webp",
+      "boyut": 382,
+      "sha256": "2a32e1a5bf1ac66396587190685f6e056a6214505e79d5e0eef6877daf77612f"
+    },
+    {
+      "yol": "veri/uik/k_kapat.webp",
+      "boyut": 554,
+      "sha256": "335267f10750e9b461b9be2b914891f2a165d7a5981e40c875a79c4c2ff502c3"
+    },
+    {
+      "yol": "veri/uik/k_kaydir.webp",
+      "boyut": 176,
+      "sha256": "7ab9896f42543b3721bb9ae86ae4603cd5f1d7396b3794887d42c8afa873cd08"
+    },
+    {
+      "yol": "veri/uik/k_mb_a.webp",
+      "boyut": 532,
+      "sha256": "4fdaee1e59234787c3baf19383e94a216e21ecde2658edbb797e36de74044d08"
+    },
+    {
+      "yol": "veri/uik/k_mb_h.webp",
+      "boyut": 540,
+      "sha256": "7823d648f31921d55d2d036753395bb1664e736472ce69cff12b6a23c0c62e32"
+    },
+    {
+      "yol": "veri/uik/k_mb_n.webp",
+      "boyut": 546,
+      "sha256": "cc10f6a9c28af51de0b30bfad6fd09f299ff44d5f6f9a42aa72a1279e1330811"
+    },
+    {
+      "yol": "veri/uik/k_mp.webp",
+      "boyut": 392,
+      "sha256": "d690cd5b73f44d9511424b288e964018e8c8cca05b49cf3755778212f850ad59"
+    },
+    {
+      "yol": "veri/uik/k_sekme.webp",
+      "boyut": 336,
+      "sha256": "9bce8f27b2f5335ea9fbacd4f1ce2fdf6249037a22738e299971f0e63361d6b3"
+    },
+    {
+      "yol": "veri/uik/k_sekme_a.webp",
+      "boyut": 958,
+      "sha256": "185cc6f796b7eeb75130d37878fbfdf4bd6f183af89e42962aa49e50d3b668fc"
+    },
+    {
+      "yol": "veri/uik/k_solcerceve.webp",
+      "boyut": 3988,
+      "sha256": "124bf21c355f1aa033b177812c37e64de50bfd0ea07af49756d0fcb990501302"
+    },
+    {
+      "yol": "veri/uik/k_sp.webp",
+      "boyut": 448,
+      "sha256": "f67720bac21cee25d4d9b3af1815b2ed13830e9b68d9cb25a6e16524e8a0a084"
+    },
+    {
+      "yol": "veri/uik/k_top.webp",
+      "boyut": 1640,
+      "sha256": "f370f9d53a382b14c7d057766e96efb5a974f05ae510698fd5be486ec39f3914"
+    },
+    {
+      "yol": "veri/uik/k_top_bos.webp",
+      "boyut": 1194,
+      "sha256": "1a7bd7cbf27f5c48e350c3718642d1db1170aaf6e8e29a2dd04d1855d7c21a91"
+    },
+    {
+      "yol": "veri/uik/k_tutamak.webp",
+      "boyut": 412,
+      "sha256": "15866ea77f1f974f4f6ecdc0753194a94f597b8e4e06a800e26bf43e181397af"
+    },
+    {
+      "yol": "veri/uik/k_uyari.webp",
+      "boyut": 8130,
+      "sha256": "344e9992e9c91d01e4b5f5a64abc6d53519f15106b87a6d612dd20177378b203"
+    },
+    {
+      "yol": "veri/uik/k_yang.webp",
+      "boyut": 380,
+      "sha256": "690f6cbc4f505982adfb72d57e5b68539cf455fcb41d1fe9596312a5b15adedf"
+    },
+    {
+      "yol": "veri/uik/k_yuva0.webp",
+      "boyut": 368,
+      "sha256": "3243f488fc4f829a69d51e3ad848da525b9f71d9ed89e9474ac4ea019dd946a3"
+    },
+    {
+      "yol": "veri/uik/k_yuva1.webp",
+      "boyut": 328,
+      "sha256": "9c9e608722d928f7726b583048f174da267338152478984fbde36bc667d4d8ab"
+    },
+    {
+      "yol": "veri/uik/k_yuva2.webp",
+      "boyut": 600,
+      "sha256": "68d1fe366e87ffe2b4e012478b96afe82d5f6ab6855cff313dd11b5b3aa0fa40"
+    },
+    {
+      "yol": "veri/uik/k_yuva3.webp",
+      "boyut": 420,
+      "sha256": "9e6ff4fa246aeb5d4650c8c5c828556663a863aeeff22cfc32929ee0c264990d"
+    },
+    {
+      "yol": "veri/uik/k_yuva4.webp",
+      "boyut": 320,
+      "sha256": "10bf4c8838822020496ecb37a64e37b1b335b376b83c5cdc685419751770d52e"
+    },
+    {
+      "yol": "veri/uik/k_yuva5.webp",
+      "boyut": 684,
+      "sha256": "9f672e55149ecc37e931048bb31eca945d968d69e6add9c366a124f35c8ee427"
     }
   ],
   "not": "HP/SP barlarının sağ ucundaki gereksiz kapak süsü kaldırıldı"
