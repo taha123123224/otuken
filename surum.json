@@ -1,7 +1,7 @@
 {
-  "surum": "10.68.5",
-  "tarih": "2026-12-16T15:32:18.000Z",
-  "notlar": "Telefon/tablet akıcılık: binekler, köy evleri ve arazi sadeleştirildi, uzak ağaçlar sade modelle, görüş mesafesi kısaldı; karedeki üçgen sayısı ~2,3 milyondan ~0,5 milyona",
+  "surum": "10.68.6",
+  "tarih": "2026-12-16T15:47:17.000Z",
+  "notlar": "Telefon kapanma raporuna gölgelendirici izi eklendi; kapanırsa katmanlı arazi gölgelendiricisi telefonda kapatılır",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2167588,
-      "sha256": "57042b1c6439a747d9f40df943632a5fc1729105a9b7828205edf0ecb23c7fad"
+      "boyut": 2170186,
+      "sha256": "249161c465322a5ee25c9b731d593cd95330395bd9286d97f16dd62fb892634f"
     },
     {
       "yol": "site/bg.webp",

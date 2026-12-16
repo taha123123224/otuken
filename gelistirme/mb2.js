@@ -52,6 +52,7 @@ function mbLod(){const now=performance.now();if(now-MBI.lt<250||typeof LODX==='u
     MBI.sph.copy(im.boundingSphere).applyMatrix4(im.matrixWorld);const d=Math.hypot(MBI.sph.center.x-cp.x,MBI.sph.center.z-cp.z)-MBI.sph.radius;const g=d>D?U.lodLow:U.lodFull;if(im.geometry!==g)im.geometry=g;if(g===U.lodLow)l++;else f++;}
   MBI.lod=[f,l];}
 if(MB.on){try{const r0=render;render=function(dt){try{if(typeof state!=='undefined'&&state==='play'){mbInstCull();mbLod();}}catch(e){}return r0.apply(this,arguments);};}catch(e){console.warn('mb2 render',e);}}
+if(MB.on){try{const bt0=buildTerrain;buildTerrain=function(){try{if(MB.lite>=1&&typeof ZM!=='undefined')ZM.ok=false;}catch(e){}return bt0.apply(this,arguments);};}catch(e){}}
 function mbTerrLod(){if(typeof TCH==='undefined'||!TCH.parts)return;const HWn=MW+1;let n0=0,n1=0;
   const lat=(a,b)=>{const L=[];for(let v=a;v<b;v+=2)L.push(v);L.push(b);return L;};
   for(const m of TCH.parts){const g=m.geometry,bb=g.boundingBox;if(!bb||!g.index)continue;const x0=Math.round(bb.min.x),x1=Math.round(bb.max.x),y0=Math.round(bb.min.z),y1=Math.round(bb.max.z);
@@ -282,9 +283,9 @@ if(MB.on){const boot=()=>{try{mbBuild();}catch(e){console.warn('mb1',e);}setTime
 // Oyun her saniye durumunu kaydeder. iPhone oyunu zorla kapatırsa (bellek taşması) ya da ekran kartı bağlamı
 // koparsa, bir sonraki açılışta son kayıt ekranda gösterilir: hangi sürüm, ne kadar süre oynandı, kaç doku/model
 // yüklüydü, son hata. Bu ekranın görüntüsü sorunun kesin nedenini gösterir.
-const MBR={k:'mbRapor',last:null,err:'',lost:0,tex:new Map(),buf:new Map()};
+const MBR={k:'mbRapor',last:null,err:'',lost:0,tex:new Map(),buf:new Map(),pr:[]};
 if(MB.on){
-  try{const o=JSON.parse(localStorage.getItem(MBR.k)||'null');if(o&&!o.kapat&&(o.st==='play'||o.st==='loading'||o.lost))MBR.last=o;}catch(e){}
+  try{const o=JSON.parse(localStorage.getItem(MBR.k)||'null');if(o&&!o.kapat&&(o.st==='play'||o.st==='loading'||o.lost)){MBR.last=o;try{o.pr=JSON.parse(localStorage.getItem('mbPr')||'null');}catch(e){}}localStorage.removeItem('mbPr');}catch(e){}
   addEventListener('error',e=>{MBR.err=(String(e.message||'')+' @'+String(e.filename||'').split('/').pop()+':'+(e.lineno||'')).slice(0,200);},true);
   addEventListener('unhandledrejection',e=>{MBR.err=('söz: '+String(e.reason&&e.reason.message||e.reason)).slice(0,200);});
   addEventListener('pagehide',()=>mbDiagYaz(true));
@@ -298,7 +299,12 @@ if(MB.on){
     const o4=p.deleteTexture;p.deleteTexture=function(t){MBR.tex.delete(t);return o4.apply(this,arguments);};
     const o5=p.bindBuffer;p.bindBuffer=function(tg,b){bb.set(this,b);return o5.apply(this,arguments);};
     const o6=p.bufferData;p.bufferData=function(tg,d){try{const b=bb.get(this);if(b)MBR.buf.set(b,typeof d==='number'?d:(d&&d.byteLength)||0);}catch(e){}return o6.apply(this,arguments);};
-    const o7=p.deleteBuffer;p.deleteBuffer=function(b){MBR.buf.delete(b);return o7.apply(this,arguments);};}}catch(e){}
+    const o7=p.deleteBuffer;p.deleteBuffer=function(b){MBR.buf.delete(b);return o7.apply(this,arguments);};
+    // her gölgelendirici bağlanmadan hemen önce adı kaydedilir: bağlam koparsa son derlenenler rapora girer
+    const o8=p.linkProgram;p.linkProgram=function(pr){try{let nm='?',ids=[],L=0;const sh=this.getAttachedShaders(pr)||[];for(const x of sh){const src=this.getShaderSource(x)||'';L+=src.length;const m=src.match(/#define SHADER_NAME ([^\n]+)/);if(m)nm=m[1];
+        const u=src.match(/uniform\s+\w+\s+(\w+)/g)||[];for(const q of u){const k=q.split(/\s+/).pop();if(!/^(modelMatrix|modelViewMatrix|projectionMatrix|viewMatrix|normalMatrix|cameraPosition|isOrthographic|toneMappingExposure|diffuse|emissive|opacity|map|alphaTest|fogColor|fogNear|fogFar|fogDensity|ambientLightColor|lightProbe|directionalLights|pointLights|spotLights|hemisphereLights|rectAreaLights|roughness|metalness|normalMap|normalScale|envMap|envMapIntensity|flipEnvMap|envMapRotation|bumpMap|bumpScale|boneTexture|bindMatrix|bindMatrixInverse|mapTransform|normalMapTransform|bumpMapTransform|specular|shininess|reflectivity|ior|refractionRatio|aoMap|aoMapIntensity|lightMap|lightMapIntensity|emissiveMap|alphaMap|roughnessMap|metalnessMap|logDepthBufFC|clippingPlanes|directionalShadowMap|spotShadowMap|pointShadowMap|directionalShadowMatrix|spotLightMatrix|pointShadowMatrix|directionalLightShadows|spotLightShadows|pointLightShadows|numSpotLightShadowsWithMaps|ltc_1|ltc_2|size|scale|rotation|center|uvTransform|mapTransform|alphaMapTransform|lightMapTransform|aoMapTransform|emissiveMapTransform|specularMap|gradientMap|morphTargetBaseInfluence|morphTargetInfluences|morphTargetsTexture|morphTargetsTextureSize|batchingTexture|batchingIdTexture|batchingColorTexture)$/.test(k)&&!/Transform$|^(clearcoat|sheen|iridescence|transmission|thickness|anisotropy|specular|attenuation|dispersion|displacement|metalnessMap|roughnessMap|matcap|referencePosition|nearDistance|farDistance)/.test(k)&&ids.indexOf(k)<0)ids.push(k);}}
+        nm+=' ['+ids.slice(0,6).join(',')+'] '+L;
+      MBR.pr.push(Math.round((MB.ok||0)*10)/10+'s '+nm);if(MBR.pr.length>14)MBR.pr.shift();MBR.prn=(MBR.prn||0)+1;if(typeof state!=='undefined'&&state==='play')localStorage.setItem('mbPr',JSON.stringify({n:MBR.prn,l:MBR.pr}));}catch(e){}return o8.apply(this,arguments);};}}catch(e){}
   setInterval(()=>mbDiagYaz(false),1000);
   const goster=()=>{if(MBR.last)mbRaporGoster(MBR.last);};if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTimeout(goster,800));else setTimeout(goster,800);}
 function mbDiagYaz(kapat){if(!MB.on)return;try{let t=0,b=0;for(const v of MBR.tex.values())t+=v;for(const v of MBR.buf.values())b+=v;const I=R3.info;
@@ -313,7 +319,7 @@ function mbRaporGoster(o){try{const d=document.createElement('div');d.id='mbRapo
   d.style.cssText='position:fixed;inset:0;z-index:2147483640;display:grid;place-items:center;background:#000c;padding:12px';
   const L=[['Sürüm',o.v],['Saat',o.zaman],['Durum',o.st==='play'?'oyunda ('+o.oyunSn+' sn)':o.st==='loading'?'dünya yükleniyordu':o.st],['Yükleme adımı',o.yukleme||'-'],['Bölge',o.bolge||'-'],
     ['Hafiflik kademesi',o.kademe+'/4 · doku '+o.doku+' px · çözünürlük '+o.dpr],['Ekran kartı belleği','doku '+o.dokuMB+' MB ('+o.dokuSay+') · model '+o.tamponMB+' MB'],
-    ['Gölgelendirici / geometri',o.golgelendirici+' / '+o.geometri],['Çizim / üçgen',o.cizim+' / '+o.ucgen],['Yaratık sayısı',o.yaratik],['Bağlam kaybı',o.baglamKaybi],['Son hata',o.hata||'yok'],['Cihaz',o.ekran]];
+    ['Gölgelendirici / geometri',o.golgelendirici+' / '+o.geometri],['Çizim / üçgen',o.cizim+' / '+o.ucgen],['Yaratık sayısı',o.yaratik],['Bağlam kaybı',o.baglamKaybi],['Son hata',o.hata||'yok'],['Cihaz',o.ekran],['Gölgelendirici izi',o.pr?('toplam '+o.pr.n+' · '+o.pr.l.slice(-8).join(' | ')):'-']];
   d.innerHTML=`<div style="width:min(560px,96vw);max-height:92vh;overflow:auto;background:linear-gradient(180deg,#22170c,#0c0806);border:1px solid #c99d58;border-radius:14px;padding:14px 16px;color:#f2e2bc;font:500 13px/1.45 -apple-system,sans-serif">
     <div style="font:700 16px -apple-system,sans-serif;color:#ffd27a;margin-bottom:4px">Oyun kapandı — son durum raporu</div>
     <div style="color:#c9b48e;margin-bottom:10px">Bu ekranın görüntüsünü gönder; kapanmanın nedeni buradan anlaşılır.</div>
