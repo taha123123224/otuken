@@ -36,7 +36,8 @@ const KV_SEC=[
   `<h3>Harita</h3><p>${KV_K('M')} büyük haritayı açar: bölgeler, seviye aralıkları, patronlar, metinler ve zindanlar işaretlidir.</p>
    <h3>Bölgeler</h3><p>Yongan Köyü güvenli bölgedir. Çevresindeki halkalar giderek zorlaşır: <b>Bambu Ormanı</b> (Sv. 1–10), <b>Derin Orman</b> (10–22), <b>Kızıl Vadi</b> (25–38), <b>Buzul Dağları</b> (40+) ve dış halkadaki uzak diyarlar.</p>
    <h3>Işınlayıcı ve kanallar</h3><p>Köydeki <b>Işınlayıcı</b> seni açtığın bölgelere götürür. Oyuna girerken kanal seçersin (CH1–CH4); yalnızca aynı kanaldaki oyuncuları görürsün.</p>
-   <div class="kvnot">Yakında: bölüm sistemi. Her bölüm kendi haritası ve yaratıklarıyla seviyeye göre açılacak.</div>`],
+   <h3>Bölümler</h3><p>Ötüken beş bölüme ayrılır: <b>Yongan Vadisi</b> (Sv. 1–15), <b>Derin Orman</b> (15–25), <b>Kızıl Vadi</b> (25–40), <b>Buzul Dağları</b> (40–55) ve <b>Uzak Diyarlar</b> (55+). Kilitli bir bölümün sınırında parlayan bir mühür duvarı durur. Bölümü açmak için gereken seviyeye ulaş, bir önceki bölümde yeterince canavar yen ve metin taşı kır. Şartlar tamamlanınca bölüm kendiliğinden açılır.</p>
+   <div class="kvnot">Haritada (${KV_K('M')}) <b>Bölümler</b> düğmesiyle her bölüme göz at: bölgeleri, canlıları ve şartlardaki ilerlemeni gör.</div>`],
  ['tic','Ticaret, Pazar ve Market','<path d="M4 9.5l1.6-4.5h12.8L20 9.5M4 9.5h16M4 9.5v10h16v-10M9 19.5v-5h6v5"/>',
   `<h3>Tüccarlar</h3><p>Bakkal ve tüccarlar iksir ve malzeme satar, ganimetini alır.</p>
    <h3>Pazar tezgâhı</h3><p>Kendi tezgâhını kur, eşyalarını fiyatla; tezgâh <b>24 saat</b> açık kalır, sen oyunda olmasan da satış sürer. Kazancını tezgâhtan topla.</p>
