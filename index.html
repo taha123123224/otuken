@@ -2,7 +2,15 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0806">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ÖTÜKEN">
+<link rel="apple-touch-icon" href="pwa/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="pwa/favicon.png">
 <title>ÖTÜKEN — Bozkırın Efsanesi</title>
 <meta name="description" content="ÖTÜKEN: tarayıcıda oynanan, ücretsiz, çok oyunculu Türk bozkırı MMORPG'si. İndirme yok, hemen oyna.">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -207,6 +215,23 @@ h2.sec::before,h2.sec::after{content:"";flex:1;height:1px;background:linear-grad
 // menü vurgusu
 (()=>{const ls=[...document.querySelectorAll('nav.top a[href^="#"]')];const ob=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){ls.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}},{rootMargin:'-40% 0px -55% 0px'});
  ['ana','haberler','siniflar','rehber','oyun'].forEach(id=>{const e=document.getElementById(id);e&&ob.observe(e);});})();
+</script>
+<style>@media (orientation:landscape) and (max-height:520px){#kurBan{top:calc(env(safe-area-inset-top,0px) + 10px)!important;bottom:auto!important;left:auto!important;right:calc(env(safe-area-inset-right,0px) + 10px)!important;transform:none!important;width:min(380px,60vw)!important}}</style>
+<div id="kurBan" style="display:none;position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);z-index:9999;align-items:center;gap:12px;padding:10px 12px 10px 10px;border-radius:14px;background:linear-gradient(180deg,#22170cf2,#0c0806f2);border:1px solid #c99d58;box-shadow:0 10px 30px #000d;color:#f4e4bc;font:600 14px system-ui,sans-serif;width:min(460px,92vw);box-sizing:border-box">
+<img src="pwa/ikon-192.png" alt="" style="width:46px;height:46px;border-radius:11px"><div id="kurMetin" style="line-height:1.45"></div><button id="kurYukle" style="display:none;border-radius:9px;padding:8px 12px;font:800 13px system-ui;border:1px solid #e8c27a;background:linear-gradient(180deg,#c0843a,#6a3e12);color:#fff6dc">Yükle</button><button id="kurKapat" aria-label="Kapat" style="background:none;border:0;color:#bfae88;font-size:22px;padding:4px 6px">×</button></div>
+<script>
+// ÖTÜKEN: ana ekrana ekleme (Android: Yükle düğmesi, iPhone: Paylaş → Ana Ekrana Ekle)
+(function(){try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}catch(e){}
+var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),mob=ios||/Android|Mobile/i.test(ua);
+var sa=false;try{sa=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;}catch(e){}
+var kapali=false;try{kapali=!!localStorage.getItem('otuken-ekle-kapat');}catch(e){}
+var B=document.getElementById('kurBan'),M=document.getElementById('kurMetin'),Y=document.getElementById('kurYukle'),ist=null;
+function goster(){if(!mob||sa||kapali)return;if(ist){M.innerHTML='<b style="color:#ffe2a0">ÖTÜKEN\'i telefonuna yükle</b><br>Uygulama gibi tam ekran açılır.';Y.style.display='';B.style.display='flex';}
+  else if(ios&&/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS/.test(ua)){M.innerHTML='<b style="color:#ffe2a0">ÖTÜKEN\'i ana ekrana ekle</b><br>Alttaki <b>Paylaş</b> düğmesine dokun, sonra <b>Ana Ekrana Ekle</b>\'yi seç.';B.style.display='flex';}}
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();ist=e;goster();});
+Y.onclick=function(){if(ist){ist.prompt();ist.userChoice.then(function(){ist=null;B.style.display='none';});}};
+document.getElementById('kurKapat').onclick=function(){B.style.display='none';try{localStorage.setItem('otuken-ekle-kapat','1');}catch(e){}};
+setTimeout(goster,1500);})();
 </script>
 </body>
 </html>

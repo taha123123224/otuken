@@ -1,19 +1,19 @@
 {
-  "surum": "10.67.0",
-  "tarih": "2026-12-13T13:01:58.000Z",
-  "notlar": "v10.58.0: Gerçek zamanlı çok oyunculu canlı, Metin, patron, cevher ve savaş senkronizasyonu (MP v2)",
+  "surum": "10.68.0",
+  "tarih": "2026-12-16T12:28:28.000Z",
+  "notlar": "Mobil destek: Android ve iPhone'da ana ekrana ekleyip uygulama gibi tam ekran oynama; kayan analog çubuk, Saldır/beceri/iksir düğmeleri, kamera sürükleme, mobil arayüz ve kalite ayarı",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
     {
       "yol": "index.html",
-      "boyut": 24714,
-      "sha256": "a478d2db90c90ea2c04d53d74b9c5c97a42347edf764745c555c68d0063bce8f"
+      "boyut": 28068,
+      "sha256": "d0a5acb330a3d8492c8c056f335a57604cece971f49027f644bff13e5a101432"
     },
     {
       "yol": "oyna.html",
-      "boyut": 2128472,
-      "sha256": "ac1fb72e640d9b0f3de2ee0fee72f93ed03171ae7e46d75dadfcccc1bada9f77"
+      "boyut": 2150286,
+      "sha256": "677e0b155afa7ba0ff18328cf6264f42981745f0f4b9cb9c70301bc7eb925b87"
     },
     {
       "yol": "site/bg.webp",
