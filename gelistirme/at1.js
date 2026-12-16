@@ -9,7 +9,7 @@ CFG.daynight=false;
 setInterval(()=>{try{CFG.daynight=false;if(typeof weather!=='undefined'){weather.type='clear';weather.k=0;}if(typeof WX!=='undefined')WX.snow=false;}catch(e){}},500);
 {const ae=applyEnv;applyEnv=function(env,tx,tz){const r=ae.apply(this,arguments);try{const dg=env&&[5,6,8,14,15].includes(env.z);
   if(dg){SC.fog.near=Math.max(SC.fog.near,46);SC.fog.far=Math.max(SC.fog.far,120);}else{SC.fog.near=Math.max(SC.fog.near,92);SC.fog.far=Math.max(SC.fog.far,175);}}catch(e){}return r;};}
-{const rf=renderFinal;renderFinal=function(env){const r=rf.apply(this,arguments);try{if(typeof COMP!=='undefined'){COMP.uniforms.uVig.value=Math.min(COMP.uniforms.uVig.value,.16);}}catch(e){}return r;};}
+{const rf=renderFinal;renderFinal=function(env){const r=rf.apply(this,arguments);try{if(typeof COMP!=='undefined'){COMP.uniforms.uIn.value=0;COMP.uniforms.uVig.value=Math.min(COMP.uniforms.uVig.value,.14);}}catch(e){}return r;};}
 // yılbaşı arayüz süsleri (menü ve alt çubuk)
 if(typeof xmUI==='function')xmUI=function(){};
 {const st=document.createElement('style');st.textContent='.xm-gar,.xm-rib,#xmSnowC{display:none!important}';document.head.appendChild(st);}
@@ -19,13 +19,12 @@ if(typeof xmUI==='function')xmUI=function(){};
 {for(const h of KOY_HL)h[2]*=1.35;const T2=['ev','kulube','ev','konak','ev','kulube'];let k=0;
   for(let s=0;s<8;s++)for(const o of [-11,11]){KOY_HL.push([T2[k++%T2.length],s*45+22.5+o,36]);}
   for(let s=0;s<8;s++)for(const o of [-14,0,14]){KOY_HL.push([T2[k++%T2.length],s*45+22.5+o,46]);}}
-// ---- süs ve ağaç seyreltme, sur içinde canavar doğmasın, odunlar ve dağınık taş fenerler kaldırılır, uçuşan dikdörtgen kelebek/kağıt parçaları kapatılır
-const AT_DROP=new Set(['crystal','icecrys','grave','deadbush','statue','pillar','lava','log','bush','snowbush','snowman']);
-{const ul=updLife;updLife=function(env){ul.apply(this,arguments);if(typeof LIFE!=='undefined'&&LIFE.bfly)LIFE.bfly.visible=false;};}
+// ---- süs ve ağaç seyreltme, sur içinde canavar doğmasın
+const AT_DROP=new Set(['crystal','icecrys','grave','deadbush','statue','pillar','lava']);
 {const gm=genMap;genMap=function(){gm();try{
-  for(let k=decos.length-1;k>=0;k--){const d=decos[k];const dropLantern=d.type==='slantern'&&!d.wd;if((!AT_DROP.has(d.type)&&!dropLantern)||d.dg)continue;const i=d.ty*MW+d.tx;if(solid[i]===7)solid[i]=0;decos.splice(k,1);}
+  for(let k=decos.length-1;k>=0;k--){const d=decos[k];if(!AT_DROP.has(d.type)||d.dg)continue;const i=d.ty*MW+d.tx;if(solid[i]===7)solid[i]=0;decos.splice(k,1);}
   decoB.clear();for(const d of decos){const k=Math.floor(d.tx/CH)+','+Math.floor(d.ty/CH);if(!decoB.has(k))decoB.set(k,[]);decoB.get(k).push(d);}
-  for(let i=0;i<MW*MH;i++){if(solid[i]===1&&hash(i%MW*17,(i/MW|0)*29)<.72)solid[i]=0;else if(solid[i]===4&&hash(i%MW*13,(i/MW|0)*23)<.55)solid[i]=0;}
+  for(let i=0;i<MW*MH;i++)if(solid[i]===1&&hash(i%MW*17,(i/MW|0)*29)<.42)solid[i]=0;
   const Y=WL&&WL.rings&&WL.rings[0];if(Y)for(const z in spawnPts){const L=spawnPts[z];for(let k=L.length-1;k>=0;k--){const p=L[k];if(Math.hypot(p.tx+.5-Y.x,p.ty+.5-Y.y)<Y.r+4)L.splice(k,1);}}
 }catch(e){console.warn('at1',e);}};}
 // ---- zindan kapısı modeli

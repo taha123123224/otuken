@@ -57,7 +57,7 @@ renderSmith=function(){const list=upgradables();if(smithSel&&!getRef(smithSel))s
 // 4) Skill book: big icon tiles, level badge, three-stage mastery bar (normal 1–17 · M1–M10 · G1–G10)
 {const rs=renderSkills;renderSkills=function(){if(skTab!=='active'){rs();return;}const sks=SKILLS[P.cls],bk=countItem('b_skill'),so=countItem('b_soul');
   let h=`<div class="tabs"><button data-sktab="active" class="on">Aktif</button><button data-sktab="passive">Pasif</button><button data-sktab="ride">Binicilik</button></div>
-    <div class="sk-head ${P.skillPts>0?'on':''}"><div class="sk-pts"><span>Dağıtılabilir beceri puanı</span><b>${P.skillPts}</b></div><div class="sk-inv"><span title="Beceri Kitabı"><img src="${iconUrl('b_skill',0)}" alt="">${bk}</span><span title="Ruh Taşı"><img src="${iconUrl('b_soul',0)}" alt="">${so}</span></div></div>
+    <div class="sk-head"><div class="sk-pts"><b>${P.skillPts}</b><span>beceri puanı</span></div><div class="sk-inv"><span><img src="${iconUrl('b_skill',0)}" alt="">${bk}</span><span><img src="${iconUrl('b_soul',0)}" alt="">${so}</span></div></div>
     <p class="sk-tip">Puanla 17'ye kadar · Beceri Kitabı ile M1–M10 · Ruh Taşı ile G1–G10</p>`;
   sks.forEach((sk,i)=>{const lv=P.skills[i],lab=skLabel(lv),st=lv<17?'n':lv<27?'m':'g';let btn;
     if(lv<17)btn=`<button class="btn pri" data-skup="${i}" ${P.skillPts>0?'':'disabled'}>+1</button>`;else if(lv<27)btn=`<button class="btn" data-book="${i}" ${bk?'':'disabled'}><img src="${iconUrl('b_skill',0)}" alt="">Oku</button>`;
@@ -69,30 +69,17 @@ renderSmith=function(){const list=upgradables();if(smithSel&&!getRef(smithSel))s
   $('#b-skill').innerHTML=h;};}
 // 5) Enchant bench: every efsun shows the old and new bonuses side by side, with a quick "again" button
 const EFS={el:null};
-function efsActId(a){if(a==='efsun')return 'e_change';if(a==='efsunR')return 'e_rare';if(a==='takviye')return 'e_add';if(a&&a.startsWith('efsun:'))return a.slice(6);return null;}
-function efsShow(it,before,a){if(typeof hideTip==='function')hideTip();
-  if(!EFS.el){EFS.el=document.createElement('div');EFS.el.className='efs-m';EFS.el.hidden=true;document.getElementById('game').appendChild(EFS.el);
-    EFS.el.addEventListener('click',e=>{if(e.target===EFS.el){EFS.el.hidden=true;return;}const b=e.target.closest('[data-efs]');if(!b)return;const k=b.dataset.efs;if(k==='close'){EFS.el.hidden=true;return;}invAction(k);});}
-  const r=Math.max(0,itRar(it)),rc=RAR[r]?RAR[r].c:'#ebe1c8';
-  const eid=efsActId(a)||'e_change',ed=ITEMS[eid]||{name:'Efsun'};
-  const row=(b,i,isNew)=>{const locked=eid==='e_kilit'&&i===0;
-    const isNw=isNew&&!before.some(o=>o.k===b.k&&o.v===b.v);
-    const upVal=isNew&&before.some(o=>o.k===b.k&&b.v>o.v);
-    return `<div class="efs-r${isNw?' nw':''}${upVal?' upv':''}">${locked?'🔒 ':''}${bonusTxt(b)}${upVal?' ▲':''}</div>`;};
-  const btns=[];
-  const ids=typeof EFSUN_IDS!=='undefined'?EFSUN_IDS:['e_change','e_rare','e_add'];
-  for(const id of ids){const cnt=countItem(id);const cur=id===eid;
-    if(!cur&&!cnt)continue;
-    const can=typeof efsunCanUse==='function'?efsunCanUse(it,id):true;
-    if(!cur&&!can)continue;
-    btns.push(`<button class="btn${cur?' pri':''}" data-efs="efsun:${id}" ${cnt&&can?'':'disabled'}><img src="${iconUrl(id,0)}" alt="" style="width:16px;height:16px;vertical-align:-3px;margin-right:4px">${ITEMS[id].name} (${cnt})</button>`);}
-  btns.push(`<button class="btn" data-efs="close">Tamam</button>`);
-  EFS.el.innerHTML=`<div class="efs-card" style="--rc:${rc}"><header><img src="${iconUrl(eid,0)}" alt=""><span>${ed.name}</span><button class="x" data-efs="close" aria-label="Kapat">×</button></header>
-    <div class="efs-item"><img src="${iconUrl(it.id,it.plus)}" alt=""><div><b style="color:${rc}">${itName(it)}</b><small>${RAR[r]?RAR[r].n:''} · Güç ${fmt(itPow(it))} · ${it.bonus.length}/5 Efsun</small></div></div>
-    <div class="efs-cols"><div><h4>Önce</h4>${before.length?before.map((b,i)=>row(b,i,false)).join(''):'<div class="efs-r none">Efsun yok</div>'}</div><div class="efs-to">➜</div><div class="new"><h4>Şimdi</h4>${it.bonus.length?it.bonus.map((b,i)=>row(b,i,true)).join(''):'<div class="efs-r none">Efsun yok</div>'}</div></div>
-    <div class="efs-btns">${btns.join('')}</div></div>`;
+function efsShow(it,before,a){if(!EFS.el){EFS.el=document.createElement('div');EFS.el.className='efs-m';EFS.el.hidden=true;document.getElementById('game').appendChild(EFS.el);
+    EFS.el.addEventListener('click',e=>{const b=e.target.closest('[data-efs]');if(!b)return;const k=b.dataset.efs;if(k==='close'){EFS.el.hidden=true;return;}invAction(k);});}
+  const r=Math.max(0,itRar(it)),rc=RAR[r]?RAR[r].c:'#ebe1c8',cnt={efsun:countItem('e_change'),efsunR:countItem('e_rare'),takviye:countItem('e_add')}[a];
+  const nm={efsun:'Nesne Efsunu',efsunR:'Ejderha Efsunu',takviye:'Nesne Takviyesi'}[a],item={efsun:'e_change',efsunR:'e_rare',takviye:'e_add'}[a];
+  const row=(b,isNew)=>`<div class="efs-r${isNew&&!before.some(o=>o.k===b.k&&o.v===b.v)?' nw':''}">${bonusTxt(b)}</div>`;
+  EFS.el.innerHTML=`<div class="efs-card" style="--rc:${rc}"><header><img src="${iconUrl(item,0)}" alt=""><span>${nm}</span><button class="x" data-efs="close" aria-label="Kapat">×</button></header>
+    <div class="efs-item"><img src="${iconUrl(it.id,it.plus)}" alt=""><div><b style="color:${rc}">${itName(it)}</b><small>${RAR[r]?RAR[r].n:''} · Güç ${fmt(itPow(it))}</small></div></div>
+    <div class="efs-cols"><div><h4>Önce</h4>${before.length?before.map(b=>row(b,false)).join(''):'<div class="efs-r none">Efsun yok</div>'}</div><div class="efs-to">➜</div><div class="new"><h4>Şimdi</h4>${it.bonus.map(b=>row(b,true)).join('')}</div></div>
+    <div class="efs-btns">${a!=='takviye'||it.bonus.length<5?`<button class="btn pri" data-efs="${a}" ${cnt?'':'disabled'}>Tekrar ${a==='takviye'?'ekle':'efsunla'} (${cnt})</button>`:''}<button class="btn" data-efs="close">Tamam</button></div></div>`;
   EFS.el.hidden=false;EFS.el.firstChild.classList.remove('flash');void EFS.el.firstChild.offsetWidth;EFS.el.firstChild.classList.add('flash');}
-{const ia=invAction;invAction=function(a){if(efsActId(a)){const it=getRef(sel);const before=it?it.bonus.map(b=>({...b})):[];const r=ia(a);const it2=getRef(sel);
+{const ia=invAction;invAction=function(a){if(a==='efsun'||a==='efsunR'||a==='takviye'){const it=getRef(sel);const before=it?it.bonus.map(b=>({...b})):[];const r=ia(a);const it2=getRef(sel);
     if(it2&&JSON.stringify(before)!==JSON.stringify(it2.bonus))efsShow(it2,before,a);return r;}return ia(a);};}
 addEventListener('keydown',e=>{if(e.code==='Escape'&&EFS.el&&!EFS.el.hidden){EFS.el.hidden=true;e.stopPropagation();}},true);
 {const st=document.createElement('style');st.textContent=`
@@ -138,7 +125,7 @@ addEventListener('keydown',e=>{if(e.code==='Escape'&&EFS.el&&!EFS.el.hidden){EFS
 .skc-bar .m i{background:linear-gradient(90deg,#2a6ad8,#9fd0ff)}.skc-bar .g i{background:linear-gradient(90deg,#7a3ad8,#e0c0ff)}
 .skc-meta{display:flex;gap:6px;margin-top:6px}.skc-meta span{font:700 10.5px var(--body);color:#cdbf9c;padding:1px 7px;border-radius:999px;background:#ffffff0d}
 .skc-act .btn{display:flex;align-items:center;gap:4px;min-width:62px;justify-content:center}.skc-act img{width:20px;height:20px}.sk-max{font:800 12px var(--body);color:#e0c0ff}
-.efs-m{position:fixed;inset:0;z-index:100020;display:grid;place-items:center;background:#0009;backdrop-filter:blur(3px)}
+.efs-m{position:absolute;inset:0;z-index:70;display:grid;place-items:center;background:#0008;backdrop-filter:blur(2px)}
 .efs-card{width:min(460px,92vw);border-radius:18px;padding:14px;background:linear-gradient(180deg,#16141aF5,#0a090cF8);border:1px solid var(--rc);box-shadow:0 0 40px -8px var(--rc),0 20px 60px #000c}
 .efs-card.flash{animation:efsf .9s ease-out}@keyframes efsf{0%{box-shadow:0 0 120px 10px var(--rc)}100%{box-shadow:0 0 40px -8px var(--rc),0 20px 60px #000c}}
 .efs-card header{display:flex;align-items:center;gap:8px;font:700 17px var(--display);color:#fff1d0;margin-bottom:10px}.efs-card header img{width:34px;height:34px}.efs-card header .x{margin-left:auto}
@@ -146,29 +133,26 @@ addEventListener('keydown',e=>{if(e.code==='Escape'&&EFS.el&&!EFS.el.hidden){EFS
 .efs-cols{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}.efs-cols h4{margin:0 0 4px;font:800 10px var(--body);letter-spacing:.12em;text-transform:uppercase;color:#9a8f78}
 .efs-to{color:#ffd56b;font-size:20px}.efs-r{padding:5px 8px;margin-bottom:4px;border-radius:8px;background:#ffffff0a;font-size:12.5px;color:#9fd0ff}.efs-r.none{color:#7a7468}
 .efs-cols .new .efs-r{color:#cfe8ff}.efs-r.nw{background:linear-gradient(90deg,#2a6ad844,#ffffff08);color:#fff;box-shadow:inset 2px 0 0 #9fd0ff;animation:efsn .6s ease-out both}
-.efs-r.upv{background:linear-gradient(90deg,#2a8a4844,#ffffff08);color:#b8ffcf;box-shadow:inset 2px 0 0 #5ad07a}
 @keyframes efsn{from{opacity:0;transform:translateX(10px)}}
-.efs-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+.efs-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 `;document.head.appendChild(st);}
 // 6) Player card (top-left): the real 3D face of your hero in a class-coloured ring, level crest, gradient name, HP/SP/EXP bars
 const PCARD={img:null,sig:'',t:0,busy:false};
 function pcardShot(){if(PCARD.busy||!HC.ready||!HERO.ready||!P||state!=='play')return;const ap=Object.assign({},appearP(),{pc:1,wsub:null,aura:null,lk:hcLookStr(P.look||{})});const sig=JSON.stringify(ap);
   if(sig===PCARD.sig&&PCARD.img)return;if(performance.now()-PCARD.t<4000&&PCARD.img)return;PCARD.busy=true;PCARD.t=performance.now();
-  try{const PS=new THREE.Scene();PS.background=new THREE.Color('#18120d');PS.add(new THREE.HemisphereLight(0xfff0d8,0x2a1d14,1.35));const k=new THREE.DirectionalLight(0xfff4e0,2.9);k.position.set(1.3,2.1,2.8);PS.add(k);
-    const rim=new THREE.DirectionalLight(0xffb468,2.6);rim.position.set(-2.4,1.6,-1.8);PS.add(rim);const cam=new THREE.PerspectiveCamera(21,1,.05,50);const R=buildHuman(ap);PS.add(R.root);
-    for(let f=0;f<3;f++)animHuman(R,{face:Math.PI/2+.32,walk:0,moving:false,swing:0,combo:0,cast:0,seed:1},.016);R.root.updateMatrixWorld(true);
-    const hb=R.hc&&R.hc.bones&&R.hc.bones.Head;const hp=hb?hb.getWorldPosition(new THREE.Vector3()):new THREE.Vector3(0,1.5,0);const tg=hp.clone();tg.y+=.022;cam.position.set(tg.x+.19,tg.y+.035,tg.z+1.12);cam.lookAt(tg);
+  try{const PS=new THREE.Scene();PS.background=new THREE.Color('#10151c');PS.add(new THREE.HemisphereLight(0xfff0dc,0x2a3240,1.3));const k=new THREE.DirectionalLight(0xffffff,2.6);k.position.set(1.2,2.2,3);PS.add(k);
+    const rim=new THREE.DirectionalLight(0x9cc8ff,2.4);rim.position.set(-2.5,1.5,-2);PS.add(rim);const cam=new THREE.PerspectiveCamera(22,1,.05,50);const R=buildHuman(ap);PS.add(R.root);
+    for(let f=0;f<3;f++)animHuman(R,{face:Math.PI/2+.35,walk:0,moving:false,swing:0,combo:0,cast:0,seed:1},.016);R.root.updateMatrixWorld(true);
+    const hb=R.hc&&R.hc.bones&&R.hc.bones.Head;const hp=hb?hb.getWorldPosition(new THREE.Vector3()):new THREE.Vector3(0,1.5,0);const tg=hp.clone();tg.y+=.06;cam.position.set(tg.x+.18,tg.y+.05,tg.z+1.25);cam.lookAt(tg);
     const S=192,vp=new THREE.Vector4(),sc=new THREE.Vector4();R3.getViewport(vp);R3.getScissor(sc);const st=R3.getScissorTest(),rt=R3.getRenderTarget(),pr=R3.getPixelRatio();R3.setRenderTarget(null);
-    R3.setViewport(0,0,S/pr,S/pr);R3.setScissor(0,0,S/pr,S/pr);R3.setScissorTest(true);R3.render(PS,cam);const c=document.createElement('canvas');c.width=c.height=S;const cg=c.getContext('2d');
-    cg.drawImage(R3.domElement,0,R3.domElement.height-S,S,S,0,0,S,S);
-    const vg=cg.createRadialGradient(S*.5,S*.46,S*.22,S*.5,S*.5,S*.52);vg.addColorStop(0,'rgba(255,190,110,0)');vg.addColorStop(.72,'rgba(12,8,5,.18)');vg.addColorStop(1,'rgba(6,4,3,.72)');cg.fillStyle=vg;cg.fillRect(0,0,S,S);
+    R3.setViewport(0,0,S/pr,S/pr);R3.setScissor(0,0,S/pr,S/pr);R3.setScissorTest(true);R3.render(PS,cam);const c=document.createElement('canvas');c.width=c.height=S;c.getContext('2d').drawImage(R3.domElement,0,R3.domElement.height-S,S,S,0,0,S,S);
     R3.setScissorTest(st);R3.setViewport(vp);R3.setScissor(sc);R3.setRenderTarget(rt);PCARD.img=c;PCARD.sig=sig;PS.remove(R.root);PCARD.busy=false;try{drawPortrait();}catch(e){}return;}catch(e){console.warn('pcard',e);}PCARD.busy=false;}
 {const dp=drawPortrait;drawPortrait=function(){if(!PCARD.img){dp();setTimeout(pcardShot,50);return;}const c=$('#portrait'),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);
   g.save();g.beginPath();g.arc(c.width/2,c.height/2,c.width/2,0,TAU);g.clip();g.drawImage(PCARD.img,0,0,c.width,c.height);g.restore();};}
 setInterval(()=>{try{if(state==='play'&&P)pcardShot();}catch(e){}},3000);
 {let lt=0;const up=()=>{if(P&&state==='play'){const pl=document.querySelector('#hud .plate');if(pl){pl.style.setProperty('--cc',{war:'#e0604a',nin:'#6fdcae',sura:'#b07aff',sham:'#ffd56b'}[P.cls]||'#d8b26a');
-    let ex=pl.querySelector('.pexp');if(!ex){const pb=pl.querySelector('.pb.ex');if(pb){pb.insertAdjacentHTML('beforeend','<span class="pexp"></span>');ex=pb.querySelector('.pexp');}}
-    if(ex&&typeof expNeed==='function'){const pc=clamp(P.exp/Math.max(1,expNeed(P.lvl)),0,1)*100;ex.textContent='EXP %'+pc.toFixed(1);}}}};setInterval(up,500);}
+    let ex=pl.querySelector('.pexp');if(!ex){const pb=pl.querySelector('.pbars');if(pb){pb.insertAdjacentHTML('beforeend','<div class="pexp"></div>');ex=pl.querySelector('.pexp');}}
+    if(ex&&typeof expNeed==='function'){const pc=clamp(P.exp/Math.max(1,expNeed(P.lvl)),0,1)*100;ex.textContent='Tecrübe %'+pc.toFixed(2);}}}};setInterval(up,500);}
 {const st=document.createElement('style');st.textContent=`
 #hud .plate{--cc:#d8b26a;padding:10px 18px 10px 12px!important;gap:14px!important;border-radius:22px!important;min-width:330px;
   background:linear-gradient(135deg,color-mix(in srgb,var(--cc) 12%,#14110d) 0%,#0c0a08 55%) padding-box,linear-gradient(135deg,#f3d58f,#6a4a1c 35%,#2a1a0a 60%,#c9a15a) border-box!important;

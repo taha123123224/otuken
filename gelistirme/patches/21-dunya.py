@@ -14,7 +14,7 @@ def big(m):
 s=re.sub(r"VC([XY])([+-])(\d+(?:\.\d+)?)(?![\d.])",big,s)
 # bölge halkaları
 RR("function zoneCalc(tx,ty){const d=hyp(tx+.5-VCX,ty+.5-VCY);if(d<24)return 0;if(d<40)return 1;if(d<32)return 1;if(d<56)return 2;if(d<80)return 3;if(d<103+(vnoise(tx*.2,ty*.2)-.5)*4)return 4;",
-   "function zoneCalc(tx,ty){const d=hyp(tx+.5-VCX,ty+.5-VCY);if(d<30)return 0;const wob=(vnoise(tx*.042,ty*.042)-.5)*22+(vnoise(tx*.11+19,ty*.11+7)-.5)*8;if(d<100+wob)return 1;if(d<140+wob)return 2;if(d<200+wob)return 3;if(d<257+wob)return 4;")
+   "function zoneCalc(tx,ty){const d=hyp(tx+.5-VCX,ty+.5-VCY);if(d<30)return 0;if(d<100)return 1;if(d<140)return 2;if(d<200)return 3;if(d<257+(vnoise(tx*.08,ty*.08)-.5)*10)return 4;")
 RR("{const ed=d-(vnoise(tx*.13+40,ty*.13)-.5)*7;if(ed<158){","{const ed=d-(vnoise(tx*.052+40,ty*.052)-.5)*17;if(ed<395){")
 RR("dmin=d-158;","dmin=d-395;")
 RR("h*=clamp((d-25)/8,0,1);","h*=clamp((d-29)/8,0,1);")

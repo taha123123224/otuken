@@ -4,18 +4,17 @@
 // Zırh +7..+9: gövdenin kenarlarında nabız gibi atan renkli ışık zarı (deri iskeletine bağlı, hareketle birlikte).
 // Güç aurası (seviye ve silah artısına göre 3 kademe): ayak altında dönen rün halkası, yükselen ışık zerreleri,
 //   üst kademede çevrede dönen rünlü kalkan levhaları. Renk sınıfa göre.
-const FX3={t:{value:0},mats:new Map()};
+const FX3={t:{value:0}};
 const FX3_PLUS={4:'#9fc4e8',5:'#9fc4e8',6:'#b8d8ff',7:'#3aa8ff',8:'#b04aff',9:'#ffa21a'};
 const FX3_CLS={war:'#ff9a40',nin:'#5ac8ff',sura:'#b46cff',sham:'#5ae0a0'};
-function fx3Shell(col,k,bands){const ck=col+'|'+k+'|'+(bands?1:0);let m=FX3.mats.get(ck);if(m)return m;
-  m=new THREE.MeshLambertMaterial({color:0x000000,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
+function fx3Shell(col,k,bands){const m=new THREE.MeshLambertMaterial({color:0x000000,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
   m.userData.u={uC:{value:new THREE.Color(col)},uK:{value:k},uT:FX3.t,uPush:{value:bands?.004:.012}};
   m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,m.userData.u);
     sh.vertexShader='uniform float uPush;varying vec3 vLP;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvLP=position;').replace('#include <skinning_vertex>','#include <skinning_vertex>\ntransformed+=normalize(objectNormal)*uPush;');
     sh.fragmentShader='uniform vec3 uC;uniform float uK,uT;varying vec3 vLP;\n'+sh.fragmentShader.replace('#include <opaque_fragment>',`float fr=pow(1.-abs(dot(normalize(vViewPosition),normalize(normal))),2.2);
       float b=${bands?'pow(.5+.5*sin(vLP.y*22.-uT*6.+sin(vLP.x*9.+uT)*1.5),6.)*.9+.25':'.6+.4*sin(uT*2.6)'};
       gl_FragColor=vec4(uC*(fr*1.4+b*.35*fr+${bands?'b*.25':'0.'})*uK,1.);`);};
-  m.customProgramCacheKey=()=>'fx3'+(bands?'b':'s');FX3.mats.set(ck,m);return m;}
+  m.customProgramCacheKey=()=>'fx3'+(bands?'b':'s');return m;}
 function fx3Weapon(R,plus){const w=R.wpn;if(!w)return;if(w._fx3===plus)return;
   if(w._fx3o){for(const o of w._fx3o)o.removeFromParent();}w._fx3o=[];w._fx3=plus;if(plus<4)return;const col=FX3_PLUS[plus],k=plus>=9?1.6:plus>=8?1.3:plus>=7?1.1:.45;
   const meshes=[];w.traverse(o=>{if(o.isMesh&&!o.userData.fx3&&o.visible&&o.material&&!o.material.transparent)meshes.push(o);});

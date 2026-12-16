@@ -6,50 +6,33 @@
 const PT={tab:'home',mtab:'one',open:false};
 const TL_PKG=[[100,0,'100,00'],[250,10,'250,00'],[500,40,'500,00'],[1000,120,'1.000,00'],[2500,400,'2.500,00'],[5000,1000,'5.000,00']];
 const MK=[
- {id:'pk_start',c:'paket',n:'Başlangıç Paketi',tl:49,tags:['Yeni Maceracı','Tam Set'],items:[['s_bless',3],['e_change',5],['p_red_l',50],['p_blue_m',50],['x_dg_atk',2]],d:'Yongan\'dan hızla yükselmek isteyen Alpler için: 3 Kutsama Kağıdı, 5 Nesne Efsunu, 100 iksir ve 2 Saldırı Eliksiri bir arada.',hot:1},
- {id:'pk_smith',c:'paket',n:'Demirci Paketi',tl:99,tags:['+9 Yolu','Kırılma Korumalı'],items:[['s_bless',10],['s_manual',10]],d:'Eşyalarını güvenle +9\'a taşımak için 10 Kutsama Kağıdı (kırılmayı önler) ve 10 Demirci El Kitabı (+%10 başarı şansı).',hot:1},
- {id:'pk_war',c:'paket',n:'Savaş Paketi',tl:79,tags:['Boss & Zindan','4\'lü Eliksir'],items:[['x_dg_atk',5],['x_dg_def',5],['x_dg_life',5],['x_crit',5]],d:'Zorlu zindan ve patron savaşları için tam güç seti: Saldırı +%15, Savunma +%25, Max. HP +%15 ve Kritik +%10 eliksirleri.',hot:0},
- {id:'pk_efsun',c:'paket',n:'Usta Efsuncu Paketi',tl:129,tags:['5 Çeşit Efsun','Ekonomik'],items:[['e_change',15],['e_add',8],['e_kutsama',3],['e_rare',2],['e_kilit',2]],d:'Sıfırdan kusursuz eşya dizmek için: 15 Nesne Efsunu, 8 Takviye, 3 Kutsama Küresi (5. yuva), 2 Ejderha Efsunu ve 2 Mühürlü Efsun.',hot:1},
- {id:'pk_efs_war',c:'paket',n:'Savaşçı & Avcı Efsun Seti',tl:149,tags:['PvP + PvM','Yüksek Değer'],items:[['e_savas',3],['e_avci',3],['e_yukselt',2],['e_kutsama',2]],d:'Hem düelloda hem Metin/Boss avında fark yarat: 3 Savaşçı, 3 Avcı & Metin, 2 Yükseltme Kağıdı ve 2 Kutsama Küresi.',hot:0},
- {id:'pk_efs_tengri',c:'paket',n:'Gök Tengri Efsun Sandığı',tl:229,tags:['Efsanevi','%80–%100'],items:[['e_gokturk',2],['e_yukselt',3],['e_kilit',3],['e_kutsama',3],['e_sil',2]],d:'Zirvedeki savaşçıların tercihi: 2 Gök Tengri Mührü, 3 Yükseltme, 3 Mühürlü Efsun, 3 Kutsama Küresi ve 2 Arındırma Kağıdı.'},
- // ---- Efsun Kağıtları (12 çeşit)
- {id:'m_echange',c:'efsun',n:'Nesne Efsunu ×10',tl:29,tags:['Tam Yenileme','Sürükle-Bırak'],items:[['e_change',10]],d:'Seçtiğin silah, zırh veya takının mevcut tüm efsunlarını rastgele yeniden dağıtır. Çantadan eşyanın üstüne sürükleyerek anında kullan.',hot:1},
- {id:'m_echange25',c:'efsun',n:'Nesne Efsunu ×25',tl:59,tags:['%20 Avantaj','Toplu Paket'],items:[['e_change',25]],d:'Mükemmel efsun kombinasyonunu arayanlar için avantajlı 25\'li paket. Eşyalarını istediğin gibi yeniden efsunla.'},
- {id:'m_eadd',c:'efsun',n:'Nesne Takviyesi ×5',tl:25,tags:['1–4. Efsun','Yeni Satır'],items:[['e_add',5]],d:'Eşyaya yepyeni bir efsun satırı ekler (4 efsuna kadar). Boş veya az efsunlu eşyaları doldurmanın en hızlı yolu.'},
- {id:'m_ekutsama',c:'efsun',n:'Kutsama Küresi ×3',tl:49,tags:['5. Efsun Yuvası','Güçlü Değer'],items:[['e_kutsama',3]],d:'Eşyaya güçlü aralıktan yeni bir efsun ekler. 5. efsun yuvasını açabilen tek kutsal küredir — 5/5 eşyaların anahtarı!',hot:1},
- {id:'m_erare',c:'efsun',n:'Ejderha Efsunu ×3',tl:59,tags:['%55–%100 Aralık','En Az 2 Efsun'],items:[['e_rare',3]],d:'Ejderha ateşiyle eşyanın tüm efsunlarını yeniden basar; gelen her efsun her zaman güçlü (%55–%100) değer aralığındadır.',hot:1},
- {id:'m_eyukselt',c:'efsun',n:'Efsun Yükseltme Kağıdı ×3',tl:69,tags:['Türleri Korur','+%24–%40 Artış'],items:[['e_yukselt',3]],d:'Eşyandaki efsun türlerini BOZMADAN her bir efsunun değerini maksimum sınıra doğru %24–%40 güçlendirir. Harika efsunları zirveye taşır.',hot:1},
- {id:'m_ekilit',c:'efsun',n:'Mühürlü Efsun Kağıdı ×3',tl:55,tags:['1. Efsunu Korur','Akıllı Yenileme'],items:[['e_kilit',3]],d:'Eşyanın en üstteki (1.) efsununu kadim mühürle kilitleyip korur, yalnızca diğer efsun satırlarını yeniden belirler.'},
- {id:'m_esavas',c:'efsun',n:'Savaşçı Efsun Kağıdı ×3',tl:59,tags:['PvP & Saldırı','Öncelikli'],items:[['e_savas',3]],d:'Güç, Çeviklik, Kritik Vuruş, Delici Vuruş, Saldırı Hızı ve Beceri Hasarı efsunlarına yüksek öncelik vererek güçlü aralıkta yeniler.'},
- {id:'m_eavci',c:'efsun',n:'Avcı & Metin Efsun Kağıdı ×3',tl:59,tags:['Kasılma & PvM','Öncelikli'],items:[['e_avci',3]],d:'Canavarlara Karşı Güç, Metin Hasarı, Patron Gücü, HP Emme ve EXP Bonusu efsunlarına öncelik vererek kasılma hızını katlar.'},
- {id:'m_ezirh',c:'efsun',n:'Kale & Savunma Efsun Kağıdı ×3',tl:59,tags:['Tank & Dayanıklılık','Öncelikli'],items:[['e_zirh',3]],d:'Max. HP, Canlılık, Savunma, Fiziksel Bloklama, Kaçınma ve HP Yenilenmesi efsunlarına öncelik vererek zırhını aşılmaz kılar.'},
- {id:'m_ebuyu',c:'efsun',n:'Bilge & Büyü Efsun Kağıdı ×3',tl:59,tags:['Sura & Şaman','Beceri Odaklı'],items:[['e_buyu',3]],d:'Zeka, Büyü Saldırısı, Beceri Hasarı, Max. SP ve Kritik efsunlarına öncelik vererek yetenek vuruşlarını zirveye çıkarır.'},
- {id:'m_egokturk',c:'efsun',n:'Gök Tengri Efsun Mührü',tl:99,tags:['Kusursuz %80–%100','En Az 4 Efsun'],items:[['e_gokturk',1]],d:'Ötüken\'in en nadir mührü: eşyaya en az 4 (veya mevcut sayısı kadar) efsunu kusursuz (%80–%100) değer aralığında yeniden basar!',hot:1},
- {id:'m_esil',c:'efsun',n:'Arındırma Kağıdı ×3',tl:29,tags:['En Zayıfı Siler','Yuva Açar'],items:[['e_sil',3]],d:'Eşyadaki en düşük oranlı (en zayıf) efsun satırını güvenle siler; yerine Kutsama Küresi veya Takviye ile yeni efsun eklemeni sağlar.'},
- // ---- Güçlendirme
- {id:'m_bless',c:'guc',n:'Kutsama Kağıdı ×5',tl:35,tags:['Kırılma Yok','-1 Seviye Koruma'],items:[['s_bless',5]],d:'Demircide +4..+9 yükseltme başarısız olursa eşyan kırılıp yok olmaz, yalnızca bir seviye düşer. Değerli eşyalar için şarttır.',hot:1},
- {id:'m_manual',c:'guc',n:'Demirci El Kitabı ×5',tl:39,tags:['+%10 Şans','Demirci'],items:[['s_manual',5]],d:'Demircide yükseltme başarı oranını +%10 artırır. Kutsama Kağıdı ile aynı anda kullanılarak +9 şansını katlar.'},
- {id:'m_bskill',c:'guc',n:'Beceri Kitabı ×3',tl:45,tags:['M1 → M10','%60 Başarı'],items:[['b_skill',3]],d:'17. seviyeden sonra M1 olan becerilerini M10\'a kadar geliştirir. Beceriler (K) penceresinden okunur.'},
- {id:'m_bsoul',c:'guc',n:'Ruh Taşı',tl:59,tags:['G1 → P','Büyük Ustalık'],items:[['b_soul',1]],d:'M10 ve Büyük Usta (G) seviyesindeki becerileri efsanevi Kusursuz (P) kademesine taşımak için kullanılır.'},
- {id:'m_forget',c:'guc',n:'Unutma Kitabı',tl:25,tags:['Statü Sıfırlama','Tam İade'],items:[['b_forget',1]],d:'Dağıttığın tüm statü puanlarını (Canlılık, Zeka, Güç, Çeviklik) eksiksiz geri verir; karakterini yeniden yapılandır.'},
- // ---- İksir & Eliksir
- {id:'m_pred',c:'iksir',n:'Büyük Kırmızı İksir ×100',tl:15,tags:['+1.200 HP','Q Tuşu'],items:[['p_red_l',100]],d:'Her yudumda anında 1.200 HP yeniler. Uzun kasılma ve zindan turlarında Q tuşuyla kesintisiz hayatta kal.'},
- {id:'m_pblue',c:'iksir',n:'Mavi İksir (O) ×100',tl:15,tags:['+300 SP','E Tuşu'],items:[['p_blue_m',100]],d:'Her kullanımda anında 300 SP yeniler. Yeteneklerini arka arkaya kesintisiz kullanmak için idealdir.'},
- {id:'m_xatk',c:'iksir',n:'Ejder Tanrısı Saldırısı ×5',tl:19,tags:['+%15 Saldırı','10 Dakika'],items:[['x_dg_atk',5]],d:'10 dakika boyunca hem fiziksel hem büyü saldırı gücünü %15 artırır. Patron ve Metin kırarken büyük fark yaratır.'},
- {id:'m_xdef',c:'iksir',n:'Ejder Tanrısı Savunması ×5',tl:19,tags:['+%25 Savunma','10 Dakika'],items:[['x_dg_def',5]],d:'10 dakika boyunca toplam savunmanı %25 yükseltir; kalabalık slotlarda ve zindanlarda hasarı ciddi biçimde azaltır.'},
- {id:'m_xlife',c:'iksir',n:'Ejder Tanrısı Yaşamı ×5',tl:19,tags:['+%15 Max. HP','10 Dakika'],items:[['x_dg_life',5]],d:'10 dakika boyunca maksimum can puanını %15 artırarak ani patron darbelerine karşı güvence sağlar.'},
- {id:'m_xcrit',c:'iksir',n:'Kritik Savaşı ×5',tl:19,tags:['+%10 Kritik','10 Dakika'],items:[['x_crit',5]],d:'10 dakika boyunca kritik vuruş (2× hasar) şansını +%10 artırır. Seri hasar için vazgeçilmez savaş eliksiri.'},
- // ---- Binek & Yoldaş
- {id:'m_horse',c:'binek',n:'At Mührü',tl:79,tags:['H Tuşu','Hızlı Seyahat'],items:[['x_horse',1]],d:'Kendi sadık savaş atına kavuş! H tuşuyla binip haritada çok daha hızlı ilerle; Binicilik Sv. 3\'te at üstünde saldırabilirsin.',hot:1},
- {id:'m_pet',c:'binek',n:'Yoldaş Mührü',tl:79,tags:['Otomatik Toplama','Ruh Tilkisi'],items:[['x_pet',1]],d:'Seni her adımda takip eden kutsal ruh tilkisi çağırır. Yere düşen Yang ve eşyaları senin yerine otomatik toplar.'},
- {id:'m_ride',c:'binek',n:'Binicilik Kitabı ×3',tl:29,tags:['At Seviyesi','At Üstü Savaş'],items:[['b_ride',3]],d:'Atının seviyesini yükseltir (en fazla 5). Her seviye hızını artırır; 3. seviyede at üstünden doğrudan savaş açılır.'},
- // ---- Kolaylık
- {id:'m_bag4',c:'kolay',n:'4. Çanta Sayfası',tl:99,bag:4,tags:['Kalıcı','+45 Yuva'],d:'Çantana karakterinde kalıcı olarak 45 yeni eşya yuvası (IV. Sayfa) ekler. Uzun avlarda çanta dolma derdine son!',hot:1},
- {id:'m_tele',c:'kolay',n:'Köye Dönüş Kağıdı ×10',tl:9,tags:['Anında Işınlan','Yongan Köyü'],items:[['s_tele',10]],d:'Haritanın neresinde olursan ol, okuduğun anda seni güvenle Yongan Köyü meydanına ışınlar.'},
- {id:'m_rod',c:'kolay',n:'Bambu Olta + Demir Kazma',tl:19,tags:['Balıkçılık','Madencilik'],items:[['tool_rod',1],['tool_pick',1]],d:'Kıyılarda nadir balık tutmak (F) ve bozkırdaki cevher damarlarını 3× hızla kazmak için eksiksiz meslek seti.'}];
-const MK_CAT=[['one','Öne Çıkanlar'],['efsun','Efsun Kağıtları'],['paket','Paketler'],['guc','Güçlendirme'],['iksir','İksir & Eliksir'],['binek','Binek & Yoldaş'],['kolay','Kolaylık'],['tas','Taşlar & Kitaplar']];
-function mkExtra(){if(PT.mx)return;PT.mx=1;try{for(const k in STONES){const st=STONES[k];MK.push({id:'m_'+k,c:'tas',n:st.n,tl:15,tags:[bonusTxt({k:st.k,v:st.v}),'Yuva Taşı'],items:[[k,1]],d:`Silah veya zırhtaki boş taş yuvasına takılır ve kalıcı olarak ${bonusTxt({k:st.k,v:st.v})} kazandırır.`});}
-  for(const pv of PASSIVES)if(ITEMS[pv.book])MK.push({id:'m_'+pv.book,c:'tas',n:pv.bn,tl:35,tags:[`+${pv.per}${pv.u} / Sv.`,'Pasif Kitap'],items:[[pv.book,1]],d:`${pv.n} pasif yeteneğini 1 seviye yükseltir (en fazla Sv. 10). Her seviyede ${pv.d.toLowerCase()} +${pv.per}${pv.u} artar.`});}catch(e){}}
+ {id:'pk_start',c:'paket',n:'Başlangıç Paketi',tl:49,items:[['s_bless',3],['e_change',5],['p_red_l',50],['p_blue_m',50],['x_dg_atk',2]],d:'Yeni maceracılar için: kutsama, efsun, iksir ve saldırı eliksiri.',hot:1},
+ {id:'pk_smith',c:'paket',n:'Demirci Paketi',tl:99,items:[['s_bless',10],['s_manual',10]],d:'+9 yolunda 10 Kutsama Kağıdı ve 10 Demirci El Kitabı.',hot:1},
+ {id:'pk_war',c:'paket',n:'Savaş Paketi',tl:79,items:[['x_dg_atk',5],['x_dg_def',5],['x_dg_life',5],['x_crit',5]],d:'Zindan ve patron savaşları için eliksir seti.'},
+ {id:'pk_efsun',c:'paket',n:'Efsuncu Paketi',tl:119,items:[['e_change',20],['e_add',10],['e_rare',1]],d:'20 Nesne Efsunu, 10 Takviye ve 1 Ejderha Efsunu.'},
+ {id:'m_erare',c:'guc',n:'Ejderha Efsunu',tl:49,items:[['e_rare',1]],d:'Eşyaya nadir efsun ekler.',hot:1},
+ {id:'m_echange',c:'guc',n:'Nesne Efsunu ×10',tl:29,items:[['e_change',10]],d:'Eşyanın efsunlarını yeniden dağıtır.'},
+ {id:'m_eadd',c:'guc',n:'Nesne Takviyesi ×5',tl:25,items:[['e_add',5]],d:'Eşyaya yeni bir efsun satırı ekler.'},
+ {id:'m_bless',c:'guc',n:'Kutsama Kağıdı ×5',tl:35,items:[['s_bless',5]],d:'Başarısız yükseltmede eşyan kırılmaz.',hot:1},
+ {id:'m_manual',c:'guc',n:'Demirci El Kitabı ×5',tl:39,items:[['s_manual',5]],d:'Yükseltme başarısı +%10.'},
+ {id:'m_bskill',c:'guc',n:'Beceri Kitabı ×3',tl:45,items:[['b_skill',3]],d:'Becerilerini ustalık seviyesine taşır.'},
+ {id:'m_bsoul',c:'guc',n:'Ruh Taşı',tl:59,items:[['b_soul',1]],d:'Becerileri büyük ustalığa yükseltir.'},
+ {id:'m_forget',c:'guc',n:'Unutma Kitabı',tl:25,items:[['b_forget',1]],d:'Beceri puanlarını sıfırlar.'},
+ {id:'m_pred',c:'iksir',n:'Büyük Kırmızı İksir ×100',tl:15,items:[['p_red_l',100]],d:'Anında can yeniler.'},
+ {id:'m_pblue',c:'iksir',n:'Mavi İksir (O) ×100',tl:15,items:[['p_blue_m',100]],d:'Anında SP yeniler.'},
+ {id:'m_xatk',c:'iksir',n:'Ejder Tanrısı Saldırısı ×5',tl:19,items:[['x_dg_atk',5]],d:'10 dk saldırı +%15.'},
+ {id:'m_xdef',c:'iksir',n:'Ejder Tanrısı Savunması ×5',tl:19,items:[['x_dg_def',5]],d:'10 dk savunma +%25.'},
+ {id:'m_xlife',c:'iksir',n:'Ejder Tanrısı Yaşamı ×5',tl:19,items:[['x_dg_life',5]],d:'10 dk maksimum HP +%15.'},
+ {id:'m_xcrit',c:'iksir',n:'Kritik Savaşı ×5',tl:19,items:[['x_crit',5]],d:'10 dk kritik şansı +%10.'},
+ {id:'m_horse',c:'binek',n:'At Mührü',tl:79,items:[['x_horse',1]],d:'Kendi atına kavuş (H ile bin).',hot:1},
+ {id:'m_pet',c:'binek',n:'Yoldaş Mührü',tl:79,items:[['x_pet',1]],d:'Ganimetleri senin için toplayan yoldaş.'},
+ {id:'m_ride',c:'binek',n:'Binicilik Kitabı ×3',tl:29,items:[['b_ride',3]],d:'Atının seviyesini yükseltir.'},
+ {id:'m_bag4',c:'kolay',n:'4. Çanta Sayfası',tl:99,bag:4,d:'Çantana kalıcı olarak 45 yuvalık yeni bir sayfa ekler.',hot:1},
+ {id:'m_tele',c:'kolay',n:'Köye Dönüş Kağıdı ×10',tl:9,items:[['s_tele',10]],d:'Anında köye döner.'},
+ {id:'m_rod',c:'kolay',n:'Bambu Olta + Demir Kazma',tl:19,items:[['tool_rod',1],['tool_pick',1]],d:'Balık tut, maden kaz.'}];
+const MK_CAT=[['one','Öne Çıkanlar'],['paket','Paketler'],['guc','Güçlendirme'],['iksir','İksir & Eliksir'],['binek','Binek & Yoldaş'],['kolay','Kolaylık'],['tas','Taşlar & Kitaplar']];
+function mkExtra(){if(PT.mx)return;PT.mx=1;try{for(const k in STONES)MK.push({id:'m_'+k,c:'tas',n:STONES[k].n,tl:15,items:[[k,1]],d:'Silah/zırh yuvasına takılan güç taşı.'});
+  for(const pv of PASSIVES)if(ITEMS[pv.book])MK.push({id:'m_'+pv.book,c:'tas',n:pv.bn,tl:35,items:[[pv.book,1]],d:pv.d?pv.d+' (pasif kitap)':'Pasif yetenek kitabı.'});}catch(e){}}
 const tlFmt=n=>Number(n||0).toLocaleString('tr-TR');
 function ptTL(){return P&&P.tl||0;}
 function ptStyle(){if(document.getElementById('ptCss'))return;const st=document.createElement('style');st.id='ptCss';st.textContent=`
@@ -118,7 +101,6 @@ function ptOpen(tab){ptStyle();mkExtra();let el=document.getElementById('portal'
       const by=t.closest('[data-buy]');if(by)return ptBuy(by.dataset.buy);const pk=t.closest('[data-pkg]');if(pk)return ptPay(+pk.dataset.pkg);const go=t.closest('[data-go]');if(go){PT.tab=go.dataset.go;ptRender();}});}
   PT.tab=tab||PT.tab||'home';PT.open=true;el.classList.add('on');try{if(state==='play'&&!paused&&typeof togglePause==='function'){}}catch(e){}ptRender();}
 function ptClose(){const el=document.getElementById('portal');if(el)el.classList.remove('on');PT.open=false;if(PT.raf){cancelAnimationFrame(PT.raf);PT.raf=0;}}
-window.ptClose=ptClose;
 function ptRender(){const el=document.getElementById('portal');if(!el)return;el.querySelectorAll('nav [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===PT.tab));
   const tl=document.getElementById('ptTL');if(tl)tl.textContent=tlFmt(ptTL());const B=document.getElementById('ptBody');
   B.innerHTML=({home:ptHome,rank:ptRank,events:ptEvents,guide:ptGuide,market:ptMarket,tl:ptTopup})[PT.tab]();

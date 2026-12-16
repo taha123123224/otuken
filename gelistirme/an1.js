@@ -23,7 +23,7 @@ locoBrain=function(R){if(R.LB)return R.LB;locoAtkInit();const p=LOCO_P[R.cls]||L
   R.LB=L;return L;};
 locoApply=function(R,dt){if(!UAL.ready||!R.uh0||!R.CL)return 0;const st=R._st||{};const A=R.rig&&R.rig.A||{};const v=A.v||0;
   const want=st.mount||st.dead?0:1;const L=locoBrain(R),p=L.p;L.w+=(want-L.w)*Math.min(1,dt*8);if(L.w<.01)return 0;
-  const S=(R.hc&&R.hc.holder&&!R.hc.tk)?R.hc.holder.scale.x:1;const vs=v/Math.max(.5,S*1.0);
+  const S=R.hc&&R.hc.holder?R.hc.holder.scale.x:1;const vs=v/Math.max(.5,S*1.0);
   const jog=clamp((vs-p.jogAt)/1.3,0,1),spr=clamp((vs-p.sprAt)/1.6,0,1),mvw=clamp(vs/.8,0,1),walk=mvw*(1-jog),idle=1-mvw;
   const cb=st.combat||st.swing>0?1:0;L.cb=(L.cb||0)+(cb-(L.cb||0))*Math.min(1,dt*4);
   if(L.idle)L.idle.setEffectiveWeight(idle*(1-L.cb));if(L.cidle&&L.cidle!==L.idle)L.cidle.setEffectiveWeight(idle*L.cb);

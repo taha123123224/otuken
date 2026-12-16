@@ -30,9 +30,8 @@ function ico3Obj(d,plus){const t=d.tier||0,col=TIER_COL[t]||'#c0c6cc',dk=TIER_DA
   const metal=IM(col,{emissive:em}),metalDk=IM(dk,{roughness:.45}),gold=IM(t>=4?'#f0c860':'#c9a24f',{roughness:.28}),leather=IM('#5a3a22',{metalness:0,roughness:.75}),dark=IM('#22160e',{metalness:0,roughness:.8});
   const spin=(o,y,x)=>{o.rotation.y=y;o.rotation.x=x||0;root.add(o);};
   switch(d.type){
-    case 'weapon':{if(typeof buildWeapon3!=='function')return null;const w=buildWeapon3(d.sub,d.tier,plus,d.id);icoSwapMats(w);const a=new THREE.Group(),b=new THREE.Group();
-      const isWp3=!!(w.userData&&w.userData.wp3&&!w.userData.tk);
-      b.add(w);w.scale.multiplyScalar(1);b.scale.set(isWp3?1.2:1.55,1,isWp3?1.2:1.55);b.rotation.y=isWp3?.34:(Math.PI/2-.42);a.add(b);a.rotation.z=d.sub==='fan'?-.32:-Math.PI/4;root.add(a);return root;}
+    case 'weapon':{if(typeof buildWeapon3!=='function')return null;const w=buildWeapon3(d.sub,d.tier,plus);icoSwapMats(w);const a=new THREE.Group(),b=new THREE.Group();
+      b.add(w);w.scale.multiplyScalar(1);b.scale.set(1.55,1,1.55);b.rotation.y=Math.PI/2-.42;a.add(b);a.rotation.z=d.sub==='fan'?-.35:-Math.PI/4;root.add(a);return root;}
     case 'equip':{const s=d.slot,g=new THREE.Group();
       if(s==='armor'){// Metin2-style plate: shaped cuirass, layered pauldrons, gorget, tassets and a belt
         const L=(pts,seg)=>new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vector2(r,y)),seg||32);
@@ -93,7 +92,7 @@ function ico3Obj(d,plus){const t=d.tier||0,col=TIER_COL[t]||'#c0c6cc',dk=TIER_DA
       g.scale.setScalar(sz);spin(g,.4,.15);return root;}
     case 'stone':{const c=d.col,g=new THREE.Group();const gm=IMesh(new THREE.OctahedronGeometry(.62,0),IM(c,{metalness:.05,roughness:.08,flatShading:true,emissive:new THREE.Color(c).multiplyScalar(.28),envMapIntensity:1.8}),g);gm.scale.set(.85,1.3,.85);
       spin(g,.5,.2);return root;}
-    case 'efsun':{const c=d.col||(d.id==='e_change'?'#2fd4a0':d.id==='e_rare'?'#ff5a3a':'#f0b030'),g=new THREE.Group();
+    case 'efsun':{const c=d.id==='e_change'?'#2fd4a0':d.id==='e_rare'?'#ff5a3a':'#f0b030',g=new THREE.Group();
       IMesh(new THREE.SphereGeometry(.42,28,18),IM(c,{metalness:0,roughness:.15,emissive:new THREE.Color(c).multiplyScalar(.9)}),g);
       const sh=IMesh(new THREE.SphereGeometry(.62,32,20),IM('#ffffff',{metalness:0,roughness:.02,transparent:true,opacity:.22,depthWrite:false,envMapIntensity:2.4}),g);sh.renderOrder=2;
       for(const [rx,ry] of [[1.2,.3],[.3,1.1]]){const r=IMesh(new THREE.TorusGeometry(.78,.03,8,48),gold,g);r.rotation.set(rx,ry,0);}

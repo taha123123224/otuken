@@ -21,19 +21,7 @@ function ctPave(){if(typeof WL==='undefined'||!WL.rings)return;const rm=new Set(
   const inR=(x,y)=>WL.rings.some(g=>Math.hypot(x-g.x,y-g.y)<g.r+2);
   for(let k=NPCS.length-1;k>=0;k--){const n=NPCS[k];if(n.id==='fish'&&inR(n.x/T,n.y/T))NPCS.splice(k,1);}
   if(typeof NT!=='undefined'){for(const L of [NT.spots,NT.docks])if(L)for(let k=L.length-1;k>=0;k--)if(inR(L[k].x,L[k].y))L.splice(k,1);}
-  if(rm.size){const keep=decos.filter(d=>!rm.has(d));decos.length=0;decoB.clear();for(const d of keep){decos.push(d);const kk=Math.floor(d.tx/CH)+','+Math.floor(d.ty/CH);if(!decoB.has(kk))decoB.set(kk,[]);decoB.get(kk).push(d);}}
-  // 10.67: şehir, köy ve Büyük Pazar surlarının içindeki/dibindeki tüm canavar doğma noktalarını temizle ve doğrudan dış ormana taşı
-  for(const zk in spawnPts){const z=+zk;if(typeof DGZ==='function'&&DGZ(z))continue;const L=spawnPts[zk];if(!L)continue;
-    let movedN=0;
-    for(let k=L.length-1;k>=0;k--){const p=L[k],i=p.ty*MW+p.tx;
-      if((typeof inSafeTile==='function'&&inSafeTile(p.tx,p.ty,12))||ground[i]===2||ground[i]===3){L.splice(k,1);movedN++;}}
-    if(movedN>0){const rr=mulberry(9917+z*37),wsc=typeof WSC==='number'?WSC:1;let tr=0;
-      while(movedN>0&&tr++<25000){const tx=6+Math.floor(rr()*(MW-12)),ty=6+Math.floor(rr()*(MH-12)),i=ty*MW+tx;
-        if(zoneT(tx,ty)!==z||(ground[i]!==0&&ground[i]!==4)||solid[i])continue;
-        if(typeof inSafeTile==='function'&&inSafeTile(tx,ty,14))continue;
-        let rd=false;for(let yy=-3;yy<=3&&!rd;yy++)for(let xx=-3;xx<=3;xx++){const j=(ty+yy)*MW+tx+xx;if(j>=0&&j<MW*MH&&(ground[j]===1||ground[j]===2))rd=true;}
-        if(rd||L.some(p=>Math.hypot(p.tx-tx,p.ty-ty)<12))continue;
-        L.push({tx,ty,x:(tx+.5)*T,y:(ty+.5)*T,d:Math.hypot(tx+.5-VCX,ty+.5-VCY)/wsc});movedN--;}}}}
+  if(rm.size){const keep=decos.filter(d=>!rm.has(d));decos.length=0;decoB.clear();for(const d of keep){decos.push(d);const kk=Math.floor(d.tx/CH)+','+Math.floor(d.ty/CH);if(!decoB.has(kk))decoB.set(kk,[]);decoB.get(kk).push(d);}}}
 {const gm=genMap;genMap=function(){gm();try{ctPave();}catch(e){console.warn('ct pave',e);}};}
 // şehir konakları ve hanlar üç katlı; şehir daha görkemli görünür
 try{for(const k of ['han','konak']){const H=KOY_HOUSE[k];if(H&&H.fl.length===2)H.fl.push(Object.assign({},H.fl[1]));}}catch(e){}

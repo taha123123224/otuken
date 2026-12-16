@@ -135,90 +135,6 @@ function ic2Gift(g){g.save();g.translate(32,36);g.fillStyle=ic2Lin(g,-16,0,16,0,
   g.fillStyle=ic2Lin(g,0,-12,0,-5,[[0,'#ff5a5a'],[1,'#b81c24']]);g.beginPath();g.rect(-17,-12,34,7);g.fill();ic2Ink(g,1.2);
   g.fillStyle=ic2Lin(g,-3,0,3,0,[[0,'#ffe080'],[1,'#c08a18']]);g.fillRect(-3,-12,6,27);g.beginPath();g.rect(-3,-12,6,27);ic2Ink(g,.8);
   for(const s of [-1,1]){g.beginPath();g.moveTo(0,-12);g.bezierCurveTo(s*14,-24,s*16,-12,0,-12);g.fillStyle='#f0c040';g.fill();ic2Ink(g,1);}g.restore();ic2Spark(g,46,18,3.5);}
-function ic2Efsun(g,id,col){const c=col||'#38d8b0';
-  if(id==='e_change'){ic2Halo(g,'#38d8b0',.68);ic2Coin(g,'#38d8b0','#e5b548');
-    g.save();g.translate(32,33);g.rotate(-.2);
-    g.strokeStyle='rgba(255,255,255,.78)';g.lineWidth=1.5;g.beginPath();g.arc(0,0,15.5,0,TAU);g.stroke();
-    g.restore();ic2Spark(g,17,47,2.6,'#9effe6');return;}
-  if(id==='e_rare'){ic2Halo(g,'#ff5a3a',.72);ic2Coin(g,'#ff4a28','#f2c352');
-    g.save();g.translate(32,33);
-    g.fillStyle=ic2Lin(g,0,-10,0,9,[[0,'#fff8d6'],[.45,'#ffbe48'],[1,'#d82818']]);
-    g.shadowColor='#ff4a18';g.shadowBlur=9;
-    g.beginPath();g.moveTo(0,-10.5);g.bezierCurveTo(7,-4.5,7.5,4,0,9.5);g.bezierCurveTo(-7.5,4,-7,-4.5,0,-10.5);g.closePath();g.fill();
-    g.fillStyle='#ffffff';g.beginPath();g.moveTo(0,-5.5);g.bezierCurveTo(3,-1.5,3,2.5,0,5);g.bezierCurveTo(-3,2.5,-3,-1.5,0,-5.5);g.closePath();g.fill();
-    g.restore();ic2Spark(g,48,16,3.8,'#ffe29a');ic2Spark(g,16,48,2.5,'#ff9468');return;}
-  if(id==='e_kutsama'){ic2Halo(g,'#48e5ff',.78);g.save();g.translate(32,33);
-    // arka altın usturlap halkası
-    g.strokeStyle=ic2Lin(g,-20,-12,20,12,[[0,'#fff5c0'],[.5,'#e0a83a'],[1,'#7a4a12']]);g.lineWidth=2.6;
-    g.beginPath();g.ellipse(0,0,22,10.5,-.52,0,TAU);g.stroke();
-    g.strokeStyle='rgba(255,232,160,.65)';g.lineWidth=1.2;g.beginPath();g.ellipse(0,0,22,10.5,.52,Math.PI,TAU);g.stroke();
-    // parlayan kristal küre
-    g.shadowColor='#48e5ff';g.shadowBlur=16;
-    g.fillStyle=ic2Rad(g,-4,-5,1.5,16,[[0,'#ffffff'],[.28,'#b6fbff'],[.62,'#28b8e8'],[.88,'#105c96'],[1,'#061c36']]);
-    g.beginPath();g.arc(0,0,15,0,TAU);g.fill();g.shadowBlur=0;ic2Ink(g,1.3);
-    // iç ışık kıvrımı
-    g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.1;g.beginPath();g.arc(0,0,11.5,-.9,.5);g.stroke();
-    // ön usturlap halkası
-    g.strokeStyle=ic2Lin(g,-20,4,20,-4,[[0,'#ffe89a'],[.5,'#fff7d6'],[1,'#b87c24']]);g.lineWidth=2.4;
-    g.beginPath();g.ellipse(0,0,22,10.5,.52,0,Math.PI);g.stroke();
-    // 8 köşeli kutsal yıldız
-    g.fillStyle='#ffffff';g.shadowColor='#9ef6ff';g.shadowBlur=8;
-    g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?2.4:8.8;i?g.lineTo(Math.cos(a)*r,Math.sin(a)*r):g.moveTo(Math.cos(a)*r,Math.sin(a)*r);}g.closePath();g.fill();
-    ic2Shine(g,-6,-6,4.5,2.2,-.7,.85);
-    g.restore();ic2Spark(g,49,15,4.2,'#d6fbff');ic2Spark(g,15,49,2.8,'#fff4c0');return;}
-  if(id==='e_gokturk'){ic2Halo(g,'#ffe478',.85);g.save();g.translate(32,33);
-    // 16 ışınlı imparatorluk güneş tacı
-    g.shadowColor='#ffd24a';g.shadowBlur=14;
-    g.fillStyle=ic2Rad(g,-2,-2,4,24,[[0,'#fffce0'],[.45,'#f7c952'],[.8,'#b87c1c'],[1,'#5e3808']]);
-    g.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8,r=i%2?15.5:23.5;i?g.lineTo(Math.cos(a)*r,Math.sin(a)*r):g.moveTo(Math.cos(a)*r,Math.sin(a)*r);}g.closePath();g.fill();g.shadowBlur=0;ic2Ink(g,1.2);
-    // çift altın çerçeve + obsidyen merkez
-    g.fillStyle=ic2Rad(g,-3,-3,1,13,[[0,'#42301e'],[.7,'#1a110a'],[1,'#090604']]);g.beginPath();g.arc(0,0,13,0,TAU);g.fill();ic2Ink(g,1.1);
-    g.strokeStyle='#ffe896';g.lineWidth=1.6;g.beginPath();g.arc(0,0,10.5,0,TAU);g.stroke();
-    g.strokeStyle='rgba(255,224,120,.55)';g.lineWidth=.9;g.beginPath();g.arc(0,0,7.2,0,TAU);g.stroke();
-    // Göktürk güneş kristali
-    g.fillStyle=ic2Lin(g,-5,-8,5,8,[[0,'#ffffff'],[.45,'#ffe888'],[1,'#c88418']]);g.shadowColor='#ffe066';g.shadowBlur=8;
-    g.beginPath();g.moveTo(0,-8.5);g.lineTo(5.2,0);g.lineTo(0,8.5);g.lineTo(-5.2,0);g.closePath();g.fill();
-    g.fillStyle='#ffffff';g.beginPath();g.moveTo(0,-4.2);g.lineTo(2.4,0);g.lineTo(0,4.2);g.lineTo(-2.4,0);g.closePath();g.fill();
-    g.restore();ic2Spark(g,50,14,4.5,'#fff8d6');ic2Spark(g,14,50,3.2,'#ffd86b');ic2Spark(g,50,48,2.4,'#fff');return;}
-  // Özel kraliyet parşömen efsun kağıtları: renkli rün çerçevesi, kabartmalı mühür rozeti ve benzersiz amblem
-  ic2Halo(g,c,.68);ic2Scroll(g,c,ic2Shade(c,-.12));
-  g.save();g.translate(32,33);g.rotate(-.18);
-  // iç parlak kenar süsü
-  g.strokeStyle=hexA(ic2Shade(c,.35),.75);g.lineWidth=1.1;g.strokeRect(-13.5,-11.5,27,23);
-  // 8 köşeli altın-obsidyen mühür rozeti
-  g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=6;
-  g.fillStyle=ic2Rad(g,-2,-2,1,11.5,[[0,'#2e2218'],[.65,'#150e0a'],[1,'#090604']]);
-  g.beginPath();g.arc(0,0,10.8,0,TAU);g.fill();g.shadowBlur=0;
-  g.strokeStyle=ic2Lin(g,-10,-10,10,10,[[0,'#fff2c0'],[.45,ic2Shade(c,.45)],[1,ic2Shade(c,-.35)]]);g.lineWidth=1.8;g.stroke();
-  g.strokeStyle=hexA(ic2Shade(c,.6),.45);g.lineWidth=.8;g.beginPath();g.arc(0,0,8.4,0,TAU);g.stroke();
-  // amblem
-  g.strokeStyle=ic2Shade(c,.72);g.fillStyle=ic2Shade(c,.72);g.lineWidth=2.2;g.lineCap='round';g.lineJoin='round';
-  g.shadowColor=c;g.shadowBlur=9;
-  if(id==='e_add'){// kabartmalı altın +
-    g.beginPath();g.moveTo(0,-6);g.lineTo(0,6);g.moveTo(-6,0);g.lineTo(6,0);g.stroke();
-    g.fillStyle='#fff';g.beginPath();g.arc(0,0,1.6,0,TAU);g.fill();}
-  else if(id==='e_yukselt'){// çift yükselme oku + kıvılcım
-    g.beginPath();g.moveTo(-5.2,1);g.lineTo(0,-5);g.lineTo(5.2,1);g.moveTo(-5.2,5.8);g.lineTo(0,-.2);g.lineTo(5.2,5.8);g.stroke();}
-  else if(id==='e_kilit'){// detaylı altın asma kilit
-    g.beginPath();g.arc(0,-2.6,3.4,Math.PI,0);g.stroke();
-    g.fillStyle=ic2Lin(g,-5,-2,5,6,[[0,'#fff2c8'],[.5,ic2Shade(c,.4)],[1,ic2Shade(c,-.3)]]);
-    g.beginPath();g.roundRect(-4.8,-1.8,9.6,7.4,1.6);g.fill();g.fillStyle='#140a1e';g.beginPath();g.arc(0,1.4,1.4,0,TAU);g.fill();g.fillRect(-.6,1.8,1.2,2.4);}
-  else if(id==='e_savas'){// çapraz savaşçı kılıçları + kabza
-    g.beginPath();g.moveTo(-5.6,5.6);g.lineTo(5.6,-5.6);g.moveTo(5.6,5.6);g.lineTo(-5.6,-5.6);g.stroke();
-    g.lineWidth=1.8;g.strokeStyle='#ffe496';g.beginPath();g.moveTo(-5,2.2);g.lineTo(-2.2,5);g.moveTo(5,2.2);g.lineTo(2.2,5);g.stroke();}
-  else if(id==='e_avci'){// avcı nişangahı + merkez parlama
-    g.lineWidth=1.7;g.beginPath();g.arc(0,0,5.2,0,TAU);g.moveTo(0,-7.4);g.lineTo(0,-3.2);g.moveTo(0,3.2);g.lineTo(0,7.4);g.moveTo(-7.4,0);g.lineTo(-3.2,0);g.moveTo(3.2,0);g.lineTo(7.4,0);g.stroke();
-    g.fillStyle='#fff';g.beginPath();g.arc(0,0,1.5,0,TAU);g.fill();}
-  else if(id==='e_zirh'){// kale kalkanı + orta kabartma
-    g.beginPath();g.moveTo(0,-6.4);g.lineTo(5.8,-3.4);g.lineTo(4.8,2.6);g.lineTo(0,6.6);g.lineTo(-4.8,2.6);g.lineTo(-5.8,-3.4);g.closePath();g.stroke();
-    g.lineWidth=1.2;g.beginPath();g.moveTo(0,-4.5);g.lineTo(0,4.8);g.moveTo(-3.5,-1);g.lineTo(3.5,-1);g.stroke();}
-  else if(id==='e_buyu'){// 6 köşeli büyü mührü + merkez kristal
-    g.lineWidth=1.45;g.beginPath();g.moveTo(0,-6.5);g.lineTo(5.6,3.2);g.lineTo(-5.6,3.2);g.closePath();g.moveTo(0,6.5);g.lineTo(5.6,-3.2);g.lineTo(-5.6,-3.2);g.closePath();g.stroke();
-    g.fillStyle='#fff';g.beginPath();g.arc(0,0,1.6,0,TAU);g.fill();}
-  else if(id==='e_sil'){// arındırma hilali & temizleme çarpısı
-    g.lineWidth=1.9;g.beginPath();g.moveTo(-4.8,-4.8);g.lineTo(4.8,4.8);g.moveTo(4.8,-4.8);g.lineTo(-4.8,4.8);g.stroke();
-    g.lineWidth=1.1;g.beginPath();g.arc(0,0,6.8,-.5,2.2);g.stroke();}
-  g.restore();ic2Spark(g,47,16,3.6,'#fff');ic2Spark(g,16,46,2.2,ic2Shade(c,.5));}
 // ---------- dağıtıcı ----------
 const IC2_STONE=id=>typeof STONES!=='undefined'&&STONES[id]?STONES[id].c:'#8fd0ff';
 function ic2Draw(g,d){const id=d.id,t=d.type;
@@ -230,7 +146,7 @@ function ic2Draw(g,d){const id=d.id,t=d.type;
   if(t==='pbook'){const c=d.col||'#c49cff';ic2Halo(g,c,.5);ic2Book(g,ic2Shade(c,-.55),c,true);return true;}
   if(t==='rbook'){ic2Halo(g,'#ffb060',.45);ic2Book(g,'#3a4a22','#e8c063',false);return true;}
   if(t==='fbook'){ic2Halo(g,'#8a9aaa',.45);ic2Book(g,'#2a2a34','#9fd8ff',true);return true;}
-  if(t==='efsun'){ic2Efsun(g,id,d.col);return true;}
+  if(t==='efsun'){const c=id==='e_rare'?'#ff5a3a':id==='e_add'?'#5ad07a':'#5ac8ff';ic2Halo(g,id==='e_rare'?'#ff7a3a':'#ffb040',.5);ic2Coin(g,c,id==='e_rare'?'#e8c063':'#d8a03a');return true;}
   if(t==='stone'){const c=IC2_STONE(id);ic2Halo(g,c,.55);ic2Gem(g,c);return true;}
   if(t==='box'){if(id==='xm_gift'){ic2Halo(g,'#ff6a5a',.45);ic2Gift(g);return true;}ic2Halo(g,id==='box_tp'?'#c070ff':id==='box_sp'?'#9fd8ff':'#ffb040',.5);ic2Chest(g,id==='box_tp'?'#4a2a3a':'#8a5a2e',id==='box_tp'?'#c8a0e0':'#9aa0a8');return true;}
   if(t==='gold'){ic2Halo(g,'#ffc040',.55);ic2Pouch(g);return true;}
@@ -248,121 +164,34 @@ function ic2Draw(g,d){const id=d.id,t=d.type;
   else if(d&&(d.type==='tool'||d.type==='fish'))ic2Halo(g,'#ffc070',.35);
   return di(g,d,plus);};}
 try{if(typeof iconCache!=='undefined')iconCache.clear();}catch(e){}
-// ---------- alt menü ve pencere başlığı simgeleri (128x128 oyma antik-altın / koyu fildişi Metin2 tarzı) ----------
-function ic2Gold(g,x0,y0,x1,y1){return ic2Lin(g,x0,y0,x1,y1,[[0,'#fff5d0'],[.28,'#e5c176'],[.62,'#a87e3c'],[1,'#5e4018']]);}
-function ic2Gold2(g,x0,y0,x1,y1){return ic2Lin(g,x0,y0,x1,y1,[[0,'#f7e2aa'],[.5,'#c69b52'],[1,'#6d4c1f']]);}
-function ic2Engrave(g,lw){g.strokeStyle='#140c06';g.lineWidth=lw||1.5;g.stroke();}
+// ---------- alt menü simgeleri ----------
 const IC2_MENU={
-  char:g=>{// Savaşçı / Spartalı-Göktürk miğferi (oyma antik altın)
-    g.save();g.translate(32,34);
-    // sorguç tacı
-    g.fillStyle=ic2Gold(g,-6,-26,14,-10);
-    g.beginPath();g.moveTo(-4,-20);g.bezierCurveTo(2,-31,18,-25,21,-10);g.bezierCurveTo(14,-16,6,-18,-1,-16);g.closePath();g.fill();ic2Engrave(g,1.3);
-    // ana miğfer gövdesi
-    g.fillStyle=ic2Gold(g,-15,-18,15,16);
-    g.beginPath();g.moveTo(-15,6);g.bezierCurveTo(-17,-12,-8,-21,0,-21);g.bezierCurveTo(8,-21,17,-12,15,6);g.lineTo(13,15);g.lineTo(5,17);g.lineTo(4,2);g.lineTo(-4,2);g.lineTo(-5,17);g.lineTo(-13,15);g.closePath();g.fill();ic2Engrave(g,1.5);
-    // T-vizör oyuğu
-    g.fillStyle='#120b06';g.beginPath();g.moveTo(-10,-5);g.lineTo(10,-5);g.lineTo(9,0);g.lineTo(2.4,0);g.lineTo(2.4,13);g.lineTo(-2.4,13);g.lineTo(-2.4,0);g.lineTo(-9,0);g.closePath();g.fill();
-    // alın şeridi & burun çıkıntısı
-    g.strokeStyle='#fff4cc';g.lineWidth=1.1;g.beginPath();g.moveTo(-11,-8);g.quadraticCurveTo(0,-11,11,-8);g.stroke();
-    g.restore();},
-  inv:g=>{// Kabartmalı savaşçı sandığı / zırhlı çanta (oyma antik altın)
-    g.save();g.translate(32,35);
-    g.strokeStyle=ic2Gold(g,-14,-22,14,-8);g.lineWidth=3.2;g.beginPath();g.moveTo(-12,-9);g.bezierCurveTo(-14,-23,14,-23,12,-9);g.stroke();
-    g.fillStyle=ic2Gold2(g,-18,-10,18,16);
-    g.beginPath();g.roundRect(-18,-9,36,24,4);g.fill();ic2Engrave(g,1.5);
-    // üst kapak
-    g.fillStyle=ic2Gold(g,0,-13,0,5);
-    g.beginPath();g.moveTo(-19,-9);g.quadraticCurveTo(0,-15,19,-9);g.lineTo(17,3);g.quadraticCurveTo(0,0,-17,3);g.closePath();g.fill();ic2Engrave(g,1.4);
-    // yan kayışlar + orta kilit tokası
-    g.fillStyle='#24150a';g.fillRect(-13,-8,3.2,22);g.fillRect(9.8,-8,3.2,22);
-    g.fillStyle=ic2Gold(g,-4,-1,4,10);g.beginPath();g.roundRect(-4.8,-1,9.6,10,2);g.fill();ic2Engrave(g,1.2);
-    g.fillStyle='#160d07';g.beginPath();g.arc(0,4,1.9,0,TAU);g.fill();
-    g.restore();},
-  skill:g=>{// Çapraz savaş kılıçları + büyülü elmas (oyma antik altın)
-    g.save();g.translate(32,32);
-    const sw=(s)=>{g.save();g.scale(s,1);g.rotate(.72);
-      g.fillStyle=ic2Gold(g,-3,-23,3,22);
-      g.beginPath();g.moveTo(0,-24);g.lineTo(3.4,-16);g.lineTo(2.4,9);g.lineTo(-2.4,9);g.lineTo(-3.4,-16);g.closePath();g.fill();ic2Engrave(g,1.2);
-      g.beginPath();g.roundRect(-8.5,8.5,17,3.6,1.4);g.fill();ic2Engrave(g,1.1);
-      g.beginPath();g.roundRect(-2.1,12,4.2,9,1.2);g.fill();ic2Engrave(g,1.1);
-      g.beginPath();g.arc(0,22.2,2.6,0,TAU);g.fill();ic2Engrave(g,1);
-      g.restore();};
-    sw(-1);sw(1);
-    g.fillStyle=ic2Gold(g,-5,-5,5,5);g.beginPath();g.moveTo(0,-6.5);g.lineTo(6.5,0);g.lineTo(0,6.5);g.lineTo(-6.5,0);g.closePath();g.fill();ic2Engrave(g,1.2);
-    g.restore();},
-  quest:g=>{// Mühürlü antik parşömen rulosu (oyma antik altın)
-    g.save();g.translate(32,32);g.rotate(-.12);
-    g.fillStyle=ic2Gold2(g,-14,-15,14,15);
-    g.beginPath();g.roundRect(-13.5,-15,27,30,2.5);g.fill();ic2Engrave(g,1.5);
-    for(const y of [-15.5,15.5]){g.fillStyle=ic2Gold(g,-18,y-3,18,y+3);g.beginPath();g.roundRect(-18.5,y-3.2,37,6.4,3);g.fill();ic2Engrave(g,1.3);}
-    g.strokeStyle='#221308';g.lineWidth=1.9;for(const [y,w] of [[-6.5,15],[-1.5,12],[3.5,14]]){g.beginPath();g.moveTo(-8,y);g.lineTo(-8+w,y);g.stroke();}
-    g.fillStyle=ic2Gold(g,3,3,11,11);g.beginPath();g.arc(7,7.5,4.8,0,TAU);g.fill();ic2Engrave(g,1.2);
-    g.fillStyle='#7c1e14';g.beginPath();g.arc(7,7.5,2.5,0,TAU);g.fill();
-    g.restore();},
-  social:g=>{// Lonca / Topluluk silüeti (oyma antik altın — referanstaki ikiz figür)
-    g.save();g.translate(32,34);
-    const fig=(x,y,sc)=>{g.save();g.translate(x,y);g.scale(sc,sc);
-      g.fillStyle=ic2Gold(g,-10,-16,10,16);
-      g.beginPath();g.arc(0,-10.5,6.2,0,TAU);g.fill();ic2Engrave(g,1.4);
-      g.beginPath();g.moveTo(-11.5,13);g.bezierCurveTo(-12,-1,-6.5,-3,0,-3);g.bezierCurveTo(6.5,-3,12,-1,11.5,13);g.closePath();g.fill();ic2Engrave(g,1.4);
-      g.restore();};
-    fig(9,1,.82);fig(-6,0,1.02);
-    g.restore();},
-  map:g=>{// Katlı pusulalı harita (oyma antik altın)
-    g.save();g.translate(32,32);
-    const P=[[-20,-13],[-7,-16],[7,-12],[20,-15],[20,14],[7,17],[-7,13],[-20,16]];
-    g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();
-    g.fillStyle=ic2Gold2(g,-20,-16,20,17);g.fill();ic2Engrave(g,1.5);
-    g.fillStyle='rgba(16,9,4,.32)';g.beginPath();g.moveTo(-7,-16);g.lineTo(7,-12);g.lineTo(7,17);g.lineTo(-7,13);g.closePath();g.fill();
-    g.strokeStyle='#1d1108';g.lineWidth=1.5;g.setLineDash([2.2,2.2]);g.beginPath();g.moveTo(-14,7);g.bezierCurveTo(-5,-4,3,8,12,-6);g.stroke();g.setLineDash([]);
-    g.strokeStyle='#1d1108';g.lineWidth=2.3;g.beginPath();g.moveTo(9,-9);g.lineTo(15,-3);g.moveTo(15,-9);g.lineTo(9,-3);g.stroke();
-    g.restore();},
-  mount:g=>{// Savaş atı nalı (oyma antik altın)
-    g.save();g.translate(32,34);
-    g.fillStyle=ic2Gold(g,-17,-16,17,16);
-    g.beginPath();g.arc(0,-1,17.5,Math.PI*.78,Math.PI*2.22,false);g.lineTo(10,15.5);g.lineTo(9.5,4.5);g.arc(0,-1,9.5,Math.PI*2.12,Math.PI*.88,true);g.lineTo(-9.5,4.5);g.lineTo(-10,15.5);g.closePath();g.fill();ic2Engrave(g,1.5);
-    g.fillStyle='#160d07';for(let i=0;i<6;i++){const a=Math.PI*.88+i/5*Math.PI*1.24;g.beginPath();g.arc(Math.cos(a)*13.6,-1+Math.sin(a)*13.6,1.4,0,TAU);g.fill();}
-    g.restore();},
-  chat:g=>{// Oyma altın sohbet balonu
-    g.save();g.translate(32,32);
-    g.beginPath();g.moveTo(-18,-11);g.quadraticCurveTo(-18,-16.5,-12,-16.5);g.lineTo(12,-16.5);g.quadraticCurveTo(18,-16.5,18,-11);g.lineTo(18,5);g.quadraticCurveTo(18,11,12,11);g.lineTo(-2,11);g.lineTo(-11,18.5);g.lineTo(-8.5,11);g.lineTo(-12,11);g.quadraticCurveTo(-18,11,-18,5);g.closePath();
-    g.fillStyle=ic2Gold(g,-18,-16,18,16);g.fill();ic2Engrave(g,1.5);
-    g.strokeStyle='#180e07';g.lineWidth=2.3;g.beginPath();g.moveTo(-10,-6.5);g.lineTo(10,-6.5);g.moveTo(-10,-1);g.lineTo(8,-1);g.moveTo(-10,4.5);g.lineTo(2,4.5);g.stroke();
-    g.restore();},
-  help:g=>{// Altın çerçeveli bilgi madalyonu (referanstaki 'i' / '?' halkası)
-    g.save();g.translate(32,32);
-    g.fillStyle=ic2Gold(g,-18,-18,18,18);g.beginPath();g.arc(0,0,18.5,0,TAU);g.fill();ic2Engrave(g,1.5);
-    g.fillStyle='#160e08';g.beginPath();g.arc(0,0,13.5,0,TAU);g.fill();
-    g.font='700 22px Cinzel,Georgia,serif';g.textAlign='center';g.textBaseline='middle';
-    g.fillStyle='#f6e0a8';g.fillText('?',0,1.5);
-    g.restore();},
-  settings:g=>{// Oyma antik altın çark (referans alt sağ köşe çarkı)
-    g.save();g.translate(32,32);
-    g.beginPath();for(let i=0;i<16;i++){const a=i/16*TAU,r=i%2?14:19.8;g.lineTo(Math.cos(a-.11)*r,Math.sin(a-.11)*r);g.lineTo(Math.cos(a+.11)*r,Math.sin(a+.11)*r);}g.closePath();
-    g.fillStyle=ic2Gold(g,-18,-18,18,18);g.fill();ic2Engrave(g,1.5);
-    g.fillStyle='#140c06';g.beginPath();g.arc(0,0,8.2,0,TAU);g.fill();
-    g.strokeStyle='#e5c176';g.lineWidth=1.8;g.beginPath();g.arc(0,0,5.2,0,TAU);g.stroke();
-    g.restore();},
-  smith:g=>{// Dövme altın örs & çekiç
-    g.save();g.translate(32,34);
-    g.fillStyle=ic2Gold(g,-18,-8,18,16);
-    g.beginPath();g.moveTo(-19,-7);g.lineTo(15,-7);g.quadraticCurveTo(21,-7,17,-1);g.lineTo(9,2);g.lineTo(11,13);g.lineTo(15,16);g.lineTo(-14,16);g.lineTo(-10,13);g.lineTo(-8,2);g.lineTo(-17,-1);g.closePath();g.fill();ic2Engrave(g,1.5);
-    g.strokeStyle='#fff4cc';g.lineWidth=1.1;g.beginPath();g.moveTo(-14,-5);g.lineTo(12,-5);g.stroke();g.restore();},
-  shop:g=>{// Oyma altın sikke
-    g.save();g.translate(32,32);
-    g.fillStyle=ic2Gold(g,-18,-18,18,18);g.beginPath();g.arc(0,0,18,0,TAU);g.fill();ic2Engrave(g,1.5);
-    g.strokeStyle='#241508';g.lineWidth=1.6;g.beginPath();g.arc(0,0,13.5,0,TAU);g.stroke();
-    g.fillStyle='#180e07';g.beginPath();g.rect(-4.5,-4.5,9,9);g.fill();
-    g.restore();}};
-function ic2MenuUrl(k){if(IC2['m'+k])return IC2['m'+k];const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.scale(2,2);g.lineJoin='round';g.lineCap='round';IC2_MENU[k](g);return IC2['m'+k]=c.toDataURL();}
+  char:g=>{ic2Halo(g,'#ffb040',.45);g.save();g.translate(32,36);g.fillStyle=ic2Rad(g,-3,-6,2,22,[[0,'#e8eef6'],[.55,'#9aa4b0'],[1,'#3a4048']]);g.beginPath();g.moveTo(-15,10);g.bezierCurveTo(-17,-12,-8,-20,0,-20);g.bezierCurveTo(8,-20,17,-12,15,10);g.lineTo(9,14);g.lineTo(9,0);g.lineTo(-9,0);g.lineTo(-9,14);g.closePath();g.fill();ic2Ink(g,1.4);
+    g.fillStyle='#1a1410';g.fillRect(-9,-3,18,4);g.fillStyle=ic2Lin(g,-2,0,2,0,[[0,'#c8902a'],[1,'#ffe090']]);g.beginPath();g.moveTo(-2,-21);g.lineTo(2,-21);g.lineTo(1.5,6);g.lineTo(-1.5,6);g.closePath();g.fill();ic2Ink(g,.8);
+    g.fillStyle='#c8282a';g.beginPath();g.moveTo(0,-21);g.bezierCurveTo(10,-30,18,-22,20,-12);g.bezierCurveTo(14,-20,6,-22,0,-21);g.fill();ic2Ink(g,.8);ic2Shine(g,-7,-12,5,2.5,-.8,.7);g.restore();},
+  inv:g=>{ic2Halo(g,'#ff9a40',.45);g.save();g.translate(32,35);g.fillStyle=ic2Rad(g,-4,-4,2,24,[[0,'#8a6040'],[.7,'#5a3a22'],[1,'#2a1a0c']]);g.beginPath();g.roundRect(-18,-10,36,26,4);g.fill();ic2Ink(g,1.4);
+    g.fillStyle=ic2Lin(g,0,-14,0,4,[[0,'#7a5232'],[1,'#4a2e18']]);g.beginPath();g.moveTo(-19,-10);g.quadraticCurveTo(0,-18,19,-10);g.lineTo(18,4);g.quadraticCurveTo(0,1,-18,4);g.closePath();g.fill();ic2Ink(g,1.3);
+    g.strokeStyle='#c89a60';g.lineWidth=.8;g.setLineDash([1.5,1.5]);g.beginPath();g.moveTo(-16,2);g.quadraticCurveTo(0,-1,16,2);g.stroke();g.setLineDash([]);
+    g.fillStyle='#6a4628';g.fillRect(-3,-6,6,14);g.beginPath();g.rect(-3,-6,6,14);ic2Ink(g,.9);g.fillStyle=ic2Lin(g,-3,0,3,0,[[0,'#ffe090'],[1,'#b8801a']]);g.beginPath();g.roundRect(-4,3,8,6,1.2);g.fill();ic2Ink(g,.9);
+    g.strokeStyle='#7a5232';g.lineWidth=2.4;g.beginPath();g.moveTo(-17,-8);g.bezierCurveTo(-24,-24,24,-24,17,-8);g.stroke();g.restore();},
+  skill:g=>{ic2Halo(g,'#5ac8ff',.5);ic2Book(g,'#2a3a6a','#7ad8ff',true);},
+  quest:g=>{ic2Halo(g,'#ffb040',.45);ic2Scroll(g,'#ffcc6a');},
+  social:g=>{ic2Halo(g,'#8fd0ff',.45);g.save();g.translate(32,34);for(const [x,c] of [[-7,'#2a5aa8'],[7,'#a8302a']]){g.save();g.translate(x,0);g.rotate(x*.03);g.beginPath();g.moveTo(-10,-14);g.lineTo(10,-14);g.lineTo(10,0);g.quadraticCurveTo(10,12,0,17);g.quadraticCurveTo(-10,12,-10,0);g.closePath();
+      g.fillStyle=ic2Rad(g,-2,-5,1,18,[[0,ic2Shade(c,.4)],[1,ic2Shade(c,-.4)]]);g.fill();ic2Ink(g,1.3);g.strokeStyle='#e8c063';g.lineWidth=1.6;g.beginPath();g.moveTo(-8,-12);g.lineTo(8,-12);g.lineTo(8,0);g.quadraticCurveTo(8,10,0,14.5);g.quadraticCurveTo(-8,10,-8,0);g.closePath();g.stroke();g.restore();}g.restore();},
+  map:g=>{ic2Halo(g,'#ffc070',.4);g.save();g.translate(32,34);const P=[[-20,-13],[-7,-16],[7,-12],[20,-15],[20,14],[7,17],[-7,13],[-20,16]];g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();
+    g.fillStyle=ic2Rad(g,0,0,2,26,[[0,'#f4dea4'],[1,'#b08848']]);g.fill();ic2Ink(g,1.3);g.fillStyle='rgba(0,0,0,.12)';g.beginPath();g.moveTo(-7,-16);g.lineTo(7,-12);g.lineTo(7,17);g.lineTo(-7,13);g.closePath();g.fill();
+    g.strokeStyle='#8a5a2a';g.lineWidth=1;g.setLineDash([2,2]);g.beginPath();g.moveTo(-15,8);g.bezierCurveTo(-8,-2,2,10,12,-6);g.stroke();g.setLineDash([]);g.strokeStyle='#c8282a';g.lineWidth=2;g.beginPath();g.moveTo(10,-9);g.lineTo(15,-4);g.moveTo(15,-9);g.lineTo(10,-4);g.stroke();
+    g.fillStyle='#4a8a5a';g.beginPath();g.arc(-12,-6,2.5,0,TAU);g.arc(-8,-4,2,0,TAU);g.fill();g.restore();},
+  mount:g=>{ic2Halo(g,'#ffb060',.45);g.save();g.translate(32,34);g.fillStyle=ic2Lin(g,-16,0,16,0,[[0,'#8a929c'],[.45,'#f0f4f8'],[1,'#5a6068']]);g.beginPath();g.arc(0,-2,17,Math.PI*.8,Math.PI*2.2,false);g.lineTo(9,14);g.lineTo(9.5,4);g.arc(0,-2,9.5,Math.PI*2.1,Math.PI*.9,true);g.lineTo(-9,14);g.closePath();g.fill();ic2Ink(g,1.4);
+    g.fillStyle='#2a2a30';for(let i=0;i<6;i++){const a=Math.PI*.85+i/5*Math.PI*1.3;g.beginPath();g.arc(Math.cos(a)*13.3,-2+Math.sin(a)*13.3,1.2,0,TAU);g.fill();}ic2Shine(g,-8,-12,6,2.5,-.6,.7);g.restore();},
+  chat:g=>{ic2Halo(g,'#8fe0ff',.4);g.save();g.translate(32,32);g.beginPath();g.moveTo(-18,-12);g.quadraticCurveTo(-18,-17,-13,-17);g.lineTo(13,-17);g.quadraticCurveTo(18,-17,18,-12);g.lineTo(18,6);g.quadraticCurveTo(18,11,13,11);g.lineTo(-2,11);g.lineTo(-10,18);g.lineTo(-8,11);g.lineTo(-13,11);g.quadraticCurveTo(-18,11,-18,6);g.closePath();
+    g.fillStyle=ic2Rad(g,-3,-6,2,24,[[0,'#f4dea4'],[1,'#b08848']]);g.fill();ic2Ink(g,1.4);g.fillStyle='#6a4220';for(const x of [-8,0,8]){g.beginPath();g.arc(x,-3,2.2,0,TAU);g.fill();}g.restore();},
+  help:g=>{ic2Halo(g,'#ffc040',.45);ic2Coin(g,'#3a6ac8');g.save();g.font='bold 20px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff4c8';g.shadowColor='#000';g.shadowBlur=3;g.fillText('?',32,34);g.restore();},
+  settings:g=>{ic2Halo(g,'#ffb040',.4);g.save();g.translate(32,33);g.beginPath();for(let i=0;i<20;i++){const a=i/20*TAU,r=i%2?15:19.5;g.lineTo(Math.cos(a-.08)*r,Math.sin(a-.08)*r);g.lineTo(Math.cos(a+.08)*r,Math.sin(a+.08)*r);}g.closePath();
+    g.fillStyle=ic2Rad(g,-4,-4,2,22,[[0,'#fff0b0'],[.5,'#d89a2a'],[1,'#6a4210']]);g.fill();ic2Ink(g,1.4);g.fillStyle=ic2Rad(g,0,0,1,7,[[0,'#3a2a18'],[1,'#120a04']]);g.beginPath();g.arc(0,0,6,0,TAU);g.fill();ic2Ink(g,1);ic2Shine(g,-7,-8,6,3,-.7,.6);g.restore();}};
+function ic2MenuUrl(k){if(IC2['m'+k])return IC2['m'+k];const c=document.createElement('canvas');c.width=c.height=72;const g=c.getContext('2d');g.scale(72/64,72/64);g.lineJoin='round';g.lineCap='round';IC2_MENU[k](g);return IC2['m'+k]=c.toDataURL();}
 function ic2Menu(){const map={pause:'settings',char:'char',inv:'inv',skill:'skill',quest:'quest',social:'social',map:'map',mount:'mount',chat:'chat',help:'help',settings:'settings',opts:'settings',cfg:'settings'};
   document.querySelectorAll('#menu button').forEach(b=>{if(b.dataset.ic2)return;const k=(b.dataset.open||b.dataset.act||'').toLowerCase();const key=map[k]||(/sohbet|chat/i.test(b.title)?'chat':/yard|help|\?/i.test(b.title)?'help':/ayar/i.test(b.title)?'settings':null);
-    if(!key||!IC2_MENU[key])return;const sv=b.querySelector('svg');if(!sv)return;const im=document.createElement('img');im.src=ic2MenuUrl(key);im.className='ic2m';im.alt='';sv.replaceWith(im);b.dataset.ic2=key;
-    const sp=b.querySelector('span'),kb=b.querySelector('kbd');if(sp&&kb&&kb.textContent&&!sp.dataset.k){sp.dataset.k=1;sp.textContent=sp.textContent+' · '+kb.textContent;}b.removeAttribute('title');b.removeAttribute('data-tip');});
-  const pmap={'p-char':'char','p-inv':'inv','p-skill':'skill','p-quest':'quest','p-social':'social','p-smith':'smith','p-shop':'shop','p-npc':'quest','settings':'settings','helpM':'help','pause':'settings'};
-  for(const [id,key] of Object.entries(pmap)){const el=document.getElementById(id);if(!el||!IC2_MENU[key])continue;const hd=el.querySelector(':scope>header,:scope>.mbox>header');if(!hd||hd.querySelector('.hd-ic'))continue;
-    const im=document.createElement('img');im.src=ic2MenuUrl(key);im.className='hd-ic';im.alt='';hd.insertBefore(im,hd.firstChild);}
-}
-{const st=document.createElement('style');st.textContent=`#menu .ic2m{width:24px;height:24px;display:block;pointer-events:none;filter:drop-shadow(0 1px 2px #000e);transition:transform .14s,filter .14s}#menu button:hover .ic2m{transform:scale(1.1);filter:drop-shadow(0 0 8px #ffe298cc) brightness(1.15)}#menu button.on .ic2m{filter:drop-shadow(0 0 8px #ffcf6acc) brightness(1.15)}`;document.head.appendChild(st);}
+    if(!key||!IC2_MENU[key])return;const sv=b.querySelector('svg');if(!sv)return;const im=document.createElement('img');im.src=ic2MenuUrl(key);im.className='ic2m';im.alt='';sv.replaceWith(im);b.dataset.ic2=key;});}
+{const st=document.createElement('style');st.textContent=`#menu .ic2m{width:28px;height:28px;display:block;pointer-events:none;filter:drop-shadow(0 2px 2px #000a)}#menu button:hover .ic2m{filter:drop-shadow(0 0 6px #ffcc6a) brightness(1.12)}`;document.head.appendChild(st);}
 setTimeout(function t(){try{ic2Menu();}catch(e){}if(document.querySelectorAll('#menu button:not([data-ic2])').length)setTimeout(t,1500);},500);

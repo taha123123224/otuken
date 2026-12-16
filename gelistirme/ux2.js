@@ -25,21 +25,15 @@
 .card>div:not(.tp-hd),.card p{padding:0 14px}`;document.head.appendChild(st);}
 function uxRar(it){try{return typeof nameCol==='function'?nameCol(it):'#d8c8a0';}catch(e){return '#d8c8a0';}}
 function uxCard(it,extra){const h=itemCard(it,extra||'');return h.replace('<div class="card','<div style="--rc:'+uxRar(it)+'" class="card');}
-// ---- çanta: tıklanan eşya için alt sabit işlem şeridi (bilgi kutucuğunu asla kapatmaz!)
-{const ri=renderInv;renderInv=function(){ri();try{const pop=document.getElementById('invPop');if(pop)pop.remove();
-  const b=$('#b-inv');if(!b)return;const c=b.querySelector(':scope>.card');if(!c)return;
-  const it=getRef(sel);const btns=c.querySelector('.btns');
-  if(!it||!btns){c.remove();return;}
-  const d=ITEMS[it.id],rc=uxRar(it),r=typeof itRar==='function'?itRar(it):-1;
-  let sub='';
-  if(d.slot){const bits=[];if(r>=0&&RAR[r])bits.push(RAR[r].n);if(typeof itPow==='function')bits.push('Güç '+fmt(itPow(it)));if(it.bonus&&it.bonus.length)bits.push(it.bonus.length+' Efsun');sub=bits.join(' · ');}
-  else sub=d.type==='efsun'?'Eşyanın üstüne sürükle veya eşyayı seç':('Satış: '+fmt(sellPrice(it))+' Yang');
-  const bar=document.createElement('div');bar.className='inv-selbar';bar.style.setProperty('--rc',rc);
-  bar.innerHTML=`<div class="sb-top"><span class="sb-ic"><img src="${iconUrl(it.id,it.plus||0)}" alt=""></span><div class="sb-info"><div class="sb-nm" style="color:${rc}">${itName(it)}${it.count>1?' <small>×'+it.count+'</small>':''}</div><div class="sb-sub">${sub}</div></div><button class="sb-x" data-act="desel" title="Seçimi kapat">×</button></div>`;
-  const actW=document.createElement('div');actW.className='sb-acts';
-  // Kilitle düğmesini de şeride ekle (varsa kilit durumu gösterilsin)
-  if(d.slot&&!btns.querySelector('[data-act="lock"]')){const lk=document.createElement('button');lk.className='btn';lk.dataset.act='lock';lk.textContent=it.lk?'Kilidi aç':'Kilitle';btns.appendChild(lk);}
-  actW.appendChild(btns);bar.appendChild(actW);c.replaceWith(bar);}catch(e){}};}
+// ---- çanta: kartı yanda süzdür
+{const ri=renderInv;renderInv=function(){ri();try{const b=$('#b-inv');const c=b&&b.querySelector(':scope>.card');let pop=document.getElementById('invPop');
+  if(!c){if(pop)pop.remove();return;}if(!pop){pop=document.createElement('div');pop.id='invPop';document.body.appendChild(pop);}
+  const it=getRef(sel);c.style.setProperty('--rc',it?uxRar(it):'#b8a888');pop.innerHTML='';pop.appendChild(c);
+  const panel=$('#p-inv').getBoundingClientRect(),slot=b.querySelector('.sel');const sy=slot?slot.getBoundingClientRect().top:panel.top+60;
+  const W=300;let x=panel.left-W-12;if(x<8)x=panel.right+12;if(x+W>innerWidth-8)x=Math.max(8,innerWidth-W-8);pop.style.left=x+'px';
+  const hgt=pop.offsetHeight;pop.style.top=Math.max(10,Math.min(sy-20,innerHeight-hgt-10))+'px';}catch(e){}};}
+// panel kapanınca kart da gitsin
+setInterval(()=>{const p=document.getElementById('invPop');if(p&&($('#p-inv').hidden||!getRef(sel)))p.remove();},400);
 // ---- her şeye fareyle bilgi kutusu
 const HV={el:null,t:0,cur:null};
 function hvEl(){if(!HV.el){HV.el=document.createElement('div');HV.el.id='hvTip';document.body.appendChild(HV.el);}return HV.el;}
@@ -51,9 +45,7 @@ function hvContent(t){const d=t.dataset;try{
   if(d.hot){const h=d.hot;if(h[0]==='s'){const sk=SKILLS[P.cls][+h[1]];if(sk)return `<div class="tx"><b>${sk.n}</b>${sk.d}<br><span style="color:#8fd0ff">SP ${sk.mp} · ${sk.cd} sn bekleme · Sv. ${P.skills[+h[1]]||0}</span></div>`;}
     else if(ITEMS[h])return uxCard(mkItem(h,{count:countItem(h)||1}));}
   const ti=t.getAttribute('data-tip')||t.getAttribute('title');if(ti){if(!t.dataset.tip){t.dataset.tip=ti;t.removeAttribute('title');}return `<div class="tx">${esc(t.dataset.tip)}</div>`;}}catch(e){}return null;}
-document.addEventListener('mouseover',e=>{const efsOpen=typeof EFS!=='undefined'&&EFS.el&&!EFS.el.hidden;
-  if(efsOpen){if(HV.cur){HV.cur=null;hvEl().classList.remove('on');}return;}
-  const t=e.target.closest&&e.target.closest('[data-m2sel],[data-m2sell],[data-tip],[title]');
+document.addEventListener('mouseover',e=>{const t=e.target.closest&&e.target.closest('[data-m2sel],[data-m2sell],[data-tip],[title]');
   if(!t||t.closest('#portal,#hvTip')){if(HV.cur){HV.cur=null;hvEl().classList.remove('on');}return;}if(t===HV.cur)return;HV.cur=t;clearTimeout(HV.t);
   HV.t=setTimeout(()=>{if(HV.cur!==t)return;const h=hvContent(t);const el=hvEl();if(!h){el.classList.remove('on');return;}el.innerHTML=h;hvPos(e.clientX,e.clientY);el.classList.add('on');},140);},true);
 document.addEventListener('mousemove',e=>{if(HV.cur&&HV.el&&HV.el.classList.contains('on'))hvPos(e.clientX,e.clientY);},true);
