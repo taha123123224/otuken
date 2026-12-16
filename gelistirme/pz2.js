@@ -47,14 +47,11 @@ pzStallMesh=function(col,goods){const G=new THREE.Group();const wood=pzM('w',()=
 // v10.26: tezgâhlar köy kitinin gerçek tezgâh modelleriyle (sırayla tezgâh ve el arabası), üstlerinde ve yanlarında kitin
 // meyve sandıkları, fıçıları, küpleri, iksirleri; tente bezleri her tezgâhta farklı renk.
 {const sm0=pzStallMesh;let n=0;pzStallMesh=function(col,goods){if(typeof KOY==='undefined'||!KOY.ready||!KOY.node.Stall_Empty)return sm0(col,goods);const G=new THREE.Group();const k=n++;
-  const put=(name,x,y,z,ry,s)=>{if(!KOY.node[name])return null;const pre=koyPrefab(name);const g=new THREE.Group();for(const key in pre){let m=pre[key].m;
-      if(/Cloth|Fabric/i.test(key)){m=m.clone();m.color=new THREE.Color(col);}const o=new THREE.Mesh(pre[key].g,m);o.castShadow=o.receiveShadow=true;g.add(o);}
-    g.scale.setScalar(KOY_S*(s||1));g.position.set(x,y,z);g.rotation.y=ry||0;G.add(g);return g;};
-  const cart=k%3===2&&KOY.node.Stall_Cart_Empty;put(cart?'Stall_Cart_Empty':'Stall_Empty',0,0,0,-Math.PI/2,1.25);
-  const H=cart?.75:.92;const L=[['Potion_1',.05,H,-.5],['Potion_2',.1,H,-.3],['Potion_4',0,H,-.1],['Pot_1',.05,H,.25,0,.9],['FarmCrate_Apple',.0,H,.65,0,.7]];
-  const sets=[L,[['Barrel_Apples',0,H-.05,-.4,0,.55],['Pot_1',.05,H,.3,0,.9],['Potion_1',.1,H,.6]],[['FarmCrate_Apple',0,H,-.4,0,.7],['FarmCrate_Apple',0,H,.35,.4,.7]]];
-  for(const [nm,x,y,z,ry,s] of sets[k%3])put(nm,x,y,z,ry||0,s||1);
-  put('Barrel',.9,0,-1.3,0,.9);put('Crate_Wooden',.95,0,1.25,.3,.85);if(k%2)put('Barrel_Apples',-.9,0,1.4,0,.9);
+  const put=(name,x,y,z,ry,s,cast)=>{if(!KOY.node[name])return;const pre=koyPrefab(name),sc=KOY_S*(s||1);
+    for(const key in pre){let m=pre[key].m;if(/Cloth|Fabric/i.test(key)){m=m.clone();m.color=new THREE.Color(col);}
+      const o=new THREE.Mesh(pre[key].g,m);o.position.set(x,y,z);o.rotation.y=ry||0;o.scale.setScalar(sc);o.castShadow=!!cast;o.receiveShadow=true;G.add(o);}};
+  const cart=k%3===2&&KOY.node.Stall_Cart_Empty;put(cart?'Stall_Cart_Empty':'Stall_Empty',0,0,0,-Math.PI/2,1.25,true);
+  put(k%2?'Barrel_Apples':'Barrel',.9,0,-1.3,0,.9,false);put('Crate_Wooden',.95,0,1.25,.3,.85,false);
   return G;};}
 // 10.30.2: tezgâha (ya da tezgâhın başındaki satıcıya) dünyada tıklayınca tezgâh açılır — kendi tezgâhın yönetim penceresi, başkasınınki satın alma penceresi
 function pzStallAt(){const L=[];if(typeof PZ==='undefined'||!PZ.meshes)return L;for(const [k,m] of PZ.meshes)L.push({id:'pzStall',peer:k,x:m.position.x*T,y:m.position.z*T,name:'Tezgâh'});return L;}

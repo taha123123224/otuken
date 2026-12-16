@@ -6,19 +6,35 @@
 // Zemin: taş döşeme ve kaya katmanları Poly Haven'ın (CC0) gerçek taranmış dokuları — monastery_stone_floor ve rock_face_03.
 try{ZM.avg[3]=[.426,.375,.332];ZM.avg[4]=[.441,.397,.356];}catch(e){}
 const GT={tex:{},mat:{}};
-function gtCanvas(k,w,h,draw){if(GT.tex[k])return GT.tex[k];const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return GT.tex[k]=t;}
-function gtTileTex(){return gtCanvas('tile',256,256,(g,w,h)=>{g.fillStyle='#1d3a3c';g.fillRect(0,0,w,h);for(let y=0;y<8;y++)for(let x=0;x<8;x++){const ox=(y%2)*16;const gr=g.createLinearGradient(0,y*32,0,y*32+32);
-    gr.addColorStop(0,'#3f6f6a');gr.addColorStop(.55,'#2a5450');gr.addColorStop(1,'#132a2a');g.fillStyle=gr;g.beginPath();g.ellipse(x*32+ox+16,y*32+18,14,15,0,0,Math.PI*2);g.fill();g.fillStyle='#ffffff22';g.fillRect(x*32+ox+8,y*32+6,4,18);}});}
-function gtBandTex(){return gtCanvas('band',512,64,(g,w,h)=>{g.fillStyle='#1e4f6e';g.fillRect(0,0,w,h);g.fillStyle='#d8a84a';g.fillRect(0,0,w,5);g.fillRect(0,h-5,w,5);
-    for(let i=0;i<8;i++){const x=i*64+32;g.fillStyle='#2f8a7a';g.beginPath();g.ellipse(x,32,26,18,0,0,Math.PI*2);g.fill();g.strokeStyle='#e8c46a';g.lineWidth=2.5;g.beginPath();g.ellipse(x,32,20,12,0,0,Math.PI*2);g.stroke();
-      g.fillStyle='#c8302a';g.beginPath();g.arc(x,32,6,0,Math.PI*2);g.fill();g.strokeStyle='#e8c46a';g.beginPath();g.moveTo(x-32,10);g.lineTo(x-26,32);g.lineTo(x-32,54);g.stroke();}});}
-function gtPlaqueTex(txt){return gtCanvas('pl'+txt,256,96,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#f6d77e');gr.addColorStop(1,'#a8741e');g.fillStyle=gr;g.fillRect(0,0,w,h);g.fillStyle='#3a1a0a';g.fillRect(8,8,w-16,h-16);
-    g.strokeStyle='#e8c46a';g.lineWidth=3;g.strokeRect(14,14,w-28,h-28);g.fillStyle='#f6d77e';g.font='700 34px "Alegreya SC",Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,w/2,h/2+2);});}
+function gtCanvas(k,w,h,draw){if(GT.tex[k])return GT.tex[k];const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=16;return GT.tex[k]=t;}
+function gtTileTex(){return gtCanvas('tile',512,512,(g,w,h)=>{g.fillStyle='#162f32';g.fillRect(0,0,w,h);for(let y=0;y<8;y++)for(let x=0;x<8;x++){const ox=(y%2)*32,px=x*64+ox,py=y*64;
+    const gr=g.createLinearGradient(0,py,0,py+64);gr.addColorStop(0,'#4b847d');gr.addColorStop(.45,'#2e5f5a');gr.addColorStop(.82,'#193838');gr.addColorStop(1,'#0d1f20');
+    g.fillStyle=gr;g.beginPath();g.ellipse(px+32,py+36,28,30,0,0,Math.PI*2);g.fill();
+    g.strokeStyle='rgba(195,245,235,.22)';g.lineWidth=2.5;g.beginPath();g.arc(px+32,py+34,24,Math.PI*1.12,Math.PI*1.88);g.stroke();
+    g.fillStyle='rgba(255,255,255,.16)';g.fillRect(px+17,py+12,7,36);g.fillStyle='rgba(0,0,0,.28)';g.fillRect(px+4,py+56,56,6);}});}
+function gtBandTex(){return gtCanvas('band',1024,128,(g,w,h)=>{g.fillStyle='#184562';g.fillRect(0,0,w,h);
+    const gg=g.createLinearGradient(0,0,0,12);gg.addColorStop(0,'#f6d984');gg.addColorStop(1,'#b5822a');g.fillStyle=gg;g.fillRect(0,0,w,10);g.fillRect(0,h-10,w,10);
+    g.fillStyle='#0d293c';g.fillRect(0,10,w,4);g.fillRect(0,h-14,w,4);
+    for(let i=0;i<8;i++){const x=i*128+64;g.fillStyle='#2a7f72';g.beginPath();g.ellipse(x,64,52,36,0,0,Math.PI*2);g.fill();
+      g.strokeStyle='#f2cf72';g.lineWidth=4;g.beginPath();g.ellipse(x,64,40,24,0,0,Math.PI*2);g.stroke();
+      g.fillStyle='#c42c24';g.beginPath();g.arc(x,64,13,0,Math.PI*2);g.fill();
+      g.strokeStyle='#f7df94';g.lineWidth=2.5;g.beginPath();g.arc(x,64,7,0,Math.PI*2);g.stroke();
+      g.strokeStyle='#e8c46a';g.lineWidth=3.5;g.beginPath();g.moveTo(x-64,20);g.lineTo(x-52,64);g.lineTo(x-64,108);g.stroke();}});}
+function gtPlaqueTex(txt){return gtCanvas('pl'+txt,512,192,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#fae092');gr.addColorStop(.5,'#d49f3a');gr.addColorStop(1,'#8c5c12');g.fillStyle=gr;g.fillRect(0,0,w,h);
+    const bg=g.createLinearGradient(0,16,0,h-16);bg.addColorStop(0,'#4c1e0c');bg.addColorStop(1,'#290f06');g.fillStyle=bg;g.fillRect(14,14,w-28,h-28);
+    g.strokeStyle='#f0cc6e';g.lineWidth=5;g.strokeRect(24,24,w-48,h-48);
+    for(const [rx,ry] of [[34,34],[w-34,34],[34,h-34],[w-34,h-34]]){g.fillStyle='#f8df90';g.beginPath();g.arc(rx,ry,5,0,Math.PI*2);g.fill();}
+    g.shadowColor='rgba(0,0,0,.75)';g.shadowBlur=8;g.shadowOffsetY=3;g.fillStyle='#fce296';g.font='700 68px "Cinzel","Alegreya SC",Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,w/2,h/2+4);});}
 const gtM=(k,f)=>GT.mat[k]||(GT.mat[k]=f());
-function gtMats(){return {red:gtM('red',()=>new THREE.MeshStandardMaterial({color:0x9a1f18,roughness:.42,metalness:.05})),gold:gtM('gold',()=>new THREE.MeshStandardMaterial({color:0xd9a845,roughness:.3,metalness:.9,envMap:typeof ENVMAP!=='undefined'?ENVMAP:null})),
-  stone:gtM('stone',()=>wlStone('#b9b0a0',0,0,0)),stoneD:gtM('stoneD',()=>wlStone('#8f877a',0,0,1)),wood:gtM('wood',()=>new THREE.MeshStandardMaterial({color:0x5a3420,roughness:.7})),
-  tile:gtM('tile',()=>new THREE.MeshStandardMaterial({map:gtTileTex(),roughness:.38,metalness:.1,side:THREE.DoubleSide})),band:gtM('band',()=>new THREE.MeshStandardMaterial({map:gtBandTex(),roughness:.6})),
-  lamp:gtM('lamp',()=>new THREE.MeshStandardMaterial({color:0xe8402a,emissive:0xff5020,emissiveIntensity:1.4,roughness:.8})),ridge:gtM('ridge',()=>new THREE.MeshStandardMaterial({color:0x173332,roughness:.4}))};}
+function gtMats(){const ev=typeof ENVMAP!=='undefined'?ENVMAP:null;return {
+  red:gtM('red',()=>new THREE.MeshStandardMaterial({color:0x9e1f18,roughness:.36,metalness:.08,envMap:ev,envMapIntensity:.45})),
+  gold:gtM('gold',()=>new THREE.MeshStandardMaterial({color:0xe2b24c,roughness:.24,metalness:.92,envMap:ev,envMapIntensity:1.25})),
+  stone:gtM('stone',()=>wlStone('#bcb3a4',0,0,0)),stoneD:gtM('stoneD',()=>wlStone('#91887b',0,0,1)),
+  wood:gtM('wood',()=>new THREE.MeshStandardMaterial({color:0x5e3620,roughness:.66,metalness:.04,envMap:ev,envMapIntensity:.28})),
+  tile:gtM('tile',()=>new THREE.MeshStandardMaterial({map:gtTileTex(),roughness:.32,metalness:.14,envMap:ev,envMapIntensity:.75,side:THREE.DoubleSide})),
+  band:gtM('band',()=>new THREE.MeshStandardMaterial({map:gtBandTex(),roughness:.52,metalness:.12,envMap:ev,envMapIntensity:.38})),
+  lamp:gtM('lamp',()=>new THREE.MeshStandardMaterial({color:0xf0482a,emissive:0xff5820,emissiveIntensity:1.6,roughness:.75})),
+  ridge:gtM('ridge',()=>new THREE.MeshStandardMaterial({color:0x173534,roughness:.36,metalness:.16,envMap:ev,envMapIntensity:.55}))};}
 function gtMesh(G,geo,m,x,y,z,rx=0,ry=0,rz=0){const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=o.receiveShadow=true;G.add(o);return o;}
 function gtLantern(G,M,x,y,z){gtMesh(G,new THREE.CylinderGeometry(.01,.01,.35,4),M.gold,x,y+.35,z);const l=gtMesh(G,new THREE.SphereGeometry(.2,14,10),M.lamp,x,y,z);l.scale.set(1,1.25,1);
   gtMesh(G,new THREE.CylinderGeometry(.12,.12,.06,10),M.gold,x,y+.24,z);gtMesh(G,new THREE.CylinderGeometry(.12,.12,.06,10),M.gold,x,y-.24,z);gtMesh(G,new THREE.ConeGeometry(.04,.3,6),M.red,x,y-.42,z,Math.PI);}
@@ -29,15 +45,18 @@ function gtRoofGeo(depth,width,rise){const sh=new THREE.Shape();const d=depth/2;
   const uv=g.attributes.uv;for(let i=0;i<uv.count;i++){uv.setXY(i,p.getZ(i)*.6,(p.getX(i)+p.getY(i))*.6);}return g;}
 function gtPaifang(W,H,o={}){const G=new THREE.Group(),M=gtMats();const txt=o.txt||'ÖTÜKEN';
   for(const sz of [-W/2,W/2]){gtMesh(G,new THREE.BoxGeometry(1.1,.35,1.1),M.stoneD,0,.17,sz);gtMesh(G,new THREE.BoxGeometry(.85,.4,.85),M.stone,0,.55,sz);gtMesh(G,new THREE.CylinderGeometry(.36,.4,.25,14),M.stone,0,.85,sz);
-    gtMesh(G,new THREE.CylinderGeometry(.22,.25,H-.9,16),M.red,0,.95+(H-.9)/2,sz);for(const y of [1.1,H*.55,H-.3])gtMesh(G,new THREE.TorusGeometry(.245,.03,8,20),M.gold,0,y,sz,Math.PI/2);
-    for(let k=0;k<3;k++)gtMesh(G,new THREE.BoxGeometry(.5+k*.22,.14,.5+k*.08),M.wood,0,H+.05+k*.14,sz);}
+    gtMesh(G,new THREE.CylinderGeometry(.22,.25,H-.85,16),M.red,0,.92+(H-.85)/2,sz);for(const y of [1.1,H*.55,H-.32])gtMesh(G,new THREE.TorusGeometry(.245,.03,8,20),M.gold,0,y,sz,Math.PI/2);
+    for(let k=0;k<3;k++)gtMesh(G,new THREE.BoxGeometry(.52+k*.22,.13,.54+k*.08),M.wood,0,H-.06+k*.12,sz);}
   gtMesh(G,new THREE.BoxGeometry(.46,.5,W+1.1),M.red,0,H-.35,0);const b1=gtMesh(G,new THREE.PlaneGeometry(W+1,.34),M.band,.235,H-.35,0,0,Math.PI/2);b1.material.map.repeat.set(W/2,1);
   const b2=gtMesh(G,new THREE.PlaneGeometry(W+1,.34),M.band,-.235,H-.35,0,0,-Math.PI/2);
+  // Çatı altı kesintisiz ahşap konsol ve mahya taşıyıcı kirişi (çatı ile kapı kirişi arasında boşluk bırakmaz)
+  gtMesh(G,new THREE.BoxGeometry(.64,.34,W+1.5),M.wood,0,H+.06,0);
+  gtMesh(G,new THREE.BoxGeometry(.96,.20,W+1.8),M.red,0,H+.26,0);
   gtMesh(G,new THREE.BoxGeometry(.36,.32,W+.4),M.red,0,H-1.45,0);for(const s of [1,-1]){const pl=gtMesh(G,new THREE.PlaneGeometry(Math.min(2.6,W*.42),.92),new THREE.MeshStandardMaterial({map:gtPlaqueTex(txt),roughness:.35,metalness:.3}),s*.2,H-.9,0,0,s*Math.PI/2);}
   gtMesh(G,new THREE.BoxGeometry(.3,.9,Math.min(2.7,W*.44)),M.red,0,H-.9,0);
-  const roof=gtMesh(G,gtRoofGeo(1.9,W+2.4,.95),M.tile,0,H+.48,0);gtMesh(G,new THREE.CylinderGeometry(.1,.1,W+1.6,8),M.ridge,0,H+1.42,0,Math.PI/2);
-  for(const s of [1,-1]){const e=gtMesh(G,new THREE.ConeGeometry(.12,.55,6),M.gold,0,H+1.62,s*(W/2+.6),s*.6);gtMesh(G,new THREE.SphereGeometry(.1,8,6),M.gold,0,H+1.45,s*(W/2+.9));}
-  gtMesh(G,new THREE.SphereGeometry(.16,12,8),M.gold,0,H+1.6,0);
+  const roof=gtMesh(G,gtRoofGeo(1.9,W+2.4,.95),M.tile,0,H+.28,0);gtMesh(G,new THREE.CylinderGeometry(.1,.1,W+1.6,8),M.ridge,0,H+1.22,0,Math.PI/2);
+  for(const s of [1,-1]){const e=gtMesh(G,new THREE.ConeGeometry(.12,.55,6),M.gold,0,H+1.42,s*(W/2+.6),s*.6);gtMesh(G,new THREE.SphereGeometry(.1,8,6),M.gold,0,H+1.25,s*(W/2+.9));}
+  gtMesh(G,new THREE.SphereGeometry(.16,12,8),M.gold,0,H+1.40,0);
   for(const sz of [-W/2+.75,W/2-.75])for(const sx of [.32,-.32])gtLantern(G,M,sx,H-2.05,sz);
   return G;}
 function gtKosk(){const G=new THREE.Group(),M=gtMats();

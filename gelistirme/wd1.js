@@ -15,7 +15,7 @@ function wdLayout(){const isRoad=i=>ground[i]===1,F=wdFieldRects();const inF=(x,
   for(const k of ['n','s','e','w']){const C=(window.WD_ROADC||{})[k];if(!C)continue;const horiz=k==='e'||k==='w';
     for(let s=30;s<148;s++){const c=C[s];if(!c)continue;const [cx,cy]=c;
       for(const sd of [-3,3]){const x=horiz?cx:cx+sd,y=horiz?cy+sd:cy;
-        if(s%20===10){if(free(x,y)){solid[y*MW+x]=7;keep.push({type:'slantern',x:(x+.5)*T,y:(y+.7)*T,h:hash(x*13,y*7),tx:x,ty:y});}}
+        if(s%60===30&&sd===(s%120===30?3:-3)){if(free(x,y)){solid[y*MW+x]=7;keep.push({type:'slantern',wd:1,x:(x+.5)*T,y:(y+.7)*T,h:hash(x*13,y*7),tx:x,ty:y});}}
         else if(s%5===0&&free(x,y))solid[y*MW+x]=1;}}}
   decos.length=0;decoB.clear();for(const d of keep){decos.push(d);const kk=Math.floor(d.tx/CH)+','+Math.floor(d.ty/CH);if(!decoB.has(kk))decoB.set(kk,[]);decoB.get(kk).push(d);}
   for(const f of F)for(let y=f.y0;y<f.y0+f.h;y++)for(let x=f.x0;x<f.x0+f.w;x++){const i=y*MW+x;if(solid[i]===1||solid[i]===4)solid[i]=0;}}

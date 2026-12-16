@@ -8,9 +8,15 @@ function lbNews(){const mm=document.getElementById('mainmenu');if(!mm||mm.queryS
     <article><b>Yılbaşı etkinliği</b><p>Karlı köy, yılbaşı ağacı ve canavarlardan düşen Yılbaşı Hediyesi · 20 Ocak'a kadar.</p></article>
     <footer><i class="dot"></i><span id="lbSrv">Sunucu kontrol ediliyor…</span></footer></aside><div class="lb-vig" aria-hidden="true"></div>`);
   const f=mm.querySelector('.mfoot');if(f)f.textContent=`Sürüm ${V} · İlerlemen bu cihaza ve hesabına kaydedilir`;
-  (async()=>{const el=document.getElementById('lbSrv');try{const s=await fetch('sunucu.json?'+Date.now()).then(r=>r.json());const u=(s.ws||s.url||'').replace(/^ws/,'http');if(!u)throw 0;
-      const t0=performance.now();await fetch(u.replace(/\/ws.*$/,'')+'/',{mode:'no-cors'});el.textContent=`Sunucu çevrimiçi · ${Math.round(performance.now()-t0)} ms`;el.parentNode.classList.add('on');}
-    catch(e){el.textContent='Çevrimdışı oyun hazır';}})();}
+  setTimeout(async()=>{const el=document.getElementById('lbSrv');if(!el)return;try{
+      if(typeof NET!=='undefined'&&NET.ping>0){el.textContent=`Sunucu çevrimiçi · ${NET.ping} ms`;el.parentNode.classList.add('on');return;}
+      const s=await fetch('sunucu.json?'+Date.now()).then(r=>r.json());const u=(s.ws||s.url||'').replace(/^ws/,'http');if(!u)throw 0;
+      const base=u.replace(/\/ws.*$/,'');await fetch(base+'/ping',{mode:'no-cors',cache:'no-store'});
+      await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+      const t0=performance.now();await fetch(base+'/ping?t='+Date.now(),{mode:'no-cors',cache:'no-store'});
+      const ms=typeof NET!=='undefined'&&NET.ping>0?NET.ping:Math.max(1,Math.round(performance.now()-t0));
+      el.textContent=`Sunucu çevrimiçi · ${ms} ms`;el.parentNode.classList.add('on');}
+    catch(e){el.textContent='Çevrimdışı oyun hazır';}},1800);}
 {const t=setInterval(()=>{if(document.getElementById('mainmenu')&&typeof OTUKEN_SURUM!=='undefined'){clearInterval(t);try{lbNews();}catch(e){}}},300);}
 {const st=document.createElement('style');st.textContent=`
 #mainmenu .mcard{position:relative;z-index:2;padding:18px 24px 12px!important;width:min(470px,100%)!important;gap:10px!important;max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:none;border-radius:22px;background:linear-gradient(180deg,#0d0b09d9,#080706e6)!important;backdrop-filter:blur(6px);

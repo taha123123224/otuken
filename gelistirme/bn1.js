@@ -6,13 +6,29 @@
 // kuyruk sallanır, durunca nefes alır. Modeller ilk kullanılacağında yüklenir (veri/m_*.glb); yüklenene kadar eski model görünür.
 const BN={src:{},busy:{},v:0};
 const BN_DEF={
-  horse:{f:'m_at.glb',fwd:'z',back:1.46,legs:{FL:['n75','n76','n77','n78','n79'],FR:['n83','n84','n85','n86','n87'],HL:['n96','n97','n98','n99'],HR:['n101','n102','n103','n104']},neck:['n33','n34','n35','n36','n37','n38'],tail:['n20','n21','n22','n23','n24'],root:'n19'},
-  kaplan:{f:'m_kaplan.glb',fwd:'z',back:.83,legs:{FL:['n120','n121','n122','n124'],FR:['n141','n142','n143','n145'],HL:['n34','n35','n36'],HR:['n52','n53','n54']},neck:['n77','n78','n79','n80'],tail:['n25','n26','n27','n28','n29','n30'],root:'n24'},
-  aslan:{f:'m_aslan.glb',fwd:'-x',back:null,legs:{FL:['legFL_u','legFL_l','legFL_f'],FR:['legFR_u','legFR_l','legFR_f'],HL:['legBL_u','legBL_l','legBL_f'],HR:['legBR_u','legBR_l','legBR_f']},neck:['neck','head'],tail:['tail1','tail2'],root:'hips'}};
+  horse:{f:'m_at.glb',fwd:'z',back:1.46,rB:.35,sdX:0,legs:{FL:['n75','n76','n77','n78','n79'],FR:['n83','n84','n85','n86','n87'],HL:['n96','n97','n98','n99'],HR:['n101','n102','n103','n104']},neck:['n33','n34','n35','n36','n37','n38'],tail:['n20','n21','n22','n23','n24'],root:'n19'},
+  kaplan:{f:'m_kaplan.glb',fwd:'z',back:.83,rB:.30,sdX:-.02,legs:{FL:['n120','n121','n122','n124'],FR:['n141','n142','n143','n145'],HL:['n34','n35','n36'],HR:['n52','n53','n54']},neck:['n77','n78','n79','n80'],tail:['n25','n26','n27','n28','n29','n30'],root:'n24'},
+  aslan:{f:'m_aslan.glb',fwd:'-x',back:.50,rB:.29,sdX:.04,legs:{FL:['legFL_u','legFL_l','legFL_f'],FR:['legFR_u','legFR_l','legFR_f'],HL:['legBL_u','legBL_l','legBL_f'],HR:['legBR_u','legBR_l','legBR_f']},neck:['neck','head'],tail:['tail1','tail2'],root:'hips'}};
+function bnMakeSaddle(body,R,rB,sdX){
+  const sd=new THREE.Group();body.add(sd);sd.position.set(sdX||0,1.36,0);
+  const red=mat('#821e18'),gold=mat('#dfb250',{metal:1}),lea=mat('#3e2516'),lea2=mat('#24160c'),ir=mat('#949aa4',{metal:1});
+  const rad=rB||.32;
+  const drape=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,.72,24,1,true,Math.PI/2-1.22,2.44),red);
+  drape.material.side=THREE.DoubleSide;drape.rotation.z=Math.PI/2;drape.position.y=-rad+.035;drape.castShadow=true;sd.add(drape);
+  for(const z of [-1,1]){
+    const hem=new THREE.Mesh(new THREE.BoxGeometry(.72,.035,.02),gold);hem.position.set(0,-rad+.035+Math.cos(1.22)*rad,z*Math.sin(1.22)*(rad+.006));hem.rotation.x=z*1.22;sd.add(hem);
+    const st=new THREE.Mesh(new THREE.BoxGeometry(.035,.3,.012),lea2);st.position.set(.06,-.14,z*(rad+.02));sd.add(st);
+    const sr=new THREE.Mesh(new THREE.TorusGeometry(.05,.012,6,12),ir);sr.position.set(.06,-.3,z*(rad+.055));sd.add(sr);if(R)R['stir'+(z<0?'L':'R')]=sr;}
+  const se=new THREE.Mesh(new THREE.CylinderGeometry(.2,.23,.09,16),lea);se.scale.set(1.25,1,.92);se.position.y=.055;se.castShadow=true;sd.add(se);
+  const cant=new THREE.Mesh(new THREE.TorusGeometry(.12,.035,8,14,Math.PI),lea);cant.position.set(-.2,.1,0);cant.rotation.y=Math.PI/2;sd.add(cant);
+  const pom=new THREE.Mesh(new THREE.CylinderGeometry(.03,.045,.13,10),lea);pom.position.set(.22,.13,0);pom.rotation.z=-.3;sd.add(pom);
+  const pk=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),gold);pk.position.set(.245,.2,0);sd.add(pk);
+  const gir=new THREE.Mesh(new THREE.TorusGeometry(rad+.02,.022,6,24,Math.PI),lea2);gir.position.set(.1,-rad+.035,0);gir.rotation.set(0,Math.PI/2,Math.PI);sd.add(gir);
+  if(R)R.saddle=sd;return sd;}
 function bnLoad(k){const D=BN_DEF[k];if(!D||BN.src[k]||BN.busy[k]||typeof GLTFLoader==='undefined')return;BN.busy[k]=1;
   new GLTFLoader().load('veri/'+D.f+'?v='+(window.OTUKEN_SURUM||''),g=>{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;const ms=Array.isArray(o.material)?o.material:[o.material];
-      for(const m of ms){if(m.map)m.map.anisotropy=8;if(m.alphaTest===0&&m.transparent&&m.map){m.alphaTest=.45;m.transparent=false;}if('envMapIntensity' in m&&typeof ENVMAP!=='undefined'&&ENVMAP){m.envMap=ENVMAP;m.envMapIntensity=.45;}}}});
-    BN.src[k]=g.scene;BN.v++;lastPres='';},undefined,e=>{console.warn('binek',k,e);BN.busy[k]=0;});}
+      for(const m of ms){if(m.map)m.map.anisotropy=16;if(m.alphaTest===0&&m.transparent&&m.map){m.alphaTest=.45;m.transparent=false;}if('envMapIntensity' in m&&typeof ENVMAP!=='undefined'&&ENVMAP){m.envMap=ENVMAP;m.envMapIntensity=.52;}}}});
+    BN.src[k]=g.scene;BN.v++;lastPres='';if(typeof YDI!=='undefined'){YDI.c.clear();YDI.busy.clear();}if(typeof MKA!=='undefined')MKA.clear();if(typeof iconCache!=='undefined'){for(const [k2] of [...iconCache])if(/^(horse_cert|m_|x_pet)/.test(k2))iconCache.delete(k2);}try{const stEl=document.getElementById('mtStable');if(stEl&&!stEl.hidden&&typeof mtRenderStable==='function')mtRenderStable();}catch(e){}},undefined,e=>{console.warn('binek',k,e);BN.busy[k]=0;});}
 function bnBuild(k){const D=BN_DEF[k],src=BN.src[k];if(!src)return null;const root=new THREE.Group(),body=grp(root),inner=SkeletonUtils.clone(src);body.add(inner);
   inner.rotation.y=D.fwd==='z'?Math.PI/2:D.fwd==='-z'?-Math.PI/2:D.fwd==='-x'?Math.PI:0;
   inner.updateMatrixWorld(true);const bx=new THREE.Box3().setFromObject(inner),sz=bx.getSize(new THREE.Vector3());const H0=sz.y;
@@ -38,15 +54,8 @@ function bnBuild(k){const D=BN_DEF[k],src=BN.src[k];if(!src)return null;const ro
   R.neck=(D.neck||[]).map(nm=>prep(bones[nm],lat)).filter(Boolean);R.tail=(D.tail||[]).map(nm=>prep(bones[nm],up)).filter(Boolean);
   // kuyruk aşağı sarksın: ilk kemiği yan eksende, ucu aşağı inecek yöne büker
   R.tailD=(D.tail||[]).map(nm=>prep(bones[nm],lat)).filter(Boolean);if(R.tailD.length){const tp=()=>{const v=new THREE.Vector3();R.tailD[R.tailD.length-1].b.getWorldPosition(v);return v.y;};const y0=tp();const t0=R.tailD[0];t0.b.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(t0.ax,.3));inner.updateMatrixWorld(true);R.tailS=tp()<y0?1:-1;t0.b.quaternion.copy(t0.q0);inner.updateMatrixWorld(true);}R.rootB=prep(bones[D.root],lat);
-  // eyer
-  {const sd=new THREE.Group();body.add(sd);sd.position.set(0,1.36,0);const red=mat('#7a1f1a'),gold=mat('#d2a84a',{metal:1}),lea=mat('#3b2416'),lea2=mat('#24160c'),ir=mat('#8a8f98',{metal:1});
-    const rB=k==='horse'?.36:.32;const drape=new THREE.Mesh(new THREE.CylinderGeometry(rB,rB,.72,24,1,true,Math.PI/2-1.25,2.5),red);drape.material.side=THREE.DoubleSide;drape.rotation.z=Math.PI/2;drape.position.y=-rB+.03;drape.castShadow=true;sd.add(drape);
-    for(const z of [-1,1]){const hem=new THREE.Mesh(new THREE.BoxGeometry(.72,.035,.02),gold);hem.position.set(0,-rB+.03+Math.cos(1.25)*rB,z*Math.sin(1.25)*(rB+.005));hem.rotation.x=z*1.25;sd.add(hem);
-      const st=new THREE.Mesh(new THREE.BoxGeometry(.035,.3,.012),lea2);st.position.set(.06,-.14,z*(rB+.02));sd.add(st);const sr=new THREE.Mesh(new THREE.TorusGeometry(.05,.012,6,12),ir);sr.position.set(.06,-.3,z*(rB+.06));sd.add(sr);R['stir'+(z<0?'L':'R')]=sr;}
-    const se=new THREE.Mesh(new THREE.CylinderGeometry(.2,.23,.09,16),lea);se.scale.set(1.25,1,.92);se.position.y=.055;se.castShadow=true;sd.add(se);
-    const cant=new THREE.Mesh(new THREE.TorusGeometry(.12,.035,8,14,Math.PI),lea);cant.position.set(-.2,.1,0);cant.rotation.y=Math.PI/2;sd.add(cant);
-    const pom=new THREE.Mesh(new THREE.CylinderGeometry(.03,.045,.13,10),lea);pom.position.set(.22,.13,0);pom.rotation.z=-.3;sd.add(pom);const pk=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),gold);pk.position.set(.245,.2,0);sd.add(pk);
-    const gir=new THREE.Mesh(new THREE.TorusGeometry(rB+.02,.022,6,24,Math.PI),lea2);gir.position.set(.1,-rB+.03,0);gir.rotation.set(0,Math.PI/2,Math.PI);sd.add(gir);R.saddle=sd;}
+  // eyer (tüm gerçek bineklerde omurgaya tam oturan Osmanlı eyeri)
+  bnMakeSaddle(body,R,D.rB||(k==='horse'?.35:.30),D.sdX||0);
   return R;}
 // yürüyüş (dört vuruş) ve dörtnal (dönel, asılı evreli) için faz farkları, basma oranı
 const BN_WALK={HL:0,FL:.25,HR:.5,FR:.75},BN_RUN={HL:0,HR:.1,FL:.36,FR:.46};const _bnq=new THREE.Quaternion(),_bnv=new THREE.Vector3();
@@ -83,4 +92,9 @@ if(typeof MOUNTS!=='undefined'){MOUNTS.kaplan.glb='kaplan';MOUNTS.aslan.glb='asl
   const bm=buildMount;buildMount=function(k){const D=MOUNTS[k];if(D&&D.glb){bnLoad(D.glb);const R=BN.src[D.glb]?bnBuild(D.glb):null;if(R)return R;}return bm.apply(this,arguments);};}
 // at artık markette satılmaz
 {const i=MK.findIndex(m=>m.id==='m_horse');if(i>=0)MK.splice(i,1);}
-setTimeout(()=>{try{bnLoad('horse');}catch(e){}},4000);
+// Sahip olunan veya aktif gerçek 3B binekleri açılışta ön-yükle (aslan/kaplan seçildiğinde anında gerçek model gelsin)
+function bnPreloadOwned(){try{bnLoad('horse');if(typeof P!=='undefined'&&P){if(P.mountK&&MOUNTS[P.mountK]&&MOUNTS[P.mountK].glb)bnLoad(MOUNTS[P.mountK].glb);
+  for(const k of (P.mounts||[]))if(MOUNTS[k]&&MOUNTS[k].glb)bnLoad(MOUNTS[k].glb);
+  for(const it of (P.inv||[]))if(it&&ITEMS[it.id]&&ITEMS[it.id].type==='mountx'){const mk=ITEMS[it.id].mount;if(MOUNTS[mk]&&MOUNTS[mk].glb)bnLoad(MOUNTS[mk].glb);}}}catch(e){}}
+setTimeout(bnPreloadOwned,2500);
+setInterval(()=>{try{if(typeof P!=='undefined'&&P&&state==='play'&&P.mountK&&MOUNTS[P.mountK]&&MOUNTS[P.mountK].glb&&!BN.src[MOUNTS[P.mountK].glb])bnLoad(MOUNTS[P.mountK].glb);}catch(e){}},3500);

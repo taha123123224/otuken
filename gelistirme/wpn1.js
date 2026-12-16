@@ -41,7 +41,7 @@ defItem('u_moon_sword',Object.assign({uq:1,price:priceFor(30)*3},{name:'Dolunay 
 defItem('u_poison_sword',Object.assign({uq:1,price:priceFor(36)*3},{name:'Zehirli Kılıç',type:'weapon',slot:'weapon',sub:'poison',cls:['war','sura','nin'],lvl:36,tier:6,atk:[122,150],fixed:[{k:'pen',v:7},{k:'steal',v:3}],poison:1,d:'Tırtıklı ağzından zehir damlar. Vurduğu düşman zehirlenir.'}));
 // drops: rare from level-matched monsters, likelier from elites, metin stones and bosses
 {const rl1=rollLoot;rollLoot=function(m){const out=rl1(m);try{if(!m.ore){const L=m.lvl,el=m.elite,dm=1+(S.dropB||0);
-  const ch=(l0,l1)=>L<l0||L>l1?0:(m.boss?.12:m.metin?.035:el?.015:.0012)*dm;
+  const ch=(l0,l1)=>L<l0||L>l1?0:(m.boss?.045:m.metin?.012:el?.0045:.0003)*dm;
   if(Math.random()<ch(27,48))out.push({item:genUnique('u_moon_sword')});if(Math.random()<ch(33,58))out.push({item:genUnique('u_poison_sword')});}}catch(e){}return out;};}
 // poison: the Zehirli Kılıç leaves a damage-over-time on what it cuts
 {const hm1=hurtMob;hurtMob=function(m,d,crit,pen,o){hm1(m,d,crit,pen,o);try{const w=P.eq&&P.eq.weapon;if(w&&ITEMS[w.id].poison&&!m.dead&&!m.metin&&m.dots&&!(o&&o.silent)&&Math.random()<.3&&!m.dots.some(x=>x.poi)){m.dots.push({t:3,acc:0,pow:Math.max(2,Math.round(d*.3)),poi:1});ftext(m.x,m.y-m.size*2,'ZEHİR','#5aff6a',11);}}catch(e){}};}
