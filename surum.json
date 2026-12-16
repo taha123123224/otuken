@@ -1,7 +1,7 @@
 {
-  "surum": "10.76.0",
-  "tarih": "2026-12-17T01:30:00.000Z",
-  "notlar": "Kahverengi tema setin kendi düzeninde: görev çubuğu (can/SP/tecrübe çubukları, 4 tecrübe topu, ortada yuvalar, sağda menü) ve setin ekipman penceresi düzeninde çanta (I–IV sekmeleri, 5 sütun, Yang çubuğu).",
+  "surum": "10.77.0",
+  "tarih": "2026-12-17T02:15:00.000Z",
+  "notlar": "Kahverengi tema: setin düzeninde karakter penceresi (avatar, seviye/tecrübe/hedef, karakter durumu, özellikler, Durum/Beceri/Duygular/Görevler sekmeleri), 12 duygu hareketi; pencere açılış animasyonu, başlık parıltısı, çubuk ışıltısı, düşük can nabzı, tecrübe topu parıltısı ve seviye atlama efekti.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2259911,
-      "sha256": "55ca0f58efc256a545dd0afbfd1da94d156f5fee4784576cc6aa53bdd4e534d0"
+      "boyut": 2271221,
+      "sha256": "6d35772fbf7a2f8742002b5ce89a512e4874193ce7bb7bfe0de38ce966e94c7e"
     },
     {
       "yol": "site/bg.webp",

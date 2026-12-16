@@ -137,3 +137,93 @@ setInterval(()=>{try{if(CFG.uiTema!=='kahve'||typeof state==='undefined'||state!
 {const ri=renderInv;renderInv=function(){const r=ri.apply(this,arguments);try{const b=document.getElementById('b-inv');if(!b)return r;b.querySelector('.ukYang')?.remove();
   if(CFG.uiTema==='kahve'){const y=document.createElement('div');y.className='ukYang';y.textContent=(typeof fmt==='function'?fmt(P.gold):P.gold)+' Yang';b.appendChild(y);}}catch(e){}return r;};}
 document.addEventListener('click',e=>{if(e.target.closest('[data-uitema]'))setTimeout(()=>{try{renderInv();}catch(_){}},0);});
+
+// ================= UT1 v10.77: KARAKTER PENCERESİ (setin düzeni) + CANLILIK =================
+UT.ct='durum';
+const UT_DUYGU=[['👋','Selam'],['😄','Gül'],['💃','Dans'],['🙇','Selâm ver'],['😠','Kız'],['😢','Ağla'],['👏','Alkış'],['💪','Güç göster'],['🎉','Kutla'],['❤️','Sevgi'],['🤔','Düşün'],['😴','Uyu']];
+function utCharHtml(){const c=CLS[P.cls],need=expNeed(P.lvl),pc=Math.min(100,P.exp/Math.max(1,need)*100),port=typeof m2Port==='function'?m2Port():'';
+  const f=v=>typeof fmt==='function'?fmt(v):v;const kut=(a,b,cls='')=>`<div class="r ${cls}"><span>${a}</span><b>${b}</b></div>`;
+  const st=[['vit','CAN'],['int','ZEK'],['str','GÜÇ'],['dex','ÇEV']];
+  let h=`<div class="ukC"><div class="ukC-top"><div class="ukC-av">${port}<em>${P.lvl}</em></div><div class="ukC-id"><div class="ukC-nm">${esc(P.name)}</div><div class="ukC-cl">${c.n}${P.clan?' · '+esc(P.clan.n||P.clan.name||''):''}</div></div></div>
+   <div class="ukC-lv"><div><small>SEVİYE</small><b>${P.lvl}</b></div><div><small>TECRÜBE</small><b>${f(Math.floor(P.exp))}</b></div><div><small>HEDEF</small><b>${f(need)}</b></div></div>
+   <div class="ukC-xp"><i style="width:${pc.toFixed(2)}%"></i><span>%${pc.toFixed(2)}</span></div><div class="ukC-ic">`;
+  if(UT.ct==='durum'){h+=`<h5>KARAKTER DURUMU<span class="${P.statPts>0?'on':''}">Puan: ${P.statPts}</span></h5><div class="ukC-g"><div>`;
+    for(const [k,n] of st){const bo=S[k]-P[k];h+=`<div class="r s"><span>${n}</span><b>${P[k]}${bo?`<small>+${bo}</small>`:''}</b><button class="ukP" data-stat="${k}" ${P.statPts>0&&P[k]<90?'':'disabled'} aria-label="${n} artır">+</button></div>`;}
+    h+=`</div><div>${kut('HP',f(S.maxHp))}${kut('SP',f(S.maxMp))}${kut('SALDIRI',S.atkMin+'–'+S.atkMax)}${kut('SAVUNMA',S.def)}</div></div>
+    <h5>ÖZELLİKLER</h5><div class="ukC-g2">${kut('Hareket Hızı','%'+Math.round(S.mspd*100))}${kut('Saldırı Hızı','%'+Math.round(S.aspd*100))}${kut('Büyü Saldırısı',S.matk)}${kut('Kritik Vuruş','%'+S.crit.toFixed(1))}
+      ${kut('Delici Vuruş','%'+S.pen.toFixed(0))}${kut('HP Emme','%'+S.steal)}${kut('Beceri Hasarı','%'+S.skill)}${kut('Canavarlara Karşı','%'+S.mon)}${kut('Metinlere Karşı','%'+S.metin)}${kut('EXP Bonusu','%'+Math.round((S.expB||0)*100))}</div>`;}
+  else if(UT.ct==='duygu'){h+=`<h5>DUYGULAR<span>karakterin başında görünür</span></h5><div class="ukC-du">${UT_DUYGU.map(([e,n],i)=>`<button data-ukduygu="${i}"><b>${e}</b><small>${n}</small></button>`).join('')}</div>`;}
+  h+=`</div><div class="ukC-tab">${[['durum','DURUM'],['beceri','BECERİ'],['duygu','DUYGULAR'],['gorev','GÖREVLER']].map(([k,n])=>`<button data-ukct="${k}" class="${UT.ct===k?'on':''}">${n}</button>`).join('')}</div></div>`;
+  return h;}
+{const rc=renderChar;renderChar=function(){const r=rc.apply(this,arguments);try{const b=document.getElementById('b-char');if(!b)return r;b.querySelector('.ukC')?.remove();
+  if(CFG.uiTema==='kahve'){b.insertAdjacentHTML('afterbegin',utCharHtml());}}catch(e){console.warn('ut char',e);}return r;};}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-ukct],[data-ukduygu]');if(!t)return;
+  if(t.dataset.ukct){const k=t.dataset.ukct;if(k==='beceri'){togglePanel('skill');return;}if(k==='gorev'){togglePanel('quest');return;}UT.ct=k;try{AU.play('click');}catch(_){}renderChar();return;}
+  const d=UT_DUYGU[+t.dataset.ukduygu];if(d&&P){try{ftext(P.x,P.y-90,d[0],'#ffffff',30);}catch(_){}try{log(`${P.name}: ${d[0]} ${d[1]}`,'sys');}catch(_){}try{AU.play('pick');}catch(_){}}});
+{const u=UT.u,H='html.uik body:not(#_u1):not(#_u2):not(#_u3) ';const st=document.createElement('style');st.textContent=`
+${H}#b-char>.c10{display:none!important}
+${H}#p-char{width:380px!important;max-width:96vw!important}
+.ukC{display:flex;flex-direction:column;gap:8px;color:#e6d6b4;font:13px/1.35 'Alegreya Sans',sans-serif}
+.ukC-top{display:flex;gap:12px;align-items:center}
+.ukC-av{position:relative;width:86px;height:86px;flex:none;background:${u('k_avatar')} center/100% 100% no-repeat;display:grid;place-items:center}
+.ukC-av>*:not(em){width:70px!important;height:70px!important;border-radius:2px;overflow:hidden}
+.ukC-av em{position:absolute;right:-6px;bottom:-6px;min-width:26px;height:22px;padding:0 5px;border-radius:3px;background:linear-gradient(180deg,#5a2a10,#2a1206);border:1px solid #e8b45a;font:700 12px/20px 'Cinzel',serif;font-style:normal;color:#ffe6a8;text-align:center;box-shadow:0 2px 6px #000}
+.ukC-id{flex:1;min-width:0}
+.ukC-nm{background:${u('k_baslik')} center/100% 100% no-repeat;padding:5px 12px;font:700 16px 'Cinzel',serif;color:#fbf6dc;text-shadow:0 1px 0 #000,0 0 6px #000;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ukC-cl{margin-top:5px;padding:5px 12px;background:${u('k_girdi')} 0 0/100% 100% no-repeat;color:#d8c49a;font-weight:600}
+.ukC-lv{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:4px 0}
+.ukC-lv small{display:block;font:700 10px 'Alegreya Sans';letter-spacing:.14em;color:#a89070}
+.ukC-lv b{font:700 14px 'Alegreya Sans';color:#f0a840;text-shadow:0 0 8px #f0a84044}
+.ukC-xp{position:relative;height:10px;border-radius:5px;background:#0a0705;box-shadow:inset 0 0 3px #000,0 0 0 1px #3a2a18;overflow:hidden}
+.ukC-xp i{position:absolute;inset:0 auto 0 0;background:${u('k_sp')} 0 0/100% 100% no-repeat}
+.ukC-xp span{position:absolute;inset:0;text-align:center;font:700 8px/10px 'Alegreya Sans';color:#fff;text-shadow:0 1px 1px #000}
+.ukC h5{margin:4px 0 2px;display:flex;justify-content:space-between;align-items:center;background:${u('k_bolum')} 0 0/100% 100% no-repeat;padding:7px 12px;font:700 11px 'Alegreya Sans';letter-spacing:.14em;color:#e8dcc0}
+.ukC h5 span{font-weight:600;letter-spacing:.02em;color:#a89070}.ukC h5 span.on{color:#9fe870;text-shadow:0 0 8px #9fe87088;animation:ukNab 1.4s ease-in-out infinite}
+.ukC-g{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}.ukC-g>div{display:flex;flex-direction:column;gap:5px}
+.ukC .r{display:flex;align-items:center;gap:6px}.ukC .r span{flex:1;font:700 11px 'Alegreya Sans';letter-spacing:.08em;color:#c8b48e}
+.ukC .r b{min-width:62px;padding:3px 8px;text-align:right;background:#0c0806;border:1px solid #4a3620;box-shadow:inset 0 0 6px #000;color:#f2e2bc;font-weight:700}
+.ukC .r b small{color:#8fe070;margin-left:3px;font-size:10px}
+.ukC .ukP{width:22px;height:22px;padding:0;border:0;cursor:pointer;background:${u('k_mb_n')} center/100% 100% no-repeat;color:#ffe6a8;font:800 14px/1 Arial}
+.ukC .ukP:hover:not(:disabled){background-image:${u('k_mb_h')};filter:drop-shadow(0 0 5px #ffd06a)}.ukC .ukP:disabled{opacity:.35;cursor:default}
+.ukC-g2{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px}.ukC-g2 .r span{font-size:11px;letter-spacing:.02em}.ukC-g2 .r b{min-width:54px}
+.ukC-du{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ukC-du button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border:0;cursor:pointer;background:${u('k_yuva2')} center/100% 100% no-repeat;color:#e6d6b4}
+.ukC-du button b{font-size:22px;transition:transform .15s}.ukC-du button small{font-size:10px;color:#b8a27e}
+.ukC-du button:hover{background-image:${u('k_yuva5')}}.ukC-du button:hover b{transform:scale(1.25) rotate(-6deg)}
+.ukC-tab{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:4px}
+.ukC-tab button{height:30px;border:0;cursor:pointer;background:${u('k_btn_n')} 0 0/100% 100% no-repeat;font:700 10.5px 'Alegreya Sans';letter-spacing:.1em;color:#a89070}
+.ukC-tab button:hover{background-image:${u('k_btn_h')};color:#e8d2a8}
+.ukC-tab button.on{background:${u('k_sekme_a')} 0 0/100% 100% no-repeat,#3a0e08;color:#ff8a6a;text-shadow:0 0 8px #ff5a3a88;box-shadow:inset 0 0 0 1px #8a2a18}
+/* ---------- canlılık ---------- */
+@keyframes ukAc{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1}}
+@keyframes ukParla{0%{background-position:-160% 0}60%,100%{background-position:260% 0}}
+@keyframes ukNab{50%{opacity:.55}}
+@keyframes ukCan{50%{box-shadow:0 0 0 1px #ff3a2a,0 0 12px #ff2a1a}}
+@keyframes ukTop{0%,100%{filter:drop-shadow(0 0 2px #ffd85a88)}50%{filter:drop-shadow(0 0 9px #ffe27a)}}
+@keyframes ukSv{0%{transform:scale(1);filter:brightness(1)}30%{transform:scale(1.25);filter:brightness(2.2) drop-shadow(0 0 14px #fff2a0)}100%{transform:scale(1);filter:brightness(1)}}
+${H}.panel:not([hidden]),${H}.modal:not([hidden]) .mbox{animation:ukAc .24s ease-out}
+${H}.panel>header,${H}.mbox>header{overflow:hidden}
+${H}.panel>header::after,${H}.mbox>header::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;left:0!important;right:0!important;bottom:0!important;height:auto!important;opacity:1!important;
+  background:linear-gradient(105deg,transparent 35%,#ffffff40 50%,transparent 65%) 0 0/60% 100% no-repeat!important;animation:ukParla 5.5s ease-in-out infinite!important;pointer-events:none!important;mix-blend-mode:screen}
+${H}.btn,${H}.mbtn,${H}.blbtn{transition:filter .15s,transform .1s!important}
+${H}.btn:hover,${H}.mbtn:hover,${H}.blbtn:hover{filter:brightness(1.18) drop-shadow(0 0 6px #ffcf6a66)!important}
+${H}.btn:active,${H}.mbtn:active,${H}.blbtn:active{transform:translateY(1px)!important}
+${H}.slot{transition:transform .12s,box-shadow .15s!important}
+${H}.slot:hover{transform:translateY(-1px) scale(1.04)!important;box-shadow:0 0 10px #ffcf6a55!important;z-index:2}
+${H}#menu button{transition:transform .12s,filter .15s!important}
+${H}#menu button:hover{transform:translateY(-3px)!important;filter:brightness(1.25) drop-shadow(0 4px 6px #000) drop-shadow(0 0 6px #ffb05a88)!important}
+html.uik #ukCer .b i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff66 50%,transparent 70%) 0 0/50% 100% no-repeat;animation:ukParla 3.2s ease-in-out infinite}
+html.uik #ukCer.dusuk .b1{animation:ukCan .9s ease-in-out infinite}
+html.uik #ukToplar .t.dolu{animation:ukTop 2.4s ease-in-out infinite}
+html.uik #ukToplar.sv .t{animation:ukSv .9s ease-out}
+html.uik #ukBar::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#f2c66a 50%,transparent) 0 0/40% 100% no-repeat;animation:ukParla 7s linear infinite;opacity:.7}
+${H}.mini .mapwrap{overflow:visible!important}
+${H}.mini::before{opacity:0!important}
+${H}.mini .mapwrap::after{inset:-16%!important;filter:drop-shadow(0 3px 6px #000c)}
+`;document.head.appendChild(st);}
+// canlılık: düşük can nabzı, dolu toplar, seviye atlama parlaması
+setInterval(()=>{try{if(CFG.uiTema!=='kahve'||typeof state==='undefined'||state!=='play'||!P)return;const cer=document.getElementById('ukCer');if(!cer)return;
+  cer.classList.toggle('dusuk',P.hp/Math.max(1,S.maxHp)<.3);const ts=document.querySelectorAll('#ukToplar .t');const need=expNeed(P.lvl),ex=Math.max(0,Math.min(1,P.exp/Math.max(1,need)));
+  ts.forEach((t,i)=>t.classList.toggle('dolu',ex*4-i>=1));
+  if(UT.svl!=null&&P.lvl>UT.svl){const tp=document.getElementById('ukToplar');tp.classList.remove('sv');void tp.offsetWidth;tp.classList.add('sv');setTimeout(()=>tp.classList.remove('sv'),1000);}UT.svl=P.lvl;}catch(e){}},300);
+document.addEventListener('click',e=>{if(e.target.closest('[data-uitema]'))setTimeout(()=>{try{renderChar();}catch(_){}},0);});
