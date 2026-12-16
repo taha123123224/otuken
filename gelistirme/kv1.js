@@ -103,7 +103,7 @@ function kvCiz(){const w=document.getElementById('kvW');if(!w)return;
   const s=KV_SEC.find(x=>x[0]===KV.sec)||KV_SEC[0];const a=w.querySelector('article');a.innerHTML=s[3];a.scrollTop=0;}
 function kvKapat(){const w=document.getElementById('kvW');if(w)w.classList.remove('on');}
 // "?" düğmesi, ana menüdeki "Nasıl Oynanır" ve "/" kılavuzu açar
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act="help"]');if(!b)return;if(document.documentElement.classList.contains('mob')&&b.closest('#mbTop'))return;e.preventDefault();e.stopImmediatePropagation();kvAc();},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act="help"],[data-menu="help"]');if(!b)return;if(document.documentElement.classList.contains('mob')&&b.closest('#mbTop'))return;e.preventDefault();e.stopImmediatePropagation();kvAc();},true);
 addEventListener('keydown',e=>{const w=document.getElementById('kvW');if(e.code==='Escape'&&w&&w.classList.contains('on')){e.preventDefault();e.stopImmediatePropagation();kvKapat();return;}
   if(e.code==='Slash'&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))){e.preventDefault();e.stopImmediatePropagation();if(w&&w.classList.contains('on'))kvKapat();else kvAc();}},true);
 

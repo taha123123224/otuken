@@ -1,7 +1,7 @@
 {
-  "surum": "10.70.0",
-  "tarih": "2026-12-16T20:20:00.000Z",
-  "notlar": "Daha net görüntü (güçlü keskinleştirme, her kalitede 16x doku süzme), Ötüken Kılavuzu (/ tuşu, ? simgesi) ve yeni oyuncular için adım adım başlangıç turu.",
+  "surum": "10.70.1",
+  "tarih": "2026-12-16T20:35:00.000Z",
+  "notlar": "Ana menüdeki \"Nasıl Oynanır\" da yeni Ötüken Kılavuzu'nu açar.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2204083,
-      "sha256": "981351c3eeead933e42f396bf3d82718eb31102edc0f7929d3e57e766cb3df29"
+      "boyut": 2204102,
+      "sha256": "3fab17736f4217483226cc825f88040399a51f962073f259d103b57250193ff8"
     },
     {
       "yol": "site/bg.webp",
