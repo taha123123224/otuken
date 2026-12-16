@@ -11,7 +11,23 @@ const UT={u:n=>`var(--${n})`,
   +'html.uit2{'+UT.P.map(n=>`--${n}:url(${UT.T2}ui/${n}.webp?v=1)`).join(';')+'}';document.head.appendChild(st);}
 const utK=()=>CFG.uiTema==='kahve'||(CFG.uiTema==='triumph2'&&UT.t2);
 function utUygula(){const t2=CFG.uiTema==='triumph2'&&UT.t2;document.documentElement.classList.toggle('uik',utK());document.documentElement.classList.toggle('uit2',t2);}
-fetch(UT.T2+'paket.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;UT.t2=true;UT.t2Bilgi=j;utUygula();try{if(typeof renderSettings==='function'&&typeof setTab!=='undefined'&&setTab==='graphics'&&document.getElementById('setBody'))renderSettings();}catch(e){}}).catch(()=>{});
+// Paket iki yerden gelebilir: (1) masaüstünde yerel klasör paket/triumph2, (2) her yerde: özel (private) GitHub deposu, yalnızca
+// oyuncunun kendi tarayıcısına girdiği okuma anahtarıyla. Anahtar sadece bu tarayıcının localStorage'ında durur; anahtarı olmayan hiçbir şey göremez.
+UT.DEPO='https://api.github.com/repos/taha123123224/otuken-triumph2/contents/';UT.url={};
+UT.anahtar=()=>{try{return localStorage.getItem('otuken-t2-anahtar')||'';}catch(e){return '';}};
+UT.pv=n=>UT.url[n]||`${UT.T2}ui/${n}.webp`;
+UT.hazir=j=>{UT.t2=true;UT.t2Bilgi=j;utUygula();try{if(typeof renderSettings==='function'&&typeof setTab!=='undefined'&&setTab==='graphics'&&document.getElementById('setBody'))renderSettings();}catch(e){}};
+UT.uzak=async k=>{const H={Authorization:'Bearer '+k,Accept:'application/vnd.github.raw'};
+  const r=await fetch(UT.DEPO+'paket.json',{headers:H,cache:'no-store'});if(!r.ok)throw new Error(r.status===401||r.status===404?'Anahtar geçersiz ya da depoya erişimi yok':'GitHub '+r.status);
+  const j=await r.json();const css=[];
+  await Promise.all(UT.P.map(async n=>{try{const b=await fetch(UT.DEPO+'ui/'+n+'.webp',{headers:H}).then(x=>x.ok?x.blob():null);if(b){UT.url[n]=URL.createObjectURL(b);css.push(`--${n}:url(${UT.url[n]})`);}}catch(e){}}));
+  let st=document.getElementById('utvars2');if(!st){st=document.createElement('style');st.id='utvars2';document.head.appendChild(st);}st.textContent='html.uit2{'+css.join(';')+'}';return j;};
+fetch(UT.T2+'paket.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{if(j){UT.hazir(j);return;}
+  const k=UT.anahtar();if(k)UT.uzak(k).then(UT.hazir).catch(e=>console.warn('triumph2',e));});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-t2anahtar]');if(!t)return;const islem=t.dataset.t2anahtar;
+  if(islem==='sil'){try{localStorage.removeItem('otuken-t2-anahtar');}catch(_){}if(CFG.uiTema==='triumph2'){CFG.uiTema='otuken';try{saveCfg();}catch(_){}}location.reload();return;}
+  const k=(prompt('Triumph2 paketi için GitHub okuma anahtarını yapıştır (github_pat_...). Anahtar yalnızca bu tarayıcıda saklanır.')||'').trim();if(!k)return;
+  t.textContent='Yükleniyor…';UT.uzak(k).then(j=>{try{localStorage.setItem('otuken-t2-anahtar',k);}catch(_){}UT.hazir(j);}).catch(er=>{alert(er.message||String(er));t.textContent='Triumph2 anahtarı';});});
 {const u=UT.u,H='html.uik body:not(#_u1):not(#_u2):not(#_u3) ';const st=document.createElement('style');st.id='ut1css';st.textContent=`
 /* pencereler */
 ${H}.panel,${H}.mbox,${H}#kvW .kvb,${H}#blP .bx,${H}#pzP{background:${u('k_doku')} 0 0/170px 200px repeat,#1b140f!important;border:0!important;border-radius:0!important;
@@ -77,7 +93,7 @@ ${H}.tip>div,${H}#tip>div,${H}#blKilit,${H}#kvTur{background:#15100b!important;b
   const row=document.createElement('div');row.className='srow utRow';
   row.innerHTML=`<div class="lbl">Arayüz teması<small>Pencereler, düğmeler, yuvalar, alt çubuk ve mini harita görünümü</small></div><div class="utSec">
     <button data-uitema="otuken" class="${!utK()?'on':''}"><i style="background:linear-gradient(180deg,#33271c,#120d09);border:1px solid #765a3a"></i>Ötüken</button>
-    <button data-uitema="kahve" class="${CFG.uiTema==='kahve'?'on':''}"><i style="background:url(veri/uik/k_baslik.webp) center/100% 60% no-repeat,url(veri/uik/k_doku.webp) 0 0/40px;border:1px solid #c8a050"></i>Kahverengi</button>${UT.t2?`<button data-uitema="triumph2" class="${CFG.uiTema==='triumph2'?'on':''}"><i style="background:url(${UT.T2}ui/k_baslik.webp) center/100% 60% no-repeat,url(${UT.T2}ui/k_doku.webp) 0 0/40px;border:1px solid #9a9a8a"></i>Triumph2</button>`:''}</div>`;
+    <button data-uitema="kahve" class="${CFG.uiTema==='kahve'?'on':''}"><i style="background:url(veri/uik/k_baslik.webp) center/100% 60% no-repeat,url(veri/uik/k_doku.webp) 0 0/40px;border:1px solid #c8a050"></i>Kahverengi</button>${UT.t2?`<button data-uitema="triumph2" class="${CFG.uiTema==='triumph2'?'on':''}"><i style="background:url(${UT.pv('k_baslik')}) center/100% 60% no-repeat,url(${UT.pv('k_doku')}) 0 0/40px;border:1px solid #9a9a8a"></i>Triumph2</button>${UT.anahtar()?`<button data-t2anahtar="sil" title="Bu tarayıcıdan anahtarı siler">Anahtarı sil</button>`:''}`:`<button data-t2anahtar="gir" title="Özel Triumph2 paketini bu tarayıcıda açar">Triumph2 anahtarı</button>`}</div>`;
   const tabs=b.querySelector('.tabs');const host=tabs&&tabs.nextElementSibling||b;host.insertBefore(row,host.firstChild);}catch(e){console.warn('ut1',e);}return r;};}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-uitema]');if(!t)return;CFG.uiTema=t.dataset.uitema;try{saveCfg();}catch(_){}utUygula();
   document.querySelectorAll('[data-uitema]').forEach(b=>b.classList.toggle('on',b===t));try{AU.play('click');}catch(_){}});

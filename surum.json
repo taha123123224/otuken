@@ -1,7 +1,7 @@
 {
-  "surum": "10.79.0",
-  "tarih": "2026-12-16T22:41:52.000Z",
-  "notlar": "Arayüz teması: bilgisayarında Triumph2 paketi kuruluysa Ayarlar › Grafik › Arayüz teması'nda Triumph2 seçeneği çıkar.",
+  "surum": "10.80.0",
+  "tarih": "2026-12-16T22:47:48.000Z",
+  "notlar": "Triumph2 arayüz teması artık tarayıcıda da açılabilir: Ayarlar › Grafik › Arayüz teması › Triumph2 anahtarı.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2279941,
-      "sha256": "f040849756b2e5e15377c8a5735559a04cd00a3242dfba4b4f943e2820995585"
+      "boyut": 2282238,
+      "sha256": "86ea8be372ca828873bec583ce18ff57433092ff4b15ebe8d0f8603dad5e54a6"
     },
     {
       "yol": "site/bg.webp",
