@@ -56,7 +56,7 @@ ${W}#tframe .bar.hp .u11t{position:absolute;left:0;top:0;bottom:0;background:lin
 ${W}#tframe .bar.hp i{position:relative;z-index:1}
 ${W}#tframe .bar.hp .u11g{display:none}
 /* tecrübe */
-${W}#hud .xpbar{height:13px!important;position:relative!important}
+${W}#hud .xpbar{height:13px!important}
 ${W}#hud .xpbar i{position:relative!important;overflow:hidden!important}
 ${W}#hud .xpbar i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 0 30%,#fffbe080 45%,transparent 60%);background-size:220% 100%;animation:u11xp 3.2s linear infinite}
 @keyframes u11xp{from{background-position:120% 0}to{background-position:-120% 0}}
