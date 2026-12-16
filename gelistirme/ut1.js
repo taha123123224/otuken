@@ -3,31 +3,8 @@
 // parçalarla çizilir: oymalı çiçekli pencere çerçevesi, yeşil başlık çubuğu, kapat düğmesi, düğmeler, yuvalar,
 // mini harita halkası, görev çubuğu, menü düğmeleri, kaydırma çubuğu, giriş kutuları, ipucu kutusu ve can/SP çubukları.
 // Ötüken teması (varsayılan) hiçbir şeyi değiştirmez; seçim anında uygulanır ve kaydedilir.
-const UT={u:n=>`var(--${n})`,
-  // Triumph2 paketi yalnızca masaüstü uygulamasında, bilgisayardaki paket klasöründen (paket/triumph2) gelir; yoksa seçenek görünmez
-  T2:'paket/triumph2/',t2:false,
-  P:['k_avatar','k_baslik','k_bolum','k_btn_a','k_btn_h','k_btn_n','k_btnp_a','k_btnp_h','k_btnp_n','k_cer2','k_cer5','k_cerceve','k_coin','k_doku','k_girdi','k_gorev','k_gorevdoku','k_halka','k_hp','k_kapat','k_kaydir','k_mb_a','k_mb_h','k_mb_n','k_mp','k_sekme','k_sekme_a','k_solcerceve','k_sp','k_top','k_top_bos','k_tutamak','k_uyari','k_yang','k_yuva0','k_yuva1','k_yuva2','k_yuva3','k_yuva4','k_yuva5']};
-{const st=document.createElement('style');st.id='utvars';st.textContent=':root{'+UT.P.map(n=>`--${n}:url(veri/uik/${n}.webp?v=1)`).join(';')+'}'
-  +'html.uit2{'+UT.P.map(n=>`--${n}:url(${UT.T2}ui/${n}.webp?v=1)`).join(';')+'}';document.head.appendChild(st);}
-const utK=()=>CFG.uiTema==='kahve'||(CFG.uiTema==='triumph2'&&UT.t2);
-function utUygula(){const t2=CFG.uiTema==='triumph2'&&UT.t2;document.documentElement.classList.toggle('uik',utK());document.documentElement.classList.toggle('uit2',t2);}
-// Paket iki yerden gelebilir: (1) masaüstünde yerel klasör paket/triumph2, (2) her yerde: özel (private) GitHub deposu, yalnızca
-// oyuncunun kendi tarayıcısına girdiği okuma anahtarıyla. Anahtar sadece bu tarayıcının localStorage'ında durur; anahtarı olmayan hiçbir şey göremez.
-UT.DEPO='https://api.github.com/repos/taha123123224/otuken-triumph2/contents/';UT.url={};
-UT.anahtar=()=>{try{return localStorage.getItem('otuken-t2-anahtar')||'';}catch(e){return '';}};
-UT.pv=n=>UT.url[n]||`${UT.T2}ui/${n}.webp`;
-UT.hazir=j=>{UT.t2=true;UT.t2Bilgi=j;utUygula();try{if(typeof renderSettings==='function'&&typeof setTab!=='undefined'&&setTab==='graphics'&&document.getElementById('setBody'))renderSettings();}catch(e){}};
-UT.uzak=async k=>{const H={Authorization:'Bearer '+k,Accept:'application/vnd.github.raw'};
-  const r=await fetch(UT.DEPO+'paket.json',{headers:H,cache:'no-store'});if(!r.ok)throw new Error(r.status===401||r.status===404?'Anahtar geçersiz ya da depoya erişimi yok':'GitHub '+r.status);
-  const j=await r.json();const css=[];
-  await Promise.all(UT.P.map(async n=>{try{const b=await fetch(UT.DEPO+'ui/'+n+'.webp',{headers:H}).then(x=>x.ok?x.blob():null);if(b){UT.url[n]=URL.createObjectURL(b);css.push(`--${n}:url(${UT.url[n]})`);}}catch(e){}}));
-  let st=document.getElementById('utvars2');if(!st){st=document.createElement('style');st.id='utvars2';document.head.appendChild(st);}st.textContent='html.uit2{'+css.join(';')+'}';return j;};
-fetch(UT.T2+'paket.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{if(j){UT.hazir(j);return;}
-  const k=UT.anahtar();if(k)UT.uzak(k).then(UT.hazir).catch(e=>console.warn('triumph2',e));});
-document.addEventListener('click',e=>{const t=e.target.closest('[data-t2anahtar]');if(!t)return;const islem=t.dataset.t2anahtar;
-  if(islem==='sil'){try{localStorage.removeItem('otuken-t2-anahtar');}catch(_){}if(CFG.uiTema==='triumph2'){CFG.uiTema='otuken';try{saveCfg();}catch(_){}}location.reload();return;}
-  const k=(prompt('Triumph2 paketi için GitHub okuma anahtarını yapıştır (github_pat_...). Anahtar yalnızca bu tarayıcıda saklanır.')||'').trim();if(!k)return;
-  t.textContent='Yükleniyor…';UT.uzak(k).then(j=>{try{localStorage.setItem('otuken-t2-anahtar',k);}catch(_){}UT.hazir(j);}).catch(er=>{alert(er.message||String(er));t.textContent='Triumph2 anahtarı';});});
+const UT={u:n=>`url(veri/uik/${n}.webp?v=1)`};
+function utUygula(){const k=CFG.uiTema==='kahve';document.documentElement.classList.toggle('uik',k);}
 {const u=UT.u,H='html.uik body:not(#_u1):not(#_u2):not(#_u3) ';const st=document.createElement('style');st.id='ut1css';st.textContent=`
 /* pencereler */
 ${H}.panel,${H}.mbox,${H}#kvW .kvb,${H}#blP .bx,${H}#pzP{background:${u('k_doku')} 0 0/170px 200px repeat,#1b140f!important;border:0!important;border-radius:0!important;
@@ -92,8 +69,8 @@ ${H}.tip>div,${H}#tip>div,${H}#blKilit,${H}#kvTur{background:#15100b!important;b
 {const rs=renderSettings;renderSettings=function(){const r=rs.apply(this,arguments);try{if(setTab!=='graphics')return r;const b=document.getElementById('setBody');if(!b||b.querySelector('.utRow'))return r;
   const row=document.createElement('div');row.className='srow utRow';
   row.innerHTML=`<div class="lbl">Arayüz teması<small>Pencereler, düğmeler, yuvalar, alt çubuk ve mini harita görünümü</small></div><div class="utSec">
-    <button data-uitema="otuken" class="${!utK()?'on':''}"><i style="background:linear-gradient(180deg,#33271c,#120d09);border:1px solid #765a3a"></i>Ötüken</button>
-    <button data-uitema="kahve" class="${CFG.uiTema==='kahve'?'on':''}"><i style="background:url(veri/uik/k_baslik.webp) center/100% 60% no-repeat,url(veri/uik/k_doku.webp) 0 0/40px;border:1px solid #c8a050"></i>Kahverengi</button>${UT.t2?`<button data-uitema="triumph2" class="${CFG.uiTema==='triumph2'?'on':''}"><i style="background:url(${UT.pv('k_baslik')}) center/100% 60% no-repeat,url(${UT.pv('k_doku')}) 0 0/40px;border:1px solid #9a9a8a"></i>Triumph2</button>${UT.anahtar()?`<button data-t2anahtar="sil" title="Bu tarayıcıdan anahtarı siler">Anahtarı sil</button>`:''}`:`<button data-t2anahtar="gir" title="Özel Triumph2 paketini bu tarayıcıda açar">Triumph2 anahtarı</button>`}</div>`;
+    <button data-uitema="otuken" class="${CFG.uiTema!=='kahve'?'on':''}"><i style="background:linear-gradient(180deg,#33271c,#120d09);border:1px solid #765a3a"></i>Ötüken</button>
+    <button data-uitema="kahve" class="${CFG.uiTema==='kahve'?'on':''}"><i style="background:${UT.u('k_baslik')} center/100% 60% no-repeat,${UT.u('k_doku')} 0 0/40px;border:1px solid #c8a050"></i>Kahverengi</button></div>`;
   const tabs=b.querySelector('.tabs');const host=tabs&&tabs.nextElementSibling||b;host.insertBefore(row,host.firstChild);}catch(e){console.warn('ut1',e);}return r;};}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-uitema]');if(!t)return;CFG.uiTema=t.dataset.uitema;try{saveCfg();}catch(_){}utUygula();
   document.querySelectorAll('[data-uitema]').forEach(b=>b.classList.toggle('on',b===t));try{AU.play('click');}catch(_){}});
@@ -149,7 +126,7 @@ ${H}#p-inv .ukYang::before{content:"";position:absolute;left:-8px;top:-5px;width
 `;document.head.appendChild(st);}
 function utBarKur(){if(document.getElementById('ukBar'))return;const dk=document.querySelector('.dock')||document.body;const b=document.createElement('div');b.id='ukBar';dk.insertBefore(b,dk.firstChild);
   const s=document.createElement('div');s.id='ukSol';s.innerHTML=`<div id="ukCer"><div class="lv"></div><div class="b b1" title="Can"><i></i></div><div class="b b2" title="SP"><i></i></div><div class="b b3" title="Tecrübe"><i></i></div></div><div id="ukToplar">${[0,1,2,3].map(()=>'<div class="t"><i></i></div>').join('')}</div>`;dk.appendChild(s);}
-setInterval(()=>{try{if(!utK()||typeof state==='undefined'||state!=='play'||!P){const s=document.getElementById('ukSol');if(s)s.style.display='none';return;}
+setInterval(()=>{try{if(CFG.uiTema!=='kahve'||typeof state==='undefined'||state!=='play'||!P){const s=document.getElementById('ukSol');if(s)s.style.display='none';return;}
   utBarKur();const s=document.getElementById('ukSol');s.style.display='';const mh=(typeof S!=='undefined'&&S.maxHp)||P.hp||1,mm=(typeof S!=='undefined'&&S.maxMp)||P.mp||1;
   const need=typeof expNeed==='function'?expNeed(P.lvl):1,ex=Math.max(0,Math.min(1,(P.exp||0)/Math.max(1,need)));const q=s.querySelectorAll('#ukCer .b i');
   q[0].style.width=Math.max(0,Math.min(100,P.hp/mh*100))+'%';q[1].style.width=Math.max(0,Math.min(100,P.mp/mm*100))+'%';q[2].style.width=(ex*100)+'%';
@@ -158,7 +135,7 @@ setInterval(()=>{try{if(!utK()||typeof state==='undefined'||state!=='play'||!P){
 }catch(e){}},150);
 // çanta: Yang satırı en alta, setin Yang çubuğu olarak
 {const ri=renderInv;renderInv=function(){const r=ri.apply(this,arguments);try{const b=document.getElementById('b-inv');if(!b)return r;b.querySelector('.ukYang')?.remove();
-  if(utK()){const y=document.createElement('div');y.className='ukYang';y.textContent=(typeof fmt==='function'?fmt(P.gold):P.gold)+' Yang';b.appendChild(y);}}catch(e){}return r;};}
+  if(CFG.uiTema==='kahve'){const y=document.createElement('div');y.className='ukYang';y.textContent=(typeof fmt==='function'?fmt(P.gold):P.gold)+' Yang';b.appendChild(y);}}catch(e){}return r;};}
 document.addEventListener('click',e=>{if(e.target.closest('[data-uitema]'))setTimeout(()=>{try{renderInv();}catch(_){}},0);});
 
 // ================= UT1 v10.77: KARAKTER PENCERESİ (setin düzeni) + CANLILIK =================
@@ -179,7 +156,7 @@ function utCharHtml(){const c=CLS[P.cls],need=expNeed(P.lvl),pc=Math.min(100,P.e
   h+=`</div><div class="ukC-tab">${[['durum','DURUM'],['beceri','BECERİ'],['duygu','DUYGULAR'],['gorev','GÖREVLER']].map(([k,n])=>`<button data-ukct="${k}" class="${UT.ct===k?'on':''}">${n}</button>`).join('')}</div></div>`;
   return h;}
 {const rc=renderChar;renderChar=function(){const r=rc.apply(this,arguments);try{const b=document.getElementById('b-char');if(!b)return r;b.querySelector('.ukC')?.remove();
-  if(utK()){b.insertAdjacentHTML('afterbegin',utCharHtml());}}catch(e){console.warn('ut char',e);}return r;};}
+  if(CFG.uiTema==='kahve'){b.insertAdjacentHTML('afterbegin',utCharHtml());}}catch(e){console.warn('ut char',e);}return r;};}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-ukct],[data-ukduygu]');if(!t)return;
   if(t.dataset.ukct){const k=t.dataset.ukct;if(k==='beceri'){togglePanel('skill');return;}if(k==='gorev'){togglePanel('quest');return;}UT.ct=k;try{AU.play('click');}catch(_){}renderChar();return;}
   const d=UT_DUYGU[+t.dataset.ukduygu];if(d&&P){try{ftext(P.x,P.y-90,d[0],'#ffffff',30);}catch(_){}try{log(`${P.name}: ${d[0]} ${d[1]}`,'sys');}catch(_){}try{AU.play('pick');}catch(_){}}});
@@ -245,7 +222,7 @@ ${H}.mini::before{opacity:0!important}
 ${H}.mini .mapwrap::after{inset:-16%!important;filter:drop-shadow(0 3px 6px #000c)}
 `;document.head.appendChild(st);}
 // canlılık: düşük can nabzı, dolu toplar, seviye atlama parlaması
-setInterval(()=>{try{if(!utK()||typeof state==='undefined'||state!=='play'||!P)return;const cer=document.getElementById('ukCer');if(!cer)return;
+setInterval(()=>{try{if(CFG.uiTema!=='kahve'||typeof state==='undefined'||state!=='play'||!P)return;const cer=document.getElementById('ukCer');if(!cer)return;
   cer.classList.toggle('dusuk',P.hp/Math.max(1,S.maxHp)<.3);const ts=document.querySelectorAll('#ukToplar .t');const need=expNeed(P.lvl),ex=Math.max(0,Math.min(1,P.exp/Math.max(1,need)));
   ts.forEach((t,i)=>t.classList.toggle('dolu',ex*4-i>=1));
   if(UT.svl!=null&&P.lvl>UT.svl){const tp=document.getElementById('ukToplar');tp.classList.remove('sv');void tp.offsetWidth;tp.classList.add('sv');setTimeout(()=>tp.classList.remove('sv'),1000);}UT.svl=P.lvl;}catch(e){}},300);
@@ -294,10 +271,10 @@ ${H}#menu>button[data-act="pause"],${H}#menu>button[data-act="settings"]{--mc:#6
 ${H}#menu>button .badge,${H}#menu>button [class*="badge"],${H}#menu>button>b,${H}#menu>button>i{z-index:3!important}
 `;document.head.appendChild(st);}
 // tuşa basınca yuva ışıması; açık pencerenin taşı parlar
-addEventListener('keydown',e=>{if(!utK()||typeof state==='undefined'||state!=='play')return;if(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+addEventListener('keydown',e=>{if(CFG.uiTema!=='kahve'||typeof state==='undefined'||state!=='play')return;if(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
   const m={Digit1:'s0',Digit2:'s1',Digit3:'s2',Digit4:'s3',KeyQ:'red',KeyE:'blue',F1:'f0',F2:'f1',F3:'f2',F4:'f3'}[e.code];if(!m)return;
   const s=document.querySelector(`#hotbar .slot[data-hot="${m}"]`)||[...document.querySelectorAll('#hotbar .slot')][['s0','s1','s2','s3','red','blue','f0','f1','f2','f3'].indexOf(m)];
   if(s){s.classList.add('ukBas');setTimeout(()=>s.classList.remove('ukBas'),140);}},true);
-setInterval(()=>{try{if(!utK())return;const map={char:'p-char',inv:'p-inv',skill:'p-skill',quest:'p-quest',social:'p-social'};
+setInterval(()=>{try{if(CFG.uiTema!=='kahve')return;const map={char:'p-char',inv:'p-inv',skill:'p-skill',quest:'p-quest',social:'p-social'};
   document.querySelectorAll('#menu>button[data-open]').forEach(b=>{const p=document.getElementById(map[b.dataset.open]);b.classList.toggle('ukAcik',!!(p&&!p.hidden));});
   document.querySelectorAll('#hotbar .slot').forEach(s=>{const c=s.querySelector('.cd');s.classList.toggle('cdOn',!!(c&&c.textContent.trim()));});}catch(e){}},250);
