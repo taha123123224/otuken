@@ -20,3 +20,8 @@ R1("try{GL.addEventListener('webglcontextlost',e=>{e.preventDefault();try{if(sta
 "try{GL.addEventListener('webglcontextlost',e=>{e.preventDefault();try{if(state==='play')save();}catch(_){}if(typeof MB!=='undefined'&&MB.on&&typeof mbLost==='function'&&mbLost())return;setTimeout(()=>location.reload(),600);},false);}catch(e){}")
 # 10.68.2: telefonda arazi boya tuvali piksel/kare 2'ye inebilir (880 karelik haritada 2640 yerine 1760 px: ~35 MB daha az)
 R1("PX=Math.max(3,Math.min(PX0,","PX=Math.max((typeof MB!=='undefined'&&MB.on&&!MB.tab)?2:3,Math.min(PX0,")
+# 10.68.5: telefonda/tablette köy yapı takımının sadeleştirilmiş sürümü (69 bin → 31 bin üçgen; evler ~%55 daha hafif)
+import re as _re
+_m=_re.search(r'<script src="veri/koy\.js\?v=([^"]*)"></script>',s)
+assert _m,('mobil','koy.js etiketi')
+s=s.replace(_m.group(0),'<script>document.write(\'<script src="veri/\'+((/iPhone|iPad|iPod|Android|Mobile|Tablet/i.test(navigator.userAgent)||(navigator.platform===\'MacIntel\'&&navigator.maxTouchPoints>1))?\'koy_m\':\'koy\')+\'.js?v='+_m.group(1)+'"><\\/script>\')</script>',1)

@@ -1,7 +1,7 @@
 {
-  "surum": "10.68.4",
-  "tarih": "2026-12-16T14:36:13.000Z",
-  "notlar": "Telefonda kapanma raporu: oyun kapanırsa sonraki açılışta son durum gösterilir; güncellemeler telefona anında gelir",
+  "surum": "10.68.5",
+  "tarih": "2026-12-16T15:32:18.000Z",
+  "notlar": "Telefon/tablet akıcılık: binekler, köy evleri ve arazi sadeleştirildi, uzak ağaçlar sade modelle, görüş mesafesi kısaldı; karedeki üçgen sayısı ~2,3 milyondan ~0,5 milyona",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2162618,
-      "sha256": "1f9eb4ad4a22ebf80c918ec658f18719bc1ebfc09dbdc778a5c999af15970acb"
+      "boyut": 2167588,
+      "sha256": "57042b1c6439a747d9f40df943632a5fc1729105a9b7828205edf0ecb23c7fad"
     },
     {
       "yol": "site/bg.webp",
@@ -594,6 +594,21 @@
       "yol": "ses/village3.ogg",
       "boyut": 1807292,
       "sha256": "ce3671075f7d8f1a5eb1695e459d0abfd785df9c152db2f6fef06ec59da64690"
+    },
+    {
+      "yol": "veri/koy_m.js",
+      "boyut": 2230162,
+      "sha256": "7229dd63811269686822ca20d51fbf8a1584caf0cc564961ab7fd9b22cb20953"
+    },
+    {
+      "yol": "veri/m_kaplan_m.glb",
+      "boyut": 2314444,
+      "sha256": "7f2137027a0620ec42c561e3b7248883d6219dc820661db164c1515bfd940009"
+    },
+    {
+      "yol": "veri/m_at_m.glb",
+      "boyut": 1877388,
+      "sha256": "5296244d441ea17dfda8668c99c0df010a1ecdab3eb62fb668f80c03d2bd86f6"
     }
   ],
   "not": "HP/SP barlarının sağ ucundaki gereksiz kapak süsü kaldırıldı"

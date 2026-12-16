@@ -16,15 +16,49 @@ MB.tab=MB.on&&Math.min(screen.width,screen.height)>=700;
 // HAFİFLİK KADEMESİ: telefon belleği yetmeyip oyun kapanırsa (dünya yüklenirken ya da ilk yarım dakikada)
 // bir sonraki açılışta kademe 1 artar (en fazla 4). Böylece oyun, o telefona sığan ayara kendiliğinden oturur.
 MB.lite=0;MB.dustu=0;
+if(MB.on){try{if(localStorage.getItem('mbLiteV')!=='2'){localStorage.setItem('mbLiteV','2');localStorage.removeItem('mbLite');localStorage.setItem('mbDurum','menu');MB.sifir=1;}}catch(e){}}
 if(MB.on){try{MB.lite=Math.max(0,Math.min(4,+(localStorage.getItem('mbLite')||0)));if(localStorage.getItem('mbDurum')==='yukleniyor'){MB.lite=Math.min(4,MB.lite+1);localStorage.setItem('mbLite',String(MB.lite));MB.dustu=1;}localStorage.setItem('mbDurum','menu');}catch(e){}}
 MB.cap=MB.tab?[1024,768,512,384,256][MB.lite]:[256,192,160,128,96][MB.lite];MB.dprCap=[1.3,1.15,1,.9,.8][MB.lite];MB.kucuk=0;
 // Telefonda belleği en çok yiyen efektler kapalı (gölge haritası ve gölge gölgelendiricileri, parlama, ortam gölgesi);
 // kademe yükseldikçe ot, bulut, hava ve parçacıklar da azalır.
-function mbCfg(){if(!MB.on)return;try{Object.assign(CFG,{shadows:false,bloom:false,ssao:false,rtgi:false,rays:false,autoRes:true});
+function mbCfg(){if(!MB.on)return;try{if(MB.sifir&&MB.lite===0){CFG.quality='orta';CFG.scale=1;}Object.assign(CFG,{shadows:false,bloom:false,ssao:false,rtgi:false,rays:false,autoRes:true,eqGlow:false});
   if(MB.lite>=1)Object.assign(CFG,{grass:false,clouds:false,weather:false,particles:Math.min(CFG.particles||.5,.45)});
   if(MB.lite>=2){CFG.quality='dusuk';CFG.scale=Math.min(CFG.scale||1,.75);}
   saveCfg();}catch(e){}}
 if(MB.on){mbCfg();setTimeout(mbCfg,0);}
+// TELEFONDA ÇİZİM YÜKÜ (ölçülen: iPhone 11'de karede 2,3 milyon üçgen, 1106 çizim → ekran kartı bağlamı koptu)
+// • görüş mesafesi kısa (sis aynı oranda yaklaşır), • binekler sadeleştirilmiş modelle (kaplan 89 bin → 24 bin üçgen,
+// at 62 bin → 21 bin), • arazi ağı telefonda iki karede bir köşe ile çizilir (dörtte bir üçgen), • yükseltme parıltısı kapalı.
+if(MB.on){try{if(typeof PF_FAR!=='undefined')Object.assign(PF_FAR,MB.tab?{dusuk:46,orta:54,yuksek:60,ultra:64,sinematik:68}:{dusuk:40,orta:48,yuksek:54,ultra:58,sinematik:62});
+  if(typeof PF_LOD!=='undefined')Object.assign(PF_LOD,MB.tab?{dusuk:20,orta:28,yuksek:34,ultra:40,sinematik:46}:{dusuk:16,orta:22,yuksek:26,ultra:30,sinematik:34});}catch(e){}
+  try{if(typeof BN_DEF!=='undefined')for(const k in BN_DEF){const d=BN_DEF[k];if(d&&(d.f==='m_kaplan.glb'||d.f==='m_at.glb'))d.f=d.f.replace('.glb','_m.glb');}}catch(e){}
+  try{const ts=tchSplit;tchSplit=function(){const r=ts.apply(this,arguments);try{mbTerrLod();}catch(e){console.warn('mb2 arazi lod',e);}return r;};}catch(e){}}
+if(MB.on){try{const ae=applyEnv;applyEnv=function(env,tx,tz){const r=ae.apply(this,arguments);try{if(typeof DGENV!=='undefined'&&env&&DGENV[env.z])return r;const F=(PF_FAR[CFG.quality]||48)+(MB.tab?14:10);
+  if(SC.fog){SC.fog.far=Math.min(SC.fog.far,F);SC.fog.near=Math.min(SC.fog.near,F*.5);}const nf=Math.round(F+8);if(CAM3.far!==nf){CAM3.far=nf;CAM3.updateProjectionMatrix();}}catch(e){}return r;};}catch(e){}}
+// Tekrarlı (instanced) modeller: ağır olanlar (örnek başına çok üçgen) yalnızca yakında çizilir. Her karede çizimden hemen
+// önce uygulanır; yalnızca burada gizlenenler yeniden açılır (oyunun kendi gizledikleri dokunulmaz).
+const MBI={list:[],t:0,sph:new THREE.Sphere()};
+function mbInstCull(){const now=performance.now();if(now-MBI.t>2500){MBI.t=now;const L=[];SC.traverse(o=>{if(o.isInstancedMesh&&o.count>0){const g=o.geometry;const tri=(g.index?g.index.count:(g.attributes.position?g.attributes.position.count:0))/3;
+    if(!o.boundingSphere&&o.computeBoundingSphere)o.computeBoundingSphere();if(!o.boundingSphere)return;L.push(o);o.userData.mbTri=tri;}});MBI.list=L;}
+  const cp=CAM3.position,far=CAM3.far,tab=MB.tab;
+  for(const o of MBI.list){const tri=o.userData.mbTri;const lim=tri>5000?(tab?44:32):tri>1500?(tab?54:42):tri>400?far*.85:far+10;
+    MBI.sph.copy(o.boundingSphere).applyMatrix4(o.matrixWorld);const d=MBI.sph.center.distanceTo(cp)-MBI.sph.radius;
+    if(d>lim){if(o.visible){o.visible=false;o.userData.mbH=1;}}else if(o.userData.mbH){o.userData.mbH=0;o.visible=true;}}}
+// Oyunda hazır duran uzak-sade model (LOD) sistemi telefonda açılır: kameradan uzak ağaç/çalı/kaya/köy parçaları
+// yükleme sırasında üretilmiş sade kopyayla çizilir, yakındakiler tam ayrıntıda kalır.
+MBI.lt=0;const _mbc=new THREE.Vector3();
+function mbLod(){const now=performance.now();if(now-MBI.lt<250||typeof LODX==='undefined'||!LODX.list)return;MBI.lt=now;const cp=CAM3.position,D=MB.tab?30:24;let f=0,l=0;
+  for(const im of LODX.list){const U=im.userData;if(!U.lodLow||!U.lodFull||!im.parent)continue;if(!im.boundingSphere&&im.computeBoundingSphere)im.computeBoundingSphere();if(!im.boundingSphere)continue;
+    MBI.sph.copy(im.boundingSphere).applyMatrix4(im.matrixWorld);const d=Math.hypot(MBI.sph.center.x-cp.x,MBI.sph.center.z-cp.z)-MBI.sph.radius;const g=d>D?U.lodLow:U.lodFull;if(im.geometry!==g)im.geometry=g;if(g===U.lodLow)l++;else f++;}
+  MBI.lod=[f,l];}
+if(MB.on){try{const r0=render;render=function(dt){try{if(typeof state!=='undefined'&&state==='play'){mbInstCull();mbLod();}}catch(e){}return r0.apply(this,arguments);};}catch(e){console.warn('mb2 render',e);}}
+function mbTerrLod(){if(typeof TCH==='undefined'||!TCH.parts)return;const HWn=MW+1;let n0=0,n1=0;
+  const lat=(a,b)=>{const L=[];for(let v=a;v<b;v+=2)L.push(v);L.push(b);return L;};
+  for(const m of TCH.parts){const g=m.geometry,bb=g.boundingBox;if(!bb||!g.index)continue;const x0=Math.round(bb.min.x),x1=Math.round(bb.max.x),y0=Math.round(bb.min.z),y1=Math.round(bb.max.z);
+    const xs=lat(x0,x1),ys=lat(y0,y1);const idx=new Uint32Array((xs.length-1)*(ys.length-1)*6);let k=0;
+    for(let j=0;j<ys.length-1;j++)for(let i=0;i<xs.length-1;i++){const a=ys[j]*HWn+xs[i],b=ys[j+1]*HWn+xs[i],c=ys[j+1]*HWn+xs[i+1],d=ys[j]*HWn+xs[i+1];idx[k++]=a;idx[k++]=b;idx[k++]=d;idx[k++]=b;idx[k++]=c;idx[k++]=d;}
+    n0+=g.index.count;n1+=k;g.setIndex(new THREE.BufferAttribute(idx,1));}
+  MB.terr=[n0/3,n1/3];}
 // Arazi boya tuvali bu sınıra göre boyutlanır (telefonda 3520 yerine 1760 piksel: ~50 MB daha az bellek)
 if(MB.on){try{R3.capabilities.maxTextureSize=Math.min(R3.capabilities.maxTextureSize,MB.tab?2816:2048);}catch(e){}}
 if(MB.on){try{const TP=THREE.Texture.prototype,d=Object.getOwnPropertyDescriptor(TP,'needsUpdate');
