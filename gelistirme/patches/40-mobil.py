@@ -13,4 +13,8 @@ R1('<meta name="viewport" content="width=device-width,initial-scale=1">','''<met
 <link rel="icon" type="image/png" href="pwa/favicon.png">''')
 # ilk açılışta mobilde orta ayar (güçlü telefonlarda da ısınmayı/pil tüketimini önler), çözünürlük mobilde netlik için daha yüksek tavanla
 R1("if(has)return;const q=['dusuk','orta','orta','yuksek','yuksek'][HWI.tier];","if(has)return;const q=(typeof MB!=='undefined'&&MB.on)?'orta':['dusuk','orta','orta','yuksek','yuksek'][HWI.tier];")
-R1("const dpr=window.devicePixelRatio||1,cap=","const dpr=window.devicePixelRatio||1,cap=(typeof MB!=='undefined'&&MB.on)?(CFG.quality==='dusuk'?1.25:CFG.quality==='orta'?1.6:2):")
+R1("const dpr=window.devicePixelRatio||1,cap=","const dpr=window.devicePixelRatio||1,cap=(typeof MB!=='undefined'&&MB.on)?(CFG.quality==='dusuk'?1.1:CFG.quality==='orta'?1.35:1.6):")
+# 10.68.1: iPhone'da bellek taşması → WebGL bağlamı kaybı → sonsuz yeniden yükleme döngüsü düzeltmesi.
+# Mobilde bağlam kaybolursa kalite bir kademe düşürülüp kaydedilir; kısa sürede 3. kez olursa yeniden yüklemek yerine uyarı gösterilir.
+R1("try{GL.addEventListener('webglcontextlost',e=>{e.preventDefault();try{if(state==='play')save();}catch(_){}setTimeout(()=>location.reload(),600);},false);}catch(e){}",
+"try{GL.addEventListener('webglcontextlost',e=>{e.preventDefault();try{if(state==='play')save();}catch(_){}if(typeof MB!=='undefined'&&MB.on&&typeof mbLost==='function'&&mbLost())return;setTimeout(()=>location.reload(),600);},false);}catch(e){}")

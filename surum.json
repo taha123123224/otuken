@@ -1,7 +1,7 @@
 {
-  "surum": "10.68.0",
-  "tarih": "2026-12-16T12:28:28.000Z",
-  "notlar": "Mobil destek: Android ve iPhone'da ana ekrana ekleyip uygulama gibi tam ekran oynama; kayan analog çubuk, Saldır/beceri/iksir düğmeleri, kamera sürükleme, mobil arayüz ve kalite ayarı",
+  "surum": "10.68.1",
+  "tarih": "2026-12-16T12:47:41.000Z",
+  "notlar": "iPhone'da oyunun açılıp tekrar başa dönmesi düzeltildi: mobilde dokular küçültülerek bellek kullanımı düşürüldü, bellek taşarsa grafik kendiliğinden düşürülür",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2150286,
-      "sha256": "677e0b155afa7ba0ff18328cf6264f42981745f0f4b9cb9c70301bc7eb925b87"
+      "boyut": 2152912,
+      "sha256": "9b9d1342d2fa71a4620b6703dd2e84d128023ab032cb2cbd1dd24f15092e0575"
     },
     {
       "yol": "site/bg.webp",

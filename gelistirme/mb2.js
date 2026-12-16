@@ -7,6 +7,17 @@ const MB=(()=>{const ua=navigator.userAgent||'';const ios=/iPhone|iPad|iPod/.tes
   const and=/Android/i.test(ua);const on=(ios||and||/Mobile|Tablet/i.test(ua))&&(navigator.maxTouchPoints>0||'ontouchstart' in window);
   const sa=(()=>{try{return matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}catch(e){return false;}})();
   return {on,ios,and,sa,inst:null,jz:null};})();
+// Telefonların ekran kartı belleği sınırlı: dokular yüklenirken en fazla 512 piksele (tablette 1024) küçültülür.
+// Telefon ekranında fark edilmez, bellek kullanımı ~4 kat düşer; iPhone'da bellek taşıp oyunun baştan açılmasını önler.
+const Q_ORDER0=['dusuk','orta','yuksek','ultra','sinematik'];
+MB.tab=MB.on&&Math.min(screen.width,screen.height)>=700;
+if(MB.on){try{R3.capabilities.maxTextureSize=Math.min(R3.capabilities.maxTextureSize,MB.tab?1024:512);}catch(e){}}
+function mbLost(){let n=0;try{const k=JSON.parse(sessionStorage.getItem('mbKayip')||'{}');n=(Date.now()-(k.t||0)<120000?k.n||0:0)+1;sessionStorage.setItem('mbKayip',JSON.stringify({n,t:Date.now()}));}catch(e){}
+  try{const i=Q_ORDER.indexOf(CFG.quality);const q=i>0?Q_ORDER[i-1]:'dusuk';if(PRESETS[q])Object.assign(CFG,PRESETS[q]);CFG.quality=q;CFG.scale=Math.min(CFG.scale||1,q==='dusuk'?.6:.75);CFG.autoRes=true;saveCfg();}catch(e){}
+  if(n>=3){try{const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:#0b0806f2;color:#f2dca8;font:600 16px sans-serif;text-align:center;padding:28px';
+      d.innerHTML='Telefonun belleği bu ayarlar için yetmedi.<br>Grafik en düşüğe alındı.<br><br><button style="padding:12px 22px;border-radius:10px;border:1px solid #e8c27a;background:#6a3e12;color:#fff6dc;font:700 15px sans-serif">Tekrar dene</button>';
+      d.querySelector('button').onclick=()=>{try{sessionStorage.removeItem('mbKayip');}catch(e){}location.reload();};document.body.appendChild(d);}catch(e){}return true;}
+  return false;}
 if(MB.on){const de=document.documentElement;de.classList.add('mob');if(MB.ios)de.classList.add('ios');if(MB.and)de.classList.add('android');if(MB.sa)de.classList.add('pwa');
   try{hwShow=function(){};}catch(e){}}
 // servis çalışanı (ana ekrana eklenebilmesi için) — masaüstünde de zararsız
@@ -177,7 +188,14 @@ function mbBuild(){if(!MB.on||MB.built)return;const hud=$('#hud');if(!hud)return
 
 function mbNearNpc(){if(!P)return null;try{return NPCS.concat(GATES).find(n=>hyp(n.x-P.x,n.y-P.y)<95)||null;}catch(e){return null;}}
 function mbNearMob(){if(!P)return null;let best=null,bd=420;try{for(const m of mobs){if(!m||m.dead||m.hp<=0)continue;const d=hyp(m.x-P.x,m.y-P.y);if(d<bd){bd=d;best=m;}}}catch(e){}return best;}
-function mb2Tick(){if(!MB.on)return;const play=state==='play';document.documentElement.classList.toggle('mbPlay',play);
+// iPhone belleği taşınca sekmeyi hiç uyarmadan kapatıp yeniden açar: dünya yüklenirken ya da oyunun ilk
+// yarım dakikasında kapanmışsa bir sonraki açılışta kalite kendiliğinden bir kademe düşer (döngüye girmez).
+MB.ok=0;MB.durumYaz=v=>{try{localStorage.setItem('mbDurum',v);}catch(e){}};
+if(MB.on){try{if(localStorage.getItem('mbDurum')==='yukleniyor'){const i=Q_ORDER0.indexOf(CFG.quality);const q=i>0?Q_ORDER0[i-1]:'dusuk';if(PRESETS[q])Object.assign(CFG,PRESETS[q]);CFG.quality=q;
+      CFG.scale=Math.min(CFG.scale||1,q==='dusuk'?.6:.75);CFG.autoRes=true;saveCfg();MB.dustu=q;}localStorage.setItem('mbDurum','menu');}catch(e){}}
+function mb2Tick(){if(!MB.on)return;const play=state==='play';
+  if(state==='loading'||play){if(!MB.yk){MB.yk=1;MB.durumYaz('yukleniyor');}}
+  if(play&&!paused){MB.ok+=.2;if(MB.ok>30&&MB.yk!==2){MB.yk=2;MB.durumYaz('tamam');if(MB.dustu)try{log('Telefonun belleği için grafik "'+MB.dustu+'" ayarına alındı.','sys');}catch(e){}}}document.documentElement.classList.toggle('mbPlay',play);
   const t=$('#mbTalk');if(t){const n=play&&!paused&&mbNearNpc();t.hidden=!n;}
   if(MB.and&&play&&!MB.fsTried)mbFull();}
 // Android tarayıcıda (yüklenmemişken) ilk dokunuşta tam ekran + yatay kilit
