@@ -227,3 +227,54 @@ setInterval(()=>{try{if(CFG.uiTema!=='kahve'||typeof state==='undefined'||state!
   ts.forEach((t,i)=>t.classList.toggle('dolu',ex*4-i>=1));
   if(UT.svl!=null&&P.lvl>UT.svl){const tp=document.getElementById('ukToplar');tp.classList.remove('sv');void tp.offsetWidth;tp.classList.add('sv');setTimeout(()=>tp.classList.remove('sv'),1000);}UT.svl=P.lvl;}catch(e){}},300);
 document.addEventListener('click',e=>{if(e.target.closest('[data-uitema]'))setTimeout(()=>{try{renderChar();}catch(_){}},0);});
+
+// ================= UT1 v10.78: GÖREV ÇUBUĞU v2 — temiz yuvalar, renkli menü taşları =================
+{const u=UT.u,H='html.uik body:not(#_u1):not(#_u2):not(#_u3) ';const st=document.createElement('style');st.textContent=`
+${H}#hotbar{gap:3px!important;align-items:center!important;bottom:9px!important}
+${H}#hotbar .slot{position:relative!important;width:40px!important;height:40px!important;padding:0!important;overflow:visible!important;
+  background:radial-gradient(circle at 50% 35%,#2a1f16,#0c0806 75%)!important;border:0!important;border-radius:6px!important;box-shadow:inset 0 0 6px #000,0 2px 4px #000c!important}
+${H}#hotbar .slot>img{position:absolute!important;inset:3px!important;width:34px!important;height:34px!important;border-radius:4px!important;object-fit:cover!important;margin:0!important;z-index:1}
+${H}#hotbar .slot::after{content:""!important;display:block!important;position:absolute!important;inset:-2px!important;background:${u('k_cer2')} center/100% 100% no-repeat!important;z-index:2!important;pointer-events:none!important;opacity:1!important;border:0!important;box-shadow:none!important}
+${H}#hotbar .slot[data-hot^="s"]::after{background-image:${u('k_cer5')}!important}
+${H}#hotbar .slot::before{display:none!important}
+${H}#hotbar .slot.off>img{filter:grayscale(.85) brightness(.45)!important}
+${H}#hotbar .slot .key{position:absolute!important;left:-4px!important;top:-6px!important;right:auto!important;bottom:auto!important;z-index:4!important;min-width:15px!important;height:15px!important;padding:0 3px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;border-radius:8px!important;background:radial-gradient(circle at 50% 30%,#5a3a1a,#1a0f06)!important;border:1px solid #d8aa5c!important;
+  font:700 9px/1 'Alegreya Sans',sans-serif!important;color:#ffe6a8!important;box-shadow:0 1px 3px #000!important;text-shadow:none!important}
+${H}#hotbar .slot .lv{position:absolute!important;right:2px!important;bottom:1px!important;left:auto!important;top:auto!important;z-index:4!important;font:800 10px/1 'Alegreya Sans',sans-serif!important;color:#ffd77a!important;
+  text-shadow:0 0 3px #000,0 1px 1px #000!important;background:none!important;border:0!important;padding:0!important}
+${H}#hotbar .slot.off .lv{display:none!important}
+${H}#hotbar .slot .cnt{position:absolute!important;right:2px!important;bottom:1px!important;z-index:4!important;font:800 10px/1 'Alegreya Sans'!important;color:#fff!important;text-shadow:0 0 3px #000,0 1px 1px #000!important;background:none!important}
+${H}#hotbar .slot .cd{position:absolute!important;inset:3px!important;z-index:3!important;border-radius:4px!important}
+${H}#hotbar .sep{display:block!important;width:2px!important;height:30px!important;margin:0 7px!important;background:linear-gradient(180deg,transparent,#d8aa5c,transparent)!important;opacity:.7;border:0!important}
+${H}#hotbar .slot:not(.off):not(.cdOn)[data-hot^="s"]>img{animation:ukHazir 2.6s ease-in-out infinite}
+${H}#hotbar .slot.ukBas{transform:translateY(2px) scale(.94)!important}
+${H}#hotbar .slot.ukBas::after{filter:brightness(1.9) drop-shadow(0 0 8px #ffd06a)!important}
+${H}#hotbar .slot:hover{transform:translateY(-2px)!important}
+@media (max-width:1440px){${H}#hotbar .slot{width:36px!important;height:36px!important}${H}#hotbar .slot>img{width:30px!important;height:30px!important}${H}#hotbar .sep{margin:0 4px!important}${H}#menu>button{width:32px!important;height:32px!important;border-radius:7px!important}${H}#menu>button svg{width:18px!important;height:18px!important}${H}#menu{gap:3px!important}${H}#hotbar{left:calc(50% - 30px)!important}}
+@keyframes ukHazir{0%,100%{filter:none}50%{filter:brightness(1.18) saturate(1.15)}}
+/* menü taşları: her biri kendi renginde */
+${H}#menu{gap:5px!important;bottom:10px!important;right:12px!important}
+${H}#menu>button{--mc:#b07a3a;position:relative!important;width:38px!important;height:38px!important;padding:0!important;display:grid!important;place-items:center!important;border-radius:9px!important;
+  background:radial-gradient(circle at 50% 28%,color-mix(in srgb,var(--mc) 70%,#fff 10%) 0%,color-mix(in srgb,var(--mc) 55%,#000) 48%,color-mix(in srgb,var(--mc) 25%,#000) 100%)!important;
+  border:1px solid #d8aa5c!important;box-shadow:inset 0 1px 0 #ffffff55,inset 0 -3px 6px #0009,0 0 0 1px #000,0 3px 6px #000b!important;transition:transform .14s,box-shadow .2s,filter .2s!important}
+${H}#menu>button::before{content:""!important;display:block!important;position:absolute!important;left:4px!important;right:4px!important;top:3px!important;height:40%!important;border-radius:6px 6px 40% 40%!important;background:linear-gradient(180deg,#ffffff40,transparent)!important;pointer-events:none!important;opacity:1!important}
+${H}#menu>button svg,${H}#menu>button img{width:21px!important;height:21px!important;filter:drop-shadow(0 1px 1px #000)!important;position:relative;z-index:1}
+${H}#menu>button svg *{fill:#fff4dc!important;stroke:none!important}
+${H}#menu>button:hover{transform:translateY(-4px)!important;box-shadow:inset 0 1px 0 #ffffff66,inset 0 -3px 6px #0009,0 0 0 1px #000,0 6px 10px #000c,0 0 14px var(--mc)!important;filter:brightness(1.15)!important}
+${H}#menu>button.on,${H}#menu>button.ukAcik{box-shadow:inset 0 1px 0 #ffffff66,0 0 0 1px #000,0 0 0 2px var(--mc),0 0 16px var(--mc)!important;animation:ukTas 2.2s ease-in-out infinite}
+@keyframes ukTas{50%{filter:brightness(1.22)}}
+${H}#menu>button[data-open="char"]{--mc:#c0392b}${H}#menu>button[data-open="inv"]{--mc:#c07a2a}${H}#menu>button[data-open="skill"]{--mc:#8e5cd8}
+${H}#menu>button[data-open="quest"]{--mc:#d4a017}${H}#menu>button[data-open="social"]{--mc:#2a9d8f}${H}#menu>button[data-act="map"]{--mc:#4f9d3a}
+${H}#menu>button[data-act="mount"]{--mc:#a0522d}${H}#menu>button[data-act="chat"]{--mc:#3a86c8}${H}#menu>button[data-act="help"]{--mc:#1fb5c9}
+${H}#menu>button[data-act="pause"],${H}#menu>button[data-act="settings"]{--mc:#6f7c8c}
+${H}#menu>button .badge,${H}#menu>button [class*="badge"],${H}#menu>button>b,${H}#menu>button>i{z-index:3!important}
+`;document.head.appendChild(st);}
+// tuşa basınca yuva ışıması; açık pencerenin taşı parlar
+addEventListener('keydown',e=>{if(CFG.uiTema!=='kahve'||typeof state==='undefined'||state!=='play')return;if(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+  const m={Digit1:'s0',Digit2:'s1',Digit3:'s2',Digit4:'s3',KeyQ:'red',KeyE:'blue',F1:'f0',F2:'f1',F3:'f2',F4:'f3'}[e.code];if(!m)return;
+  const s=document.querySelector(`#hotbar .slot[data-hot="${m}"]`)||[...document.querySelectorAll('#hotbar .slot')][['s0','s1','s2','s3','red','blue','f0','f1','f2','f3'].indexOf(m)];
+  if(s){s.classList.add('ukBas');setTimeout(()=>s.classList.remove('ukBas'),140);}},true);
+setInterval(()=>{try{if(CFG.uiTema!=='kahve')return;const map={char:'p-char',inv:'p-inv',skill:'p-skill',quest:'p-quest',social:'p-social'};
+  document.querySelectorAll('#menu>button[data-open]').forEach(b=>{const p=document.getElementById(map[b.dataset.open]);b.classList.toggle('ukAcik',!!(p&&!p.hidden));});
+  document.querySelectorAll('#hotbar .slot').forEach(s=>{const c=s.querySelector('.cd');s.classList.toggle('cdOn',!!(c&&c.textContent.trim()));});}catch(e){}},250);
