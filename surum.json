@@ -1,7 +1,7 @@
 {
-  "surum": "10.68.2",
-  "tarih": "2026-12-16T13:55:24.000Z",
-  "notlar": "iPhone'da şehre girince oyundan atma düzeltildi: telefonda doku belleği 475 MB'tan 160 MB'a indirildi, arazi tuvali küçültüldü",
+  "surum": "10.68.3",
+  "tarih": "2026-12-16T14:26:40.000Z",
+  "notlar": "Telefon bellek düzeltmesi: gölge/parlama kapalı, dokular 256 px, gölgelendirici sayısı 494'ten 315'e, arazi kopyası serbest; kapanırsa kendiliğinden daha hafif kademeye iner",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2154911,
-      "sha256": "0167eca9326b15a2884bf1eec8cf08c94b18d97aecc2a9d92f5f3a969285133f"
+      "boyut": 2156506,
+      "sha256": "b42846d6279c1153eca0048762a3621e00766430a81b7a7e5b1f54b69f4ce96c"
     },
     {
       "yol": "site/bg.webp",

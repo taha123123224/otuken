@@ -13,7 +13,18 @@ const Q_ORDER0=['dusuk','orta','yuksek','ultra','sinematik'];
 MB.tab=MB.on&&Math.min(screen.width,screen.height)>=700;
 // three.js en büyük doku boyunu açılışta sakladığı için (capabilities değişikliği işe yaramaz) küçültme, doku
 // yüklemeye işaretlendiği anda yapılır: resim/tuval/ImageBitmap 512 pikselden büyükse küçük bir tuvale çizilip onunla değiştirilir.
-MB.cap=MB.tab?1024:384;MB.kucuk=0;
+// HAFİFLİK KADEMESİ: telefon belleği yetmeyip oyun kapanırsa (dünya yüklenirken ya da ilk yarım dakikada)
+// bir sonraki açılışta kademe 1 artar (en fazla 4). Böylece oyun, o telefona sığan ayara kendiliğinden oturur.
+MB.lite=0;MB.dustu=0;
+if(MB.on){try{MB.lite=Math.max(0,Math.min(4,+(localStorage.getItem('mbLite')||0)));if(localStorage.getItem('mbDurum')==='yukleniyor'){MB.lite=Math.min(4,MB.lite+1);localStorage.setItem('mbLite',String(MB.lite));MB.dustu=1;}localStorage.setItem('mbDurum','menu');}catch(e){}}
+MB.cap=MB.tab?[1024,768,512,384,256][MB.lite]:[256,192,160,128,96][MB.lite];MB.dprCap=[1.3,1.15,1,.9,.8][MB.lite];MB.kucuk=0;
+// Telefonda belleği en çok yiyen efektler kapalı (gölge haritası ve gölge gölgelendiricileri, parlama, ortam gölgesi);
+// kademe yükseldikçe ot, bulut, hava ve parçacıklar da azalır.
+function mbCfg(){if(!MB.on)return;try{Object.assign(CFG,{shadows:false,bloom:false,ssao:false,rtgi:false,rays:false,autoRes:true});
+  if(MB.lite>=1)Object.assign(CFG,{grass:false,clouds:false,weather:false,particles:Math.min(CFG.particles||.5,.45)});
+  if(MB.lite>=2){CFG.quality='dusuk';CFG.scale=Math.min(CFG.scale||1,.75);}
+  saveCfg();}catch(e){}}
+if(MB.on){mbCfg();setTimeout(mbCfg,0);}
 // Arazi boya tuvali bu sınıra göre boyutlanır (telefonda 3520 yerine 1760 piksel: ~50 MB daha az bellek)
 if(MB.on){try{R3.capabilities.maxTextureSize=Math.min(R3.capabilities.maxTextureSize,MB.tab?2816:2048);}catch(e){}}
 if(MB.on){try{const TP=THREE.Texture.prototype,d=Object.getOwnPropertyDescriptor(TP,'needsUpdate');
@@ -25,7 +36,7 @@ function mbShrink(t){if(t.isDataTexture||t.isCompressedTexture||t.isDepthTexture
   if(t.isCanvasTexture&&typeof HTMLCanvasElement!=='undefined'&&im instanceof HTMLCanvasElement)return;// canlı çizilen tuvaller (yazılar, haritalar) olduğu gibi kalır
   const f=C/Math.max(w,h),nw=Math.max(1,Math.round(w*f)),nh=Math.max(1,Math.round(h*f));const c=document.createElement('canvas');c.width=nw;c.height=nh;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,0,0,nw,nh);
   t.image=c;t._mbk=1;MB.kucuk++;}
-function mbLost(){let n=0;try{const k=JSON.parse(sessionStorage.getItem('mbKayip')||'{}');n=(Date.now()-(k.t||0)<120000?k.n||0:0)+1;sessionStorage.setItem('mbKayip',JSON.stringify({n,t:Date.now()}));}catch(e){}
+function mbLost(){try{const l=Math.min(4,(+(localStorage.getItem('mbLite')||0))+1);localStorage.setItem('mbLite',String(l));localStorage.setItem('mbDurum','menu');}catch(e){}let n=0;try{const k=JSON.parse(sessionStorage.getItem('mbKayip')||'{}');n=(Date.now()-(k.t||0)<120000?k.n||0:0)+1;sessionStorage.setItem('mbKayip',JSON.stringify({n,t:Date.now()}));}catch(e){}
   try{const i=Q_ORDER.indexOf(CFG.quality);const q=i>0?Q_ORDER[i-1]:'dusuk';if(PRESETS[q])Object.assign(CFG,PRESETS[q]);CFG.quality=q;CFG.scale=Math.min(CFG.scale||1,q==='dusuk'?.6:.75);CFG.autoRes=true;saveCfg();}catch(e){}
   if(n>=3){try{const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:#0b0806f2;color:#f2dca8;font:600 16px sans-serif;text-align:center;padding:28px';
       d.innerHTML='Telefonun belleği bu ayarlar için yetmedi.<br>Grafik en düşüğe alındı.<br><br><button style="padding:12px 22px;border-radius:10px;border:1px solid #e8c27a;background:#6a3e12;color:#fff6dc;font:700 15px sans-serif">Tekrar dene</button>';
@@ -199,16 +210,18 @@ function mbBuild(){if(!MB.on||MB.built)return;const hud=$('#hud');if(!hud)return
   const cend=e=>{if(e.pointerId===cid||cid===-1)cid=null;};addEventListener('pointerup',cend,true);addEventListener('pointercancel',cend,true);
   setInterval(mb2Tick,200);}
 
+// Arazi ağı ekran kartına yüklendikten ve parçalara bölündükten sonra işlemcideki kopyası (~60 MB) telefonda serbest bırakılır.
+function mbFreeTerrain(){try{if(typeof TMESH==='undefined'||!TMESH||typeof TCH==='undefined'||!TCH.n)return;let b=0;
+  const free=a=>{if(a&&a.array&&a.array.length>4096){b+=a.array.byteLength;a.array=new a.array.constructor(0);}};
+  const g=TMESH.geometry;for(const k in g.attributes)free(g.attributes[k]);free(g.index);for(const m of TCH.parts)if(m.geometry)free(m.geometry.index);MB.freed=b;}catch(e){console.warn('mb2 arazi',e);}}
 function mbNearNpc(){if(!P)return null;try{return NPCS.concat(GATES).find(n=>hyp(n.x-P.x,n.y-P.y)<95)||null;}catch(e){return null;}}
 function mbNearMob(){if(!P)return null;let best=null,bd=420;try{for(const m of mobs){if(!m||m.dead||m.hp<=0)continue;const d=hyp(m.x-P.x,m.y-P.y);if(d<bd){bd=d;best=m;}}}catch(e){}return best;}
 // iPhone belleği taşınca sekmeyi hiç uyarmadan kapatıp yeniden açar: dünya yüklenirken ya da oyunun ilk
 // yarım dakikasında kapanmışsa bir sonraki açılışta kalite kendiliğinden bir kademe düşer (döngüye girmez).
 MB.ok=0;MB.durumYaz=v=>{try{localStorage.setItem('mbDurum',v);}catch(e){}};
-if(MB.on){try{if(localStorage.getItem('mbDurum')==='yukleniyor'){const i=Q_ORDER0.indexOf(CFG.quality);const q=i>0?Q_ORDER0[i-1]:'dusuk';if(PRESETS[q])Object.assign(CFG,PRESETS[q]);CFG.quality=q;
-      CFG.scale=Math.min(CFG.scale||1,q==='dusuk'?.6:.75);CFG.autoRes=true;saveCfg();MB.dustu=q;}localStorage.setItem('mbDurum','menu');}catch(e){}}
 function mb2Tick(){if(!MB.on)return;const play=state==='play';
   if(state==='loading'||play){if(!MB.yk){MB.yk=1;MB.durumYaz('yukleniyor');}}
-  if(play&&!paused){MB.ok+=.2;if(MB.ok>30&&MB.yk!==2){MB.yk=2;MB.durumYaz('tamam');if(MB.dustu)try{log('Telefonun belleği için grafik "'+MB.dustu+'" ayarına alındı.','sys');}catch(e){}}}document.documentElement.classList.toggle('mbPlay',play);
+  if(play&&!paused){MB.ok+=.2;if(MB.ok>12&&!MB.tf){MB.tf=1;mbFreeTerrain();}if(MB.ok>30&&MB.yk!==2){MB.yk=2;MB.durumYaz('tamam');if(MB.lite)try{log('Telefonun belleğine göre hafif grafik kademesi: '+MB.lite+'/4.','sys');}catch(e){}}}document.documentElement.classList.toggle('mbPlay',play);
   const t=$('#mbTalk');if(t){const n=play&&!paused&&mbNearNpc();t.hidden=!n;}
   if(MB.and&&play&&!MB.fsTried)mbFull();}
 // Android tarayıcıda (yüklenmemişken) ilk dokunuşta tam ekran + yatay kilit
