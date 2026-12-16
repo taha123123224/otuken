@@ -93,3 +93,6 @@ TRIPO AI İLE ÜRETİLEN MODELLER (10.29.0)
   NOT: Ücretsiz planda üretilen çıktılar Tripo koşullarına göre ticari kullanıma açık değildir. Oyun ticari olarak
   yayınlanmadan önce bu modeller ücretli (Pro) planda yeniden üretilmeli/dışa aktarılmalıdır.
 
+
+ARAYÜZ TEMASI
+- Kahverengi arayüz teması (veri/uik/*.webp): oyun sahibinin kendi kullanım izni olan "New Style Metin2 UI Set" tasarım setinden çıkarılan parçalar.
