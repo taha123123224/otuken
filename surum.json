@@ -1,7 +1,7 @@
 {
-  "surum": "10.71.0",
-  "tarih": "2026-12-16T21:10:00.000Z",
-  "notlar": "Bölüm sistemi: dünya 5 bölüme ayrıldı. Seviye ve başarı şartlarıyla açılan bölümler, sınırda mühür duvarı ve bölüm kapısı tabelaları, açılış tanıtım ekranı, haritada kilitli bölümler ve Bölümler paneli.",
+  "surum": "10.72.0",
+  "tarih": "2026-12-16T22:05:00.000Z",
+  "notlar": "Bölümler artık ayrı haritalar: diğer bölümler görünmez, aralarında yürünmez; her kasabadaki Bölüm Kapısı ile yükleme ekranlı ışınlanma. Harita ve mini harita yalnızca bulunduğun bölümü gösterir.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2228775,
-      "sha256": "8c243f14ecccf6b578686fd813063712c8a9cabcc50156799810e605b5312879"
+      "boyut": 2234349,
+      "sha256": "62813b31804cdb7847306e361d19ba73ff8dc0498b0e6043c7088ef8f7095475"
     },
     {
       "yol": "site/bg.webp",

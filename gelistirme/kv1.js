@@ -36,8 +36,9 @@ const KV_SEC=[
   `<h3>Harita</h3><p>${KV_K('M')} büyük haritayı açar: bölgeler, seviye aralıkları, patronlar, metinler ve zindanlar işaretlidir.</p>
    <h3>Bölgeler</h3><p>Yongan Köyü güvenli bölgedir. Çevresindeki halkalar giderek zorlaşır: <b>Bambu Ormanı</b> (Sv. 1–10), <b>Derin Orman</b> (10–22), <b>Kızıl Vadi</b> (25–38), <b>Buzul Dağları</b> (40+) ve dış halkadaki uzak diyarlar.</p>
    <h3>Işınlayıcı ve kanallar</h3><p>Köydeki <b>Işınlayıcı</b> seni açtığın bölgelere götürür. Oyuna girerken kanal seçersin (CH1–CH4); yalnızca aynı kanaldaki oyuncuları görürsün.</p>
-   <h3>Bölümler</h3><p>Ötüken beş bölüme ayrılır: <b>Yongan Vadisi</b> (Sv. 1–15), <b>Derin Orman</b> (15–25), <b>Kızıl Vadi</b> (25–40), <b>Buzul Dağları</b> (40–55) ve <b>Uzak Diyarlar</b> (55+). Kilitli bir bölümün sınırında parlayan bir mühür duvarı durur. Bölümü açmak için gereken seviyeye ulaş, bir önceki bölümde yeterince canavar yen ve metin taşı kır. Şartlar tamamlanınca bölüm kendiliğinden açılır.</p>
-   <div class="kvnot">Haritada (${KV_K('M')}) <b>Bölümler</b> düğmesiyle her bölüme göz at: bölgeleri, canlıları ve şartlardaki ilerlemeni gör.</div>`],
+   <h3>Bölümler: ayrı haritalar</h3><p>Ötüken beş ayrı haritaya bölünür: <b>Yongan Vadisi</b> (Sv. 1–15), <b>Derin Orman</b> (15–25), <b>Kızıl Vadi</b> (25–40), <b>Buzul Dağları</b> (40–55) ve <b>Uzak Diyarlar</b> (55+). Bir bölümdeyken diğerleri görünmez ve aralarında yürünmez. Her bölümün kasabasındaki <b>Bölüm Kapısı</b>'na girip ${KV_K('F')} ile açık bir bölüme ışınlanırsın.</p>
+   <p>Yeni bir bölümü açmak için gereken seviyeye ulaş, bulunduğun bölümde yeterince canavar yen ve metin taşı kır. Şartlar tamamlanınca bölüm kendiliğinden açılır.</p>
+   <div class="kvnot">Haritada (${KV_K('M')}) <b>Bölümler</b> düğmesiyle her bölüme göz at: bölgeleri, canlıları ve şartlardaki ilerlemen.</div>`],
  ['tic','Ticaret, Pazar ve Market','<path d="M4 9.5l1.6-4.5h12.8L20 9.5M4 9.5h16M4 9.5v10h16v-10M9 19.5v-5h6v5"/>',
   `<h3>Tüccarlar</h3><p>Bakkal ve tüccarlar iksir ve malzeme satar, ganimetini alır.</p>
    <h3>Pazar tezgâhı</h3><p>Kendi tezgâhını kur, eşyalarını fiyatla; tezgâh <b>24 saat</b> açık kalır, sen oyunda olmasan da satış sürer. Kazancını tezgâhtan topla.</p>
@@ -116,7 +117,7 @@ const KV_TUR=[
  {t:'Becerilerin',d:`${KV_K('K')} ile beceri penceresini aç; beceri puanlarını buradan dağıtırsın.`,el:'[data-open="skill"]',ok:()=>kvAcik('p-skill')},
  {t:'İlk saldırı',d:`Bir yaratığa tıkla ya da ${KV_K('Boşluk')}'a bas. Beceriler ${KV_K('1')}–${KV_K('4')} tuşlarında.`,el:'#hotbar',ok:s=>P&&(P.exp!==s.exp||P.lvl!==s.lvl)},
  {t:'İksir iç',d:`Can azalınca ${KV_K('Q')} kırmızı iksiri içer. Bir kez dene.`,el:'[data-hot="red"]',ok:s=>KV.q>s.q},
- {t:'Haritayı aç',d:`${KV_K('M')} ile büyük haritaya bak: bölgeler ve seviyeleri orada.`,el:'[data-act="map"]',ok:()=>{const b=document.getElementById('bigmap');return !!(b&&!b.hidden);}},
+ {t:'Haritayı aç',d:`${KV_K('M')} ile büyük haritaya bak: bölgeler ve seviyeleri orada.`,el:'[data-act="map"]',ok:()=>typeof MP2!=='undefined'&&!!MP2.open},
  {t:'Görev al',d:`Başında <b>!</b> olan bir NPC'nin yanına git ve ${KV_K('F')} ile konuş.`,ok:()=>kvAcik('p-npc')},
  {t:'Hazırsın!',d:`Kılavuzu her zaman alt menüdeki <b>?</b> simgesinden ya da ${KV_K('/')} ile açabilirsin. İyi avlar, Alp!`,son:1}];
 function kvAcik(id){const e=document.getElementById(id);return !!(e&&!e.hidden);}
