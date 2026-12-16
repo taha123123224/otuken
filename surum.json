@@ -1,7 +1,7 @@
 {
-  "surum": "10.72.0",
-  "tarih": "2026-12-16T22:05:00.000Z",
-  "notlar": "Bölümler artık ayrı haritalar: diğer bölümler görünmez, aralarında yürünmez; her kasabadaki Bölüm Kapısı ile yükleme ekranlı ışınlanma. Harita ve mini harita yalnızca bulunduğun bölümü gösterir.",
+  "surum": "10.73.0",
+  "tarih": "2026-12-16T23:05:00.000Z",
+  "notlar": "Her bölüm artık kocaman, ayrı bir harita: ortada kasaba, kenarlarda dağlar. Haritalar arası geçiş kasabadaki Bölüm Kapısı ile (yükleme ekranı). Çok oyunculuda her harita ayrı oda.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2234349,
-      "sha256": "62813b31804cdb7847306e361d19ba73ff8dc0498b0e6043c7088ef8f7095475"
+      "boyut": 2231303,
+      "sha256": "b4201b3f3632ca6811049e445e4499deb5453257d4058831b157a1272dec9456"
     },
     {
       "yol": "site/bg.webp",

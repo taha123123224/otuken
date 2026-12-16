@@ -4,7 +4,8 @@
 // ve küçük bir belge deposunu kullanır (oyuncu listesi, klanlar, arkadaş listeleri).
 // WebSocket Hibernation API kullanılır: kimse yokken nesne uyur ve ücret işlemez.
 
-const ROOMS = new Set(['lobby', 'ch1', 'ch2', 'ch3', 'ch4']);
+// 10.73: her kanalın her haritası ayrı oda (ch1 = Yongan Vadisi, ch1b2..ch1b5 = diğer haritalar)
+const ROOMS = new Set(['lobby', 'ch1', 'ch2', 'ch3', 'ch4'].concat([1, 2, 3, 4].flatMap(c => [2, 3, 4, 5].map(m => 'ch' + c + 'b' + m))));
 const MAX_MSG = 131072;            // bytes per incoming message (full monster/Metin snapshots & shared drops)
 const RATE = 180, BURST = 480;     // messages per second per connection (smooth real-time sync + AoE combat)
 const UID_RE = /^[A-Za-z0-9_-]{8,48}$/;
@@ -616,7 +617,7 @@ export class Dunya {
         if (!cs.uid) continue;
         const o = ensure(cs.uid);
         o.cevrimici = true; o.son = now;
-        for (const r of ['ch1', 'ch2', 'ch3', 'ch4', 'lobby']) {
+        for (const r of [...ROOMS].filter(x => x !== 'lobby').concat(['lobby'])) {
           if (cs.rooms[r] !== undefined) {
             const raw = cs.rooms[r] || {};
             const pr = (raw.p && typeof raw.p === 'object') ? raw.p : raw;
