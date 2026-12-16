@@ -243,3 +243,47 @@ if(MB.on){const boot=()=>{try{mbBuild();}catch(e){console.warn('mb1',e);}setTime
   ['gesturestart','gesturechange'].forEach(v=>document.addEventListener(v,e=>e.preventDefault(),{passive:false}));
   let lt=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lt<300&&!(e.target.closest&&e.target.closest('input,textarea,select')))e.preventDefault();lt=n;},{passive:false});
   setInterval(()=>{const el=$('#mbInst');if(el&&typeof state!=='undefined'&&state==='play')el.classList.remove('show');},1500);}
+
+// ================= ÇÖKME RAPORU (yalnızca telefon/tablet) =================
+// Oyun her saniye durumunu kaydeder. iPhone oyunu zorla kapatırsa (bellek taşması) ya da ekran kartı bağlamı
+// koparsa, bir sonraki açılışta son kayıt ekranda gösterilir: hangi sürüm, ne kadar süre oynandı, kaç doku/model
+// yüklüydü, son hata. Bu ekranın görüntüsü sorunun kesin nedenini gösterir.
+const MBR={k:'mbRapor',last:null,err:'',lost:0,tex:new Map(),buf:new Map()};
+if(MB.on){
+  try{const o=JSON.parse(localStorage.getItem(MBR.k)||'null');if(o&&!o.kapat&&(o.st==='play'||o.st==='loading'||o.lost))MBR.last=o;}catch(e){}
+  addEventListener('error',e=>{MBR.err=(String(e.message||'')+' @'+String(e.filename||'').split('/').pop()+':'+(e.lineno||'')).slice(0,200);},true);
+  addEventListener('unhandledrejection',e=>{MBR.err=('söz: '+String(e.reason&&e.reason.message||e.reason)).slice(0,200);});
+  addEventListener('pagehide',()=>mbDiagYaz(true));
+  document.addEventListener('visibilitychange',()=>mbDiagYaz(document.visibilityState==='hidden'));
+  try{GL.addEventListener('webglcontextlost',()=>{MBR.lost++;mbDiagYaz(false);},false);}catch(e){}
+  // ekran kartına yüklenen doku ve tampon boyutlarını say (hafif)
+  try{for(const C of [window.WebGL2RenderingContext,window.WebGLRenderingContext]){if(!C)continue;const p=C.prototype,bt=new WeakMap(),bb=new WeakMap();
+    const o1=p.bindTexture;p.bindTexture=function(t,x){bt.set(this,x);return o1.apply(this,arguments);};
+    const o2=p.texImage2D;p.texImage2D=function(){try{const a=arguments,x=bt.get(this);if(x&&a[1]===0){let w,h;if(a.length>=8){w=a[3];h=a[4];}else{const im=a[a.length-1];w=im&&im.width||0;h=im&&im.height||0;}MBR.tex.set(x,w*h*4*1.33);}}catch(e){}return o2.apply(this,arguments);};
+    if(p.texStorage2D){const o3=p.texStorage2D;p.texStorage2D=function(tg,l,f,w,h){try{const x=bt.get(this);if(x)MBR.tex.set(x,w*h*4*(l>1?1.33:1));}catch(e){}return o3.apply(this,arguments);};}
+    const o4=p.deleteTexture;p.deleteTexture=function(t){MBR.tex.delete(t);return o4.apply(this,arguments);};
+    const o5=p.bindBuffer;p.bindBuffer=function(tg,b){bb.set(this,b);return o5.apply(this,arguments);};
+    const o6=p.bufferData;p.bufferData=function(tg,d){try{const b=bb.get(this);if(b)MBR.buf.set(b,typeof d==='number'?d:(d&&d.byteLength)||0);}catch(e){}return o6.apply(this,arguments);};
+    const o7=p.deleteBuffer;p.deleteBuffer=function(b){MBR.buf.delete(b);return o7.apply(this,arguments);};}}catch(e){}
+  setInterval(()=>mbDiagYaz(false),1000);
+  const goster=()=>{if(MBR.last)mbRaporGoster(MBR.last);};if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTimeout(goster,800));else setTimeout(goster,800);}
+function mbDiagYaz(kapat){if(!MB.on)return;try{let t=0,b=0;for(const v of MBR.tex.values())t+=v;for(const v of MBR.buf.values())b+=v;const I=R3.info;
+  const st=typeof state!=='undefined'?state:'?';const ld=document.querySelector('#loading:not([hidden]) .lmsg,#loading:not([hidden]) small,#loading:not([hidden]) p');
+  const r={v:typeof OTUKEN_SURUM!=='undefined'?OTUKEN_SURUM:'?',zaman:new Date().toLocaleTimeString('tr-TR'),st,oyunSn:Math.round(MB.ok||0),kademe:MB.lite,doku:MB.cap,
+    dpr:+R3.getPixelRatio().toFixed(2),kalite:CFG.quality,dokuMB:Math.round(t/1e6),tamponMB:Math.round(b/1e6),dokuSay:MBR.tex.size,
+    golgelendirici:I.programs?I.programs.length:0,geometri:I.memory.geometries,cizim:I.render.calls,ucgen:I.render.triangles,
+    yaratik:typeof mobs!=='undefined'?mobs.length:0,bolge:(document.getElementById('zoneName')||{}).textContent||'',yukleme:ld?ld.textContent.slice(0,60):'',
+    hata:MBR.err,baglamKaybi:MBR.lost,lost:MBR.lost,kapat:!!kapat,ekran:screen.width+'x'+screen.height+'@'+devicePixelRatio};
+  localStorage.setItem(MBR.k,JSON.stringify(r));}catch(e){}}
+function mbRaporGoster(o){try{const d=document.createElement('div');d.id='mbRapor';
+  d.style.cssText='position:fixed;inset:0;z-index:2147483640;display:grid;place-items:center;background:#000c;padding:12px';
+  const L=[['Sürüm',o.v],['Saat',o.zaman],['Durum',o.st==='play'?'oyunda ('+o.oyunSn+' sn)':o.st==='loading'?'dünya yükleniyordu':o.st],['Yükleme adımı',o.yukleme||'-'],['Bölge',o.bolge||'-'],
+    ['Hafiflik kademesi',o.kademe+'/4 · doku '+o.doku+' px · çözünürlük '+o.dpr],['Ekran kartı belleği','doku '+o.dokuMB+' MB ('+o.dokuSay+') · model '+o.tamponMB+' MB'],
+    ['Gölgelendirici / geometri',o.golgelendirici+' / '+o.geometri],['Çizim / üçgen',o.cizim+' / '+o.ucgen],['Yaratık sayısı',o.yaratik],['Bağlam kaybı',o.baglamKaybi],['Son hata',o.hata||'yok'],['Cihaz',o.ekran]];
+  d.innerHTML=`<div style="width:min(560px,96vw);max-height:92vh;overflow:auto;background:linear-gradient(180deg,#22170c,#0c0806);border:1px solid #c99d58;border-radius:14px;padding:14px 16px;color:#f2e2bc;font:500 13px/1.45 -apple-system,sans-serif">
+    <div style="font:700 16px -apple-system,sans-serif;color:#ffd27a;margin-bottom:4px">Oyun kapandı — son durum raporu</div>
+    <div style="color:#c9b48e;margin-bottom:10px">Bu ekranın görüntüsünü gönder; kapanmanın nedeni buradan anlaşılır.</div>
+    <table style="width:100%;border-collapse:collapse">${L.map(([a,b])=>`<tr><td style="padding:3px 8px 3px 0;color:#c9a86a;white-space:nowrap;vertical-align:top">${a}</td><td style="padding:3px 0;word-break:break-word">${String(b).replace(/</g,'&lt;')}</td></tr>`).join('')}</table>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button data-k="kopya" style="padding:9px 14px;border-radius:9px;border:1px solid #8a6a3a;background:#2a1c10;color:#f2e2bc;font:700 13px sans-serif">Kopyala</button><button data-k="kapat" style="padding:9px 16px;border-radius:9px;border:1px solid #e8c27a;background:#6a3e12;color:#fff6dc;font:700 13px sans-serif">Kapat</button></div></div>`;
+  d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k==='kopya'){try{navigator.clipboard.writeText(JSON.stringify(o));b.textContent='Kopyalandı';}catch(er){}return;}d.remove();});
+  document.body.appendChild(d);}catch(e){}}

@@ -1,7 +1,7 @@
 {
-  "surum": "10.68.3",
-  "tarih": "2026-12-16T14:26:40.000Z",
-  "notlar": "Telefon bellek düzeltmesi: gölge/parlama kapalı, dokular 256 px, gölgelendirici sayısı 494'ten 315'e, arazi kopyası serbest; kapanırsa kendiliğinden daha hafif kademeye iner",
+  "surum": "10.68.4",
+  "tarih": "2026-12-16T14:36:13.000Z",
+  "notlar": "Telefonda kapanma raporu: oyun kapanırsa sonraki açılışta son durum gösterilir; güncellemeler telefona anında gelir",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2156506,
-      "sha256": "b42846d6279c1153eca0048762a3621e00766430a81b7a7e5b1f54b69f4ce96c"
+      "boyut": 2162618,
+      "sha256": "1f9eb4ad4a22ebf80c918ec658f18719bc1ebfc09dbdc778a5c999af15970acb"
     },
     {
       "yol": "site/bg.webp",
