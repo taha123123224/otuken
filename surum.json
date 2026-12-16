@@ -1,7 +1,7 @@
 {
-  "surum": "10.69.1",
-  "tarih": "2026-12-16T16:56:58.000Z",
-  "notlar": "Tecrübe çubuğunun yeri düzeltildi",
+  "surum": "10.70.0",
+  "tarih": "2026-12-16T20:20:00.000Z",
+  "notlar": "Daha net görüntü (güçlü keskinleştirme, her kalitede 16x doku süzme), Ötüken Kılavuzu (/ tuşu, ? simgesi) ve yeni oyuncular için adım adım başlangıç turu.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2184130,
-      "sha256": "4e5df51a1e4d874b1380c55ee799e1b526bcb22e2793ae188f65e7fedd849a75"
+      "boyut": 2204083,
+      "sha256": "981351c3eeead933e42f396bf3d82718eb31102edc0f7929d3e57e766cb3df29"
     },
     {
       "yol": "site/bg.webp",

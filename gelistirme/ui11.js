@@ -5,7 +5,7 @@
 // • Beceri/iksir yuvaları: yuvarlatılmış çift yaldızlı çerçeve, madalyon tuş rozeti, üzerine gelince yükselme ve ışıma.
 // • Alt menü: el çizimi iki tonlu altın simgeler (miğfer, kese, kitap, tomar, yoldaşlar, harita, at, sohbet, soru, çark),
 //   yuvarlak bronz madalyon düğmeler. • Can/SP küreleri: cam parlaması ve dövme halka.
-const U11={on:!document.documentElement.classList.contains('mob'),tr:new Map()};
+const U11={on:!(/iPhone|iPad|iPod|Android|Mobile|Tablet/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)),tr:new Map()};
 const U11_IC={
   char:'<path d="M12 2.6c-4.3 0-7.3 3.2-7.3 7.6v3.1c0 .9.4 1.7 1.1 2.2l1.3 1V20c0 .8.6 1.4 1.4 1.4h7c.8 0 1.4-.6 1.4-1.4v-3.5l1.3-1c.7-.5 1.1-1.3 1.1-2.2v-3.1c0-4.4-3-7.6-7.3-7.6z" class="a"/><path d="M7.3 10.6h9.4v2.2c0 .5-.3.9-.8 1.1l-2.1.8v-1.6h-3.6v1.6l-2.1-.8c-.5-.2-.8-.6-.8-1.1z" class="b"/><path d="M11.2 3.1h1.6v6.6h-1.6z" class="c"/>',
   inv:'<path d="M8.6 6.4c0-2 1.5-3.6 3.4-3.6s3.4 1.6 3.4 3.6" class="s"/><path d="M5.2 8.2c.2-1 1-1.7 2-1.7h9.6c1 0 1.8.7 2 1.7l1.6 10.4c.2 1.4-.9 2.7-2.3 2.7H5.9c-1.4 0-2.5-1.3-2.3-2.7z" class="a"/><path d="M4.6 11.4h14.8v2.2H4.6z" class="b"/><circle cx="12" cy="12.5" r="1.9" class="c"/>',
