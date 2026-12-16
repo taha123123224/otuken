@@ -1,0 +1,27 @@
+# Poly Haven'dan CC0 arazi dokularını indirip veri/ klasörüne ekler (elle çalıştırılır).
+name: Doku indir
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: 'Poly Haven doku adları (virgülle)'
+        required: true
+permissions:
+  contents: write
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python araclar/dokular.py "${{ github.event.inputs.ids }}"
+      - name: Depoya yaz
+        run: |
+          git config user.name "otuken-doku"
+          git config user.email "otuken-doku@users.noreply.github.com"
+          git add veri/ph_*.webp
+          git commit -m "Dokular: Poly Haven CC0 arazi dokuları" || echo "değişiklik yok"
+          git pull --rebase origin main && git push
