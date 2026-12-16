@@ -1,7 +1,7 @@
 {
-  "surum": "10.70.1",
-  "tarih": "2026-12-16T20:35:00.000Z",
-  "notlar": "Ana menüdeki \"Nasıl Oynanır\" da yeni Ötüken Kılavuzu'nu açar.",
+  "surum": "10.70.2",
+  "tarih": "2026-12-16T20:30:00.000Z",
+  "notlar": "Görüntüdeki karıncalanma düzeltildi (keskinleştirme eski ayarına döndü).",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2204102,
-      "sha256": "3fab17736f4217483226cc825f88040399a51f962073f259d103b57250193ff8"
+      "boyut": 2203663,
+      "sha256": "b3007a8be886125cb061bde2292fd9c7a2cdcd8ba2df49645b8f33c700f52f68"
     },
     {
       "yol": "site/bg.webp",
