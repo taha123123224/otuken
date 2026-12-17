@@ -1,7 +1,7 @@
 {
-  "surum": "10.82.0",
-  "tarih": "2026-12-17T08:58:00.000Z",
-  "notlar": "Kahverengi tema modern uyarlama: yarı saydam pencereler, altın başlıklar, yuvarlak düğmeler, ortada yüzen alt panel; alt menü setin görev çubuğu düğmeleri ve bronz ikonlarıyla.",
+  "surum": "10.83.0",
+  "tarih": "2026-12-17T16:57:25.000Z",
+  "notlar": "Nehir kıyıları, ahşap sandallar, köy yüzeyleri, taş meydan ve doğal arazi geçişleri yenilendi.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2295947,
-      "sha256": "998edb8c370c7421a64e06644e3e7e04697ff4c9cceab686a67eef9346c3787c"
+      "boyut": 2301392,
+      "sha256": "898aff872ec8c0f1646472d9bbac1d3639d36f53f30c72b4c9101f1444ad5e85"
     },
     {
       "yol": "site/bg.webp",

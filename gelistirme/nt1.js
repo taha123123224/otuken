@@ -44,7 +44,83 @@ function ntRivers(){const rivT=NT.rivT=new Uint8Array(MW*MH);const S=(MW/2)/440;
 {const gm=genMap;genMap=function(){gm();try{ntRivers();}catch(e){console.warn('nt rivers',e);}};}
 
 // iskele + balık kurutma sehpası + sepet
+// Balıkçı obası. Aynı ahşap gövde ve donanımı her iskelede paylaş.
+function ntSandal(){
+  const pos=[],colors=[];
+  function face(a,b,c,d,col){
+    const tint=new THREE.Color(col);
+    for(const p of [a,b,c,a,c,d]){pos.push(...p);colors.push(tint.r,tint.g,tint.b);}
+  }
+  function timber(x,y,z,w,h,d,col,angle=0){
+    const ca=Math.cos(angle),sa=Math.sin(angle);
+    const corner=(i,j,k)=>[x+i*w*ca/2-k*d*sa/2,y+j*h/2,z+i*w*sa/2+k*d*ca/2];
+    const v=[-1,1].flatMap(j=>[corner(-1,j,-1),corner(1,j,-1),corner(1,j,1),corner(-1,j,1)]);
+    face(v[0],v[1],v[2],v[3],col);face(v[7],v[6],v[5],v[4],col);
+    for(let i=0;i<4;i++){const j=(i+1)%4;face(v[i],v[i+4],v[j+4],v[j],col);}
+  }
+  // İstasyonlar: boyuna konum, yarı genişlik ve baş/kıç yükseltisi.
+  const frames=[[-1.53,.025,.22],[-1.18,.33,.09],[-.68,.49,.02],[0,.535,0],[.68,.51,.02],[1.24,.36,.08],[1.47,.24,.12]];
+  const plank=(i,s,k)=>{const [x,r,lift]=frames[i];return [x,-.20+.134*k+lift,r*s*(.52+.16*k)];};
+  for(let i=1;i<frames.length;i++){
+    face(plank(i-1,-1,0),plank(i,-1,0),plank(i,1,0),plank(i-1,1,0),0x523421);
+    for(const s of [-1,1]){
+      for(let k=0;k<3;k++)face(plank(i-1,s,k),plank(i,s,k),plank(i,s,k+1),plank(i-1,s,k+1),[0x502e21,0x985c31,0x34605e][k]);
+      const a=plank(i-1,s,3),b=plank(i,s,3);
+      face(a,b,[b[0],b[1]+.018,b[2]*.86],[a[0],a[1]+.018,a[2]*.86],0xd3a16c);
+    }
+  }
+  for(const i of [0,6])face(plank(i,-1,0),plank(i,1,0),plank(i,1,3),plank(i,-1,3),0x784225);
+  for(const x of [-.78,0,.8])timber(x,.145,0,.23,.053,x===0?1:.89,0xb4804a);
+  for(const s of [-1,1]){
+    timber(0,.25,s*.14,2.12,.036,.037,0xd7ac76,s*.18);
+    timber(.99,.25,s*.32,.41,.044,.115,0x9f663b,s*.18);
+  }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  geo.computeVertexNormals();
+  return new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}));
+}
+
+// Sazları ve çakılları yalnızca mevcut su hücrelerine yerleştir.
+// Dünya üretimindeki rastgele sayı dizisi, yürüyüş ve avlanma değişmez.
+function ntSazlik(d,angle){
+  const pos=[],cols=[],ca=Math.cos(angle),sa=Math.sin(angle);
+  const rnd=i=>hash((d.x*2|0)+i*37,(d.y*2|0)+i*17);
+  function tri(a,b,c,color){
+    const t=new THREE.Color(color);
+    pos.push(...a,...b,...c);
+    for(const k of [.56,.76,1])cols.push(t.r*k,t.g*k,t.b*k);
+  }
+  const wl=WATER.position.y;
+  for(let i=0;i<66;i++){
+    const u=.7+4.2*rnd(i),v=(i%2?1:-1)*(2.3+3.4*rnd(i+97));
+    const x=d.x+ca*u-sa*v,z=d.y+sa*u+ca*v;
+    if(x<1||z<1||x>=MW-1||z>=MH-1||ground[Math.floor(z)*MW+Math.floor(x)]!==3)continue;
+    const y=hAt(x,z),depth=wl-y;
+    if(depth<-.08||depth>.55)continue;
+    if(i%3===0){
+      const r=.14+rnd(i+400)*.29,top=[x+.04,y+r*.89,z];
+      for(let j=0;j<6;j++){
+        const pt=k=>[x+r*Math.cos(k*Math.PI/3),y-.05,z+r*.76*Math.sin(k*Math.PI/3)];
+        tri(pt(j),pt(j+1),top,j%2?0x887f6e:0x766f65);
+      }
+    }else for(let j=0;j<8;j++){
+      const a=j*2.4+i,bx=x+.15*Math.cos(a),bz=z+.15*Math.sin(a),h=.38+.49*rnd(271+i*8+j);
+      tri([bx-.028,y-.1,bz-.016],[bx+.028,y-.1,bz+.016],[bx+.16*Math.cos(a),wl+h,bz+.18*Math.sin(a)],j%3?0x889052:0xb29a55);
+    }
+  }
+  if(!pos.length)return;
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
+  geo.computeVertexNormals();
+  const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}));
+  m.receiveShadow=true;SC.add(m);
+}
+
 function ntDocks(){if(NT.built||!SC)return;NT.built=1;const wood=new THREE.MeshLambertMaterial({color:0x6a4a2c}),dark=new THREE.MeshLambertMaterial({color:0x3a281a}),fishM=new THREE.MeshLambertMaterial({color:0xb8c0b0}),rope=new THREE.MeshLambertMaterial({color:0xc8b080});
+  const sandal=ntSandal();
   for(const d of NT.docks){// iskele kıyıdan suya doğru: nehrin yönünü yakındaki su karesinden bul
     let wx=0,wy=0;for(let dy=-6;dy<=6;dy++)for(let dx=-6;dx<=6;dx++){const tx=Math.floor(d.x)+dx,ty=Math.floor(d.y)+dy;if(tx<0||ty<0||tx>=MW||ty>=MH)continue;if(ground[ty*MW+tx]===3){const w=1/(1+dx*dx+dy*dy);wx+=dx*w;wy+=dy*w;}}
     const a=Math.atan2(wy,wx),G=new THREE.Group();G.position.set(d.x,hAt(d.x,d.y)-.05,d.y);G.rotation.y=-a;
@@ -54,7 +130,19 @@ function ntDocks(){if(NT.built||!SC)return;NT.built=1;const wood=new THREE.MeshL
     const bar=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1.5,6),rope);bar.rotation.x=Math.PI/2;bar.position.y=1.45;rack.add(bar);
     for(let k=0;k<4;k++){const f=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),fishM);f.scale.set(.5,1.6,.25);f.position.set(0,1.18,-.5+k*.33);rack.add(f);}
     const bk=new THREE.Mesh(new THREE.CylinderGeometry(.28,.22,.36,10,1,true),new THREE.MeshLambertMaterial({color:0x9a7a4a,side:THREE.DoubleSide}));bk.position.set(-.6,.2,-1.1);G.add(bk);
-    const boat=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,2.6,10,1,false,0,Math.PI),dark);boat.rotation.z=Math.PI/2;boat.rotation.y=Math.PI/2;boat.scale.set(1,1,.5);boat.position.set(2.6,-.42,1.2);G.add(boat);
+    G.name='NehirObasi';
+    // Tekneyi su seviyesiyle hizala, kıyıdaki kuru toprağa oturtma.
+    for(const v of [1.56,-1.56]){
+      let fits=true;
+      for(const u of [1.8,2.9,4.0]){
+        const x=d.x+Math.cos(a)*u-Math.sin(a)*v,z=d.y+Math.sin(a)*u+Math.cos(a)*v;
+        if(ground[Math.floor(z)*MW+Math.floor(x)]!==3||hAt(x,z)>WATER.position.y+.06){fits=false;break;}
+      }
+      if(!fits)continue;
+      const boat=sandal.clone();boat.name='Sandal';boat.receiveShadow=true;
+      boat.position.set(2.9,WATER.position.y-G.position.y+.05,v);G.add(boat);break;
+    }
+    if(zmQ()>=2)ntSazlik(d,a);
     SC.add(G);}}
 {const kb=koyBuild;koyBuild=function(lam){const was=KOY.built;kb(lam);if(!was)try{ntDocks();}catch(e){console.warn('nt docks',e);}};}
 
