@@ -11,7 +11,17 @@ function koyMat(m){const k=m.name||m.uuid;if(KOY.mats[k])return KOY.mats[k];let 
   if(/Glass/i.test(k)){r=new THREE.MeshStandardMaterial({color:0x4a331c,emissive:0xffb24c,emissiveIntensity:.38,roughness:.22,metalness:.18,envMap:typeof ENVMAP!=='undefined'?ENVMAP:null,envMapIntensity:.65});if(typeof NIGHTMATS!=='undefined')NIGHTMATS.push(r);}
   else{const isMetal=/Metal|Iron|Gold|Bronze|Steel/i.test(k),isRoof=/Roof|Tile/i.test(k),isDbl=/Vine|Banner|Page|Fabric|Cloth/i.test(k);
     r=new THREE.MeshStandardMaterial({map:m.map||null,color:m.color?m.color.clone():0xffffff,roughness:isMetal?.36:isRoof?.58:.84,metalness:isMetal?.68:isRoof?.07:.02,envMap:typeof ENVMAP!=='undefined'?ENVMAP:null,envMapIntensity:isMetal?.85:isRoof?.42:.24,side:isDbl?THREE.DoubleSide:THREE.FrontSide,alphaTest:/Vine/i.test(k)?.45:0});}
-  if(r.map)r.map.anisotropy=16;r.name=k;return KOY.mats[k]=r;}
+  if(r.map){
+    r.map.anisotropy=Math.min(16,R3.capabilities.getMaxAnisotropy());
+    // Atlasın mevcut UV düzeniyle yüzey kabartısı. Cam ve kumaşı dışarıda bırak.
+    if(zmQ()>=2&&/Brick|Rock|Wood|Plaster|Tile|Roof|Furniture/i.test(k)){
+      r.bumpMap=r.map;
+      r.bumpScale=/Brick|Rock/i.test(k)?.052:/Tile|Roof/i.test(k)?.034:/Plaster/i.test(k)?.012:.022;
+      r.roughness=/Wood|Furniture/i.test(k)?.69:/Tile|Roof/i.test(k)?.73:.92;
+      r.metalness=0;
+    }
+  }
+  r.name=k;return KOY.mats[k]=r;}
 // list: [piece,x,y,z,ryDeg,scale?] in kit metres -> {mat:BufferGeometry}
 const _km=new THREE.Matrix4(),_km2=new THREE.Matrix4(),_kn=new THREE.Matrix3(),_kv=new THREE.Vector3(),_kq=new THREE.Quaternion(),_ke=new THREE.Euler(),_ks=new THREE.Vector3();
 function koyGeo(list){const acc={};

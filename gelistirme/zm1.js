@@ -111,9 +111,25 @@ uniform sampler2DArray zC,zN;uniform sampler2D zW0,zW1,detailMap;uniform vec3 zA
  col/=tw;nr/=tw;ref/=tw;
  float cg=clamp(w[0],0.,1.);vec3 tint=clamp(macro/max(ref,vec3(.03)),vec3(.55),vec3(1.6));col*=mix(vec3(1.),tint,mix(.34,.08,cg))*mix(.9+.2*dn,.96+.08*dn,cg);
  col*=1.-w[6]*.14;
+ ${Q>=2?`
+ // Yol kıyısında sıkışmış toprak, alçak kıyıda nem ve değişken ot tonu.
+ float verge=4.*w[2]*(1.-w[2])*(1.-w[3])*(1.-w[6]);
+ float wet=(1.-smoothstep(-.60,-.15,zWP.y+.14*(dn-.5)))*clamp(w[5]+w[2],0.,1.);
+ float meadow=clamp(w[0]+w[1]+w[7],0.,1.);
+ float patchTone=smoothstep(.28,.72,dn2*.72+dn*.28);
+ col*=mix(vec3(1.),mix(vec3(.81,.89,.85),vec3(1.13,1.055,.91),patchTone),meadow);
+ col*=mix(vec3(1.),vec3(.72,.65,.54),verge*(.42+.44*dn));
+ col*=mix(vec3(1.),vec3(.49,.57,.59),wet);
+ nr*=1.+.32*w[4]+.20*w[3]-.32*wet;
+ `:''}
  // Yongan meydanı taş döşeme içinde zarif dairesel bordür şeritleri (saf taş görünümü korunur)
  if(w[3]>.72){float vd=length(zWP.xz-vec2(${VCX}.0,${VCY}.0));float r1=1.-smoothstep(.08,.36,abs(vd-5.2));float r2=1.-smoothstep(.08,.38,abs(vd-13.2));
-   float band=max(r1,r2)*.26;col=mix(col,col*vec3(.76,.71,.64),band);}
+   float band=max(r1,r2);
+   vec2 radial=zWP.xz-vec2(${VCX}.0,${VCY}.0);
+   float spoke=abs(sin(8.*atan(radial.y,radial.x+.0001)))*vd;
+   float joint=(1.-smoothstep(.10,.48,spoke))*band;
+   col*=mix(vec3(1.),vec3(.57,.53,.49),band);
+   col+=vec3(.105,.068,.026)*joint*(.55+.7*dn);}
  diffuseColor.rgb=col;zNrm=nr;zCg=cg;}
 if(uCS>0.){vec2 wxz=zWP.xz;float cn=texture2D(detailMap,wxz*.0042+uCT*vec2(.0016,.0007)).r*.6+texture2D(detailMap,wxz*.0105+uCT*vec2(.0021,.0011)).r*.4;diffuseColor.rgb*=1.-smoothstep(.5,.68,cn)*uCS;}`)
      .replace('#include <normal_fragment_maps>',Q>=1?`#include <normal_fragment_maps>
