@@ -1,7 +1,7 @@
 {
-  "surum": "10.84.0",
-  "tarih": "2026-12-17T18:25:15.000Z",
-  "notlar": "Alt menü renkli taşlara geri döndü (modern kahverengi tema korunuyor).",
+  "surum": "10.85.0",
+  "tarih": "2026-12-17T18:33:30.000Z",
+  "notlar": "Alt çubuk eski düzenine döndü; menü düğmeleri küçültüldü, çubuğun içine ortalandı ve eski tarz kare düğme + kabartma ikonlarla yenilendi.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2298202,
-      "sha256": "b6ebcbcd7631324da41674df35dbaa4d178df82ffb27f56e0c947f856409e719"
+      "boyut": 2297292,
+      "sha256": "e9e711fd892ed419d1bf7f45b15aec051989e0e21e5f286f034b457ee65d1f7b"
     },
     {
       "yol": "site/bg.webp",
