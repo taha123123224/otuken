@@ -1,7 +1,7 @@
 {
-  "surum": "10.81.0",
-  "tarih": "2026-12-16T22:51:58.000Z",
-  "notlar": "Arayüz teması seçicisi eski haline döndü (Ötüken / Kahverengi).",
+  "surum": "10.82.0",
+  "tarih": "2026-12-17T08:58:00.000Z",
+  "notlar": "Kahverengi tema modern uyarlama: yarı saydam pencereler, altın başlıklar, yuvarlak düğmeler, ortada yüzen alt panel; alt menü setin görev çubuğu düğmeleri ve bronz ikonlarıyla.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2278504,
-      "sha256": "7b9e32fef365a21312f89b48c423fdca4752ead4a4d9316a14b312db046c05b8"
+      "boyut": 2295947,
+      "sha256": "998edb8c370c7421a64e06644e3e7e04697ff4c9cceab686a67eef9346c3787c"
     },
     {
       "yol": "site/bg.webp",
@@ -999,6 +999,56 @@
       "yol": "veri/uik/k_yuva5.webp",
       "boyut": 684,
       "sha256": "9f672e55149ecc37e931048bb31eca945d968d69e6add9c366a124f35c8ee427"
+    },
+    {
+      "yol": "veri/uik/m_char.webp",
+      "boyut": 2434,
+      "sha256": "d31d722c29de4597f19e923c6ca919fd37ab19e5eb0c489893c7e108885d0dce"
+    },
+    {
+      "yol": "veri/uik/m_chat.webp",
+      "boyut": 3136,
+      "sha256": "9b7964aa20baf37a789c6d6e0121194accba4b16d604aa1e174bff7303846860"
+    },
+    {
+      "yol": "veri/uik/m_help.webp",
+      "boyut": 3912,
+      "sha256": "3db20b87b17473011ddb96efb48257a2e42f4a19f8e39cd84b33f00e4d752a73"
+    },
+    {
+      "yol": "veri/uik/m_inv.webp",
+      "boyut": 2142,
+      "sha256": "a06fa41fad185a7550e9acf37d3a263cbadc1e7f4556b6e36268b1045f952d21"
+    },
+    {
+      "yol": "veri/uik/m_map.webp",
+      "boyut": 2650,
+      "sha256": "f6ef424a23b2c5c51e1fcbb94084c743c33e992cbd68003c5ba8fc60d7e931f9"
+    },
+    {
+      "yol": "veri/uik/m_mount.webp",
+      "boyut": 2952,
+      "sha256": "860faf9bc42021b41c4cdf1b06b713212f1e4162ea3323e0661e94c2c7259eea"
+    },
+    {
+      "yol": "veri/uik/m_pause.webp",
+      "boyut": 3902,
+      "sha256": "1352032004cdf554a9e58eae723b84ca74d4b4432a50abadff88578000feb921"
+    },
+    {
+      "yol": "veri/uik/m_quest.webp",
+      "boyut": 1668,
+      "sha256": "1979e55bc63dabd799cf07f81b0ef2d038cae3c8dcb0aa4f923f9a43afe72585"
+    },
+    {
+      "yol": "veri/uik/m_skill.webp",
+      "boyut": 2792,
+      "sha256": "a08a82dcf85f2c3332046c99e553c47511f5b98dcced717b0ab801cb4695dc23"
+    },
+    {
+      "yol": "veri/uik/m_social.webp",
+      "boyut": 3556,
+      "sha256": "67198d6e28451c79dd045d95e648591ebe644e62d9c112dbc0151b3a9404de3d"
     }
   ],
   "not": "HP/SP barlarının sağ ucundaki gereksiz kapak süsü kaldırıldı"
