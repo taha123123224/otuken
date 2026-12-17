@@ -1,7 +1,7 @@
 {
-  "surum": "10.86.0",
-  "tarih": "2026-12-17T18:41:41.000Z",
-  "notlar": "Alt menü düğmeleri ve ikonları küçültüldü, biraz aşağı alınıp çubukta ortalandı.",
+  "surum": "10.87.0",
+  "tarih": "2026-12-17T18:55:18.000Z",
+  "notlar": "Kahverengi temada pencerelerin süslü çerçevesi geri eklendi.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2297291,
-      "sha256": "b0e15102ea46bd9d7877e7fde7caa25ac84b7f851bdba6df29e357d75e729005"
+      "boyut": 2296201,
+      "sha256": "9a3059dd5921adfd4567e0cbe8a9b26a076951e47d94755b2103b8264edad81e"
     },
     {
       "yol": "site/bg.webp",
