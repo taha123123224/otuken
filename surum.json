@@ -1,7 +1,7 @@
 {
-  "surum": "10.85.0",
-  "tarih": "2026-12-17T18:33:30.000Z",
-  "notlar": "Alt çubuk eski düzenine döndü; menü düğmeleri küçültüldü, çubuğun içine ortalandı ve eski tarz kare düğme + kabartma ikonlarla yenilendi.",
+  "surum": "10.86.0",
+  "tarih": "2026-12-17T18:41:41.000Z",
+  "notlar": "Alt menü düğmeleri ve ikonları küçültüldü, biraz aşağı alınıp çubukta ortalandı.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2297292,
-      "sha256": "e9e711fd892ed419d1bf7f45b15aec051989e0e21e5f286f034b457ee65d1f7b"
+      "boyut": 2297291,
+      "sha256": "b0e15102ea46bd9d7877e7fde7caa25ac84b7f851bdba6df29e357d75e729005"
     },
     {
       "yol": "site/bg.webp",

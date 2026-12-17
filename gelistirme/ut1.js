@@ -350,17 +350,17 @@ ${H}#p-inv .ukYang::before{left:4px!important;top:2px!important;width:28px!impor
 const ic={char:'char',inv:'inv',skill:'skill',quest:'quest',social:'social'},ia={map:'map',mount:'mount',chat:'chat',help:'help',pause:'pause',settings:'pause'};
 let c='';for(const k in ic)c+=`${H}#menu>button[data-open="${k}"]::after{background-image:${u('m_'+ic[k])}!important}`;for(const k in ia)c+=`${H}#menu>button[data-act="${k}"]::after{background-image:${u('m_'+ia[k])}!important}`;
 st.textContent=c+`
-${H}#menu{gap:3px!important;right:96px!important;bottom:13px!important;align-items:center!important}
-${H}#menu>button{--mc:transparent;width:30px!important;height:30px!important;border-radius:0!important;padding:0!important;animation:none!important;
+${H}#menu{gap:3px!important;right:96px!important;bottom:9px!important;align-items:center!important}
+${H}#menu>button{--mc:transparent;width:28px!important;height:28px!important;border-radius:0!important;padding:0!important;animation:none!important;
   background:linear-gradient(180deg,#352b25 0 50%,#25170f 50% 100%)!important;border:1px solid transparent!important;
   border-image:linear-gradient(180deg,#d5ab75,#867052 45%,#745b3a 55%,#d0a267) 1!important;
   box-shadow:inset 0 0 0 1px #161616,inset 0 0 0 2px #4c382c,0 3px 7px #000c!important;filter:none!important;transform:none!important;transition:filter .15s,transform .12s!important}
 ${H}#menu>button::before{display:none!important}
 ${H}#menu>button>svg,${H}#menu>button>img{opacity:0!important}
-${H}#menu>button::after,${H}#menu>button.on::after,${H}#menu>button.ukAcik::after{content:""!important;display:block!important;position:absolute!important;inset:4px!important;top:4px!important;left:4px!important;right:4px!important;bottom:4px!important;width:auto!important;height:auto!important;transform:none!important;opacity:1!important;background-color:transparent!important;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;pointer-events:none;z-index:2!important;border:0!important}
+${H}#menu>button::after,${H}#menu>button.on::after,${H}#menu>button.ukAcik::after{content:""!important;display:block!important;position:absolute!important;inset:6px!important;top:6px!important;left:6px!important;right:6px!important;bottom:6px!important;width:auto!important;height:auto!important;transform:none!important;opacity:1!important;background-color:transparent!important;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;pointer-events:none;z-index:2!important;border:0!important}
 ${H}#menu>button>i.dot{display:none!important}${H}#menu>button>i.bdg,${H}#menu>button .badge{z-index:5!important}
 ${H}#menu>button:hover{transform:translateY(-2px)!important;filter:brightness(1.22)!important;box-shadow:inset 0 0 0 1px #161616,inset 0 0 0 2px #6a4c34,0 3px 7px #000c,0 0 12px rgba(243,200,120,.45)!important}
-@media (max-width:1440px){${H}#menu>button{width:28px!important;height:28px!important}${H}#menu>button::after{top:3px!important;left:3px!important;right:3px!important;bottom:3px!important}${H}#menu{right:84px!important;bottom:14px!important}}
+@media (max-width:1440px){${H}#menu>button{width:26px!important;height:26px!important}${H}#menu>button::after{top:5px!important;left:5px!important;right:5px!important;bottom:5px!important}${H}#menu{right:84px!important;bottom:10px!important}}
 ${H}#menu>button:active{transform:translateY(1px)!important;filter:brightness(.9)!important}
 ${H}#menu>button.on,${H}#menu>button.ukAcik{background:linear-gradient(180deg,#4a201a 0 50%,#2a0a07 50% 100%)!important;
   border-image:linear-gradient(180deg,#ffe08a,#e0a640 50%,#ffd070) 1!important;box-shadow:inset 0 0 0 1px #161616,inset 0 0 0 2px #7a2a1e,0 0 12px rgba(255,190,90,.5)!important;animation:none!important}
