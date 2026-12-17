@@ -49,7 +49,17 @@ function hcAttach(R,o){const lk=hcLook(o),src=HC.src[lk.sx==='f'?'female':'male'
     if(pi.kind==='fit'&&(pi.part==='Body'||pi.part==='Core')&&(o.cls==='war'||(o.vill&&o.helm))&&typeof eqLamellar==='function')eqLamellar(m,o);
     if(/Hair/.test(mn))m.color.set(lk.hcol||o.hair||'#2a1c12');
     if(/Superhero|Regular/.test(mn)){const t=lk.tone,sk=new THREE.Color(o.skin||'#d6a27a'),base=new THREE.Color('#d6a27a');m.color.setRGB(t*clamp(.55+.45*sk.r/base.r,.6,1.2),t*clamp(.55+.45*sk.g/base.g,.6,1.2),t*clamp(.55+.45*sk.b/base.b,.6,1.2));}
-    m.envMap=ENVMAP||null;m.envMapIntensity=.7;m.emissive=new THREE.Color(0);k.material=m;mats.push(m);
+    m.envMap=ENVMAP||null;m.envMapIntensity=.7;m.emissive=new THREE.Color(0);
+    if(m.isMeshStandardMaterial){
+      const hair=/Hair/i.test(mn),cloth=pi.kind==='fit'&&!m.metalnessMap&&!m.normalMap;
+      if(hair||pi.kind==='head'||cloth){
+        m.roughness=hair?.67:cloth?.86:.63;m.metalness=0;
+        if(m.map&&!m.normalMap&&!m.bumpMap&&zmQ()>=2&&(hair||cloth)){
+          m.bumpMap=m.map;m.bumpScale=hair?.006:.009;
+        }
+      }
+    }
+    k.material=m;mats.push(m);
     k.castShadow=pi.kind==='fit'||/Superhero/i.test(mn)||pi.style==='long';k.receiveShadow=true;k.frustumCulled=false;skinned.push(k);});
   // drop the unused copies of the armature that came with each part file
   const keep=new Set(Object.values(bones));const dead=[];sc.traverse(k=>{if(k.isBone&&!keep.has(k)&&!keep.has(k.parent))dead.push(k);});for(const d of dead)if(d.parent)d.parent.remove(d);

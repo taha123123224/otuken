@@ -1,7 +1,7 @@
 {
-  "surum": "10.83.0",
-  "tarih": "2026-12-17T16:57:25.000Z",
-  "notlar": "Nehir kıyıları, ahşap sandallar, köy yüzeyleri, taş meydan ve doğal arazi geçişleri yenilendi.",
+  "surum": "10.84.0",
+  "tarih": "2026-12-17T17:23:19.000Z",
+  "notlar": "Yongan ve obalarda meydanlar, ağaçlar, yön tabelaları ve gece aydınlatması yenilendi. Alt menü, envanter ve beceri panelleri düzenlendi.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2301392,
-      "sha256": "898aff872ec8c0f1646472d9bbac1d3639d36f53f30c72b4c9101f1444ad5e85"
+      "boyut": 2322814,
+      "sha256": "c405664e20d160fb94d60571fc2a34de02c82be6a14fbc6ddb91edb9bfcf9fd5"
     },
     {
       "yol": "site/bg.webp",

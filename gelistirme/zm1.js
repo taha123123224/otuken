@@ -111,6 +111,28 @@ uniform sampler2DArray zC,zN;uniform sampler2D zW0,zW1,detailMap;uniform vec3 zA
  col/=tw;nr/=tw;ref/=tw;
  float cg=clamp(w[0],0.,1.);vec3 tint=clamp(macro/max(ref,vec3(.03)),vec3(.55),vec3(1.6));col*=mix(vec3(1.),tint,mix(.34,.08,cg))*mix(.9+.2*dn,.96+.08*dn,cg);
  col*=1.-w[6]*.14;
+ // Meydanın ana aksını kapıya, çevre yolunu konut sırasına bağla.
+ if(w[3]>.42){
+   vec2 kentP=zWP.xz-vec2(${VCX}.0,${VCY}.0);
+   float kentR=length(kentP),kentSize=1.;
+   ${VK.map(v=>`{
+     vec2 p=zWP.xz-vec2(${v.x.toFixed(1)},${v.y.toFixed(1)});
+     if(dot(p,p)<1600.){
+       kentP=mat2(${Math.cos(v.face).toFixed(6)},${(-Math.sin(v.face)).toFixed(6)},${Math.sin(v.face).toFixed(6)},${Math.cos(v.face).toFixed(6)})*p;
+       kentR=length(p);kentSize=.48;
+     }
+   }`).join('')}
+   float lane=min(abs(kentP.x),abs(kentP.y));
+   float circle=abs(kentR-31.5*kentSize);
+   float way=min(lane,circle);
+   float width=mix(1.25,2.12,kentSize);
+   float plaza=(1.-smoothstep(35.*kentSize,38.*kentSize,kentR))*smoothstep(.42,.83,w[3]);
+   float edge=1.-smoothstep(.06,.22,abs(way-width));
+   float path=1.-smoothstep(width-.28,width,way);
+   vec3 slate=mix(vec3(.83,.84,.84),vec3(1.13,1.075,.98),path);
+   col*=mix(vec3(1.),mix(slate,vec3(.56,.43,.33),edge),plaza);
+ }
+
  ${Q>=2?`
  // Yol kıyısında sıkışmış toprak, alçak kıyıda nem ve değişken ot tonu.
  float verge=4.*w[2]*(1.-w[2])*(1.-w[3])*(1.-w[6]);
