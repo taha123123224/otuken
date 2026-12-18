@@ -57,8 +57,9 @@ const LB3_COL={war:'#e0563f',nin:'#56c08a',sura:'#b97cff',sham:'#4fb6e8'};
     const c=LB3_COL[sv.p.cls]||'#cfa865';el.style.setProperty('--sc',c);el.style.setProperty('--sc2',c+'40');if(!el.querySelector('.lvb'))el.insertAdjacentHTML('afterbegin',`<i class="lvb">${sv.p.lvl}</i>`);});}catch(e){}};}
 // lobi "Yenilikler" kutusu güncel
 setInterval(()=>{const nb=document.querySelector('#mainmenu .lb-news');if(!nb||nb.dataset.v3)return;nb.dataset.v3=1;nb.querySelectorAll('article').forEach(a=>a.remove());
-  const N=[['Yeni karakter görünümü','Daha dolgun bedenler, her zırhın kendi renk düzeni ve parçaları (omuzluk, göğüs plakası, kolluk, baldırlık), yapı ve yüz boyası seçimi.'],
-    ['Köprüler ve su','Köprüler yolun doğrultusuna oturur, gereksizler kalktı; gerçekçi su ve kıyılar.'],['Yoldaşlar ve yeni eşyalar','6 yoldaş, yeni silahlar ve 4 sınıf takımı; kalıcı pazar tezgâhı.']];
+  const N=[['Yeni karakter sahnesi','Sınıfını seç, görünümünü düzenle ve kahramanını gün batımında incele.'],
+    ['Karakterlerim','Dört yuvayı, kuşanılan silahları ve zırhları birlikte gör.'],
+    ['Ötüken meydanları','Evler sur kenarlarına taşındı. Tabelalar küçüldü ve köy yolları açıldı.']];
   const h=nb.querySelector('header');const html=N.map((x,i)=>`<article class="${i?'':'hot'}"><b>${x[0]}</b><p>${x[1]}</p></article>`).join('');if(h)h.insertAdjacentHTML('afterend',html);else nb.insertAdjacentHTML('afterbegin',html);},1500);
 // Karakterlerim: her kayıt için karakterin gerçek 3D modeli (kuşandığı silah ve zırh, yüz/saç/ten seçimleriyle) tam boy çizilir
 const LB3P={cache:new Map()};
