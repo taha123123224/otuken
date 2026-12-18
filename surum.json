@@ -1,7 +1,7 @@
 {
-  "surum": "10.88.0",
-  "tarih": "2026-12-18T07:04:12.000Z",
-  "notlar": "Yongan ve obalarda meydanlar, ağaçlar, yön tabelaları ve gece aydınlatması yenilendi. Alt menü, envanter ve beceri panelleri düzenlendi.",
+  "surum": "10.89.0",
+  "tarih": "2026-12-18T07:31:10.000Z",
+  "notlar": "Açılıştaki ayrı ÖTÜKEN ekranı kalktı; yükleme ve indirme bilgisi tek kartta. Ana menüye yeni arka plan resmi, kahverengi temada modern menü düğmeleri.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2318679,
-      "sha256": "b3845a6466dad32915770af42a4bed053597bb2a396431ca06999e7a37ae3961"
+      "boyut": 2328569,
+      "sha256": "3d930fe2177c4c83a53285d0d83a539e7e4e82d09544daa5603c227dae979063"
     },
     {
       "yol": "site/bg.webp",
@@ -1049,6 +1049,11 @@
       "yol": "veri/uik/m_social.webp",
       "boyut": 3556,
       "sha256": "67198d6e28451c79dd045d95e648591ebe644e62d9c112dbc0151b3a9404de3d"
+    },
+    {
+      "yol": "veri/giris_bg.webp",
+      "boyut": 41608,
+      "sha256": "074f34593d08bc4253acf4783f659713451bff6656da2077d96df98dce912579"
     }
   ],
   "not": "HP/SP barlarının sağ ucundaki gereksiz kapak süsü kaldırıldı"
