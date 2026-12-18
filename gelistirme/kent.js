@@ -4,7 +4,7 @@
  style.id='kent-ui';
  const D='html.uik:not(.mob) body:not(#_u1):not(#_u2) #hud #dock';
  const K='html:not(.uik):not(.mob) body:not(#_u1):not(#_u2) #hud #dock';
- const Pn='html:not(.mob) body:not(#kent1):not(#kent2):not(#kent3):not(#kent4) .panel';
+ const Pn='html:not(.uik):not(.mob) body:not(#kent1):not(#kent2):not(#kent3):not(#kent4) .panel';
  style.textContent=`
 
 /* Klasik tema can ve mana kürelerini korur. */
@@ -107,10 +107,6 @@
   ${Pn}#p-inv .invstats .isr.gold{display:none!important}
   ${Pn}#p-inv .invstats .isr b{padding:0 6px!important;height:18px!important;line-height:18px!important}
   ${Pn}#p-inv .invstats .isr b{color:#fff3d6!important}
-  html.uik${Pn.replace('html','')}#p-inv{width:436px!important;max-width:calc(100vw - 26px)!important}
-  html.uik${Pn.replace('html','')}#p-inv .invgrid{grid-template-columns:repeat(9,38px)!important;gap:4px!important;max-height:none!important;overflow:visible!important}
-  html.uik${Pn.replace('html','')}#p-inv .invgrid .slot{width:38px!important;height:38px!important}
-  html.uik${Pn.replace('html','')}#p-inv #b-inv{display:block!important;overflow-y:auto!important;padding:8px 12px!important}
   ${Pn}#p-skill .skc{margin:3px 0!important;min-height:78px!important;padding:8px!important}
  }
  ${Pn}#p-skill .skc-act button{min-height:32px!important}
@@ -127,7 +123,7 @@
  const inv=renderInv;
  renderInv=function(){
    const out=inv.apply(this,arguments),el=document.querySelector('#p-inv .invbar>span');
-   if(el&&P&&!MB.on)el.textContent='Çanta · '+(invCap()-freeCount())+'/'+invCap();
+   if(el&&P&&!MB.on&&CFG.uiTema!=='kahve')el.textContent='Çanta · '+(invCap()-freeCount())+'/'+invCap();
    return out;
  };
 }

@@ -329,6 +329,30 @@ ${H}#p-inv .bagtab{background:rgba(8,6,4,.6)!important;border:1px solid rgba(216
 ${H}#p-inv .bagtab.on{background:linear-gradient(180deg,#86b84a,#4d7a22)!important;border-color:#c8e88a!important;color:#fbffe8!important;filter:none!important;box-shadow:0 0 10px rgba(160,220,90,.3)!important}
 ${H}#p-inv .ukYang{background:linear-gradient(180deg,rgba(40,28,14,.9),rgba(16,11,6,.95))!important;border:1px solid rgba(216,170,92,.45);border-radius:999px;width:230px;padding:0 14px 0 40px}
 ${H}#p-inv .ukYang::before{left:4px!important;top:2px!important;width:28px!important;height:28px!important}
+/* Paket pencerelerinde başlık ve içerik ayrı kayar. Yuva sayısını değiştirme. */
+${H}#p-inv .ukYang{box-sizing:border-box!important;min-height:33px!important;flex-shrink:0}
+${H}#p-inv .eqgrid{transform-origin:center top!important}
+${H}#p-inv .invgrid{grid-auto-rows:42px!important;align-content:start;min-height:100px!important}
+${H}#p-inv .bagtabs{flex-shrink:0}
+${H}#p-inv .bagtab{min-width:0!important}
+${H}#p-inv .invbar .btn{margin-left:auto!important}
+${H}.panel>header>.x,${H}.mbox>header>.x{position:absolute!important;right:8px!important;left:auto!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important}
+${H}.panel>header>.u10min{right:40px!important}
+${H}.panel .tabs button.on,${H}.mbox .tabs button.on,${H}.panel .tabs .tab.on{
+ background:linear-gradient(180deg,#86b84a,#4d7a22 55%,#36581a)!important;border:1px solid #c8e88a!important;color:#fbffe8!important;
+ text-shadow:0 1px 2px #1a2a08!important;box-shadow:inset 0 1px 0 #ffffff38!important}
+${H}#charsM #charsBody .slots .slotc,${H}#create .cwrap .cinfo,${H}#create #clist .ccard{
+ background:linear-gradient(180deg,rgba(34,25,18,.90),rgba(14,10,7,.94)),${u('k_doku')} 0 0/170px 200px repeat!important;
+ border:1px solid #927044!important;box-shadow:inset 0 0 0 3px #140e09,0 5px 16px #0007!important}
+${H}#create #clist .ccard.on{border-color:#eaca88!important;background:linear-gradient(100deg,#493920f5,#20180ef2),${u('k_doku')}!important;box-shadow:inset 3px 0 #aece65,0 0 12px #b1974b33!important}
+${H}#create .cinfo .role{color:#c0d692!important}
+${H}#create .lr .seg button.on{background:linear-gradient(#86b84a,#36581a)!important;color:#fff7dc!important}
+${H}#charsM #charsBody .slotc .si .btns .btn.pri{flex:2.2!important}
+@media(max-height:800px){
+ ${H}#p-inv #b-inv{overflow-y:auto!important}
+ ${H}#p-inv .invgrid{flex:none!important;min-height:0!important;max-height:none!important}
+}
+
 /* karakter penceresi */
 .uik .ukC-av{background:radial-gradient(circle at 50% 30%,#3a2a1a,#120c08)!important;border-radius:14px;box-shadow:0 0 0 1px var(--ukG),0 0 0 4px rgba(8,6,4,.6),0 6px 18px #000a}
 .uik .ukC-av>*:not(em){border-radius:10px!important}
