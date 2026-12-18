@@ -181,8 +181,10 @@ html body #create #stageName::after{content:"";display:block;width:142px;height:
  html body #create .cwrap .cinfo{max-height:none;overflow:visible}
 }
 html body #charsM:not([hidden]){background:radial-gradient(ellipse at 50% 42%,#283c44aa,#060e15f5 82%)!important;backdrop-filter:blur(7px)}
-html body:not(#a):not(#b):not(#c):not(#d) #charsM .mbox{width:min(1380px,96vw)!important;max-height:94vh!important;background:linear-gradient(165deg,#172529f7,#0e151bf7)!important;border:1px solid #97774a!important;box-shadow:0 24px 70px #000a,inset 0 0 50px #0004!important}
-html body #charsM .mbox header{display:flex;align-items:center;gap:16px;min-height:56px;background:linear-gradient(90deg,#101b1f,#304040,#101b1f)!important;border-bottom:1px solid #a18051!important}
+html body:not(#a):not(#b):not(#c):not(#d) #charsM .mbox{width:min(1380px,96vw)!important;max-height:94vh!important}
+html:not(.uik) body #charsM .mbox{background:linear-gradient(165deg,#172529f7,#0e151bf7)!important;border:1px solid #97774a!important;box-shadow:0 24px 70px #000a,inset 0 0 50px #0004!important}
+html body #charsM .mbox header{display:flex;align-items:center;gap:16px;min-height:56px}
+html:not(.uik) body #charsM .mbox header{background:linear-gradient(90deg,#101b1f,#304040,#101b1f)!important;border-bottom:1px solid #a18051!important}
 html body #charsM .mbox header>span{font:500 25px Georgia,serif!important;color:#ffdfa4!important;letter-spacing:.06em}
 html body #charsM .mbox header::before{content:attr(data-total);position:absolute;left:24px;font:700 12px 'Alegreya Sans';letter-spacing:.17em;color:#96c6be;background:none!important;width:auto!important;height:auto!important}
 html body #charsM #charsBody{padding:16px!important;overflow-y:auto}
@@ -201,7 +203,7 @@ html body #charsM #charsBody .sm span:nth-child(2){color:#f3ce85}
 html body #charsM #charsBody .sm span:last-child:nth-child(3){grid-column:1/-1;color:#99adb3;font-size:12px}
 html body #charsM #charsBody .slotc .si .btns{display:flex!important;gap:7px!important;margin-top:auto!important;flex-wrap:wrap}
 html body #charsM #charsBody .slotc .btns .btn{height:37px!important;border-radius:4px!important}
-html body #charsM #charsBody .slotc .btns .pri,html body #create #btnStart:not(:disabled){background:linear-gradient(#35685e,#173c37)!important;border:1px solid #b3c693!important;color:#f7f4d5!important;box-shadow:inset 0 1px #ffffff30!important;flex:2.2!important}
+html:not(.uik) body #charsM #charsBody .slotc .btns .pri,html:not(.uik) body #create #btnStart:not(:disabled){background:linear-gradient(#35685e,#173c37)!important;border:1px solid #b3c693!important;color:#f7f4d5!important;box-shadow:inset 0 1px #ffffff30!important;flex:2.2!important}
 html body #charsM #charsBody .slotc .btns [data-slotdel]:not(.danger){background:#241a18!important;color:#deb7a2!important;border:1px solid #744b3d!important}
 html body #charsM #charsBody .slotc.empty{display:flex!important;min-height:290px;justify-content:center;align-items:center!important;gap:16px!important;background:radial-gradient(ellipse at 50% 36%,#203a3d,#0c1418 80%)!important}
 html body #charsM #charsBody .slotc.empty::before{content:"+";display:block!important;height:62px!important;width:62px!important;position:static!important;border:1px solid #d4b785;border-radius:50%;color:#e4c27f;font:400 42px/58px Georgia;text-align:center;background:none!important}
@@ -217,5 +219,5 @@ html body #charsM #charsBody .slotc .btns button:focus-visible,html body #create
 html body #charsM #charsBody .slotc.empty .se{color:#b6c7c7!important;font:500 15px 'Alegreya Sans'!important}
 html body #charsM #charsBody .slotc.empty .sn{color:#efd5a2!important;font:600 19px Georgia,serif!important}
 html body #charsM #charsBody .slotc .si .sc{color:color-mix(in srgb,var(--sc) 70%,white)!important}
-html body #charsM #charsBody .slotc .si .btns button.pri{background:linear-gradient(#386a61,#153b3c)!important;border:1px solid #b0c19b!important;color:#fff0cd!important}
+html:not(.uik) body #charsM #charsBody .slotc .si .btns button.pri{background:linear-gradient(#386a61,#153b3c)!important;border:1px solid #b0c19b!important;color:#fff0cd!important}
 `;document.head.appendChild(st);}
