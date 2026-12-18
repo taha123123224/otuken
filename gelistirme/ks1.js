@@ -10,7 +10,7 @@ function ksGen(){const RC=window.WD_ROADC||{};KS.list=[];let side=1;
     const keep=decos.filter(d=>Math.hypot(d.tx+.5-cx,d.ty+.5-cy)>10.5);if(keep.length!==decos.length){decos.length=0;decoB.clear();for(const d of keep){decos.push(d);const kk=Math.floor(d.tx/CH)+','+Math.floor(d.ty/CH);if(!decoB.has(kk))decoB.set(kk,[]);decoB.get(kk).push(d);}}
     for(const zz in spawnPts)spawnPts[zz]=spawnPts[zz].filter(p=>Math.hypot(p.tx-cx,p.ty-cy)>18);
     // han ve ahır, avluya bakar
-    [['han',v.face+Math.PI*.75,6.4],['ahir',v.face-Math.PI*.75,6],['kulube',v.face+Math.PI,6.2]].forEach(([n,ar,rr])=>{const H=typeof KOY_HOUSE!=='undefined'&&KOY_HOUSE[n];if(!H)return;const S=KOY_S;
+    [['han',v.face+Math.PI*.69,6.75],['ahir',v.face-Math.PI*.69,7.1]].forEach(([n,ar,rr])=>{const H=typeof KOY_HOUSE!=='undefined'&&KOY_HOUSE[n];if(!H)return;const S=KOY_S;
       const ox=Math.cos(ar)*rr,oy=Math.sin(ar)*rr,ry2=koyFace(ox,oy),hw=H.W*S/2,hd=H.D*S/2,ca=Math.cos(ry2),sa=Math.sin(ry2);
       const h={n,x:cx+ox,y:cy+oy,r:ry2,hw,hd,tx:Math.round(cx+ox-1.5),ty:Math.round(cy+oy-1),w:3,h:2,kv:1,ks:1};h.door=[h.x+sa*(hd+.9),h.y+ca*(hd+.9)];houses.push(h);
       const ext=Math.ceil(Math.max(hw,hd)*1.5)+1;for(let ty=Math.floor(h.y-ext);ty<=h.y+ext;ty++)for(let tx=Math.floor(h.x-ext);tx<=h.x+ext;tx++){const ddx=tx+.5-h.x,ddy=ty+.5-h.y,lx=ddx*ca-ddy*sa,lz=ddx*sa+ddy*ca;if(Math.abs(lx)<hw+.15&&Math.abs(lz)<hd+.15)solid[ty*MW+tx]=2;}});

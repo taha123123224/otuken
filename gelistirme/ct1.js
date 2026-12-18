@@ -1,11 +1,11 @@
 // ================= CT1 v10.23: şehir ve köy meydanları =================
-// Yongan'da evler surların dibine, iki sıra halinde dizilir; ortada geniş, tamamen taş döşeli bir meydan kalır.
+// Yongan'da evler surların dibine, tek sıra halinde dizilir; ortada geniş, tamamen taş döşeli bir meydan kalır.
 // Esnaf (demirci, tüccar, silahçı, kitapçı, seyis, ışınlayıcı, muhafız) tezgâhlarıyla birlikte meydana geniş aralıklarla yayılır.
 // Köylerde de aynısı (vk1.js): evler dış halkada, içerisi baştan sona taş döşeme, köylüler aralıklı.
 // Sur içindeki ağaç, kaya ve süs bitkileri kaldırılır; fenerler meydanı aydınlatacak biçimde dışa alınır.
 {KOY_HL.length=0;const T2=['ev','konak','kulube','han','ev','kulube','konak','ev','ahir','ev'];let k=0;
-  for(let s=0;s<8;s++)for(const o of [-12.5,0,12.5])KOY_HL.push([T2[k++%T2.length],s*45+22.5+o,44]);
-  for(let s=0;s<8;s++)for(const o of [-16,-5.3,5.3,16])KOY_HL.push([T2[k++%T2.length],s*45+22.5+o,51.5]);}
+  // Her 45 derecelik bölümde üç cephe, sekiz geniş geçiş aralığı.
+  for(let s=0;s<8;s++)for(const o of [-10.5,0,10.5])KOY_HL.push([T2[k++%T2.length],s*45+22.5+o,o?47:47.5]);}
 // esnafı meydana yay: her NPC ve yakınındaki tezgâh/eşyalar aynı kadar dışarı kayar
 const CT_F=2.6;
 {const moved=[];for(const n of NPCS){if(n.vk||!KOY_NPCMOVE[n.id]||n._ct)continue;const lx=n.x/T-VCX,ly=n.y/T-VCY;if(Math.hypot(lx,ly)>14)continue;n._ct=1;moved.push([lx,ly,(CT_F-1)*lx,(CT_F-1)*ly]);n.x=(VCX+lx*CT_F)*T;n.y=(VCY+ly*CT_F)*T;}

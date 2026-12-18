@@ -7,9 +7,8 @@ const VK=[
   {id:'kayi',n:'Kayı Obası',a:160,r:88,lv:35,cost:7000,col:'#ffb070',types:['kulube','ev','han','kulube','ev','konak','ahir']},
   {id:'tengri',n:'Tengri Obası',a:340,r:128,lv:55,cost:14000,col:'#9fd8ff',types:['konak','ev','kulube','han','ev','ev','ahir']}];
 for(const v of VK){const ar=v.a*Math.PI/180;v.x=Math.round(VCX+Math.cos(ar)*v.r);v.y=Math.round(VCY+Math.sin(ar)*v.r);v.face=Math.atan2(VCY-v.y,VCX-v.x);}
-const VK_REL=[25,70,115,160,205,250,295];
-// 10.10: obalar büyüdü — dış halkada ikinci sıra evler (Yongan yolu ve karşısı açık kalır)
-const VK_RING=VK_REL.map(r=>[r,0]).concat([48,92,138,222,268,312].map(r=>[r,1])).concat([22,52,82,112,142,218,248,278,308,338].map(r=>[r,2])); // house bearings around the plaza, relative to the way toward Yongan
+// Her iki kapının önünü açık tutan tek dış konut sırası.
+const VK_RING=[22,48,76,104,132,158,202,228,256,284,312,338].map(a=>[a,0]);
 function vkHousesAndGround(){const S=KOY_S;
   for(const v of VK){const cx=v.x,cy=v.y,base=v.face*180/Math.PI;
     // clear a circle: no trees, rocks or decorations; grand stone plaza in the middle, flattened dirt around it
@@ -17,7 +16,7 @@ function vkHousesAndGround(){const S=KOY_S;
       if(solid[i]===1||solid[i]===4||solid[i]===7)solid[i]=0;if(ground[i]===3)ground[i]=0;if(d<14.2)ground[i]=2;}
     const keep=decos.filter(d=>Math.hypot(d.tx+.5-cx,d.ty+.5-cy)>45);if(keep.length!==decos.length){decos.length=0;decoB.clear();for(const d of keep){decos.push(d);const kk=Math.floor(d.tx/CH)+','+Math.floor(d.ty/CH);if(!decoB.has(kk))decoB.set(kk,[]);decoB.get(kk).push(d);}}
     for(const z in spawnPts)spawnPts[z]=spawnPts[z].filter(p=>Math.hypot(p.tx-cx,p.ty-cy)>44);
-    VK_RING.forEach(([rel,ring],k)=>{const n=v.types[(k+ring*3)%v.types.length],H=KOY_HOUSE[n];if(!H)return;const ar=(base+rel)*Math.PI/180,rr=[26.5,19.5,34][ring],ox=Math.cos(ar)*rr,oy=Math.sin(ar)*rr,ry=koyFace(ox,oy),hw=H.W*S/2,hd=H.D*S/2,ca=Math.cos(ry),sa=Math.sin(ry);
+    VK_RING.forEach(([rel,ring],k)=>{const n=v.types[(k+ring*3)%v.types.length],H=KOY_HOUSE[n];if(!H)return;const ar=(base+rel)*Math.PI/180,rr=33.5+(k%3)*.55,ox=Math.cos(ar)*rr,oy=Math.sin(ar)*rr,ry=koyFace(ox,oy),hw=H.W*S/2,hd=H.D*S/2,ca=Math.cos(ry),sa=Math.sin(ry);
       const h={n,x:cx+ox,y:cy+oy,r:ry,hw,hd,tx:Math.round(cx+ox-1.5),ty:Math.round(cy+oy-1),w:3,h:2,kv:1,vk:v.id};h.door=[h.x+sa*(hd+.9),h.y+ca*(hd+.9)];houses.push(h);
       const ext=Math.ceil(Math.max(hw,hd)*1.5)+1;
       for(let ty=Math.floor(h.y-ext);ty<=h.y+ext;ty++)for(let tx=Math.floor(h.x-ext);tx<=h.x+ext;tx++){const dx=tx+.5-h.x,dy=ty+.5-h.y,lx=dx*ca-dy*sa,lz=dx*sa+dy*ca;if(Math.abs(lx)<hw+.15&&Math.abs(lz)<hd+.15)solid[ty*MW+tx]=2;}});
@@ -27,10 +26,8 @@ function vkRot(v,lx,ly){const a=v.face,ca=Math.cos(a),sa=Math.sin(a);return [v.x
 function vkLamps(v){const L=[];for(let k=0;k<4;k++){const a=v.face+Math.PI/4+k*Math.PI/2;L.push([v.x+Math.cos(a)*11.5,v.y+Math.sin(a)*11.5]);}
   for(const da of [-.24,.24,Math.PI-.24,Math.PI+.24])L.push([v.x+Math.cos(v.face+da)*17.5,v.y+Math.sin(v.face+da)*17.5]);return L;}
 // [piece, x, y, rotDeg|1=face plaza, solid, scale] in village-local coords (x toward Yongan)
-const VK_PROPS=[['Stall_Empty',-3.4,2.6,1,1],['Barrel_Apples',-4.4,3.6,0,1],['Crate_Wooden',-2.2,3.7,20,1],['Vase_2',-2.6,2.9,0,0],['Bag',-4.1,2.2,35,0],
-  ['Bench',2.4,-2.6,1,0],['Bench',2.4,2.6,1,0],['Bench',-2.4,-2.6,1,0],
-  ['Barrel',-3.6,-3.4,0,1],['FarmCrate_Apple',-2.6,-3.9,30,0],['Prop_Wagon',4.6,-6.8,60,1],['WeaponStand',-5.2,-1.2,1,1],
-  ['Prop_WoodenFence_Single',-5.2,3.8,15,1],['Prop_WoodenFence_Single',-4.2,4.8,-25,1],['Chest_Wood',-3.8,1.2,1,1],['Pot_1',-4.6,-2.2,0,0]];
+const VK_PROPS=[['Stall_Empty',-3.4,2.6,1,1],['Barrel_Apples',-4.35,3.15,0,1],
+  ['Crate_Wooden',-2.45,3.35,0,1],['Prop_Wagon',7.8,-8.4,58,1],['WeaponStand',-7.6,-5.7,1,1]];
 const VK_GOODS=[['Potion_1',-3.35,2.5,.78,0,1],['Potion_2',-3.55,2.75,.78,30,1],['Bottle_1',-3.2,2.75,.78,0,1],['Coin_Pile_2',-3.5,2.4,.78,0,1],['Pouch_Large',-3.25,2.35,.78,20,1]];
 function vkProps(v){return VK_PROPS.map(p=>{const [x,y]=vkRot(v,p[1]*2.3,p[2]*2.3);return [p[0],x,y,p[3],p[4],p[5]||1];});}
 function vkGoods(v){return VK_GOODS.map(g=>{const [x,y]=vkRot(v,g[1]*2.3,g[2]*2.3);return [g[0],x,y,g[3],g[4],g[5]||1];});}

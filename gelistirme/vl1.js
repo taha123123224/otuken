@@ -235,7 +235,7 @@ function koyBuild(lam){if(KOY.built)return;KOY.built=true;const S=KOY_S;
     if(H.chim){const top=H.fl.length*3.12+2.6,cx=H.chim[0]*S,cz=H.chim[1]*S,ca=Math.cos(h.r),sa=Math.sin(h.r);smoke.push([h.x+cx*ca+cz*sa,hAt(h.x,h.y)+top*S,h.y-cx*sa+cz*ca]);}
     if(H.torch){const dx=1.08*S,dz=(H.D/2+.22)*S,ca=Math.cos(h.r),sa=Math.sin(h.r),ty=hAt(h.x,h.y)+2.15*S;
       for(const sx of [-1,1])LIGHTSRC.push({x:h.x+(sx*dx)*ca+dz*sa,y:ty,z:h.y-(sx*dx)*sa+dz*ca,c:0xff9638,i:.95,night:1});}
-    for(const [pc,sx,sz,ox,oz] of KOY_SIDE.slice(0,1+(hash(h.x|0,h.y|0)*3|0))){const lx=sx*(H.W/2+ox)*S,lz=sz*(H.D/2+oz)*S,ca=Math.cos(h.r),sa=Math.sin(h.r);const x=h.x+lx*ca+lz*sa,z=h.y-lx*sa+lz*ca;
+    for(const [pc,sx,sz,ox,oz] of KOY_SIDE.slice(0,hash(h.x|0,h.y|0)<.32?1:0)){const lx=sx*(H.W/2+ox)*S,lz=sz*(H.D/2+oz)*S,ca=Math.cos(h.r),sa=Math.sin(h.r);const x=h.x+lx*ca+lz*sa,z=h.y-lx*sa+lz*ca;
       (by[pc]=by[pc]||[]).push({x,z,y:hAt(x,z),r:h.r+hash(x|0,z|0)*.6});}}
   for(const p of KOY_PL){const x=VCX+p[1],z=VCY+p[2];(by[p[0]]=by[p[0]]||[]).push({x,z,y:hAt(x,z),r:p[3]===1?koyFace(p[1],p[2]):p[3]*Math.PI/180,s:p[5]||1});}
   for(const g of KOY_GOODS){const x=VCX+g[1],z=VCY+g[2];(by[g[0]]=by[g[0]]||[]).push({x,z,y:hAt(x,z)+g[3],r:g[4]*Math.PI/180,s:g[5]});}

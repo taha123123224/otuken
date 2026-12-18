@@ -1,7 +1,7 @@
 {
-  "surum": "10.88.0",
-  "tarih": "2026-12-18T07:04:12.000Z",
-  "notlar": "Yongan ve obalarda meydanlar, ağaçlar, yön tabelaları ve gece aydınlatması yenilendi. Alt menü, envanter ve beceri panelleri düzenlendi.",
+  "surum": "10.89.0",
+  "tarih": "2026-12-18T07:18:38.000Z",
+  "notlar": "Kahverengi temada özgün alt çerçeve ve deneyim küreleri geri döndü. Menü ikonları renklendirildi. Tabelalar küçüldü, konutlar sur kenarlarına taşındı ve meydanlar açıldı.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2318679,
-      "sha256": "b3845a6466dad32915770af42a4bed053597bb2a396431ca06999e7a37ae3961"
+      "boyut": 2316899,
+      "sha256": "c9b62f46aea7fdc050c7fa72fdbb4f2692d4813ca0ade5d4a19eacced6ff3342"
     },
     {
       "yol": "site/bg.webp",

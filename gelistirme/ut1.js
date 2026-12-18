@@ -133,9 +133,7 @@ setInterval(()=>{try{if(CFG.uiTema!=='kahve'||typeof state==='undefined'||state!
   s.dataset.kentStats=stamp;
   const need=typeof expNeed==='function'?expNeed(P.lvl):1,ex=Math.max(0,Math.min(1,(P.exp||0)/Math.max(1,need)));const q=s.querySelectorAll('#ukCer .b i');
   q[0].style.width=Math.max(0,Math.min(100,P.hp/mh*100))+'%';q[1].style.width=Math.max(0,Math.min(100,P.mp/mm*100))+'%';q[2].style.width=(ex*100)+'%';
-  s.querySelector('.lv').textContent=P.lvl;
-  let hp=s.querySelector('.hpN');if(!hp){hp=document.createElement('div');hp.className='hpN';s.querySelector('#ukCer').appendChild(hp);}
-  hp.textContent=Math.round(P.hp)+' / '+Math.round(mh);
+  s.querySelector('.lv').textContent='Sv. '+P.lvl+' · '+Math.round(P.hp)+'/'+Math.round(mh);
   s.querySelectorAll('#ukToplar .t').forEach((t,i)=>{const f=Math.max(0,Math.min(1,ex*4-i));t.querySelector('i').style.setProperty('--k',((1-f)*100)+'%');t.title='Tecrübe %'+(ex*100).toFixed(1);});
 }catch(e){}},150);
 // çanta: Yang satırı en alta, setin Yang çubuğu olarak
