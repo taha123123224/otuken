@@ -6,6 +6,14 @@
  const K='html:not(.uik):not(.mob) body:not(#_u1):not(#_u2) #hud #dock';
  const Pn='html:not(.mob) body:not(#kent1):not(#kent2):not(#kent3):not(#kent4) .panel';
  style.textContent=`
+html.uik #ukCer{width:176px!important;height:46px!important;background:none!important;padding-left:44px;box-sizing:border-box}
+html.uik #ukCer .lv{left:0!important;right:auto!important;top:5px!important;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#5a3a1a,#1a0f06);
+  box-shadow:0 0 0 1px var(--ukG),0 0 10px rgba(243,213,142,.25);font:700 13px/1 'Cinzel',serif!important;color:#ffe6a8!important;letter-spacing:0!important}
+html.uik #ukCer .b{left:46px!important;width:126px!important;height:7px!important;border-radius:4px!important;background:rgba(0,0,0,.6)!important;box-shadow:inset 0 0 0 1px rgba(216,170,92,.25)!important}
+html.uik #ukCer .b i{background-size:126px 7px!important;border-radius:4px}
+html.uik #ukCer .b1{top:9px!important}html.uik #ukCer .b2{top:20px!important}html.uik #ukCer .b3{top:31px!important}
+html.uik #ukCer .hpN{position:absolute;left:46px;width:126px;top:-3px;font:700 9px 'Alegreya Sans';color:#e8d6b0;text-align:right;text-shadow:0 1px 2px #000}
+
 /* Klasik tema can ve mana kürelerini korur. */
 @media(min-width:761px){
  ${K} .dock-in{width:min(1220px,calc(100% - 24px))!important;height:84px!important;box-sizing:border-box!important;

@@ -1,0 +1,28 @@
+# Menü arka planı için görsel adayları üretir (elle çalıştırılır); sonuç iş çıktısı (artifact) olarak gelir.
+name: Gorsel uret
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        required: true
+      seeds:
+        required: true
+permissions:
+  contents: write
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python araclar/gorsel.py "${{ github.event.inputs.prompt }}" "${{ github.event.inputs.seeds }}"
+      - name: Adaylari dala yaz
+        run: |
+          git config user.name "otuken-gorsel"
+          git config user.email "otuken-gorsel@users.noreply.github.com"
+          git checkout --orphan gorsel-aday
+          git rm -rq --cached . && git add aday/*.webp && git commit -qm "gorsel adaylari"
+          git push -f origin gorsel-aday
