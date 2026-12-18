@@ -1,7 +1,7 @@
 {
-  "surum": "10.93.0",
-  "tarih": "2026-12-18T12:45:24.000Z",
-  "notlar": "Dört sınıfa kadın ve erkek modelleri, yeni zırhlar ve hareketler eklendi. Köy yapıları, dokular, sekiz NPC görünümü ve kahverengi alt menü yenilendi.",
+  "surum": "10.94.0",
+  "tarih": "2026-12-18T13:06:28Z",
+  "notlar": "Daha yüksek evler, net menü simgeleri, yeni silahlar, zırhlar ve sınıfa özgü saldırılar.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -1311,11 +1311,6 @@
       "sha256": "11cf3daadaf8e002543590fe69a9525c0688252b9b213395bad7957e1146b24b"
     },
     {
-      "yol": "veri/oba/motion.json",
-      "boyut": 125998,
-      "sha256": "255992571d3977e6cf1bf1fa78805150aa2b95f8764ad89e6c921777da4ca82a"
-    },
-    {
       "yol": "veri/oba/ninf0.glb",
       "boyut": 646796,
       "sha256": "2a1c6ed3a44e2c620c7623babac29c774957b5cdf575bc25c28e99011e041dcc"
@@ -1422,9 +1417,94 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2356550,
-      "sha256": "4cf13a51f124ce9944b1d37a480df3662fefd559c90197e1780de984382cbe26"
+      "boyut": 2354909,
+      "sha256": "3d39142347c5ba4be3fc60f8df024f61b5b61fe87ee2e1007a406d0a6adf308d"
+    },
+    {
+      "yol": "veri/oba/motion.json",
+      "boyut": 348799,
+      "sha256": "a52778816cd11ea0e04ff82b650fedd06ee0a5f936cc4d4616e62cd88bb5333a"
+    },
+    {
+      "yol": "veri/oba/ninf2.glb",
+      "boyut": 735976,
+      "sha256": "d44c4288ed3428c86e667fb72d9640cf6552e87a5d5d1219af60423aaaa3ad32"
+    },
+    {
+      "yol": "veri/oba/ninm2.glb",
+      "boyut": 761532,
+      "sha256": "483da348cab4edece5a3e1590cf7a22e782db2fa2f9070037d70f2ffe91da562"
+    },
+    {
+      "yol": "veri/oba/shamf2.glb",
+      "boyut": 812676,
+      "sha256": "51692752aa509731e85f61dc84752cab151ee849dd509d63e6fe0846f270fadf"
+    },
+    {
+      "yol": "veri/oba/shamm2.glb",
+      "boyut": 927444,
+      "sha256": "871965c65cac0e439a6d2abffc12d1d93532af414779be5ed03c175de857d863"
+    },
+    {
+      "yol": "veri/oba/suraf2.glb",
+      "boyut": 732060,
+      "sha256": "3ee29e0f653d0f7906e11639475bd62de3b1e1e33533d6de8fd089b54f399498"
+    },
+    {
+      "yol": "veri/oba/suram2.glb",
+      "boyut": 636464,
+      "sha256": "2faf9aa89aee122d64e99be3a551ca6f97d80bd17ae27d1ad7384a944afc5da8"
+    },
+    {
+      "yol": "veri/oba/warf2.glb",
+      "boyut": 812496,
+      "sha256": "691e6d249524a3f3ce10da4ffd444f2430f886bee46528d3708636a6f12491f6"
+    },
+    {
+      "yol": "veri/oba/warm2.glb",
+      "boyut": 689872,
+      "sha256": "97473c2b5aff4708b7ac1e1637d0d98c784d55aa1db03a6b2ae9f94c6c39d72f"
+    },
+    {
+      "yol": "veri/oba/w_big0.glb",
+      "boyut": 118344,
+      "sha256": "153b6508455eba5321ce72ac258324dd04e3e6b5c375e9175e47b7d15d216ca9"
+    },
+    {
+      "yol": "veri/oba/w_big1.glb",
+      "boyut": 348320,
+      "sha256": "8b5872ea813fd0952fe7c0e02d43c0be1d1f48b1def8b37dde7222207d02caae"
+    },
+    {
+      "yol": "veri/oba/w_dagger0.glb",
+      "boyut": 343932,
+      "sha256": "6e65787964bfc8e8707ecf0d35eef56bf5fea8a70a3890e6dfce4d40f94015c1"
+    },
+    {
+      "yol": "veri/oba/w_dagger1.glb",
+      "boyut": 346880,
+      "sha256": "516687143ba6eebc80ddefbfc82052639426a1bb683c1b4b68dbaf308a3b8c98"
+    },
+    {
+      "yol": "veri/oba/w_fan0.glb",
+      "boyut": 227692,
+      "sha256": "d0060696f76ec744e900295a43d071de92b8488b5ffbc9ca30d8cea29df06d82"
+    },
+    {
+      "yol": "veri/oba/w_fan1.glb",
+      "boyut": 349864,
+      "sha256": "e1e6314e7b677e9297997a59da744dfe594168d864c944aec54dd6faa07d717a"
+    },
+    {
+      "yol": "veri/oba/w_sword0.glb",
+      "boyut": 360412,
+      "sha256": "1fd3fc1c2fa4f46e43b2d99b0e4f5905c5148390c30f54114af1887da4dd991f"
+    },
+    {
+      "yol": "veri/oba/w_sword1.glb",
+      "boyut": 246960,
+      "sha256": "46fe2fb53033cad39c65e6d7da3a41ea903fac461be1283de62e240ec6f58c90"
     }
   ],
-  "not": "Dört sınıfa kadın ve erkek modelleri, yeni zırhlar ve hareketler eklendi. Köy yapıları, dokular, sekiz NPC görünümü ve kahverengi alt menü yenilendi."
+  "not": "Daha yüksek evler, net menü simgeleri, yeni silahlar, zırhlar ve sınıfa özgü saldırılar."
 }
