@@ -1,7 +1,7 @@
 {
-  "surum": "10.94.0",
-  "tarih": "2026-12-18T13:06:28Z",
-  "notlar": "Daha yüksek evler, net menü simgeleri, yeni silahlar, zırhlar ve sınıfa özgü saldırılar.",
+  "surum": "10.94.1",
+  "tarih": "2026-12-18T18:42:41Z",
+  "notlar": "Evler büyütüldü. Silahlar karakterlerin el bağlantı noktalarına hizalandı.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -1417,8 +1417,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2354909,
-      "sha256": "3d39142347c5ba4be3fc60f8df024f61b5b61fe87ee2e1007a406d0a6adf308d"
+      "boyut": 2355684,
+      "sha256": "e1676a9de5a174677a3483150f6a7b13737d017be18e8391836d6187f9c49530"
     },
     {
       "yol": "veri/oba/motion.json",
@@ -1506,5 +1506,5 @@
       "sha256": "46fe2fb53033cad39c65e6d7da3a41ea903fac461be1283de62e240ec6f58c90"
     }
   ],
-  "not": "Daha yüksek evler, net menü simgeleri, yeni silahlar, zırhlar ve sınıfa özgü saldırılar."
+  "not": "Evler büyütüldü. Silahlar karakterlerin el bağlantı noktalarına hizalandı."
 }
