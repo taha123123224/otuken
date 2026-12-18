@@ -17,7 +17,7 @@ function vkHousesAndGround(){const S=KOY_S;
       if(solid[i]===1||solid[i]===4||solid[i]===7)solid[i]=0;if(ground[i]===3)ground[i]=0;if(d<14.2)ground[i]=2;}
     const keep=decos.filter(d=>Math.hypot(d.tx+.5-cx,d.ty+.5-cy)>45);if(keep.length!==decos.length){decos.length=0;decoB.clear();for(const d of keep){decos.push(d);const kk=Math.floor(d.tx/CH)+','+Math.floor(d.ty/CH);if(!decoB.has(kk))decoB.set(kk,[]);decoB.get(kk).push(d);}}
     for(const z in spawnPts)spawnPts[z]=spawnPts[z].filter(p=>Math.hypot(p.tx-cx,p.ty-cy)>44);
-    VK_RING.forEach(([rel,ring],k)=>{const n=v.types[(k+ring*3)%v.types.length],H=KOY_HOUSE[n];if(!H)return;const ar=(base+rel)*Math.PI/180,rr=ring===2?33.5:26.5,ox=Math.cos(ar)*rr,oy=Math.sin(ar)*rr,ry=koyFace(ox,oy),hw=H.W*S/2,hd=H.D*S/2,ca=Math.cos(ry),sa=Math.sin(ry);
+    VK_RING.forEach(([rel,ring],k)=>{const n=v.types[(k+ring*3)%v.types.length],H=KOY_HOUSE[n];if(!H)return;const ar=(base+rel)*Math.PI/180,rr=[26.5,19.5,34][ring],ox=Math.cos(ar)*rr,oy=Math.sin(ar)*rr,ry=koyFace(ox,oy),hw=H.W*S/2,hd=H.D*S/2,ca=Math.cos(ry),sa=Math.sin(ry);
       const h={n,x:cx+ox,y:cy+oy,r:ry,hw,hd,tx:Math.round(cx+ox-1.5),ty:Math.round(cy+oy-1),w:3,h:2,kv:1,vk:v.id};h.door=[h.x+sa*(hd+.9),h.y+ca*(hd+.9)];houses.push(h);
       const ext=Math.ceil(Math.max(hw,hd)*1.5)+1;
       for(let ty=Math.floor(h.y-ext);ty<=h.y+ext;ty++)for(let tx=Math.floor(h.x-ext);tx<=h.x+ext;tx++){const dx=tx+.5-h.x,dy=ty+.5-h.y,lx=dx*ca-dy*sa,lz=dx*sa+dy*ca;if(Math.abs(lx)<hw+.15&&Math.abs(lz)<hd+.15)solid[ty*MW+tx]=2;}});

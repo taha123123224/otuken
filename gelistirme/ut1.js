@@ -128,9 +128,14 @@ function utBarKur(){if(document.getElementById('ukBar'))return;const dk=document
   const s=document.createElement('div');s.id='ukSol';s.innerHTML=`<div id="ukCer"><div class="lv"></div><div class="b b1" title="Can"><i></i></div><div class="b b2" title="SP"><i></i></div><div class="b b3" title="Tecrübe"><i></i></div></div><div id="ukToplar">${[0,1,2,3].map(()=>'<div class="t"><i></i></div>').join('')}</div>`;dk.appendChild(s);}
 setInterval(()=>{try{if(CFG.uiTema!=='kahve'||typeof state==='undefined'||state!=='play'||!P){const s=document.getElementById('ukSol');if(s)s.style.display='none';return;}
   utBarKur();const s=document.getElementById('ukSol');s.style.display='';const mh=(typeof S!=='undefined'&&S.maxHp)||P.hp||1,mm=(typeof S!=='undefined'&&S.maxMp)||P.mp||1;
+  const stamp=[P.lvl,P.hp,mh,P.mp,mm,P.exp].join('/');
+  if(s.dataset.kentStats===stamp)return;
+  s.dataset.kentStats=stamp;
   const need=typeof expNeed==='function'?expNeed(P.lvl):1,ex=Math.max(0,Math.min(1,(P.exp||0)/Math.max(1,need)));const q=s.querySelectorAll('#ukCer .b i');
   q[0].style.width=Math.max(0,Math.min(100,P.hp/mh*100))+'%';q[1].style.width=Math.max(0,Math.min(100,P.mp/mm*100))+'%';q[2].style.width=(ex*100)+'%';
-  s.querySelector('.lv').textContent=`Sv. ${P.lvl}  ·  ${Math.round(P.hp)}/${Math.round(mh)}`;
+  s.querySelector('.lv').textContent=P.lvl;
+  let hp=s.querySelector('.hpN');if(!hp){hp=document.createElement('div');hp.className='hpN';s.querySelector('#ukCer').appendChild(hp);}
+  hp.textContent=Math.round(P.hp)+' / '+Math.round(mh);
   s.querySelectorAll('#ukToplar .t').forEach((t,i)=>{const f=Math.max(0,Math.min(1,ex*4-i));t.querySelector('i').style.setProperty('--k',((1-f)*100)+'%');t.title='Tecrübe %'+(ex*100).toFixed(1);});
 }catch(e){}},150);
 // çanta: Yang satırı en alta, setin Yang çubuğu olarak
