@@ -1432,7 +1432,7 @@ function buildMiniBase(){
     if(ground[i]===5)c=[120,112,86];else if(ground[i]===6)c=[92,82,104];else if(ground[i]===7)c=[96,62,58];
     const s=solid[i];if(s===8)c=z===5?[38,46,30]:z===6?[30,24,38]:z===8?[40,20,18]:[54,52,50];else if(s===1)c=z===4?[70,104,112]:z===3?[96,40,52]:z===2?[24,56,34]:[36,74,34];else if(s===2)c=[160,84,62];else if(s===4||s===7)c=[96,96,98];else if(s===5)c=[230,150,180];else if(s===6)c=[200,50,40];
     const k=i*4;img.data[k]=c[0];img.data[k+1]=c[1];img.data[k+2]=c[2];img.data[k+3]=255;}
-  g.putImageData(img,0,0);
+  g.putImageData(img,0,0);dagMini96(g);
 }
 
 // ================= ICONS =================
@@ -4076,6 +4076,9 @@ function updateCamera(dt){let tx,ty,th,dist,pitch,yaw;
   let sx=0,sy=0;if(shakeT>0&&inPlay()){sx=(R()-.5)*shakeT*1.2;sy=(R()-.5)*shakeT*1.2;}
   const cp=Math.cos(pitch);let px=tx+Math.sin(yaw)*cp*dist,pz=ty+Math.cos(yaw)*cp*dist,py=th+Math.sin(pitch)*dist;
   const gh=Math.max(hAt(px,pz),hAt((px+tx)/2,(pz+ty)/2))+.7;if(py<gh)py=gh;
+  if(inPlay()&&DAG96.mask?.[(ty|0)*MW+(tx|0)]){
+   for(let n=1;n<=14;n++){const f=n/14;py=Math.max(py,th+(hAt(tx+(px-tx)*f,ty+(pz-ty)*f)+.42-th)/f)}
+  }
   CAM3.position.set(px+sx,py+sy,pz);CAM3.lookAt(tx+sx,th+sy,ty);tgX=tx;tgZ=ty;
   FADEU.uFO.value=inPlay()||CINE.on?1:0;FADEU.uCP.value.copy(CAM3.position);FADEU.uTP.value.set(tx,th-.1,ty);}
 // ---- screen-space atmosphere (petals, snow, embers, fireflies, rain)
@@ -6458,6 +6461,175 @@ function gear94(k,scene){
  w.updateMatrixWorld(true);
  }
  }}
+
+// Dağ sırtları aynı yükseklik dizisini, geçiş ve çarpışma haritasını kullanır.
+const DAG96={assets:{},routes:[],alt:{},bridgeCount:0,
+ names:[['Turna Geçidi','Bambu Sırtı'],['Sis Boğazı','Çam Terası'],['Kızıl Boğaz','Kartal Uçurumu'],['Ayaz Beli','Buzul Seyri'],['Gök Geçit','Ay Kanyonu']][BMAP-1],
+ tint:[0xfff2c7,0xabc5b3,0xffb487,0xd8eaff,0xe3c2ff][BMAP-1]};
+function dagPlan96(){
+ const F=DAG96;F.routes=[];F.mask=new Uint8Array(MW*MH);
+ const hard=new Uint8Array(MW*MH),near=new Uint8Array(MW*MH);
+ for(let i=0;i<hard.length;i++){
+  const s=solid[i],g=ground[i];hard[i]=BRG[i]||g===3||g===4||g===2||g===5||s===2||s===3||s===6||s===7||s===8||DGZ(ZT[i])||ZT[i]===7?1:0;
+  near[i]=hard[i]||g===1?0:52;
+ }
+ for(const n of [...NPCS,...GATES])for(let y=Math.floor(n.y/T)-5;y<=n.y/T+5;y++)for(let x=Math.floor(n.x/T)-5;x<=n.x/T+5;x++)hard[y*MW+x]=1;
+ for(const h of houses)for(let y=Math.floor(h.y)-7;y<=h.y+7;y++)for(let x=Math.floor(h.x)-7;x<=h.x+7;x++)hard[y*MW+x]=1;
+ for(let i=MW;i<hard.length-MW;i++)near[i]=hard[i]?0:Math.min(near[i],near[i-MW]+1,near[i-1]+1);
+ for(let i=hard.length-MW-1;i>=MW;i--)near[i]=Math.min(near[i],near[i+MW]+1,near[i+1]+1);
+ F.near=near;const at=(x,y)=>Math.floor(y)*MW+Math.floor(x);
+ for(let j=0;j<2;j++){
+  let best=null,high=-1e9;
+  for(let n=0;n<128;n++)for(let rad=35;rad<278;rad+=11)for(const turn of [0,1,-1,.54,-.54,1.55,-1.55])for(const side of [-1,1]){
+   const a=(n/128+.077*BMAP)*TAU,dx=Math.cos(a+turn),dz=Math.sin(a+turn),x=VCX+Math.cos(a)*rad,z=VCY+Math.sin(a)*rad;
+   if(F.routes.some(r=>Math.hypot(r.x-x,r.z-z)<112||Math.hypot(r.x+r.dx*r.L/2-x-dx*48,r.z+r.dz*r.L/2-z-dz*48)<100))continue;
+   const L=80+3*BMAP,A=side*[5,7,6,8,7][BMAP-1],bend=t=>A*Math.sin(t/L*TAU)**3;
+   const point=(t,b=0)=>[x+dx*t-dz*(b+bend(t)),z+dz*t+dx*(b+bend(t))];
+   let score=-rad*.96-4*near[at(x,z)]+Math.cos(a-BMAP*1.34)*7,ok=true;
+   for(let t=0;t<=L;t+=2){
+    const [u,v]=point(t),i=at(u,v);
+    if(hard[i]||t>10&&t<L-8&&near[i]<7){ok=false;break}
+    for(let q=-3;q<=3;q++)if(hard[at(u-dz*q,v+dx*q)]){ok=false;break}
+    if(!ok)break;score+=Math.min(near[i],17)*.066;
+   }
+   if(ok&&score>high){high=score;best={x,z,dx,dz,L,point,bend,side,j,peak:[11,13,15,18,16][BMAP-1]+j*1.5}}
+  }
+  if(!best)continue;
+  const r=best;F.routes.push(r);r.cells=[];
+  const sm=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
+  const evalAt=(x,z)=>{
+   const t=(x-r.x)*r.dx+(z-r.z)*r.dz;
+   if(t<0||t>r.L)return;
+   const b=(-(x-r.x)*r.dz+(z-r.z)*r.dx-r.bend(t))*r.side;
+   if(Math.abs(b)>22)return;
+   const k=t/r.L,f=sm(k/.44)*sm((1-k)/.41),edge=sm((22-Math.abs(b))/9);
+   const cliff=sm((k-.32)/.17)*sm((.88-k)/.19),shelf=3.5+2.5*sm(1-Math.abs(k-.56)*22);
+   const rock=sm((Math.abs(b)-3.4)/6.7)*(b>0?1-cliff:1);
+   const fall=b>0?cliff*sm((b-shelf)/3.7):0;
+   const v=vnoise(x*.118+9,z*.118+BMAP*5);
+   return {t,b,k,h:f*(r.peak*(1-fall)+rock*(5+v*10+2*Math.cos(t*.28))),edge,rock,fall,shelf}
+  };
+  const [ex,ez]=r.point(r.L);
+  for(let y=Math.floor(Math.min(r.z,ez))-32;y<=Math.max(r.z,ez)+32;y++)for(let x=Math.floor(Math.min(r.x,ex))-32;x<=Math.max(r.x,ex)+32;x++){
+   const i=y*MW+x,p=evalAt(x+.5,y+.5);if(!p||hard[i])continue;
+   const d=Math.abs(p.b),trail=d<2.35||d<p.shelf-.65&&Math.abs(p.k-.56)<.043;
+   const gate=Math.abs(p.t-8)<3&&d<6;
+   if(trail||gate){
+    if([1,4,5].includes(solid[i]))solid[i]=0;
+    if(trail){ground[i]=1;F.mask[i]=1}
+   }else if(near[i]>2&&p.edge>.2){
+    if(p.rock>.1||p.fall>.01)F.mask[i]=2;
+    else if(p.h>1)F.mask[i]=3;
+   }
+   const h=evalAt(x,y);if(h)r.cells.push([x,y,h.h,h.edge*sm((near[i]-1)/5),Math.abs(h.b),h.k]);
+  }
+  const [sx,sz]=r.point(3);
+  TELE_DEST.push({id:'dag96_'+j,n:F.names[j]+' · Patika',lv:1,cost:0,at:()=>mpOpen(sx,sz)});
+ }
+}
+function dagHeight96(){
+ // Yollar, göller ve yapılar dışındaki yamaçlar. Sırtların yönü bölgeye göre değişir.
+ const F=DAG96,near=F.near;
+ for(const r of F.routes)for(const [x,y] of r.cells)near[y*MW+x]=0;
+ for(let i=MW;i<near.length-MW;i++)near[i]=Math.min(near[i],near[i-MW]+1,near[i-1]+1);
+ for(let i=near.length-MW-1;i>=MW;i--)near[i]=Math.min(near[i],near[i+MW]+1,near[i+1]+1);
+ const az=BMAP*.85,ca=Math.cos(az),sa=Math.sin(az);
+ for(let y=4;y<MH-4;y++)for(let x=4;x<MW-4;x++){
+ const i=y*MW+x;if(near[i]<5||F.mask[i]||ZT[i]===0)continue;
+ const u=(x-VCX)*ca+(y-VCY)*sa,v=-(x-VCX)*sa+(y-VCY)*ca;
+ if(u*u+v*v<3800)continue;
+ const k=clamp((near[i]-4)/28,0,1);
+ const noise=vnoise(u*.018+54,v*.035+68);
+ const ridge=1-Math.abs(2*noise-1);
+ const taper=clamp((Math.sqrt(u*u+v*v)-62)/34,0,1);
+ const h=k*k*(3-2*k)*taper*(.32+.68*ridge*ridge)*[9,11,13,18,15][BMAP-1];
+ HG[y*HW+x]+=h;if(h>6)F.mask[i]=2;
+ }
+ F.near=null;
+
+ for(const r of DAG96.routes){
+  for(const [x,y,h,w,d,k] of r.cells){
+   const idx=y*HW+x;
+   const a=clamp(Math.min(k,1-k)*9,0,1)*clamp((7-d)/4,0,1);
+   HG[idx]=HG[idx]*(1-a*w*.9)+h*w;
+  }
+  for(const [x,y] of r.cells){
+   const i=y*MW+x;if(ground[i]===1||solid[i]||DAG96.mask[i]!==2)continue;
+   const k=y*HW+x,l=HG[k],rr=HG[k+1],b=HG[k+HW],c=HG[k+HW+1];
+   if(Math.max(l,rr,b,c)-Math.min(l,rr,b,c)>1.09)solid[i]=9;
+  }
+  r.cells.length=0;
+ }
+}
+function dagMini96(g){
+ g.save();g.lineCap='round';
+ for(const r of DAG96.routes){
+  g.beginPath();for(let i=0;i<=r.L;i++)g.lineTo(...r.point(i));g.strokeStyle='#32210f';g.lineWidth=4;g.stroke();g.strokeStyle='#ffd381';g.lineWidth=2;g.stroke();
+  const [x,y]=r.point(r.L*.56);g.beginPath();g.moveTo(x,y-5);g.lineTo(x-5,y+4);g.lineTo(x+5,y+4);g.closePath();g.fillStyle='#fff3bb';g.fill();g.lineWidth=1;g.strokeStyle='#381d0d';g.stroke()
+ }
+ g.restore()
+}
+{const old=genMap;genMap=function(){old();dagPlan96()} }
+{const old=buildHeights;buildHeights=function(){old();dagHeight96()} }
+
+// Dağ geçitleri. Her rotanın yapıları ortak geometri ve malzeme kullanır.
+function gecit96(r){
+ const [x,z]=r.point(8),[x1,z1]=r.point(8.5),yaw=Math.atan2(x1-x,z1-z);
+ const root=new THREE.Group();root.name='Pass96_'+r.j;root.position.set(x,hAt(x,z)-.35,z);root.rotation.y=yaw;
+ const sets=new Map(),g=new THREE.BoxGeometry(1,1,1),p=new THREE.Object3D();
+ const roof=[0x24443e,0x1e3733,0x422329,0x526478,0x242738][BMAP-1],beam=[0x932f1c,0x563723,0x772617,0x473230,0x512549][BMAP-1];
+ const gold=0xd19d4a,stone=0x736958,top=6.85+r.j*1.55;
+ function box(c,x,y,z,a,b,d,rz=0,rx=0){
+  p.position.set(x,y,z);p.scale.set(a,b,d);p.rotation.set(rx,0,rz);p.updateMatrix();
+  if(!sets.has(c))sets.set(c,[]);sets.get(c).push(p.matrix.clone())
+ }
+ for(const sign of [-1,1]){
+  const X=sign*3.8;
+  box(stone,X,.25,0,1.55,2.3,1.55);box(0xaaa28d,X,1.38,0,1.74,.26,1.74);
+  box(beam,X,top/2+.64,0,.85,top-1,.85);
+  for(const y of [1.72,2.05,top-1.55,top-.68])box(gold,X,y,0,.93,.11,.93);
+  box(beam,sign*3,top-1.17,0,2.62,.35,.5,-sign*.78);
+  box(beam,X,top-.05,0,2,.4,2.3);
+  for(const sz of [-1,1]){
+   box(gold,X,top-.8,sz*.7,.08,1.65,.08);
+   box(0xffa040,X,top-1.83,sz*.7,.48,.84,.48);
+   for(const dy of [-.45,.45])box(roof,X,top-1.83+dy,sz*.7,.65,.12,.65);
+  }
+ }
+ box(beam,0,top-.58,0,11,.58,.83);box(gold,0,top-.92,0,10.8,.09,.9);
+ for(const side of [-1,1]){
+  box(0x173632,0,top-.56,side*.51,2.8,.95,.16);
+  for(const s of [-1,1])box(gold,s*.56,top-.56,side*.62,.39,.39,.06,.785);
+  box(gold,0,top-.56,side*.62,.55,.55,.06,.785);
+ }
+ for(let layer=0;layer<=r.j;layer++){
+  const span=6.75-layer*2;
+  for(let i=-12;i<=12;i++){
+   const q=i/12,b=q*span,y=top+.55+layer*1.08+.92*q**4;
+   for(const side of [-1,1]){
+    box(roof,b,y,side*.74,span/12+.09,.19,1.89,.48*q**3,side*.47);
+    box(gold,b,y-.39,side*1.56,span/12+.08,.085,.12,.48*q**3);
+   }
+   box(beam,b,y+.43,0,span/12+.08,.24,.32,.48*q**3)
+  }
+ }
+ for(const [c,matrices] of sets){
+  const mat=new THREE.MeshStandardMaterial({color:c,roughness:.73,metalness:c===gold?.52:0,emissive:c===0xffa040?0xf16814:0});
+  if(c===roof){mat.map=roofTex();mat.color.set(0xeeeeee)}
+  const m=new THREE.InstancedMesh(g,mat,matrices.length);matrices.forEach((a,i)=>m.setMatrixAt(i,a));m.castShadow=m.receiveShadow=true;root.add(m)
+ }
+ SC.add(root);
+}
+{const old=buildWorldProps;buildWorldProps=function(){const v=old.apply(this,arguments);for(const r of DAG96.routes)gecit96(r);return v}}
+{const old=koyInst;koyInst=function(pre,items,opt){
+ if(!items?.length||!KOY.ready)return old(pre,items,opt);
+ const name=Object.keys(OBA.houses).find(k=>OBA.houses[k]===pre);
+ if(!name||name==='ahir')return old(pre,items,opt);
+ const alt=DAG96.alt[name]||(DAG96.alt[name]=koyGeo(koyHouseList(name)));
+ if(!Object.keys(alt).length)return old(pre,items,opt);
+ const a=[],b=[];items.forEach((it,i)=>((i+BMAP)%2?a:b).push(it));
+ return old(pre,a,opt).concat(old(alt,b,opt))
+}}
 
 boot();
 })();
