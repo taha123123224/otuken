@@ -48,10 +48,15 @@ buildBridges=function(){const S=[],Wd=[],Gl=[],Ir=[];const isB=(x,y)=>x>=0&&y>=0
     {const R0=Math.ceil(Ld/2+W/2+2);for(let ty=Math.floor(cz)-R0;ty<=Math.floor(cz)+R0;ty++)for(let tx=Math.floor(cx)-R0;tx<=Math.floor(cx)+R0;tx++){if(tx<0||ty<0||tx>=MW||ty>=MH)continue;
       let hit=false;for(const [ox,oy] of [[.5,.5],[.1,.1],[.9,.1],[.1,.9],[.9,.9]]){const dx=tx+ox-cx,dy=ty+oy-cz,a=dx*ux+dy*uy,b=-dx*uy+dy*ux;if(Math.abs(a)<=Ld/2+1.6&&Math.abs(b)<=W/2+.05){hit=true;break;}}if(hit&&!map[ty*MW+tx]){map[ty*MW+tx]=ci;const k=ty*MW+tx;if(solid[k]===3)solid[k]=0;}}
       for(const [x,y] of C){const k=y*MW+x;if(map[k]!==ci){solid[k]=3;}}}
+    const timber=(BRC.L.length+BMAP)%2===0;
+    if(timber)c.rise*=.48;
     const D=a=>brDeck(c,a),N=Math.max(6,Math.ceil(Ld/.45)),seg=Ld/N;
     // döşeme: eğime göre dönmüş kısa levhalar, kenarda bordür taşı
     for(let i=0;i<N;i++){const a=-Ld/2+seg*(i+.5),y=D(a),sl=Math.atan2(D(a+seg/2)-D(a-seg/2),seg);const [px,pz]=P(a,0);
-      S.push(part(BX(seg+.04,.26,W),i%2?STONE:'#c2b79f',M(px,y-.13,pz,1,1,1,rot,0,sl)));
+      if(timber){
+       Wd.push(part(BX(seg-.012,.26,W),i%2?'#ae7950':'#976443',M(px,y-.13,pz,1,1,1,rot,0,sl)));
+       if(i%4===0)for(const sg of [-1,1]){const [bx,bz]=P(a,sg*(W/2-.14));Wd.push(part(BX(.18,1.09,.18),WOOD2,M(bx,y+.5,bz,1,1,1,rot)));Ir.push(part(BX(.23,.09,.23),'#bd925b',M(bx,y+1.05,bz,1,1,1,rot)))}
+      }else S.push(part(BX(seg+.04,.26,W),i%2?STONE:'#c2b79f',M(px,y-.13,pz,1,1,1,rot,0,sl)));
       for(const s of [-1,1]){const [bx,bz]=P(a,s*(W/2-.14));S.push(part(BX(seg+.03,.2,.28),DK,M(bx,y+.04,bz,1,1,1,rot,0,sl)));}}
     // uç rampaları: döşemenin ucundan yola inen taş levha (boşluğu kapatır)
     for(const sgn of [-1,1]){const a0=sgn*c.Ld/2,y0=D(a0);for(let k=0;k<3;k++){const a=a0+sgn*(k*.55+.27);const [px,pz]=P(a,0);const yy=y0-.03*(k+1);S.push(part(BX(.56,.22,W-.1),k%2?STONE:'#c2b79f',M(px,yy-.12,pz,1,1,1,rot)));}}

@@ -43,8 +43,13 @@ function zmSplat(){const n=MW*MH,L=8,wb=new Float32Array(n*L),wo=new Float32Arra
     if((s===1||s===5)&&gd!==1&&gd!==2)setB(1,.55);
     if(s===4)setB(4,.45);
     if(h<.03&&gd===0&&z<4)setB(2,.45);
+    const relief=DAG96.mask?.[i]||0;
+    if(relief===2){setB(4,4);setB([0,1,5,6,7][BMAP-1],1.4)}
+    if(relief===3)setB([0,1,5,6,7][BMAP-1],3.5);
     // 2) Yapısal net katmanlar (yol, taş meydan, su kıyısı, buz, dağ duvarı)
-    if(gd===1){setO(2,1);if(z===4)setO(6,.45);om[i]=1;}
+    if(relief===2){setO(4,1);setO([0,1,5,6,7][BMAP-1],.23+nn*.5);om[i]=.94}
+    else if(relief===1){setO(2,1);setO([7,1,5,6,4][BMAP-1],.45+nn*.5);om[i]=1}
+    else if(gd===1){setO(2,1);if(z===4)setO(6,.45);om[i]=1;}
     else if(gd===2||gd===5){setO(3,1);om[i]=1;}
     else if(gd===6){setO(4,.55);setO(2,.45);om[i]=1;}
     else if(gd===3){setO(5,.6);setO(2,.4);om[i]=1;}
