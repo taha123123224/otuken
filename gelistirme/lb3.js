@@ -57,21 +57,21 @@ const LB3_COL={war:'#e0563f',nin:'#56c08a',sura:'#b97cff',sham:'#4fb6e8'};
     const c=LB3_COL[sv.p.cls]||'#cfa865';el.style.setProperty('--sc',c);el.style.setProperty('--sc2',c+'40');if(!el.querySelector('.lvb'))el.insertAdjacentHTML('afterbegin',`<i class="lvb">${sv.p.lvl}</i>`);});}catch(e){}};}
 // lobi "Yenilikler" kutusu güncel
 setInterval(()=>{const nb=document.querySelector('#mainmenu .lb-news');if(!nb||nb.dataset.v3)return;nb.dataset.v3=1;nb.querySelectorAll('article').forEach(a=>a.remove());
-  const N=[['Yeni karakter görünümü','Daha dolgun bedenler, her zırhın kendi renk düzeni ve parçaları (omuzluk, göğüs plakası, kolluk, baldırlık), yapı ve yüz boyası seçimi.'],
-    ['Köprüler ve su','Köprüler yolun doğrultusuna oturur, gereksizler kalktı; gerçekçi su ve kıyılar.'],['Yoldaşlar ve yeni eşyalar','6 yoldaş, yeni silahlar ve 4 sınıf takımı; kalıcı pazar tezgâhı.']];
+  const N=[['Yeni karakter sahnesi','Sınıfını seç, görünümünü düzenle ve kahramanını gün batımında incele.'],
+    ['Karakterlerim','Dört yuvayı, kuşanılan silahları ve zırhları birlikte gör.'],
+    ['Ötüken meydanları','Evler sur kenarlarına taşındı. Tabelalar küçüldü ve köy yolları açıldı.']];
   const h=nb.querySelector('header');const html=N.map((x,i)=>`<article class="${i?'':'hot'}"><b>${x[0]}</b><p>${x[1]}</p></article>`).join('');if(h)h.insertAdjacentHTML('afterend',html);else nb.insertAdjacentHTML('afterbegin',html);},1500);
 // Karakterlerim: her kayıt için karakterin gerçek 3D modeli (kuşandığı silah ve zırh, yüz/saç/ten seçimleriyle) tam boy çizilir
 const LB3P={cache:new Map()};
 function lb3Shot(sv,cv){if(typeof HERO==='undefined'||!HERO.ready||!HC.ready)return false;const key=JSON.stringify([sv.p.cls,sv.p.look,sv.p.eq&&Object.values(sv.p.eq).map(x=>x&&x.id+(x.plus|0)),typeof TK!=='undefined'?TK.gen:0,typeof TKW!=='undefined'?TKW.n:0]);
-  const draw=img=>{cv.width=240;cv.height=300;const g=cv.getContext('2d');g.clearRect(0,0,240,300);g.drawImage(img,0,0);};if(LB3P.cache.has(key)){draw(LB3P.cache.get(key));return true;}
+  const draw=img=>{cv.width=img.width;cv.height=img.height;const g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);g.drawImage(img,0,0);};if(LB3P.cache.has(key)){draw(LB3P.cache.get(key));return true;}
   const P0=P;let R=null;try{P=sv.p;P.eq=P.eq||{};const ap=Object.assign({},appearP(),{pc:1,aura:null,lk:hcLookStr(sv.p.look||{})});P=P0;
-    const PS=new THREE.Scene();PS.background=new THREE.Color('#110c08');PS.add(new THREE.HemisphereLight(0xfff0dc,0x2a2018,1.25));const k=new THREE.DirectionalLight(0xfff2e0,2.8);k.position.set(1.4,2.6,3);PS.add(k);
+    const PS=new THREE.Scene();PS.add(vitPortrait(sv.p.cls));PS.add(new THREE.HemisphereLight(0xfff0dc,0x2a2018,1.25));const k=new THREE.DirectionalLight(0xfff2e0,2.8);k.position.set(1.4,2.6,3);PS.add(k);
     const rim=new THREE.DirectionalLight(new THREE.Color(LB3_COL[sv.p.cls]||'#cfa865'),3.2);rim.position.set(-2.5,1.8,-2.2);PS.add(rim);const fl=new THREE.PointLight(0xffb070,6,6,2);fl.position.set(.6,.4,1.5);PS.add(fl);
-    const fg=new THREE.Mesh(new THREE.CircleGeometry(.9,32),new THREE.MeshStandardMaterial({color:0x2a1d12,roughness:.9}));fg.rotation.x=-Math.PI/2;PS.add(fg);
     R=buildHuman(ap);PS.add(R.root);for(let f=0;f<4;f++)animHuman(R,{face:Math.PI/2+.4,walk:0,moving:false,swing:0,combo:0,cast:0,seed:1},.016);R.root.updateMatrixWorld(true);
-    const cam=new THREE.PerspectiveCamera(26,240/300,.05,50);const hb=R.hc&&R.hc.bones&&R.hc.bones.Head;const hy=hb?hb.getWorldPosition(new THREE.Vector3()).y:1.6;cam.position.set(.7,hy*.62,5.3);cam.lookAt(0,hy*.5,0);
-    const W=240,H=300,vp=new THREE.Vector4(),sc=new THREE.Vector4();R3.getViewport(vp);R3.getScissor(sc);const st=R3.getScissorTest(),rt=R3.getRenderTarget(),pr=R3.getPixelRatio();R3.setRenderTarget(null);
+    const cam=new THREE.PerspectiveCamera(25,360/400,.05,50);const hb=R.hc&&R.hc.bones&&R.hc.bones.Head;const hy=hb?hb.getWorldPosition(new THREE.Vector3()).y:1.6;cam.position.set(.7,hy*.62,5.68);cam.lookAt(0,hy*.5,0);
+    const W=360,H=400,vp=new THREE.Vector4(),sc=new THREE.Vector4();R3.getViewport(vp);R3.getScissor(sc);const st=R3.getScissorTest(),rt=R3.getRenderTarget(),pr=R3.getPixelRatio();R3.setRenderTarget(null);
     R3.setViewport(0,0,W/pr,H/pr);R3.setScissor(0,0,W/pr,H/pr);R3.setScissorTest(true);R3.render(PS,cam);const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(R3.domElement,0,R3.domElement.height-H,W,H,0,0,W,H);
-    R3.setScissorTest(st);R3.setViewport(vp);R3.setScissor(sc);R3.setRenderTarget(rt);PS.remove(R.root);LB3P.cache.set(key,c);draw(c);return true;}catch(e){P=P0;console.warn('karakter portresi',e);return false;}}
+    R3.setScissorTest(st);R3.setViewport(vp);R3.setScissor(sc);R3.setRenderTarget(rt);PS.remove(R.root);if(LB3P.cache.size>=12)LB3P.cache.delete(LB3P.cache.keys().next().value);LB3P.cache.set(key,c);draw(c);return true;}catch(e){P=P0;console.warn('karakter portresi',e);return false;}}
 {const rc2=renderChars;renderChars=function(){rc2();const all=listSaves();const L=[...document.querySelectorAll('#charsBody canvas[data-slotprev]')];
-  let i=0;const next=()=>{if(i>=L.length)return;const cv=L[i++],sv=all[+cv.dataset.slotprev];if(sv&&!lb3Shot(sv,cv)){setTimeout(()=>{i--;next();},800);return;}setTimeout(next,30);};setTimeout(next,60);};}
+  let i=0;const next=()=>{if(i>=L.length||!L[i].isConnected||document.getElementById("charsM").hidden)return;const cv=L[i++],sv=all[+cv.dataset.slotprev];if(sv&&!lb3Shot(sv,cv)){setTimeout(()=>{i--;next();},800);return;}setTimeout(next,30);};setTimeout(next,60);};}

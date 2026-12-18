@@ -6,13 +6,6 @@
  const K='html:not(.uik):not(.mob) body:not(#_u1):not(#_u2) #hud #dock';
  const Pn='html:not(.mob) body:not(#kent1):not(#kent2):not(#kent3):not(#kent4) .panel';
  style.textContent=`
-html.uik #ukCer{width:176px!important;height:46px!important;background:none!important;padding-left:44px;box-sizing:border-box}
-html.uik #ukCer .lv{left:0!important;right:auto!important;top:5px!important;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#5a3a1a,#1a0f06);
-  box-shadow:0 0 0 1px var(--ukG),0 0 10px rgba(243,213,142,.25);font:700 13px/1 'Cinzel',serif!important;color:#ffe6a8!important;letter-spacing:0!important}
-html.uik #ukCer .b{left:46px!important;width:126px!important;height:7px!important;border-radius:4px!important;background:rgba(0,0,0,.6)!important;box-shadow:inset 0 0 0 1px rgba(216,170,92,.25)!important}
-html.uik #ukCer .b i{background-size:126px 7px!important;border-radius:4px}
-html.uik #ukCer .b1{top:9px!important}html.uik #ukCer .b2{top:20px!important}html.uik #ukCer .b3{top:31px!important}
-html.uik #ukCer .hpN{position:absolute;left:46px;width:126px;top:-3px;font:700 9px 'Alegreya Sans';color:#e8d6b0;text-align:right;text-shadow:0 1px 2px #000}
 
 /* Klasik tema can ve mana kürelerini korur. */
 @media(min-width:761px){
@@ -43,63 +36,49 @@ html.uik #ukCer .hpN{position:absolute;left:46px;width:126px;top:-3px;font:700 9
 }
 
 
+ /* Özgün görev çubuğu: sol çerçeve, dört tecrübe küresi, 4+2+4 yuva. */
  ${D}{
-   display:grid!important;grid-template-columns:178px minmax(0,1fr) minmax(0,1.08fr)!important;
-   align-items:center!important;column-gap:16px!important;box-sizing:border-box!important;
-   width:min(1220px,calc(100% - 24px))!important;height:76px!important;
-   left:50%!important;right:auto!important;bottom:10px!important;transform:translateX(-50%)!important;
-   padding:0 16px!important;zoom:1!important;scale:none!important;overflow:visible!important;
-   background:none!important;border:none!important;box-shadow:none!important;
+   display:grid!important;grid-template-columns:345px 414px minmax(0,1fr)!important;
+   align-items:center!important;justify-content:center!important;box-sizing:border-box!important;
+   padding:0 15px!important;gap:16px!important;zoom:1!important;scale:1!important;
+   bottom:0!important;left:0!important;right:0!important;height:58px!important;width:100%!important;
  }
- ${D}::before,${D}::after,${D} .dock-in::before,${D} .dock-in::after,${D} #ukToplar{display:none!important}
- ${D} #ukBar{position:absolute!important;inset:0!important;height:100%!important;width:100%!important;
-   transform:none!important;border-radius:13px!important;backdrop-filter:none!important;
-   background:linear-gradient(#302923f7,#161514fa 48%,#100f0efa)!important;
-   border:1px solid #997749!important;box-shadow:inset 0 1px #ffffff1c,0 5px 16px #0009!important}
- ${D} #ukExp{top:auto!important;bottom:0!important}
  ${D} .dock-in{display:contents!important}
- ${D} #ukSol,${D} #hotbar,${D} #menu{position:relative!important;inset:auto!important;transform:none!important;scale:none!important;
-   width:100%!important;min-width:0!important;zoom:1!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
- ${D} #ukSol{grid-area:1/1;height:52px!important}
- ${D} #ukCer .hpN{top:-6px!important;font:600 11px/13px 'Segoe UI',sans-serif!important}
- ${D} #ukCer .lv{background:radial-gradient(#28484a,#10282d)!important;border:1px solid #e1bd7e!important}
- ${D} #hotbar,${D} #menu{display:grid!important;grid-template-columns:repeat(10,minmax(0,1fr))!important;align-items:center!important;gap:5px!important}
- ${D} #hotbar{grid-area:1/2;height:auto!important}
- ${D} #hotbar .sep{display:none!important}
- ${D} #hotbar button.slot{width:100%!important;height:auto!important;min-width:0!important;aspect-ratio:1!important;
-   margin:0!important;border-radius:7px!important;box-sizing:border-box!important;border:1px solid #92734c!important;
-   background:linear-gradient(135deg,#33281f,#100e0c)!important;box-shadow:inset 0 0 6px #000a!important}
- ${D} #hotbar button.slot[data-hot^=s]{border-color:#e1b971!important}
- ${D} #hotbar button.slot[data-hot^=f]{border-color:#685643!important}
- ${D} #hotbar button.slot>img{width:calc(100% - 6px)!important;height:calc(100% - 6px)!important;inset:3px!important;animation:none!important}
- ${D} #hotbar button.slot .key{left:0!important;top:-6px!important;font:700 10px/14px 'Segoe UI',sans-serif!important;background:#161411!important;color:#ffe6ae!important;border-radius:4px!important}
- ${D} #menu{grid-area:1/3;height:52px!important}
- ${D} #menu>button{height:50px!important;width:100%!important;min-width:0!important;margin:0!important;
-   position:relative!important;border-radius:7px!important;border:1px solid #72583d!important;
-   background:linear-gradient(#473729,#211b17)!important;box-shadow:inset 0 1px #fff1,0 2px 3px #0005!important}
- ${D} #menu>button:is(:hover,:focus-visible,.on,.ukAcik){background:linear-gradient(#32504b,#192e2f)!important;border-color:#f6cf88!important;outline:0!important}
- ${D} #menu>button::after,${D} #menu>button:is(.on,.ukAcik)::after{inset:3px 0 auto!important;margin:auto!important;width:26px!important;height:26px!important;background-size:contain!important}
- ${D} #menu button::before{content:attr(data-kent)!important;display:block!important;background:none!important;opacity:1!important;transform:none!important;width:auto!important;height:13px!important;position:absolute!important;inset:auto 0 4px!important;font:600 10.5px/13px 'Segoe UI',sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-align:center;color:#f2dfbe!important;pointer-events:none}
- ${D} #hotbar .slot .cnt{line-height:13px!important;height:13px!important;top:auto!important;bottom:1px!important}
- @media(max-width:1170px){
-   ${D}{column-gap:10px!important;padding:0 10px!important;height:68px!important}
-   ${D} #menu,${D} #hotbar{gap:3px!important}
-   ${D} #menu button::before{font-size:9px!important}
+ ${D} #ukBar{position:absolute!important;inset:0!important;height:100%!important;width:100%!important;pointer-events:none!important}
+ ${D} #ukSol,${D} #hotbar,${D} #menu{position:relative!important;inset:auto!important;transform:none!important;scale:1!important;zoom:1!important;box-sizing:border-box!important;margin:0!important;padding:0!important}
+ ${D} #ukSol{grid-area:1/1;width:345px!important;height:58px!important}
+ ${D} #ukCer{flex:0 0 196px!important}
+ ${D} #ukCer .lv{top:2px!important;font:700 10px/13px Georgia,serif!important;text-shadow:0 1px 2px black!important}
+ ${D} #ukToplar{display:flex!important;flex:none!important}
+ ${D} #hotbar{grid-area:1/2;display:grid!important;grid-template-columns:repeat(4,1fr) 8px repeat(2,1fr) 8px repeat(4,1fr)!important;gap:2px!important;align-items:center!important;width:100%!important;height:auto!important}
+ ${D} #hotbar .sep{display:block!important;visibility:hidden!important;margin:0!important}
+ ${D} #hotbar button.slot{box-sizing:border-box!important;width:100%!important;height:auto!important;aspect-ratio:1;min-width:0!important;border-radius:5px!important;margin:0!important;box-shadow:inset 0 2px 5px #000b!important}
+ ${D} #hotbar button.slot>img{inset:3px!important;width:calc(100% - 6px)!important;height:calc(100% - 6px)!important;animation:none!important}
+ ${D} #hotbar button.slot .key{left:2px!important;top:-1px!important;min-width:16px!important;height:13px!important;border-radius:0 0 5px 5px!important;
+   font:700 9px/12px Georgia,serif!important;color:#ffedbc!important;border:1px solid #a08251!important;background:#190f08ef!important;box-shadow:none!important}
+ ${D} #hotbar button.slot .cnt{height:12px!important;line-height:12px!important;bottom:0!important}
+ ${D} #menu{grid-area:1/3;display:grid!important;grid-template-columns:repeat(10,minmax(0,1fr))!important;justify-self:end!important;width:min(100%,392px)!important;gap:4px!important}
+ ${D} #menu>button{position:relative!important;width:100%!important;height:auto!important;aspect-ratio:1!important;min-width:0!important;margin:0!important;border-radius:5px!important;border:1px solid #976e45!important;
+ background:radial-gradient(ellipse at top,#513b2a,#21150f 78%)!important;box-shadow:inset 0 0 0 1px #180f09,0 2px 4px #0009!important}
+ ${D} #menu>button::after{filter:var(--tint,none) drop-shadow(0 1px 1px #110908)!important;inset:3px!important}
+ ${D} #menu>button:is(:hover,:focus-visible,.on,.ukAcik){border-color:#ffe1a0!important;box-shadow:0 0 8px #d5984970,inset 0 0 8px #9c5a26!important;transform:translateY(-1px)!important}
+ ${D} #menu>button:is(:hover,:focus-visible)::before{content:attr(data-kent)!important;display:block!important;position:absolute!important;inset:auto auto calc(100% + 6px) 50%!important;transform:translateX(-50%)!important;background:#170f09!important;color:#ffe2aa!important;border:1px solid #a88048!important;padding:5px 8px!important;white-space:nowrap!important;font:600 12px 'Segoe UI'!important;pointer-events:none}
+ ${D} #menu>button>span{display:none!important}
+ ${D} #menu>button:last-child::before{translate:-10px}
+ @media(min-width:1490px){${D}{grid-template-columns:345px 414px 425px!important;column-gap:38px!important}}
+ @media(max-width:1150px){${D}{grid-template-columns:342px minmax(0,1.22fr) minmax(0,1fr)!important;gap:10px!important;padding:0 9px!important}}
+ @media(max-width:1030px){
+   ${D}{grid-template-columns:345px minmax(0,414px)!important;height:101px!important;grid-template-rows:58px 43px!important;row-gap:0!important}
+   ${D} #menu{grid-area:2/1/3/3;justify-self:center!important}
  }
- @media(max-width:1020px){
-   ${D}{width:min(700px,calc(100% - 18px))!important;height:116px!important;grid-template-columns:178px minmax(0,1fr)!important;grid-template-rows:58px 50px!important}
-   ${D} #menu{grid-area:2/1/3/3;height:48px!important}
-   ${D} #menu>button{height:45px!important}
-   ${D} #menu button::before{bottom:2px!important;font-size:10px!important}
+ @media(max-width:720px){
+   ${D}{grid-template-columns:minmax(0,414px)!important;grid-template-rows:55px 44px 42px!important;height:141px!important}
+   ${D} #ukSol{justify-self:center!important;scale:.93!important}
+   ${D} #hotbar{grid-area:2/1}
+   ${D} #menu{grid-area:3/1}
  }
- @media(max-width:590px){
-   ${D}{grid-template-columns:minmax(0,1fr)!important;height:133px!important;grid-template-rows:44px 44px 40px!important}
-   ${D} #ukSol{grid-area:1/1;justify-content:center!important;scale:.85!important}
-   ${D} #hotbar{grid-area:2/1;max-width:405px!important;justify-self:center}
-   ${D} #menu{grid-area:3/1;height:36px!important}
-   ${D} #menu>button{height:33px!important}
-   ${D} #menu button::before{display:none!important}
- }
+ @media(max-width:760px){${D} #hotbar .qs{display:flex!important}}
+ @media(max-width:360px){${D} #ukSol{scale:.8!important}}
  ${Pn}{font-family:'Alegreya Sans','Segoe UI',sans-serif!important;font-size:15px!important;line-height:1.34!important;color:#f2e8d5!important;
    background:linear-gradient(155deg,#30261efc,#161613fc 54%,#121211fc)!important;
    border:1px solid #967647!important;border-radius:12px!important;box-shadow:0 14px 42px #0009,inset 0 1px #ffe4ad26!important;backdrop-filter:none!important}
@@ -142,6 +121,8 @@ html.uik #ukCer .hpN{position:absolute;left:46px;width:126px;top:-3px;font:700 9
    const t=labels[b.dataset.open||b.dataset.act];if(!t)continue;
    b.setAttribute('aria-label',b.title||t);
    b.dataset.kent=t;
+   const hues={char:-23,inv:0,skill:211,quest:12,social:124,map:68,mount:-12,chat:158,help:22,pause:180,settings:180};
+   b.style.setProperty('--tint','hue-rotate('+hues[b.dataset.open||b.dataset.act]+'deg) saturate(1.42) brightness(1.10)');
  }
  const inv=renderInv;
  renderInv=function(){
@@ -160,8 +141,8 @@ function kentKur(){
  const metal=0xc69752,wood=0x60402a,base=0x86796a;
  const mat=new THREE.MeshLambertMaterial({vertexColors:true});
  const glow=new THREE.MeshStandardMaterial({color:0xf3bd64,emissive:0xff872a,emissiveIntensity:1.4,roughness:.62});
- const glass=new THREE.CylinderGeometry(.127,.115,.32,8);
- const plate=new THREE.PlaneGeometry(3.32,.77);
+ const glass=new THREE.CylinderGeometry(.079,.071,.20,8);
+ const plate=new THREE.PlaneGeometry(2.06,.48);
  function board(title,accent){
    if(boards.has(title))return boards.get(title);
    const canvas=document.createElement('canvas');canvas.width=512;canvas.height=128;
@@ -188,7 +169,7 @@ function kentKur(){
      !houses.some(h=>Math.hypot(h.x-x,h.y-z)<Math.hypot(h.hw||2,h.hd||2)+r)&&
      !occupied.some(p=>Math.hypot(p[0]-x,p[1]-z)<p[2]+r);
    const color=new THREE.Color();
-   function block(geo,x,y,z,w,h,d,yaw,c){
+   function addPart(geo,x,y,z,w,h,d,yaw,c){
      const C=Math.cos(yaw),S=Math.sin(yaw),p=geo.attributes.position,n=geo.attributes.normal;
      color.setHex(c);
      for(let i=0;i<geo.index.count;i++){
@@ -198,7 +179,10 @@ function kentKur(){
        colorsOut.push(color.r,color.g,color.b);
      }
    }
+   const block=addPart;
    function sign(x,z,title,ang){
+     const ratio=.62;
+     const block=(geo,bx,by,bz,w,h,d,ry,col)=>addPart(geo,x+(bx-x)*ratio,y+(by-y)*ratio,z+(bz-z)*ratio,w*ratio,h*ratio,d*ratio,ry,col);
      const y=hAt(x,z),ca=Math.cos(ang),sa=Math.sin(ang);
      occupied.push([x,z,1.8]);
      for(const side of [-1,1]){
@@ -213,16 +197,16 @@ function kentKur(){
      for(const side of [1,-1]){
        const face=new THREE.Mesh(plate,board(title,accent));
        face.rotation.y=ang+(side===1?0:Math.PI);
-       face.position.set(x-v.x+side*sa*.1,y+2.68,z-v.y+side*ca*.1);group.add(face);
+       face.position.set(x-v.x+side*sa*.1*ratio,y+2.68*ratio,z-v.y+side*ca*.1*ratio);group.add(face);
      }
      const lx=x+sa*.46+ca*1.76,lz=z+ca*.46-sa*1.76;
      block(small,lx-sa*.22,y+3.36,lz-ca*.22,.09,.085,.66,ang,wood);
      block(stone,lx,y+3.21,lz,.029,.26,.029,ang,metal);
      for(const h of [2.76,3.10])block(stone,lx,y+h,lz,.16,.055,.16,ang,wood);
-     const lamp=new THREE.Mesh(glass,glow);lamp.position.set(lx-v.x,y+2.93,lz-v.y);group.add(lamp);
-     LIGHTSRC.push({x:lx,y:y+2.93,z:lz,c:0xffba68,i:1.35,night:1});
+     const lamp=new THREE.Mesh(glass,glow);lamp.position.set(x-v.x+(lx-x)*ratio,y+2.93*ratio,z-v.y+(lz-z)*ratio);group.add(lamp);
+     LIGHTSRC.push({x:x+(lx-x)*ratio,y:y+2.93*ratio,z:z+(lz-z)*ratio,c:0xffba68,i:.85,night:1});
    }
-   const [gx,gz]=local(idx?15:35,idx?4.9:6);
+   const [gx,gz]=local(idx?23:39,idx?5:7);
    if(clear(gx,gz,1.6))sign(gx,gz,v.n,Math.PI/2-v.face);
    const names={smith:'Demirci',shop:'Pazar',arms:'Silahçı',books:'Kitapçı',stable:'Seyis',tele:'Geçit'};
    for(const n of NPCS){
@@ -237,9 +221,9 @@ function kentKur(){
      }
    }
    // İki taraflı ağaçlı yaya aksı. Kapılar, geçiş şeritleri ve NPC çevresi boş kalır.
-   const count=idx?4:8;
-   for(let k=0;k<count;k++)for(const side of [-1,1]){
-     const a=v.face+k*Math.PI*2/count,along=idx?12.4:33.9,across=side*(idx?4.35:5.4);
+   const count=4;
+   for(let k=0;k<count;k++)for(const side of (idx?[1]:[-1,1])){
+     const a=v.face+k*Math.PI*2/count,along=idx?24:39.5,across=side*(idx?4.35:5.4);
      const x=v.x+along*Math.cos(a)-across*Math.sin(a),z=v.y+along*Math.sin(a)+across*Math.cos(a);
      if(!clear(x,z,1.35))continue;
      const y=hAt(x,z),seed=hash(Math.floor(x),Math.floor(z)),ang=koyFace(x-v.x,z-v.y);
