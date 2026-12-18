@@ -1,7 +1,7 @@
 {
-  "surum": "10.91.0",
-  "tarih": "2026-12-18T12:17:26.000Z",
-  "notlar": "Kahverengi temada paketin özgün pencere çerçeveleri, envanter düzeni ve yeşil sekmeleri geri geldi. Ekipman üstte, her çanta sayfası 5 sütun ve 9 sıra halinde.",
+  "surum": "10.93.0",
+  "tarih": "2026-12-18T12:45:24.000Z",
+  "notlar": "Dört sınıfa kadın ve erkek modelleri, yeni zırhlar ve hareketler eklendi. Köy yapıları, dokular, sekiz NPC görünümü ve kahverengi alt menü yenilendi.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -9,11 +9,6 @@
       "yol": "index.html",
       "boyut": 28068,
       "sha256": "d0a5acb330a3d8492c8c056f335a57604cece971f49027f644bff13e5a101432"
-    },
-    {
-      "yol": "oyna.html",
-      "boyut": 2343734,
-      "sha256": "7546c02515a6512d64acd8bd78cbfce8e5e6a81e0228a256f219855bf5747084"
     },
     {
       "yol": "site/bg.webp",
@@ -1059,7 +1054,377 @@
       "yol": "veri/otuken_vadi.png",
       "boyut": 3174824,
       "sha256": "4476ef3086599799c23afad572649ebb8787e24c28f1c32c504d6248f612f4d7"
+    },
+    {
+      "yol": "veri/oba/ahir.glb",
+      "boyut": 484496,
+      "sha256": "2093fef639db2720069e110bf286fa0832df00cc6301f73e3ae003ad33f9a60e"
+    },
+    {
+      "yol": "veri/oba/books.glb",
+      "boyut": 444512,
+      "sha256": "1b3475c1fce6eee46f25cc28222cbf5cc4c9cca14caea01df74d1e9f99b09663"
+    },
+    {
+      "yol": "veri/oba/ev.glb",
+      "boyut": 1636352,
+      "sha256": "ee62bba6cdda02d6110f345113af4b658ee2f3e112834a2bbe4d2247aee1117d"
+    },
+    {
+      "yol": "veri/oba/fish.glb",
+      "boyut": 513272,
+      "sha256": "20c9e331299b01c6eb3421f864472cd1e15cfe6132d092de3519b46fcb564215"
+    },
+    {
+      "yol": "veri/oba/guard.glb",
+      "boyut": 551176,
+      "sha256": "6cfdad8afa6c79fd567bd6c42bc154392580c796abc5fc7c32f1874bbd008bfe"
+    },
+    {
+      "yol": "veri/oba/h_ninf_1.glb",
+      "boyut": 128400,
+      "sha256": "6a62d9f90cfa6bba3a5be365cd4f9a65dfde26e18ac090ac552ee9f86047101a"
+    },
+    {
+      "yol": "veri/oba/h_ninf_2.glb",
+      "boyut": 115916,
+      "sha256": "723f9ad80a9609bcb4e05db88f66a30db747650195f6ff78fc15f07c5b7d47bb"
+    },
+    {
+      "yol": "veri/oba/h_ninf_3.glb",
+      "boyut": 118984,
+      "sha256": "094327de7cdc1c021a7ee6f845042f43b95b603aa27ea0768330c45e8765c1bc"
+    },
+    {
+      "yol": "veri/oba/h_ninf_4.glb",
+      "boyut": 149004,
+      "sha256": "efb15b29c4a715e179b4a3eed6c212f257998a8b791f715fdd4920206dec1818"
+    },
+    {
+      "yol": "veri/oba/h_ninf_5.glb",
+      "boyut": 88612,
+      "sha256": "f880aa1601f69ec9cb6d9c7c1d01e975413119bda4c1633b1f8448cdc9dc73ac"
+    },
+    {
+      "yol": "veri/oba/h_ninm_1.glb",
+      "boyut": 149156,
+      "sha256": "1b9efa3b6b134df61e333dde4d092a65d26eb7e7c47ab0dd663f804b9f50c31a"
+    },
+    {
+      "yol": "veri/oba/h_ninm_2.glb",
+      "boyut": 100568,
+      "sha256": "416ccb0cf539b0afc4548170c8d130f0b35cad6a413f034146fcf7c6c104452b"
+    },
+    {
+      "yol": "veri/oba/h_ninm_3.glb",
+      "boyut": 130652,
+      "sha256": "22d9fde739be0e9cd1419a3df4cb27962b4cdc693be803b09416e9324a1e6dee"
+    },
+    {
+      "yol": "veri/oba/h_ninm_4.glb",
+      "boyut": 211768,
+      "sha256": "73569ab0affb42e10b1b6a861fdadfed06eb77a353fb3b13b137fca0a1e04ee7"
+    },
+    {
+      "yol": "veri/oba/h_ninm_5.glb",
+      "boyut": 147932,
+      "sha256": "8d34cfc04911421f621feeda9f74f19e1ca484efa560348f7e2712ab5c2e4bb0"
+    },
+    {
+      "yol": "veri/oba/h_ninm_6.glb",
+      "boyut": 152556,
+      "sha256": "12224a4aeafd761bcf942b5c78488adaf7d549760c2250d5984ef1cb0c0a3cd9"
+    },
+    {
+      "yol": "veri/oba/h_shamf_1.glb",
+      "boyut": 147376,
+      "sha256": "2364fdb279588f9cd0d4b936a663fe683ee669e7ca4f842b1375dae3ffc3635c"
+    },
+    {
+      "yol": "veri/oba/h_shamf_2.glb",
+      "boyut": 140252,
+      "sha256": "8ba875f359989f18161bc6ecf04a36b98fc2c61375790ec7cf0a8b0511d8931c"
+    },
+    {
+      "yol": "veri/oba/h_shamf_3.glb",
+      "boyut": 128548,
+      "sha256": "1ab149d1906d0e0f0853f1570c85518bb10ec4ba5213616941136a00c5be36ae"
+    },
+    {
+      "yol": "veri/oba/h_shamf_4.glb",
+      "boyut": 141816,
+      "sha256": "ffa2be04e5ebc064d4f309dd32f6d7322a889d700bb25de61f0a1fe34cfc99c1"
+    },
+    {
+      "yol": "veri/oba/h_shamf_5.glb",
+      "boyut": 188924,
+      "sha256": "d4a8bb45c900d2da63df2eef82f0677d12e78d4379dd3380a5b8a7eef61cacd4"
+    },
+    {
+      "yol": "veri/oba/h_shamm_1.glb",
+      "boyut": 142168,
+      "sha256": "26406c983b5e770a43a95cc0e524749b092b2ddffa9da78e39061fe08dcbe161"
+    },
+    {
+      "yol": "veri/oba/h_shamm_2.glb",
+      "boyut": 153144,
+      "sha256": "ea0de9f5b10d216541f53152a22f2a448965890a66ec283cd541b3ffb77aafe3"
+    },
+    {
+      "yol": "veri/oba/h_shamm_3.glb",
+      "boyut": 319388,
+      "sha256": "80dc0d999e31313f1295a1f053d772b473ea719a6df772d6b34cd3871c8037d8"
+    },
+    {
+      "yol": "veri/oba/h_shamm_4.glb",
+      "boyut": 216696,
+      "sha256": "00a0cc984f55c90b06fa167ec32168dd70e4f6b044f27297226dae2104ce7264"
+    },
+    {
+      "yol": "veri/oba/h_shamm_5.glb",
+      "boyut": 147128,
+      "sha256": "08861b0d058e33d1fcabcecd0b6b2d4f14ce0352a4655e8f09c355c5b2bce344"
+    },
+    {
+      "yol": "veri/oba/h_shamm_6.glb",
+      "boyut": 157464,
+      "sha256": "7b4985c6d50eb45d84d3ef6e7a1d3a0ef9a9bfcfd702ea2c1fea8d105fa6ee36"
+    },
+    {
+      "yol": "veri/oba/h_suraf_1.glb",
+      "boyut": 164124,
+      "sha256": "9263df23332ceb7ab73d9ec0fe922eac8f8787aa58e6e871e975ebc55e4460af"
+    },
+    {
+      "yol": "veri/oba/h_suraf_2.glb",
+      "boyut": 121016,
+      "sha256": "3848093fac2ff3b0d097a1e1f5639c01e962845f64851612cbd232472252b4de"
+    },
+    {
+      "yol": "veri/oba/h_suraf_3.glb",
+      "boyut": 127900,
+      "sha256": "dc7a6587a81713de888eef8d01592981af14c83155a13f82631f6e9fb0419aba"
+    },
+    {
+      "yol": "veri/oba/h_suraf_4.glb",
+      "boyut": 149024,
+      "sha256": "070660fbc79290fa227d5ed8c3811261f71558c26abb1c4968910c7cda641b28"
+    },
+    {
+      "yol": "veri/oba/h_suraf_5.glb",
+      "boyut": 81188,
+      "sha256": "e7766cd8a69752e72636f7238e50d75fe0c9e9240b7233615066f5b278abffb1"
+    },
+    {
+      "yol": "veri/oba/h_suram_1.glb",
+      "boyut": 114868,
+      "sha256": "77363d312772788ee16ba5bff9bd872c7ddd552d7e2ababa5c11c7965a814a22"
+    },
+    {
+      "yol": "veri/oba/h_suram_2.glb",
+      "boyut": 135512,
+      "sha256": "a61a16606612a0f8a467a8b3b6ea53de61733cd9a9acebce836c3596261ca38b"
+    },
+    {
+      "yol": "veri/oba/h_suram_3.glb",
+      "boyut": 140424,
+      "sha256": "290780858c9dc1c2a83b1c516f17f06c0db3a654e2ef75d0e8272b7a671d824c"
+    },
+    {
+      "yol": "veri/oba/h_suram_4.glb",
+      "boyut": 211504,
+      "sha256": "dcbe644e40ff638cca00221f15fd8a4ed5d7ba3a0d087ddf9f069d625f2adff6"
+    },
+    {
+      "yol": "veri/oba/h_suram_6.glb",
+      "boyut": 153612,
+      "sha256": "524185972a06fdb789d45a40be296c325a9e22fc352d2c5bc29c3ad5a6b82a96"
+    },
+    {
+      "yol": "veri/oba/h_warf_1.glb",
+      "boyut": 168824,
+      "sha256": "934ffb05f0eb19ece0d0255582a063eaf046aa36bde3e5a41f0bebe87cf1255b"
+    },
+    {
+      "yol": "veri/oba/h_warf_2.glb",
+      "boyut": 129128,
+      "sha256": "6ae2dc4d63a76ad910a3e1ed4c635517ebc13b600001e644c6aa836a0ac42fc6"
+    },
+    {
+      "yol": "veri/oba/h_warf_3.glb",
+      "boyut": 102884,
+      "sha256": "efeff31cf709b8d7221efddd5f4e24db7055db7ef8957cac926388deca709799"
+    },
+    {
+      "yol": "veri/oba/h_warf_4.glb",
+      "boyut": 138692,
+      "sha256": "a1f52df89ca561ebad1accf5d0f313bcca57483c6fbf4c66305f42c0b3688892"
+    },
+    {
+      "yol": "veri/oba/h_warf_5.glb",
+      "boyut": 180404,
+      "sha256": "89659af3cf05231ed2aae3bd224cb3217c185273b18646a463509e7f7cf17a35"
+    },
+    {
+      "yol": "veri/oba/h_warm_1.glb",
+      "boyut": 258480,
+      "sha256": "728779d3bf5e9dffbea4c272249d2af9650f9c63e6a838a12730a2d1ed0dc2ff"
+    },
+    {
+      "yol": "veri/oba/h_warm_2.glb",
+      "boyut": 216980,
+      "sha256": "9790df36c4dc48d6b3645c34bda160a35c0b7cec23806ab1d72cf8c73efeb949"
+    },
+    {
+      "yol": "veri/oba/h_warm_3.glb",
+      "boyut": 124932,
+      "sha256": "9eed8a8f6570e6b957eb6cee480b460efd3d42f23e3ab07347632f09c82aa4f9"
+    },
+    {
+      "yol": "veri/oba/h_warm_4.glb",
+      "boyut": 205572,
+      "sha256": "50c1a43f397de5bb5c6a0bd9a3eb25aa52516ae4d57c6f55d630316bd02540e5"
+    },
+    {
+      "yol": "veri/oba/h_warm_5.glb",
+      "boyut": 148004,
+      "sha256": "0783c75ef4d68a96101e16155749fc29cedd8b0768934c542a1654d3580d86aa"
+    },
+    {
+      "yol": "veri/oba/h_warm_6.glb",
+      "boyut": 147844,
+      "sha256": "a9a439aca114ea8ee1c953a409582b62473ea1e6d0e8c1483a8b71db806dd653"
+    },
+    {
+      "yol": "veri/oba/han.glb",
+      "boyut": 2687004,
+      "sha256": "4b8e8ee50ebc3106020549fc4d7dd419c6d72a8fe704b3829252a778342d246c"
+    },
+    {
+      "yol": "veri/oba/konak.glb",
+      "boyut": 1198956,
+      "sha256": "11097816233e2bc84d0cc6806f3c6e0eecaad9a69115a8c6dbcb95cd2be356c4"
+    },
+    {
+      "yol": "veri/oba/kulube.glb",
+      "boyut": 432576,
+      "sha256": "11cf3daadaf8e002543590fe69a9525c0688252b9b213395bad7957e1146b24b"
+    },
+    {
+      "yol": "veri/oba/motion.json",
+      "boyut": 125998,
+      "sha256": "255992571d3977e6cf1bf1fa78805150aa2b95f8764ad89e6c921777da4ca82a"
+    },
+    {
+      "yol": "veri/oba/ninf0.glb",
+      "boyut": 646796,
+      "sha256": "2a1c6ed3a44e2c620c7623babac29c774957b5cdf575bc25c28e99011e041dcc"
+    },
+    {
+      "yol": "veri/oba/ninf1.glb",
+      "boyut": 671812,
+      "sha256": "28c3dc6bf84a3408707f9fdeff7684c5048595888990be12cc791b8463a8449c"
+    },
+    {
+      "yol": "veri/oba/ninm0.glb",
+      "boyut": 598716,
+      "sha256": "2962cf3c4cabbb7ff01e628178d7051afa39e0caded53ea5818706eb672285ad"
+    },
+    {
+      "yol": "veri/oba/ninm1.glb",
+      "boyut": 704940,
+      "sha256": "6a97dc5f19efd41c3e8d1265f78a5d620ce81d2b2e8bb25c055704af66aa49c1"
+    },
+    {
+      "yol": "veri/oba/pz.glb",
+      "boyut": 483080,
+      "sha256": "f50d15e76ea6da577157ca88c99cf13dc3a94d5c33218b25730e4a6722049e8f"
+    },
+    {
+      "yol": "veri/oba/shamf0.glb",
+      "boyut": 697176,
+      "sha256": "562460ebeaabd7a59dcaddd9acd8619669b02b68574c59e4d311ac5cff1074ea"
+    },
+    {
+      "yol": "veri/oba/shamf1.glb",
+      "boyut": 633936,
+      "sha256": "2334e88863a4397a1666279a72ab8fc048264917db8d4aa7437141b423aaa7ec"
+    },
+    {
+      "yol": "veri/oba/shamm0.glb",
+      "boyut": 855876,
+      "sha256": "41df4f662a7fa9ef6b9b2339c1410061e6bc9642db1969d77d5832063e35888a"
+    },
+    {
+      "yol": "veri/oba/shamm1.glb",
+      "boyut": 700136,
+      "sha256": "ebc6e1784aae9aea34f522d1d3de80a14462e910382c7b40abf05bdad5927052"
+    },
+    {
+      "yol": "veri/oba/shop.glb",
+      "boyut": 503672,
+      "sha256": "a13c3f004f8c0f98e9467acde047884b5f612dc67d262e8c3e0e26b1f5c4a6f3"
+    },
+    {
+      "yol": "veri/oba/smith.glb",
+      "boyut": 432328,
+      "sha256": "d54b83e5a743e44da3c3512d2de775a1537f24e1b7b308ef1c609bfdc8e619ed"
+    },
+    {
+      "yol": "veri/oba/stable.glb",
+      "boyut": 450748,
+      "sha256": "cfa4a9a3bfc6ed8c9567d21bc2a0778fa1ba30c9dfda27bc5523e4dc60d711a2"
+    },
+    {
+      "yol": "veri/oba/suraf0.glb",
+      "boyut": 785860,
+      "sha256": "6c2972029a399af8bbba5b4cff5808bba1390ee8424501f0d3f155dc87c281ae"
+    },
+    {
+      "yol": "veri/oba/suraf1.glb",
+      "boyut": 734740,
+      "sha256": "bec4d0edd43c11c7e0c6f6f4603ba41853c742d30d864e0963656440ec2e1ab2"
+    },
+    {
+      "yol": "veri/oba/suram0.glb",
+      "boyut": 628408,
+      "sha256": "de7fb1b00c930475d6c362ee2e62d739be407cf52412f073e656e9677121cbef"
+    },
+    {
+      "yol": "veri/oba/suram1.glb",
+      "boyut": 679756,
+      "sha256": "70f58e7977ded6c8e3a4ba1829e514806bdbc90c6d26ed07f78d05366e25e2e9"
+    },
+    {
+      "yol": "veri/oba/tele.glb",
+      "boyut": 581228,
+      "sha256": "a52a289d3fdbd84a06cff1f943e96874b5a1bb3d0edf0f1df8104acc10bf9223"
+    },
+    {
+      "yol": "veri/oba/warf0.glb",
+      "boyut": 710232,
+      "sha256": "44cc729fb532f1d0faa3d5ea44d2384e1266b883f007e5a020cc9bdb49636e80"
+    },
+    {
+      "yol": "veri/oba/warf1.glb",
+      "boyut": 776028,
+      "sha256": "0d99056ee3bcf92cbdd3caaba2c45d1f3763a29ef639e7f03468e993420f2ed5"
+    },
+    {
+      "yol": "veri/oba/warm0.glb",
+      "boyut": 792896,
+      "sha256": "ec59922421b15720088e9a64a7b51c3729041d5d8718ee567d3e8bf6f12f4c8d"
+    },
+    {
+      "yol": "veri/oba/warm1.glb",
+      "boyut": 699028,
+      "sha256": "1e64eb57dc60288ee0f64342012b49ec8832cb2f87e2a43d25bdeab3ef4bfab5"
+    },
+    {
+      "yol": "oyna.html",
+      "boyut": 2356550,
+      "sha256": "4cf13a51f124ce9944b1d37a480df3662fefd559c90197e1780de984382cbe26"
     }
   ],
-  "not": "HP/SP barlarının sağ ucundaki gereksiz kapak süsü kaldırıldı"
+  "not": "Dört sınıfa kadın ve erkek modelleri, yeni zırhlar ve hareketler eklendi. Köy yapıları, dokular, sekiz NPC görünümü ve kahverengi alt menü yenilendi."
 }

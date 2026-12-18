@@ -59,11 +59,11 @@ function tkAttach(R,o){const src=TK.src[o.tkf];const sc=SkeletonUtils.clone(src.
     }
   }catch(e){}
   for(const [u,h] of HC_MAP){const ub=bones[u],hh=hb(h);if(!ub||!hh)continue;const h0i=_tkq.clone().multiply(hh.getWorldQuaternion(new THREE.Quaternion())).invert();
-    let u0=_tkq.clone().multiply(ub.getWorldQuaternion(new THREE.Quaternion()));if(legCorr[u])u0.premultiply(legCorr[u]);
+    let u0=_tkq.clone().multiply(ub.getWorldQuaternion(new THREE.Quaternion()));if(legCorr[u]&&!/[fm][01]$/.test(o.tkf))u0.premultiply(legCorr[u]);
     pairs.push({u:ub,h:hh,h0i,u0});if(!/_0\d_[lr]$/.test(u))nb=pairs.length;}
   R.body.visible=false;if(R.head)R.head.visible=false;if(R._bf)for(const f of Object.values(R._bf))f.traverse(m=>{if(m.isMesh)m.visible=false;});
   R.hc={sc,holder,bones,pairs,mats,skinned,pel:bones.pelvis,sx:'m',nb,tk:1};
-  hcHead(R,Object.assign({},o,{cls:'tk'}),{sx:'m'});
+  if(/^(war|sura|sham|nin)[fm][01]$/.test(o.tkf))obaPrepare(R,o);else hcHead(R,Object.assign({},o,{cls:'tk'}),{sx:'m'});
   try{if(typeof gxApply==='function')gxApply(R.root);}catch(e){}R.wsc=(R.wsc||1.2)*.72;}
 {const ha=hcAttach;hcAttach=function(R,o){if(tkUse(o)){try{return tkAttach(R,o);}catch(e){console.warn('tripo gövdesi',e);TK.err=(TK.err||'')+e.message+' ';if(R.hc&&R.hc.holder)R.hc.holder.removeFromParent();R.hc=null;}}return ha(R,o);};}
 // modeller hazır olunca karakterler yeniden kurulsun diye imzaya eklenir

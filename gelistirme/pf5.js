@@ -15,6 +15,6 @@ setInterval(()=>{if(PF5_STARTED||typeof state==='undefined'||state!=='play'||!P)
   try{for(const k in SHOPS){const L=typeof SHOPS[k].items==='function'?SHOPS[k].items():SHOPS[k].items;if(Array.isArray(L))for(const id of L)ids.add(id+'|0');}}catch(e){}
   for(const s of ids){const [id,pl2]=s.split('|');if(ITEMS[id])pf5Push(()=>{iconCanvas(id,+pl2);});}
   // NPC modelleri
-  for(const n of NPCS){if(Math.hypot(n.x-P.x,n.y-P.y)>60*T)continue;pf5Push(()=>{if(LIVE.has(n))return;const R=useModel(n,'npc:'+n.id,()=>buildHuman({body:n.body,trim:n.trim,skin:n.skin,hair:n.hair,hs:n.hs,helm:n.helm||0,helmCol:'#c9a24f',cape:n.cape,apron:n.apron,robe:n.robe,wsub:n.id==='guard'?'sword':null,wtier:2}));
+  for(const n of NPCS){if(Math.hypot(n.x-P.x,n.y-P.y)>60*T)continue;pf5Push(()=>{if(LIVE.has(n))return;const R=useModel(n,'npc:'+n.id,()=>buildHuman({npcRole:n.id,body:n.body,trim:n.trim,skin:n.skin,hair:n.hair,hs:n.hs,helm:n.helm||0,helmCol:'#c9a24f',cape:n.cape,apron:n.apron,robe:n.robe,wsub:n.id==='guard'?'sword':null,wtier:2}));
       if(R&&R.root)R.root.visible=false;relModel(n);});}
 },1500);
