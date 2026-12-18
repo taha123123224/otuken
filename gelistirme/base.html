@@ -6268,7 +6268,7 @@ function obaHouse(k,scene){
  const height={ev:7.2,konak:9.7,han:8.8,kulube:5.7,ahir:5.6}[k];
  const sy=Math.max(scale,Math.min(scale*1.85,height/dim.y));
  if(!(scale>0&&Number.isFinite(scale)))throw Error(k);
- const mat=new THREE.Matrix4().makeScale(Math.min((h.W+1.7)/dim.x,scale*1.28),sy,scale).multiply(new THREE.Matrix4().makeTranslation(-ctr.x,-box.min.y,-ctr.z));
+ const mat=new THREE.Matrix4().makeScale(Math.min((h.W+1.7)/dim.x,scale*1.28)*1.21,sy*1.32,scale*1.16).multiply(new THREE.Matrix4().makeTranslation(-ctr.x,-box.min.y,-ctr.z));
  const parts={};let n=0;
  scene.traverse(x=>{if(!x.isMesh)return;const g=x.geometry.clone().applyMatrix4(mat.clone().multiply(x.matrixWorld)),m=x.material;
  if(!g.attributes.normal)g.computeVertexNormals();if(m.map){m.map.anisotropy=Math.min(8,R3.capabilities.getMaxAnisotropy());m.map.generateMipmaps=true;m.map.minFilter=THREE.LinearMipmapLinearFilter;m.map.needsUpdate=true}
@@ -6443,6 +6443,20 @@ function gear94(k,scene){
  setWorldQ(l.b,q,weight*(l.index>=14&&t.moving ? .14 : .93))
  }
  return Math.max(w,weight)
+ }}
+
+{const old=tkSeat,v=new THREE.Vector3(),q=new THREE.Quaternion(),fix=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2);
+ tkSeat=function(R){
+ old(R);if(!R.oba)return;
+ if(!R.oba.sockets){const sc=R.hc.sc;R.oba.sockets=[sc.getObjectByName('equip_right_hand')||sc.getObjectByName('equip_right'),sc.getObjectByName('equip_left')]}
+ for(let i=0;i<2;i++){
+ const w=i?R.wpnL:R.wpn,h=R.oba.sockets[i];if(!w?.userData?.gear94||!h||!w.parent)continue;
+ h.getWorldPosition(v);w.parent.worldToLocal(v);
+ if(!Number.isFinite(v.x)||v.distanceTo(w.position)>.24)continue;
+ w.position.copy(v);
+ w.parent.getWorldQuaternion(q).invert();h.getWorldQuaternion(w.quaternion);w.quaternion.premultiply(q).multiply(fix);
+ w.updateMatrixWorld(true);
+ }
  }}
 
 boot();
