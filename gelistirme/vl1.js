@@ -232,7 +232,7 @@ function koyAddLampPosts(pts){
 function koyBuild(lam){if(KOY.built)return;KOY.built=true;const S=KOY_S;
   const by={};const smoke=[];
   for(const h of houses){if(!h.kv)continue;(by[h.n]=by[h.n]||[]).push({x:h.x,z:h.y,y:hAt(h.x,h.y)-.04,r:h.r});const H=KOY_HOUSE[h.n];
-    if(H.chim){const top=H.fl.length*3.12+2.6,cx=H.chim[0]*S,cz=H.chim[1]*S,ca=Math.cos(h.r),sa=Math.sin(h.r);smoke.push([h.x+cx*ca+cz*sa,hAt(h.x,h.y)+top*S,h.y-cx*sa+cz*ca]);}
+    if(H.chim&&!OBA.houses[h.n]){const top=H.fl.length*3.12+2.6,cx=H.chim[0]*S,cz=H.chim[1]*S,ca=Math.cos(h.r),sa=Math.sin(h.r);smoke.push([h.x+cx*ca+cz*sa,hAt(h.x,h.y)+top*S,h.y-cx*sa+cz*ca]);}
     if(H.torch){const dx=1.08*S,dz=(H.D/2+.22)*S,ca=Math.cos(h.r),sa=Math.sin(h.r),ty=hAt(h.x,h.y)+2.15*S;
       for(const sx of [-1,1])LIGHTSRC.push({x:h.x+(sx*dx)*ca+dz*sa,y:ty,z:h.y-(sx*dx)*sa+dz*ca,c:0xff9638,i:.95,night:1});}
     for(const [pc,sx,sz,ox,oz] of KOY_SIDE.slice(0,hash(h.x|0,h.y|0)<.32?1:0)){const lx=sx*(H.W/2+ox)*S,lz=sz*(H.D/2+oz)*S,ca=Math.cos(h.r),sa=Math.sin(h.r);const x=h.x+lx*ca+lz*sa,z=h.y-lx*sa+lz*ca;

@@ -3930,7 +3930,7 @@ function syncEntities(){FRAME++;updFrustum();
     else{const ap=appearM(m);const R=useModel(m,'h:'+m.type+(m.elite?'e':''),()=>buildHuman(ap));place3(R,m.x,m.y);
       animHuman(R,{face:m.face,walk:m.walk,moving:m.moving,swing:m.swing,combo:0,combo3:m.c3||0,combat:m.aggro,anim:m.anim,hit:m.hitF>0?m.hitF/.14:0,look:m.aggro&&P?Math.atan2(P.y-m.y,P.x-m.x):null,dead,squash:m.squash,seed:m.seed});}
     const LV=LIVE.get(m);if(LV&&m.spawnT>0)LV.R.root.scale.multiplyScalar(clamp(1-m.spawnT/.6,.05,1));}
-  for(const n of NPCS){if(!inView(n.x,n.y))continue;const R=useModel(n,'npc:'+n.id,()=>buildHuman({body:n.body,trim:n.trim,skin:n.skin,hair:n.hair,hs:n.hs,helm:n.helm||0,helmCol:'#c9a24f',cape:n.cape,apron:n.apron,robe:n.robe,wsub:n.id==='guard'?'sword':null,wtier:2}));
+  for(const n of NPCS){if(!inView(n.x,n.y))continue;const R=useModel(n,'npc:'+n.id,()=>buildHuman({npcRole:n.id,body:n.body,trim:n.trim,skin:n.skin,hair:n.hair,hs:n.hs,helm:n.helm||0,helmCol:'#c9a24f',cape:n.cape,apron:n.apron,robe:n.robe,wsub:n.id==='guard'?'sword':null,wtier:2}));
     place3(R,n.x,n.y);animHuman(R,{face:inPlay()?Math.atan2(P.y-n.y,P.x-n.x):Math.PI/2,walk:0,moving:false,swing:0,seed:n.x});}
   if(inPlay()){const ap=appearP(),sig='P:'+P.cls+JSON.stringify(ap);const R=useModel(P,sig,()=>buildHuman(ap));place3(R,P.x,P.y);
     const hasHv=!!(P.effects&&P.effects.some(e=>e.id==='x_hava'));
@@ -6249,7 +6249,7 @@ async function boot(){
   const tick=()=>new Promise(r=>setTimeout(r,16));const fill=$('#loadFill'),txt=$('#loadTxt');$('#loadTip').textContent=pick(TIPS);
   const step=async(p,t)=>{fill.style.width=p+'%';txt.textContent=t;await tick();};
   await step(8,'Dünya oluşturuluyor');genMap();
-  await step(16,'Dokular hazırlanıyor');makeTextures();heroInit();CRS=chunkRes();buildMiniBase();buildHeights();resize();
+  await step(13,'Oba modelleri hazırlanıyor');await obaLoad();await step(16,'Dokular hazırlanıyor');makeTextures();heroInit();CRS=chunkRes();buildMiniBase();buildHeights();resize();
   await step(22,'Arazi boyanıyor');await buildTerrainTexture(f=>{fill.style.width=(22+f*38)+'%';});
   await step(62,'Dağlar yükseltiliyor');buildTerrain();
   await step(70,'Ormanlar büyütülüyor');if(typeof natInit==='function')await natInit();buildWorldProps();setupFade();applyQuality();
@@ -6258,6 +6258,135 @@ async function boot(){
   await step(94,'Gölgeler derleniyor');try{R3.compile(SC,CAM3);}catch(err){}render(0);
   await step(100,'Hazır');await new Promise(r=>setTimeout(r,250));
   goMenu();requestAnimationFrame(frame);socialInit();}
+// Yerel Ötüken paketi. Gövde ile hareketler ayrı yüklenir.
+const OBA={assets:{},houses:{},motion:{},errors:[]};
+function obaKey(o){return o.cls+hcParse(o.lk).sex+(tkIdx(o.arm)>=5||o.plate>=3?'1':'0')}
+function obaHouse(k,scene){
+ scene.updateMatrixWorld(true);
+ const box=new THREE.Box3().setFromObject(scene),dim=box.getSize(new THREE.Vector3()),ctr=box.getCenter(new THREE.Vector3()),h=KOY_HOUSE[k];
+ const scale=Math.min((h.W+1)/dim.x,(h.D+1)/dim.z,10/dim.y);
+ if(!(scale>0&&Number.isFinite(scale)))throw Error(k);
+ const mat=new THREE.Matrix4().makeScale(scale,scale,scale).multiply(new THREE.Matrix4().makeTranslation(-ctr.x,-box.min.y,-ctr.z));
+ const parts={};let n=0;
+ scene.traverse(x=>{if(!x.isMesh)return;const g=x.geometry.clone().applyMatrix4(mat.clone().multiply(x.matrixWorld)),m=x.material;
+ if(!g.attributes.normal)g.computeVertexNormals();if(m.map)m.map.anisotropy=4;
+ parts[n++]={g,m}});
+ if(n)OBA.houses[k]=parts;
+}
+async function obaGlb(k){
+ const u='veri/oba/'+k+'.glb';
+ for(let i=0;i<3;i++){
+ try{
+ const buf=await new Promise((ok,fail)=>{
+ const x=new XMLHttpRequest();x.open('GET',u);x.responseType='arraybuffer';x.timeout=9000;
+ x.onload=()=>x.status===200?ok(x.response):fail(Error(u));x.onerror=x.ontimeout=x.onabort=()=>fail(Error(u));x.send()
+ });
+ return await new Promise((ok,fail)=>new GLTFLoader().parse(buf,'',ok,fail))
+ }catch(e){if(i===2)throw e}
+ }
+}
+async function obaLoad(){
+ const all=['ev','konak','han','kulube','ahir','smith','shop','guard','stable','tele','books','fish','pz'];
+ for(const c of TK.cls)for(const sx of ['m','f'])for(const t of [0,1])all.push(c+sx+t);
+
+ const worker=async()=>{while(all.length){const k=all.shift();try{
+ const g=await obaGlb(k);
+ if(KOY_HOUSE[k])obaHouse(k,g.scene);
+ else if(/[01]$/.test(k))TK.src[k]=g;
+ else OBA.assets[k]=g;
+ }catch(e){OBA.errors.push(k);console.warn('Oba',k,e)}}};
+ const motion=async()=>{try{const a=await (await fetch('veri/oba/motion.json')).json();OBA.bones=a.bones;
+ for(const [key,set] of Object.entries(a.clips))if(set){
+ const out=OBA.motion[key]={};
+ for(const [name,[duration,s]] of Object.entries(set)){
+ const values=new Int16Array(b64buf(s)),stride=1+4*a.bones.length;
+ out[name]={duration,values,stride,n:values.length/stride};
+ }}
+ OBA.motion.suraf=OBA.motion.suram;OBA.motion.shamm=OBA.motion.shamf;
+ }catch(e){OBA.errors.push('motion');console.warn(e)}};
+ await Promise.all([motion(),worker(),worker(),worker(),worker()]);
+}
+{const old=koyPrefab;koyPrefab=function(k){return OBA.houses[k]||old(k)}}
+{const old=tkPick;tkPick=function(o){if(o&&o.cls&&TK.src[obaKey(o)])return obaKey(o);return old(o)}}
+{const old=buildHuman;buildHuman=function(o){
+ const src=OBA.assets[o.npcRole==='vguard'?'guard':o.npcRole];
+ if(src){
+ const root=new THREE.Group(),model=SkeletonUtils.clone(src.scene);root.add(model);
+ model.updateMatrixWorld(true);
+ const box=new THREE.Box3(),pt=new THREE.Vector3();
+ model.traverse(x=>{if(!x.isMesh)return;
+ if(x.skeleton)x.skeleton.update();
+ for(let i=0;i<x.geometry.attributes.position.count;i++){
+ x.getVertexPosition(i,pt);box.expandByPoint(pt.applyMatrix4(x.matrixWorld))
+ }});
+ const size=box.getSize(new THREE.Vector3());
+ model.scale.multiplyScalar(1.83/Math.max(.1,size.y));model.position.y=-box.min.y*1.83/Math.max(.1,size.y);
+ model.rotation.y=Math.PI/2;
+ model.traverse(x=>{if(x.isMesh){x.castShadow=x.receiveShadow=true;x.frustumCulled=false}});
+ const mixer=new THREE.AnimationMixer(model);if(src.animations.length)mixer.clipAction(src.animations[0]).play();
+ return {root,ani:true,obaNpc:mixer};
+ }
+ if(o.cls&&o.pc&&TK.src[obaKey(o)])o={...o,tkf:obaKey(o)};
+ return old(o)
+}}
+{const old=animHuman;animHuman=function(R,st,dt){
+ if(!R.obaNpc)return old(R,st,dt);
+ R.root.rotation.y=-st.face;R.obaNpc.update(Math.min(.08,dt||FRAMEDT||.016))
+}}
+function obaPrepare(R,o){
+ const H=R.hc;H.sx=hcParse(o.lk).sex;H.oba=o.tkf.slice(0,-1);
+ const lk=hcParse(o.lk),hair=H.sc.getObjectByName('ObaHair');
+ const tint=m=>{if(lk.hc>=0&&m.color)m.color.set(HC_HAIRCOL[lk.hc]).lerp(new THREE.Color(0xffffff),.12)};
+ if(hair&&hair.material)tint(hair.material);
+ H.sc.traverse(x=>{if(x.isMesh&&/face/i.test(x.name))x.material.color.multiplyScalar(HC_SKIN[lk.tone]||1)});
+ if(hair&&lk.hs&&!o.helm&&!(H.oba==='suram'&&lk.hs===5)){
+  const key='h_'+H.oba+'_'+lk.hs;
+  OBA.hair=OBA.hair||{};
+  const get=OBA.hair[key]||(OBA.hair[key]=obaGlb(key));
+  get.then(g=>{
+   if(R.hc!==H)return;
+   const bind={};H.sc.traverse(n=>{if(n.isBone)bind[n.name]=n});
+   g.scene.traverse(n=>{
+    if(!n.isSkinnedMesh)return;
+    const bones=n.skeleton.bones.map(b=>bind[b.name]||H.bones.Head);
+    const m=n.material.clone();tint(m);
+    const x=new THREE.SkinnedMesh(n.geometry,m);
+    x.bind(new THREE.Skeleton(bones,n.skeleton.boneInverses),n.bindMatrix);
+    x.frustumCulled=false;hair.parent.add(x);hair.visible=false;
+   })
+  }).catch(()=>{OBA.errors.push(key)});
+ }
+ const axis=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),H.holder.rotation.y);
+ const inv=axis.clone().invert(),links=[];
+ for(const [index,name] of (OBA.bones||[]).entries()){
+ const p=H.pairs.find(p=>p.h.name.replace(/^mixamorig[:_]?/,'')===name);
+ if(!p)continue;
+ links.push({index,b:p.h,base:p.h0i.clone().invert()});
+ }
+ R.oba={axis,inv,links,phase:0,idle:0,w:0};
+}
+{const old=locoApply,qa=new THREE.Quaternion(),qb=qa.clone(),qc=qa.clone(),qd=qa.clone(),qr=qa.clone(),hip=new THREE.Vector3();
+ function sample(c,phase){const f=phase*c.n,i=Math.floor(f);c.i=i*c.stride;c.j=((i+1)%c.n)*c.stride;c.t=f-i;return (c.values[c.i]*(1-c.t)+c.values[c.j]*c.t)/32767}
+ function read(c,i,q){const a=1+i*4;return q.fromArray(c.values,c.i+a).normalize().slerp(qd.fromArray(c.values,c.j+a).normalize(),c.t)}
+ locoApply=function(R,dt){
+ const M=R.oba,S=M&&OBA.motion[R.hc.oba],st=R._st||{};
+ if(!S||!M.links.length||!R.uhb)return old(R,dt);
+ if(st.mount||st.dead||st.anim?.k==='roll'){M.w=0;return old(R,dt)}
+ const v=R.rig.A.v||0,j=clamp((v-1.75)/1.4,0,1),w=clamp(v/.85,0,1);
+ M.w+=(1-M.w)*Math.min(1,dt*10);
+ M.phase=(M.phase+dt*((1-j)*clamp(v/1.5,.5,1.5)/S.walk.duration+j*clamp(v/3.8,.65,1.65)/S.run.duration))%1;
+ M.idle=(M.idle+dt/S.wait.duration)%1;
+ const dy=sample(S.wait,M.idle)*(1-w)+w*(sample(S.walk,M.phase)*(1-j)+sample(S.run,M.phase)*j);
+ R.root.updateMatrixWorld(true);R.root.getWorldQuaternion(qr);
+ for(const l of M.links){
+ read(S.wait,l.index,qa);read(S.walk,l.index,qb);read(S.run,l.index,qc);
+ qa.slerp(qb.slerp(qc,j),w).premultiply(M.axis).multiply(M.inv).multiply(l.base).premultiply(qr);
+ setWorldQ(l.b,qa,M.w);
+ }
+ hip.copy(R.uhb);hip.y+=dy*R.hc.holder.scale.y;R.root.localToWorld(hip);R.bones.Hips.parent.worldToLocal(hip);
+ R.bones.Hips.position.lerp(hip,M.w);R.bones.Hips.updateMatrixWorld(true);return M.w
+}}
+
 boot();
 })();
 </script>
