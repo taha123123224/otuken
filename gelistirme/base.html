@@ -6260,16 +6260,18 @@ async function boot(){
   goMenu();requestAnimationFrame(frame);socialInit();}
 // Yerel Ötüken paketi. Gövde ile hareketler ayrı yüklenir.
 const OBA={assets:{},houses:{},motion:{},errors:[]};
-function obaKey(o){return o.cls+hcParse(o.lk).sex+(tkIdx(o.arm)>=5||o.plate>=3?'1':'0')}
+function obaKey(o){return o.cls+hcParse(o.lk).sex+(tkIdx(o.arm)>=6||o.plate>=4?'1':tkIdx(o.arm)>=3||o.plate>=2?'2':'0')}
 function obaHouse(k,scene){
  scene.updateMatrixWorld(true);
  const box=new THREE.Box3().setFromObject(scene),dim=box.getSize(new THREE.Vector3()),ctr=box.getCenter(new THREE.Vector3()),h=KOY_HOUSE[k];
- const scale=Math.min((h.W+1)/dim.x,(h.D+1)/dim.z,10/dim.y);
+ const scale=Math.min((h.W+1.6)/dim.x,(h.D+1.55)/dim.z,12/dim.y);
+ const height={ev:7.2,konak:9.7,han:8.8,kulube:5.7,ahir:5.6}[k];
+ const sy=Math.max(scale,Math.min(scale*1.85,height/dim.y));
  if(!(scale>0&&Number.isFinite(scale)))throw Error(k);
- const mat=new THREE.Matrix4().makeScale(scale,scale,scale).multiply(new THREE.Matrix4().makeTranslation(-ctr.x,-box.min.y,-ctr.z));
+ const mat=new THREE.Matrix4().makeScale(Math.min((h.W+1.7)/dim.x,scale*1.28),sy,scale).multiply(new THREE.Matrix4().makeTranslation(-ctr.x,-box.min.y,-ctr.z));
  const parts={};let n=0;
  scene.traverse(x=>{if(!x.isMesh)return;const g=x.geometry.clone().applyMatrix4(mat.clone().multiply(x.matrixWorld)),m=x.material;
- if(!g.attributes.normal)g.computeVertexNormals();if(m.map)m.map.anisotropy=4;
+ if(!g.attributes.normal)g.computeVertexNormals();if(m.map){m.map.anisotropy=Math.min(8,R3.capabilities.getMaxAnisotropy());m.map.generateMipmaps=true;m.map.minFilter=THREE.LinearMipmapLinearFilter;m.map.needsUpdate=true}
  parts[n++]={g,m}});
  if(n)OBA.houses[k]=parts;
 }
@@ -6287,15 +6289,17 @@ async function obaGlb(k){
 }
 async function obaLoad(){
  const all=['ev','konak','han','kulube','ahir','smith','shop','guard','stable','tele','books','fish','pz'];
- for(const c of TK.cls)for(const sx of ['m','f'])for(const t of [0,1])all.push(c+sx+t);
+ for(const c of TK.cls)for(const sx of ['m','f'])for(const t of [0,1,2])all.push(c+sx+t);
+ for(const w of ['sword','big','dagger','fan'])all.push('w_'+w+'0','w_'+w+'1');
 
  const worker=async()=>{while(all.length){const k=all.shift();try{
  const g=await obaGlb(k);
  if(KOY_HOUSE[k])obaHouse(k,g.scene);
- else if(/[01]$/.test(k))TK.src[k]=g;
+ else if(k.startsWith('w_'))gear94(k,g.scene);
+ else if(/[012]$/.test(k))TK.src[k]=g;
  else OBA.assets[k]=g;
  }catch(e){OBA.errors.push(k);console.warn('Oba',k,e)}}};
- const motion=async()=>{try{const a=await (await fetch('veri/oba/motion.json')).json();OBA.bones=a.bones;
+ const motion=async()=>{try{const a=await (await fetch('veri/oba/motion.json?v=1094')).json();OBA.bones=a.bones;
  for(const [key,set] of Object.entries(a.clips))if(set){
  const out=OBA.motion[key]={};
  for(const [name,[duration,s]] of Object.entries(set)){
@@ -6386,6 +6390,60 @@ function obaPrepare(R,o){
  hip.copy(R.uhb);hip.y+=dy*R.hc.holder.scale.y;R.root.localToWorld(hip);R.bones.Hips.parent.worldToLocal(hip);
  R.bones.Hips.position.lerp(hip,M.w);R.bones.Hips.updateMatrixWorld(true);return M.w
 }}
+
+function gear94(k,scene){
+ const sub=k.slice(2,-1),g=new THREE.Group(),content=new THREE.Group(),bounds=new THREE.Box3();
+ scene.updateMatrixWorld(true);
+ scene.traverse(m=>{
+ if(!m.isMesh)return;
+ const geom=m.geometry.clone(),mat=m.material.clone();
+ if(mat.map)mat.map.anisotropy=4;
+ mat.side=THREE.DoubleSide;mat.metalness=.21;mat.roughness=.45;
+ const b=m.skeleton?.bones[0];
+ if(b){const inv=b.matrixWorld.clone().invert().multiply(m.matrixWorld);geom.applyMatrix4(inv)}
+ geom.computeBoundingBox();bounds.union(geom.boundingBox);
+ const mesh=new THREE.Mesh(geom,mat);mesh.castShadow=true;content.add(mesh)
+ });
+ const sz=bounds.getSize(new THREE.Vector3()),a=sz.z>=sz.y&&sz.z>=sz.x?'z':sz.x>sz.y?'x':'y';
+ const axis=new THREE.Vector3();axis[a]=Math.abs(bounds.max[a])>=Math.abs(bounds.min[a])?1:-1;
+ const q=new THREE.Quaternion().setFromUnitVectors(axis,new THREE.Vector3(0,1,0));
+ const sc=({fan:.78,sword:1.28,big:1.71,dagger:.67})[sub]/Math.max(.001,sz[a]);
+ content.quaternion.copy(q);content.scale.setScalar(sc);
+ const bb=bounds.clone().applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(q)),c=bb.getCenter(new THREE.Vector3());
+ c.y=bb.min.y+(bb.max.y-bb.min.y)*(sub==='dagger'?.23:.145);
+ content.position.copy(c).multiplyScalar(-sc);g.add(content);
+ g.userData.tipY=(bb.max.y-c.y)*sc;g.userData.baseY=.11;
+ TKW.src[k]=g;
+}
+{const prev=buildWeapon3;buildWeapon3=function(sub,tier,plus,id){
+ const key='w_'+sub+(tier>=4?1:0),model=TKW.src[key];
+ if(!model||CFG.tripo===false)return prev.apply(this,arguments);
+ const g=model.clone(true),tip=new THREE.Object3D(),base=new THREE.Object3D();
+ tip.position.y=model.userData.tipY;base.position.y=.11;g.add(tip,base);
+ g.userData={tip,base,tk:1,wp3:1,gripY:0,gear94:key};
+ if(plus>=4)g.traverse(x=>{if(x.isMesh){x.material=x.material.clone();x.material.emissive.set(TIER_COL[tier]||'#ffe7b5').multiplyScalar((plus-3)*.06)}});
+ if(plus>=9&&typeof glowSprite==='function')glowSprite(TIER_COL[tier]||'#ffd78c',.8,g,.5).position.y=tip.position.y*.55;
+ return g
+}}
+{const prev=ualApply,q=new THREE.Quaternion(),r=q.clone(),root=q.clone();
+ const keys={tri:3,spin:3,lunge:4,roar:5,warcry:5,backstab:3,flurry:4,throw:5,throwU:5,darkslash:3,orb:5,cast:3,chain:4,heal:5,bless:5,darkbuff:5};
+ ualApply=function(R,dt){
+ const w=prev(R,dt),m=R.oba,t=R._st;
+ if(!m||!t||t.dead||t.mount||t.mine||t.anim?.k==='roll')return w;
+ const id=t.anim?keys[t.anim.k]:t.swing>0?(t.combo3||0)%3:null;
+ if(id==null)return w;
+ const clip=OBA.motion[R.hc.oba]?.['hit'+id];if(!clip)return w;
+ const f=clamp(t.anim?t.anim.t/(ANIM_DUR[t.anim.k]||.5):1-t.swing,0,1);
+ const weight=Math.min(1,f*8,(1-f)*6),frame=f*(clip.n-1),i=Math.floor(frame),j=Math.min(i+1,clip.n-1);
+ R.root.getWorldQuaternion(root);
+ for(const l of m.links){
+ const off=1+4*l.index;
+ q.fromArray(clip.values,i*clip.stride+off).normalize().slerp(r.fromArray(clip.values,j*clip.stride+off).normalize(),frame-i);
+ q.premultiply(m.axis).multiply(m.inv).multiply(l.base).premultiply(root);
+ setWorldQ(l.b,q,weight*(l.index>=14&&t.moving ? .14 : .93))
+ }
+ return Math.max(w,weight)
+ }}
 
 boot();
 })();
