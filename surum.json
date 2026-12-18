@@ -1,7 +1,7 @@
 {
-  "surum": "10.91.0",
-  "tarih": "2026-12-18T12:17:26.000Z",
-  "notlar": "Kahverengi temada paketin özgün pencere çerçeveleri, envanter düzeni ve yeşil sekmeleri geri geldi. Ekipman üstte, her çanta sayfası 5 sütun ve 9 sıra halinde.",
+  "surum": "10.92.0",
+  "tarih": "2026-12-18T12:26:44.000Z",
+  "notlar": "Kahverengi temada masaüstü alt menüsüne beş kabartmalı simge eklendi. Diğer kısayollar aynı sırada solda yer alıyor.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2343734,
-      "sha256": "7546c02515a6512d64acd8bd78cbfce8e5e6a81e0228a256f219855bf5747084"
+      "boyut": 2349608,
+      "sha256": "f474cc595fe16d79ffb06847894cbecb0ba6b9b50131f18ffe65f27e0b156e41"
     },
     {
       "yol": "site/bg.webp",
