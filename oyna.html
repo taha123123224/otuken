@@ -8277,7 +8277,7 @@ function stLayerMat(top,side,sc,opt={}){const m=new THREE.MeshLambertMaterial({c
 {bool tp=sN.y>.5;vec3 q=tp?vec3(sWP.xz*${sc.toFixed(3)},${top}.):vec3(sUV*vec2(${opt.su||8}.,${opt.sv||1}.),${side}.);vec3 c=texture(zC,q).rgb;vec3 nn=texture(zN,q).rgb;
  ${opt.mix!=null?`if(tp){vec3 q2=vec3(sWP.xz*${(sc*.61).toFixed(3)}+.3,${opt.mix}.);float k=smoothstep(.35,.65,texture(zN,vec3(sWP.xz*.05,3.)).b);c=mix(c,texture(zC,q2).rgb,k);}`:''}
  diffuseColor.rgb*=c;sNr=nn.rg*2.-1.;
- if(uFade>0.){float d=length(sWP.xz-vec2(${VCX}.0,${VCY+1.6}));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.1,.08),smoothstep(6.,uFade,d)*.85);}}`)
+ if(uFade>0.){float d=length(sWP.xz-vec2(${VCX}.0,${VCY+1.6}));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.04,.062,.078),smoothstep(3.,uFade*.66,d)*.98);}}`)
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
 {vec3 gN=normalize(sN);vec3 T=normalize(abs(gN.y)>.5?vec3(1.,0.,0.)-gN*gN.x:cross(vec3(0.,1.,0.),gN));vec3 B=cross(T,gN);normal=normalize((viewMatrix*vec4(normalize(gN+(T*sNr.x-B*sNr.y)*.9),0.)).xyz);}`);};
   m.customProgramCacheKey=()=>'st'+top+side+sc+(opt.fade||0)+(opt.mix||'');return m;}
@@ -8308,33 +8308,8 @@ function stBannerTex(col){const c=document.createElement('canvas');c.width=128;c
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 function stBuild(){if(ST.g)return;const G=new THREE.Group();G.position.set(VCX,0,VCY+1.6);G.visible=false;G.userData.noSnow=1;ST.g=G;SC.add(G);const U=ST.u;
   // --- backdrop: sky, clouds, layered mountains, hills with distant yurts and standards (procedural)
-  const bm=new THREE.ShaderMaterial({side:THREE.BackSide,fog:false,depthWrite:false,uniforms:{uT:U.uT},
-    vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`uniform float uT;varying vec3 vP;
-float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n2(p);p=p*2.07+vec2(3.1,1.7);a*=.5;}return v;}
-float ridge(float az,float k,float s){vec2 c=vec2(cos(az),sin(az))*k+s;return fbm(c);}
-void main(){float az=atan(vP.z,vP.x);float el=(vP.y+12.6)/28.;
-  // sky
-  vec3 top=vec3(.03,.06,.16),mid=vec3(.42,.2,.3),hor=vec3(1.,.6,.26);
-  vec3 c=mix(hor,mid,smoothstep(-.02,.2,el));c=mix(c,top,smoothstep(.16,.75,el));
-  float sa=cos(az+1.85);c+=vec3(1.,.55,.25)*pow(max(sa,0.),6.)*exp(-max(el,0.)*7.)*.9;c+=vec3(1.,.8,.5)*pow(max(sa,0.),60.)*exp(-max(el+.01,0.)*30.)*1.5;
-  float st=step(.9975,h1(floor(vec2(az*260.,el*260.))))*smoothstep(.25,.6,el);c+=vec3(.9,.95,1.)*st*(.6+.4*sin(uT*2.+az*90.));
-  float cl=fbm(vec2(az*2.2+uT*.004,el*9.))*smoothstep(.02,.12,el)*smoothstep(.45,.15,el);c=mix(c,vec3(.5,.24,.3)+vec3(.7,.4,.15)*pow(max(sa,0.),2.),smoothstep(.42,.72,cl)*.75);
-  // mountain layers (far → near)
-  float m3=.075+ridge(az,2.6,1.)*.13;float m2=.045+ridge(az,4.1,7.)*.09;float m1=.012+ridge(az,6.3,13.)*.045;
-  if(el<m3){float sn=smoothstep(m3-.035,m3-.01,el)*step(.11,m3);c=mix(vec3(.25,.2,.36),vec3(.62,.52,.66),sn*.8)+vec3(.35,.18,.1)*pow(max(sa,0.),4.)*.4;c=mix(c,hor*.7,.25);}
-  if(el<m2){c=vec3(.14,.1,.2)+vec3(.3,.14,.08)*pow(max(sa,0.),4.)*.5;c=mix(c,hor*.55,.18*smoothstep(m2-.05,m2,el));}
-  if(el<m1){c=vec3(.07,.055,.07);
-    // distant yurts with warm doorways and a few horse-tail standards
-    for(int i=0;i<7;i++){float ca=float(i)*.9+.4+sin(float(i)*3.)*.2;float dx=(az-ca)*26.;float dy=(el-m1)*26.;float r=.55+fract(float(i)*.37)*.3;
-      if(abs(dx)<r*1.6){float dome=(dx*dx)/(r*r*1.9)+(dy-r*.45)*(dy-r*.45)/(r*r*.36);if(dy>-r*.1&&(dome<1.||(abs(dx)<r*1.28&&dy<r*.5))){c=vec3(.045,.035,.04);if(abs(dx)<r*.22&&dy<r*.42)c=vec3(1.,.55,.2)*(.7+.3*sin(uT*3.+float(i)));}}
-      float px=(az-ca-.35)*26.;if(abs(px)<.04&&dy<r*3.)c=vec3(.04);if(abs(px)<.18&&dy>r*2.4&&dy<r*3.1&&abs(px)<.18-(dy-r*2.4)*.15)c=vec3(.05);}
-  }
-  if(el<-.004){float gk=smoothstep(-.004,-.12,el);c=mix(vec3(.09,.06,.05),vec3(.05,.04,.035),gk);}
-  gl_FragColor=vec4(c,1.);}`});
-  const bd=new THREE.Mesh(new THREE.CylinderGeometry(28,28,48,128,1,true),bm);ST.set=[bd];bd.position.y=14;bd.renderOrder=-2;bd.frustumCulled=false;G.add(bd);
+  const bm=vitUfuk(U.uT,U.uCol,false);
+  const bd=new THREE.Mesh(new THREE.CylinderGeometry(28,28,48,128,1,true),bm);ST.set=[bd];bd.position.y=14;bd.renderOrder=-100;bd.frustumCulled=false;G.add(bd);
   // --- ground: steppe + grass texture, fading into the dusk at the edge
   const gr=new THREE.Mesh(new THREE.CircleGeometry(27,96),stLayerMat(7,7,.32,{mix:0,fade:24}));gr.rotation.x=-Math.PI/2;gr.position.y=-.21;gr.receiveShadow=true;G.add(gr);ST.set.push(gr);
   // --- dais: stepped stone, bronze inlay, glowing rune circle
@@ -8351,13 +8326,19 @@ void main(){float az=atan(vP.z,vP.x);float el=(vP.y+12.6)/28.;
   const pool=new THREE.Mesh(new THREE.CircleGeometry(2.4,48),new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uCol:U.uCol},
     vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 uCol;varying vec2 vUv;void main(){float r=length(vUv-.5)*2.;gl_FragColor=vec4(uCol*pow(1.-r,2.)*.12,1.);}'}));
   pool.rotation.x=-Math.PI/2;pool.position.y=.01;G.add(pool);
+  // Kaideye temas gölgesi
+  const shade=new THREE.Mesh(new THREE.PlaneGeometry(1.55,.87),new THREE.ShaderMaterial({
+    transparent:true,depthWrite:false,
+    vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'varying vec2 v;void main(){float d=length((v-.5)*2.);gl_FragColor=vec4(.012,.008,.005,(1.-smoothstep(.05,.97,d))*.64);}'
+  }));shade.position.y=.014;shade.rotation.x=-Math.PI/2;shade.renderOrder=3;G.add(shade);ST.set.push(shade);
   // --- braziers with fire
   const iron=new THREE.MeshStandardMaterial({color:0x2a2420,metalness:.7,roughness:.55});iron.userData.xm=1;
   const fireM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uT:U.uT,uS:{value:500}},
     vertexShader:`attribute float aR;uniform float uT;uniform float uS;varying float vL;void main(){float t=fract(uT*(.55+aR*.5)+aR*7.);vec3 p=position;p.y+=t*.95;p.x+=sin(uT*3.+aR*30.)*.06*t+(aR-.5)*.18*(1.-t);p.z+=cos(uT*2.6+aR*20.)*.06*t;
       vL=1.-t;vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=(.09+.2*(1.-t)*(1.-t))*uS/max(.5,-mv.z);gl_Position=projectionMatrix*mv;}`,
     fragmentShader:'varying float vL;void main(){float d=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,0.,d)*vL;vec3 c=mix(vec3(.9,.18,.02),vec3(1.,.62,.18),vL*vL);gl_FragColor=vec4(c*a*.55,1.);}'});
-  for(const sx of [-1,1]){const B=new THREE.Group();B.position.set(sx*2.75,0,-1.05);G.add(B);ST.set.push(B);
+  for(const sx of [-1,1]){const B=new THREE.Group();B.position.set(sx*1.94-.66,0,-2.05);G.add(B);ST.set.push(B);
     for(let k=0;k<3;k++){const a=k/3*TAU;const l=new THREE.Mesh(new THREE.CylinderGeometry(.025,.03,1.15,6),iron);l.position.set(Math.cos(a)*.22,.52,Math.sin(a)*.22);l.rotation.z=Math.cos(a)*.22;l.rotation.x=-Math.sin(a)*.22;l.castShadow=true;B.add(l);}
     const bowl=new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0,0),new THREE.Vector2(.16,.02),new THREE.Vector2(.3,.12),new THREE.Vector2(.36,.22),new THREE.Vector2(.33,.23)],24),brz);bowl.position.y=1.02;bowl.castShadow=true;B.add(bowl);
     const coal=new THREE.Mesh(new THREE.CircleGeometry(.31,20),new THREE.MeshBasicMaterial({color:0xff6a20}));coal.rotation.x=-Math.PI/2;coal.position.y=1.22;B.add(coal);
@@ -8368,7 +8349,7 @@ void main(){float az=atan(vP.z,vP.x);float el=(vP.y+12.6)/28.;
   const wood=new THREE.MeshStandardMaterial({color:0x4a3020,roughness:.8});wood.userData.xm=1;const hair=new THREE.MeshStandardMaterial({color:0x1a1410,roughness:1});hair.userData.xm=1;
   const banM=new THREE.MeshStandardMaterial({map:stBannerTex(),side:THREE.DoubleSide,roughness:.9});banM.userData.xm=1;
   banM.onBeforeCompile=sh=>{sh.uniforms.uT=U.uT;sh.vertexShader='uniform float uT;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfloat sw=(.5-uv.y);transformed.z+=sin(uT*1.6+position.x*2.+uv.y*3.)*.08*(1.-uv.y)+sin(uT*2.7+uv.y*5.)*.03;');};
-  for(const sx of [-1,1]){const T=new THREE.Group();T.position.set(sx*3.9,0,-2.9);T.rotation.y=-sx*.35;G.add(T);ST.set.push(T);
+  for(const sx of [-1,1]){const T=new THREE.Group();T.position.set(sx*2.55-1.21,0,-3.86);T.rotation.y=-sx*.35;G.add(T);ST.set.push(T);
     const p=new THREE.Mesh(new THREE.CylinderGeometry(.04,.05,4.2,8),wood);p.position.y=2.1;p.castShadow=true;T.add(p);
     const orb=new THREE.Mesh(new THREE.SphereGeometry(.09,16,12),brz);orb.position.y=4.25;T.add(orb);
     const cr=new THREE.Mesh(new THREE.TorusGeometry(.13,.022,8,24,Math.PI*1.3),brz);cr.position.y=4.42;cr.rotation.z=Math.PI*.85;T.add(cr);
@@ -8384,7 +8365,7 @@ void main(){float az=atan(vP.z,vP.x);float el=(vP.y+12.6)/28.;
   const E=new THREE.Points(eg,em);E.frustumCulled=false;E.renderOrder=4;G.add(E);
   // --- class rim light and a soft warm fill
   ST.rim=new THREE.PointLight(0xffffff,6,7,1.4);ST.rim.position.set(0,2.2,-1.7);G.add(ST.rim);
-  ST.fill=new THREE.PointLight(0xffd8b0,5,10,1.4);ST.fill.position.set(-1.8,2.4,3.2);G.add(ST.fill);
+  ST.fill=new THREE.PointLight(0xffe3c0,4,10,1.4);ST.fill.position.set(-1.8,2.4,3.2);G.add(ST.fill);
   G.traverse(o=>{if(o.material)o.userData.noSnow=1;});
   ST.ok=true;}
 // world is hidden (not changed) for the frames the stage is drawn
@@ -8408,7 +8389,7 @@ function stShow(R,k){if(typeof mxPlay!=='function')return;const P2=(n,d,o)=>mxPl
 // camera: lobby frames the hero to the right of the menu; creation keeps its own framing, a touch wider
 {const uc=updateCamera;updateCamera=function(dt){uc(dt);if(!(ST.on&&state==='menu'))return;if(stMap()){stMapCam();return;}const hx=VCX,hz=VCY+1.6,a=.28+Math.sin(now*.12)*.06,d=W<H?8.4:6.6;
     CAM3.position.set(hx+Math.sin(a)*d,1.75,hz+Math.cos(a)*d);CAM3.lookAt(hx,1.12,hz);CAM3.setViewOffset(W,H,W<900?0:-W*.17,H*.03,W,H);CAM3.updateMatrixWorld();};}
-function stTick(dt){const on=stActive();if(on&&!ST.g)stBuild();if(!ST.g)return;
+function stTick(dt){ST.vill=state!=="create";const on=stActive();if(on&&!ST.g)stBuild();if(!ST.g)return;
   if(ST.set)for(const o of ST.set)o.visible=!ST.vill;
   if(ST.g&&ST.on)ST.g.visible=!stMap();
   if(on!==ST.on){ST.on=on;ST.g.visible=on;document.body.classList.toggle('st-on',on);if(on){ST.cls=null;ST.lobbyT=11;ST.spin=0;}}
@@ -12986,18 +12967,17 @@ setInterval(()=>{const nb=document.querySelector('#mainmenu .lb-news');if(!nb||n
 // Karakterlerim: her kayıt için karakterin gerçek 3D modeli (kuşandığı silah ve zırh, yüz/saç/ten seçimleriyle) tam boy çizilir
 const LB3P={cache:new Map()};
 function lb3Shot(sv,cv){if(typeof HERO==='undefined'||!HERO.ready||!HC.ready)return false;const key=JSON.stringify([sv.p.cls,sv.p.look,sv.p.eq&&Object.values(sv.p.eq).map(x=>x&&x.id+(x.plus|0)),typeof TK!=='undefined'?TK.gen:0,typeof TKW!=='undefined'?TKW.n:0]);
-  const draw=img=>{cv.width=240;cv.height=300;const g=cv.getContext('2d');g.clearRect(0,0,240,300);g.drawImage(img,0,0);};if(LB3P.cache.has(key)){draw(LB3P.cache.get(key));return true;}
+  const draw=img=>{cv.width=img.width;cv.height=img.height;const g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);g.drawImage(img,0,0);};if(LB3P.cache.has(key)){draw(LB3P.cache.get(key));return true;}
   const P0=P;let R=null;try{P=sv.p;P.eq=P.eq||{};const ap=Object.assign({},appearP(),{pc:1,aura:null,lk:hcLookStr(sv.p.look||{})});P=P0;
-    const PS=new THREE.Scene();PS.background=new THREE.Color('#110c08');PS.add(new THREE.HemisphereLight(0xfff0dc,0x2a2018,1.25));const k=new THREE.DirectionalLight(0xfff2e0,2.8);k.position.set(1.4,2.6,3);PS.add(k);
+    const PS=new THREE.Scene();PS.add(vitPortrait(sv.p.cls));PS.add(new THREE.HemisphereLight(0xfff0dc,0x2a2018,1.25));const k=new THREE.DirectionalLight(0xfff2e0,2.8);k.position.set(1.4,2.6,3);PS.add(k);
     const rim=new THREE.DirectionalLight(new THREE.Color(LB3_COL[sv.p.cls]||'#cfa865'),3.2);rim.position.set(-2.5,1.8,-2.2);PS.add(rim);const fl=new THREE.PointLight(0xffb070,6,6,2);fl.position.set(.6,.4,1.5);PS.add(fl);
-    const fg=new THREE.Mesh(new THREE.CircleGeometry(.9,32),new THREE.MeshStandardMaterial({color:0x2a1d12,roughness:.9}));fg.rotation.x=-Math.PI/2;PS.add(fg);
     R=buildHuman(ap);PS.add(R.root);for(let f=0;f<4;f++)animHuman(R,{face:Math.PI/2+.4,walk:0,moving:false,swing:0,combo:0,cast:0,seed:1},.016);R.root.updateMatrixWorld(true);
-    const cam=new THREE.PerspectiveCamera(26,240/300,.05,50);const hb=R.hc&&R.hc.bones&&R.hc.bones.Head;const hy=hb?hb.getWorldPosition(new THREE.Vector3()).y:1.6;cam.position.set(.7,hy*.62,5.3);cam.lookAt(0,hy*.5,0);
-    const W=240,H=300,vp=new THREE.Vector4(),sc=new THREE.Vector4();R3.getViewport(vp);R3.getScissor(sc);const st=R3.getScissorTest(),rt=R3.getRenderTarget(),pr=R3.getPixelRatio();R3.setRenderTarget(null);
+    const cam=new THREE.PerspectiveCamera(25,360/400,.05,50);const hb=R.hc&&R.hc.bones&&R.hc.bones.Head;const hy=hb?hb.getWorldPosition(new THREE.Vector3()).y:1.6;cam.position.set(.7,hy*.62,5.68);cam.lookAt(0,hy*.5,0);
+    const W=360,H=400,vp=new THREE.Vector4(),sc=new THREE.Vector4();R3.getViewport(vp);R3.getScissor(sc);const st=R3.getScissorTest(),rt=R3.getRenderTarget(),pr=R3.getPixelRatio();R3.setRenderTarget(null);
     R3.setViewport(0,0,W/pr,H/pr);R3.setScissor(0,0,W/pr,H/pr);R3.setScissorTest(true);R3.render(PS,cam);const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(R3.domElement,0,R3.domElement.height-H,W,H,0,0,W,H);
-    R3.setScissorTest(st);R3.setViewport(vp);R3.setScissor(sc);R3.setRenderTarget(rt);PS.remove(R.root);LB3P.cache.set(key,c);draw(c);return true;}catch(e){P=P0;console.warn('karakter portresi',e);return false;}}
+    R3.setScissorTest(st);R3.setViewport(vp);R3.setScissor(sc);R3.setRenderTarget(rt);PS.remove(R.root);if(LB3P.cache.size>=12)LB3P.cache.delete(LB3P.cache.keys().next().value);LB3P.cache.set(key,c);draw(c);return true;}catch(e){P=P0;console.warn('karakter portresi',e);return false;}}
 {const rc2=renderChars;renderChars=function(){rc2();const all=listSaves();const L=[...document.querySelectorAll('#charsBody canvas[data-slotprev]')];
-  let i=0;const next=()=>{if(i>=L.length)return;const cv=L[i++],sv=all[+cv.dataset.slotprev];if(sv&&!lb3Shot(sv,cv)){setTimeout(()=>{i--;next();},800);return;}setTimeout(next,30);};setTimeout(next,60);};}
+  let i=0;const next=()=>{if(i>=L.length||!L[i].isConnected||document.getElementById("charsM").hidden)return;const cv=L[i++],sv=all[+cv.dataset.slotprev];if(sv&&!lb3Shot(sv,cv)){setTimeout(()=>{i--;next();},800);return;}setTimeout(next,30);};setTimeout(next,60);};}
 // ================= PF5 v10.26: donma azaltma =================
 // Oyun açıldıktan sonra boşta kalan zamanlarda (requestIdleCallback) ağır işler önceden ve parça parça yapılır, böylece
 // oynarken ilk kez görülen şeyler donma yaratmaz:
@@ -16596,6 +16576,227 @@ function kentKur(){
    return result;
  };
 }
+// Dağ geçidi. Sahne ve kayıt portreleri aynı gökyüzü malzemesini kullanır.
+function vitUfuk(time,tint,card){
+ return new THREE.ShaderMaterial({
+   side:THREE.DoubleSide,depthWrite:false,depthTest:false,fog:false,
+   uniforms:{uTime:time,uTint:tint,uCard:{value:card?1:0}},
+   vertexShader:`varying vec3 vLocal;
+   uniform float uCard;
+   void main(){
+     vLocal=position;
+     if(uCard>.5)gl_Position=vec4(position.xy,.999,1.);
+     else gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+   }`,
+   fragmentShader:`varying vec3 vLocal;
+   uniform float uTime,uCard;uniform vec3 uTint;
+   float hash2(vec2 p){
+     vec3 a=fract(p.xyx*vec3(.1031,.1030,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);
+   }
+   float field(vec2 p){
+     vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+     return mix(mix(hash2(i),hash2(i+vec2(1.,0.)),f.x),mix(hash2(i+vec2(0.,1.)),hash2(i+1.),f.x),f.y);
+   }
+   float hills(vec2 p){
+     mat2 r=mat2(1.71,1.22,-1.22,1.71);
+     float f=0.,a=.54;
+     for(int i=0;i<5;i++){f+=a*field(p);p=r*p+7.5;a*=.48;}
+     return f;
+   }
+   float firs(vec2 p,float freq,float seed){
+     float col=floor(p.x*freq);
+     float n=hash2(vec2(col,seed));
+     float x=abs(fract(p.x*freq)-.5);
+     float y=p.y/(.023+.052*n);
+     float branch=(1.-y)*(.83-.46*fract(5.5*y+n));
+     return (1.-smoothstep(branch-.04,branch+.04,x))*step(0.,y)*(1.-smoothstep(.93,1.,y));
+   }
+   void main(){
+     vec2 p=vec2(atan(vLocal.z,vLocal.x)+1.89,(vLocal.y+12.6)/28.);
+     if(uCard>.5)p=vLocal.xy*vec2(.42,.47)+vec2(0.,.04);
+     float x=p.x,y=p.y;
+     vec2 d=p-vec2(-.186,.153);
+     float sun=length(d);
+     vec3 top=vec3(.018,.053,.108),edge=vec3(.95,.446,.183);
+     vec3 sky=mix(edge,top,smoothstep(-.03,.37,y));
+     float cloud=hills(vec2(x*2.7+uTime*.005,y*12.));
+     sky=mix(sky,vec3(.15,.105,.156)+vec3(.54,.24,.11)*exp(-sun*3.),smoothstep(.38,.69,cloud)*.83);
+     sky+=vec3(1.,.57,.22)*(.46*exp(-sun*5.)+1.1*exp(-sun*29.)+2.6*(1.-smoothstep(.026,.028,sun)));
+     float snow=hills(vec2(x*31.+y*18.,y*11.+51.));
+     float farR=.01+.19*hills(vec2(x*5.,11.))+.037*sin(x*14.);
+     float midR=-.026+.147*hills(vec2(x*6.,26.))-.038*cos(x*10.);
+     float nearR=-.093+.11*hills(vec2(x*4.7,31.));
+     vec3 col=sky;
+     if(y<farR){
+       float k=smoothstep(.008,.052,y-farR+.098*snow);
+       col=mix(vec3(.143,.137,.186),vec3(.89,.58,.39),k*.82);
+       col+=vec3(.47,.24,.14)*exp(-sun*6.);
+     }
+     if(y<midR)col=mix(vec3(.028,.061,.096),vec3(.203,.227,.26),snow*.63);
+     col+=vec3(.34,.188,.101)*exp(-abs(y-.005)*20.);
+     if(y<nearR)col=vec3(.024,.048,.063)*(.62+snow);
+     col=mix(col,vec3(.018,.037,.05),firs(vec2(x,y-nearR),64.,8.));
+     float mist=exp(-abs(y+.095)*16.)*(.32+.68*cloud);
+     col+=vec3(.102,.146,.175)*mist;
+     col=mix(col,vec3(.009,.018,.026),1.-smoothstep(-.26,-.105,y));
+     if(uCard>.5){
+       col=col*.36+uTint*(.065+.34*exp(-dot(p,p)*10.));
+       col*=1.-.6*smoothstep(.22,.49,length(p));
+       vec2 floorUV=vec2(vLocal.x,(vLocal.y+.61)*5.8);
+       float rad=length(floorUV);
+       col+=vec3(.081,.06,.041)*(1.-smoothstep(.2,.92,rad));
+       col+=vec3(.24,.145,.052)*(1.-smoothstep(.003,.022,abs(rad-.855)));
+       col*=.36+.64*smoothstep(.02,.58,rad);
+     }
+     gl_FragColor=vec4(col,1.);
+     #include <tonemapping_fragment>
+     #include <colorspace_fragment>
+   }`
+ });
+}
+const vitBackdrops=new Map();
+function vitPortrait(cls){
+ if(!vitBackdrops.has(cls)){
+   const sky=new THREE.Mesh(new THREE.PlaneGeometry(2,2),vitUfuk({value:0},{value:new THREE.Color(LB3_COL[cls]||'#e1bd75')},true));
+   sky.frustumCulled=false;sky.renderOrder=-100;vitBackdrops.set(cls,sky);
+ }
+ return vitBackdrops.get(cls);
+}
+{
+ const labels={war:'Savaşçı',nin:'Ninja',sura:'Sura',sham:'Şaman'};
+ const uc=updateCreate;
+ updateCreate=function(){
+   const r=uc.apply(this,arguments),el=document.getElementById('create');
+   el.style.setProperty('--class',ST_COL[selCls]||'#ecba70');
+   for(const btn of el.querySelectorAll('.ccard'))btn.setAttribute('aria-pressed',btn.dataset.cls===selCls?'true':'false');
+   return r;
+ };
+ const cards=renderChars;
+ renderChars=function(){
+   const r=cards.apply(this,arguments),a=listSaves();
+   const box=document.querySelector('#charsM header>span');
+   if(box)box.textContent='Karakterlerim';
+   const header=document.querySelector('#charsM header');
+   if(header)header.dataset.total=a.filter(Boolean).length+' / '+a.length+' YUVA';
+   document.querySelectorAll('#charsBody .slotc').forEach((cell,i)=>{
+     cell.dataset.index='0'+(i+1);
+     const sv=a[i];if(!sv)return;
+     const cv=cell.querySelector('canvas'),meta=cell.querySelector('.sm'),tag=cell.querySelector('.lvb');
+     if(cv)cv.setAttribute('aria-label',sv.p.name+' · '+(labels[sv.p.cls]||sv.p.cls));
+     if(tag)tag.textContent='Sv. '+sv.p.lvl;
+     if(meta){
+       const parts=meta.textContent.split(' · ');meta.replaceChildren();
+       for(const t of parts){const line=document.createElement('span');line.textContent=t;meta.appendChild(line);}
+     }
+     const danger=cell.querySelector('[data-slotdel]');
+     if(danger)danger.setAttribute('aria-label',sv.p.name+' · '+danger.textContent);
+   });return r;
+ };
+}
+
+{const st=document.createElement('style');st.id='vitrin';st.textContent=`
+/* Vitrin ve kayıt yuvaları */
+html body #create{
+ background:linear-gradient(90deg,#070f16ec,rgba(10,18,22,.31) 28%,transparent 45%,transparent 55%,rgba(10,16,20,.25) 70%,#070e15ed),linear-gradient(0deg,#050b10be,transparent 27%)!important;
+ color:#f5e8cd;scrollbar-color:#90704a #141413;
+}
+html body #create .cwrap{max-width:1560px;width:94vw;gap:clamp(12px,2vw,36px)}
+html body #create #clist::before{
+ content:"SINIF SEÇ";display:block;padding:0 4px 12px;
+ color:#f5d297;font:700 14px 'Alegreya Sans',sans-serif;letter-spacing:.27em;border-bottom:1px solid #e6ba705c;
+}
+html body #create #clist .ccard,html body #create .cwrap .cinfo{
+ border:1px solid #9e8057!important;border-radius:5px!important;
+ background:linear-gradient(115deg,#243438ef,#10191def 55%,#0d1318f5)!important;
+ box-shadow:inset 0 0 0 3px #090e10,inset 0 0 0 4px #c6a87840,0 12px 28px #0006!important;
+}
+html body #create #clist .ccard{position:relative;transition:background .2s,transform .2s;min-height:78px;padding:9px 14px;gap:14px;}
+html body #create #clist .ccard b{color:#ffe6ba!important;font:700 19px Georgia,serif!important}
+html body #create #clist .ccard small{display:block;color:#c8cdd1!important;font:500 14px/1.4 'Alegreya Sans',sans-serif}
+html body #create #clist .ccard.on{background:linear-gradient(110deg,#245454f7,#172828f5 70%,#182020ed)!important;border-color:#f5cb76!important;box-shadow:inset 3px 0 #f3cd87,inset 0 0 30px #ffc56310,0 6px 20px #05080c66!important}
+html body #create #clist .ccard.on::after{content:"";position:absolute;right:-5px;top:calc(50% - 5px);width:9px;height:9px;transform:rotate(45deg);background:#ffda91;box-shadow:0 0 12px #f5bf65;border:1px solid #432709}
+html body #create .cwrap .cinfo{padding:18px 21px!important;gap:10px!important;box-sizing:border-box;scrollbar-color:#9b7d55 transparent;scrollbar-width:thin}
+html body #create .cinfo .role{font:700 12px/1.3 'Alegreya Sans',sans-serif!important;letter-spacing:.19em!important;color:#8bd0c2!important}
+html body #create .cinfo #cTitle{font:500 33px/1.14 Georgia,serif!important;letter-spacing:.03em;margin-top:3px}
+html body #create .cinfo #cDesc{font:400 15px/1.36 'Alegreya Sans',sans-serif;color:#e3ded3}
+html body #create .cinfo #cBars{gap:5px 14px;color:#d2ccbd;font-size:14px;border-block:1px solid #caac703d;padding:10px 0}
+html body #create .cinfo .h3{font:700 12px 'Alegreya Sans',sans-serif!important;letter-spacing:.18em!important;margin:1px 0}
+html body #create .cinfo .h3::after{display:none!important}
+html body #create .cinfo .lr{display:grid;grid-template-columns:75px minmax(0,1fr);align-items:center;gap:6px;margin:1px 0;font-family:'Alegreya Sans',sans-serif}
+html body #create .lr .lb{font-size:14px;color:#d2ccbd}
+html body #create .cinfo .clook{gap:5px!important;margin:0!important}
+html body #create .lr .seg button{flex:1}
+html body #create .lr .sw{width:100%!important;height:auto!important;border:none!important;border-radius:0!important;display:flex;gap:4px;flex-wrap:wrap;align-items:center;min-height:23px}
+html body #create .lr .sw button{width:18px;height:18px;flex:none}
+html body #create .lr .sw button.on{outline:2px solid #ffdc98;outline-offset:1px}
+html body #create .lr .seg button{padding:6px 12px;min-height:29px}
+html body #create .lr .arw{font-size:13px;min-width:0}
+html body #create .cinfo #cname{font:600 16px 'Alegreya Sans',sans-serif;min-width:0;padding-inline:12px}
+html body #create .cinfo #cNote{font-size:13px;color:#dad1b9;line-height:1.3;margin:0}
+html body #create #stageName{font:500 clamp(26px,2.4vw,42px)/1.2 Georgia,serif!important;color:#ffdf99!important;-webkit-text-fill-color:#ffdf99!important;letter-spacing:.14em;text-shadow:0 2px 6px black,0 0 24px #000!important;background:none!important;bottom:16px}
+html body #create #stageName::after{content:"";display:block;width:142px;height:2px;margin:10px auto 0;background:linear-gradient(90deg,transparent,var(--class),transparent)}
+@media(min-width:901px){
+ html body #create{padding:0!important;overflow:hidden}
+ html body #create .cwrap{grid-template-columns:clamp(212px,19vw,267px) minmax(0,1fr) clamp(328px,25vw,374px);height:min(90vh,810px);align-items:center}
+ html body #create #stage{height:100%;min-height:0}
+ html body #create #clist{gap:13px;max-height:90vh;justify-content:center}
+ html body #create .cwrap .cinfo{max-height:94vh;align-self:center;overflow-y:auto}
+ html body #create .cwrap .cinfo>*{flex-shrink:0}
+}
+@media(min-width:901px) and (max-height:810px){
+ html body #create .cwrap .cinfo{padding:13px 17px!important;gap:5px!important}
+ html body #create .cinfo #cDesc{font-size:14px}
+ html body #create .cinfo #cBars{padding:6px 0;gap:3px 12px}
+ html body #create .cinfo .lr{margin:1px 0}
+}
+@media(max-width:900px){
+ html body #create .cwrap{display:flex;flex-direction:column;width:96%;max-width:610px}
+ html body #create #clist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ html body #create #clist::before,html body #create #clist .ccard small{display:none}
+ html body #create #clist .ccard{display:flex;flex-direction:column;padding:5px;min-width:0;gap:4px;align-items:center}
+ html body #create #clist .ccard b{font-size:14px!important}
+ html body #create #stage{min-height:46vh}
+ html body #create .cwrap .cinfo{max-height:none;overflow:visible}
+}
+html body #charsM:not([hidden]){background:radial-gradient(ellipse at 50% 42%,#283c44aa,#060e15f5 82%)!important;backdrop-filter:blur(7px)}
+html body:not(#a):not(#b):not(#c):not(#d) #charsM .mbox{width:min(1380px,96vw)!important;max-height:94vh!important;background:linear-gradient(165deg,#172529f7,#0e151bf7)!important;border:1px solid #97774a!important;box-shadow:0 24px 70px #000a,inset 0 0 50px #0004!important}
+html body #charsM .mbox header{display:flex;align-items:center;gap:16px;min-height:56px;background:linear-gradient(90deg,#101b1f,#304040,#101b1f)!important;border-bottom:1px solid #a18051!important}
+html body #charsM .mbox header>span{font:500 25px Georgia,serif!important;color:#ffdfa4!important;letter-spacing:.06em}
+html body #charsM .mbox header::before{content:attr(data-total);position:absolute;left:24px;font:700 12px 'Alegreya Sans';letter-spacing:.17em;color:#96c6be;background:none!important;width:auto!important;height:auto!important}
+html body #charsM #charsBody{padding:16px!important;overflow-y:auto}
+html body #charsM #charsBody .slots{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:17px!important;padding:6px!important}
+html body #charsM #charsBody .slots .slotc{isolation:isolate;min-width:0;border:1px solid #aa8956!important;background:linear-gradient(#16232b,#111a20 70%,#0e151b)!important;
+ box-shadow:inset 0 0 0 3px #0b1013,inset 0 0 0 4px #ba976338,0 7px 17px #0006!important;border-radius:5px!important;padding:6px!important;transition:border-color .18s,box-shadow .18s}
+html body #charsM #charsBody .slotc:is(:hover,:focus-within){border-color:#ffdd9b!important;box-shadow:inset 0 1px var(--sc),0 2px 22px var(--sc2)!important}
+html body #charsM #charsBody .slots .slotc::after{display:none!important}
+html body #charsM #charsBody .slotc .lvb{width:auto!important;height:auto!important;top:15px!important;right:14px!important;padding:5px 10px!important;border-radius:3px!important;font:700 12px 'Segoe UI'!important;color:#ffe5b5!important;background:#0e141acc!important;border:1px solid #d7b67699!important;box-shadow:none!important}
+html body #charsM #charsBody .slotc canvas{display:block!important;width:100%!important;height:auto!important;aspect-ratio:9/10;object-fit:contain;margin:0!important;border:0!important;box-shadow:none!important;background:#101c24!important}
+html body #charsM #charsBody .slotc .si{padding:10px!important;flex:1}
+html body #charsM #charsBody .slotc .si .sn{font:600 23px/1.3 Georgia,serif!important;background:none!important;box-shadow:none!important;border:none!important;color:#ffe6b3!important;white-space:normal;overflow-wrap:anywhere}
+html body #charsM #charsBody .slotc .si .sc{letter-spacing:.06em!important;font-size:14px!important;margin:4px 0 11px!important}
+html body #charsM #charsBody .slotc .si .sm{display:grid!important;grid-template-columns:1fr auto;gap:5px;align-items:center;text-align:left;line-height:1.25;font:500 14px 'Alegreya Sans'!important;background:none!important;border:none!important;border-block:1px solid #baa7743d!important;box-shadow:none!important;padding:9px 1px!important;color:#d6d7d4!important;margin-bottom:12px}
+html body #charsM #charsBody .sm span:nth-child(2){color:#f3ce85}
+html body #charsM #charsBody .sm span:last-child:nth-child(3){grid-column:1/-1;color:#99adb3;font-size:12px}
+html body #charsM #charsBody .slotc .si .btns{display:flex!important;gap:7px!important;margin-top:auto!important;flex-wrap:wrap}
+html body #charsM #charsBody .slotc .btns .btn{height:37px!important;border-radius:4px!important}
+html body #charsM #charsBody .slotc .btns .pri,html body #create #btnStart:not(:disabled){background:linear-gradient(#35685e,#173c37)!important;border:1px solid #b3c693!important;color:#f7f4d5!important;box-shadow:inset 0 1px #ffffff30!important;flex:2.2!important}
+html body #charsM #charsBody .slotc .btns [data-slotdel]:not(.danger){background:#241a18!important;color:#deb7a2!important;border:1px solid #744b3d!important}
+html body #charsM #charsBody .slotc.empty{display:flex!important;min-height:290px;justify-content:center;align-items:center!important;gap:16px!important;background:radial-gradient(ellipse at 50% 36%,#203a3d,#0c1418 80%)!important}
+html body #charsM #charsBody .slotc.empty::before{content:"+";display:block!important;height:62px!important;width:62px!important;position:static!important;border:1px solid #d4b785;border-radius:50%;color:#e4c27f;font:400 42px/58px Georgia;text-align:center;background:none!important}
+@media(max-width:990px){html body #charsM #charsBody .slots{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){html body #charsM #charsBody .slots{grid-template-columns:1fr!important}html body #charsM .mbox header::before{display:none!important}}
+
+html body #charsM #charsBody .slotc .si .btns .btn{padding:5px 9px!important;min-width:64px!important}
+html body #charsM #charsBody .slotc .si .btns:has([data-slotcancel]) .pri{display:none!important}
+html body #charsM #charsBody .slotc .si .btns [data-slotdel].danger{background:#682f27!important;color:#ffdfcc!important}
+html body #charsM #charsBody .slotc .si .btns [data-slotcancel]{background:#203137!important;color:#ede5ce!important}
+html body #charsM #charsBody .slotc .btns button:focus-visible,html body #create button:focus-visible{outline:2px solid #f1d692!important;outline-offset:2px}
+
+html body #charsM #charsBody .slotc.empty .se{color:#b6c7c7!important;font:500 15px 'Alegreya Sans'!important}
+html body #charsM #charsBody .slotc.empty .sn{color:#efd5a2!important;font:600 19px Georgia,serif!important}
+html body #charsM #charsBody .slotc .si .sc{color:color-mix(in srgb,var(--sc) 70%,white)!important}
+html body #charsM #charsBody .slotc .si .btns button.pri{background:linear-gradient(#386a61,#153b3c)!important;border:1px solid #b0c19b!important;color:#fff0cd!important}
+`;document.head.appendChild(st);}
 // ================= DESKTOP v1: hardware-aware first-run graphics, safe mode, automatic quality fallback, autosave =================
 // The desktop launcher passes ?guvenli=1 for safe mode (software rendering). On the very first run the graphics preset is chosen
 // from the GPU the browser reports; if the frame rate stays low even at the lowest render scale, the preset steps down by itself.

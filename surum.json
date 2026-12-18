@@ -1,7 +1,7 @@
 {
   "surum": "10.89.0",
-  "tarih": "2026-12-18T07:18:38.000Z",
-  "notlar": "Kahverengi temada özgün alt çerçeve ve deneyim küreleri geri döndü. Menü ikonları renklendirildi. Tabelalar küçüldü, konutlar sur kenarlarına taşındı ve meydanlar açıldı.",
+  "tarih": "2026-12-18T07:30:07.000Z",
+  "notlar": "Kahverengi temada özgün alt çerçeve ve deneyim küreleri geri döndü. Menü ikonları renklendirildi. Tabelalar küçüldü, konutlar sur kenarlarına taşındı ve meydanlar açıldı. Karakter oluşturma sahnesi ve Karakterlerim ekranı yenilendi.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -12,8 +12,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2316899,
-      "sha256": "c9b62f46aea7fdc050c7fa72fdbb4f2692d4813ca0ade5d4a19eacced6ff3342"
+      "boyut": 2331393,
+      "sha256": "02eee7f0451739d43f85a996fc3ff36d14a5589be691f215d375a66c393b04f6"
     },
     {
       "yol": "site/bg.webp",
