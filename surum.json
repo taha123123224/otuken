@@ -1,7 +1,7 @@
 {
-  "surum": "10.100.0",
-  "tarih": "2026-12-19T06:58:40Z",
-  "notlar": "Yeni Bölüm Kapısı, beş manzara ve altı zindan. Bosslardan %0,5 ihtimalle özel kolye düşer.",
+  "surum": "10.101.0",
+  "tarih": "2026-12-19T07:10:02Z",
+  "notlar": "Altı zindanda yeni boss salonları ve her bölgeye özel animasyonlu yaratıklar.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -1417,8 +1417,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2405084,
-      "sha256": "172c829c7294cabc88aa8d894bc65939d891e9e4de8d4e037b4549c3f7a42c82"
+      "boyut": 2411757,
+      "sha256": "91e9d4114d068c040848084becbf2e891b0959b66cd8f7bbe2e29ac3fcc1ea41"
     },
     {
       "yol": "veri/oba/motion.json",
@@ -1684,7 +1684,87 @@
       "yol": "veri/atlas100.png",
       "boyut": 3819008,
       "sha256": "f878188b52501afd2cbc5b6771e9c8613553305ae9115d4442ae2af09c3be17c"
+    },
+    {
+      "yol": "veri/oba/oda0_0.bin",
+      "boyut": 4200000,
+      "sha256": "77220264e1c809f578ebbdf86672415b766aef06cc7a939144378fa907a037ed"
+    },
+    {
+      "yol": "veri/oba/oda0_1.bin",
+      "boyut": 3935378,
+      "sha256": "16e685c77e7e353302d6e9e8f8c46bffd839a627ce553a906fe749ffdfba1aa9"
+    },
+    {
+      "yol": "veri/oba/oda1_0.bin",
+      "boyut": 4200000,
+      "sha256": "ba9b78d17e16959a2f64cc20ed3cf5b57ecd409cc35c952611e9ab9f60b1e8c4"
+    },
+    {
+      "yol": "veri/oba/oda1_1.bin",
+      "boyut": 353990,
+      "sha256": "798fe60cdffd86f326e1f62c85209e58884fa0480cda597ddfa7ac0788c41cbb"
+    },
+    {
+      "yol": "veri/oba/oda2_0.bin",
+      "boyut": 4200000,
+      "sha256": "164c52a11ca27b08914e2956e1f64f54ee89dea4cb62949015139aef5d1afa16"
+    },
+    {
+      "yol": "veri/oba/oda2_1.bin",
+      "boyut": 123813,
+      "sha256": "5b934f647c506befea85b76bb472ff5e59e60e8b13206e6a84db7c7f0fab98c6"
+    },
+    {
+      "yol": "veri/oba/oda3_0.bin",
+      "boyut": 4200000,
+      "sha256": "df53b4ccf495be95b2fbb635cb13480f8e802292f328fbcb2bbd3774c2d33ede"
+    },
+    {
+      "yol": "veri/oba/oda3_1.bin",
+      "boyut": 2126290,
+      "sha256": "b24f1df3b6871486ba8c36d35be5d3a208f618e77a05218e220830e08e5c9b29"
+    },
+    {
+      "yol": "veri/oba/oda4_0.bin",
+      "boyut": 3247322,
+      "sha256": "2b62268b45f7c525ff677c08dedaf1ed19a528c54afb9170476a8cf4433efb81"
+    },
+    {
+      "yol": "veri/oba/oda5_0.bin",
+      "boyut": 2519522,
+      "sha256": "b983b0ec4ec5cf7c778ef3c2766a934f1567a7fe75c249084515381f5a40e4dd"
+    },
+    {
+      "yol": "veri/oba/suru0.bin",
+      "boyut": 2024589,
+      "sha256": "902586889bed80cd6ad010c0dc7173daad8b9a55f435f761c4d3131933be2762"
+    },
+    {
+      "yol": "veri/oba/suru1.bin",
+      "boyut": 2342244,
+      "sha256": "1c4ec262bd27c7c09d54860519e53117ff6199f1441f70b2da9514927460ef08"
+    },
+    {
+      "yol": "veri/oba/suru2.bin",
+      "boyut": 1692851,
+      "sha256": "fc79671757d63c11871bfa35a213c58f328a6fda42fded54836f6baba3f91b46"
+    },
+    {
+      "yol": "veri/oba/suru3.bin",
+      "boyut": 2674563,
+      "sha256": "99a5b8503803df90ebc2b1273451b904ce240b6abd1f38c2d20e917d5b4ba2a7"
+    },
+    {
+      "yol": "veri/oba/suru4.bin",
+      "boyut": 2342810,
+      "sha256": "18dc08be4e759a26457b39f165da59af2c42ed5f0334a4d248e91088ad7fd043"
+    },
+    {
+      "yol": "veri/oba/suru5.bin",
+      "boyut": 2688224,
+      "sha256": "bec3733067d290fe47e79113e8dd049745b0767b27723a52651cc2e92b8a8f3c"
     }
   ],
-  "not": "Yeni Bölüm Kapısı, beş manzara ve altı zindan. Bosslardan %0,5 ihtimalle özel kolye düşer."
+  "not": "Altı zindanda yeni boss salonları ve her bölgeye özel animasyonlu yaratıklar."
 }
