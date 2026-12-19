@@ -1,7 +1,7 @@
 {
-  "surum": "10.96.1",
-  "tarih": "2026-12-18T19:08:59Z",
-  "notlar": "Beş haritada on dağ patikası, seyir noktaları, anıtsal kapılar ve yeni köprü görünümleri. Işınlayıcıdan Patika hedefini seç.",
+  "surum": "10.98.0",
+  "tarih": "2026-12-19T06:24:28Z",
+  "notlar": "Beş bölgeye özgü dağlar, yeni evler, surlar ve sürüler. Çanta, beceriler, gölgeler ve arayüz sesleri yenilendi.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -1417,8 +1417,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2365155,
-      "sha256": "7b424fb10bb6266f01b63021e6ce05fb98f2efe57ff7d1cdd097563771db8bcd"
+      "boyut": 2386871,
+      "sha256": "2dd2a20b695c74c8a9996bf04bd1dde93ff9a1aa0e0aaf9727130feb9c8a8206"
     },
     {
       "yol": "veri/oba/motion.json",
@@ -1504,7 +1504,147 @@
       "yol": "veri/oba/w_sword1.glb",
       "boyut": 246960,
       "sha256": "46fe2fb53033cad39c65e6d7da3a41ea903fac461be1283de62e240ec6f58c90"
+    },
+    {
+      "yol": "veri/oba/at0.bin",
+      "boyut": 1768007,
+      "sha256": "e29ea83086fef25313544b6b40af2f09115de31a633df9bd8d311db57dbbbcca"
+    },
+    {
+      "yol": "veri/oba/canli0.bin",
+      "boyut": 4576288,
+      "sha256": "4df349a5e878e36c9fa2901c6ca630512bcbdb3cc7591e4a3a3c57ea99e77956"
+    },
+    {
+      "yol": "veri/oba/canli1.bin",
+      "boyut": 1936602,
+      "sha256": "00c210ac32dc0892df19d5d5d8e8586c1ab3eaf695ca1322529d5061e57e48dc"
+    },
+    {
+      "yol": "veri/oba/forge.glb",
+      "boyut": 5695728,
+      "sha256": "7a20efecbb8c9ed33a93d85a9f5a6e2589cb9e5c3505566bad68c9c3b8577fe2"
+    },
+    {
+      "yol": "veri/oba/ilk0.bin",
+      "boyut": 4445542,
+      "sha256": "ffe7b1f91342f1fc6622aa740a87763ae5889bc6d3210292fc9c24e98a05ca9a"
+    },
+    {
+      "yol": "veri/oba/mekan0.bin",
+      "boyut": 4328583,
+      "sha256": "b91b8fca9a71be7e8860b837ba093e00b0ea5e9e455d4867fd2afd39b8828905"
+    },
+    {
+      "yol": "veri/oba/mekan1.bin",
+      "boyut": 4343437,
+      "sha256": "6f7166f9038f05d13d8a4ff62dff70ec13210ecd4857cb729c7720e11132e0ec"
+    },
+    {
+      "yol": "veri/oba/mekan2.bin",
+      "boyut": 4580759,
+      "sha256": "4262eb86dfb6633ab99ce63c67be73a58523b1152e926d76b3f7bcc73d588057"
+    },
+    {
+      "yol": "veri/oba/mekan3.bin",
+      "boyut": 2888642,
+      "sha256": "aed6f7faafb4af2fe3c9af85c7f30271deff1071e3c7ddc9f5156c9706b319f6"
+    },
+    {
+      "yol": "veri/oba/mekan4.bin",
+      "boyut": 4017001,
+      "sha256": "e3fef7bfca949f2e71dc71c6db0dfd480da32eb9d38effaa66d0333f4a0e14aa"
+    },
+    {
+      "yol": "veri/oba/mekan5.bin",
+      "boyut": 4427119,
+      "sha256": "c63a84f600b9da3461733753d0425743773ebcceb78801674187cc0061209ff8"
+    },
+    {
+      "yol": "veri/oba/mekan6.bin",
+      "boyut": 4216756,
+      "sha256": "c9a575e7bdb216f87cbb79f63ede2a0f919e5bd7801f2ef20dcd235cd6d7340c"
+    },
+    {
+      "yol": "veri/oba/mekan7.bin",
+      "boyut": 4497300,
+      "sha256": "2d11cfc95cc0b176562d334f184a91de17e4e913bc3db95345edea1c0aac95b0"
+    },
+    {
+      "yol": "veri/oba/mekan8.bin",
+      "boyut": 799861,
+      "sha256": "17a54af2a0116e86f3e5320de59de3741c1d962dff8fcc0b954033b8e157bac8"
+    },
+    {
+      "yol": "veri/oba/motion95.json",
+      "boyut": 433611,
+      "sha256": "4e38ce5eee5ef490decab0f1c3cb05cb813a0667fe9fa8fc5215ecb6c3c366b2"
+    },
+    {
+      "yol": "veri/oba/nin0.bin",
+      "boyut": 4176505,
+      "sha256": "037d602dff24fdf22ac7b5d31b7bcde41b43b4223539eb2b6e2f6e86f5586f7f"
+    },
+    {
+      "yol": "veri/oba/nin1.bin",
+      "boyut": 1375108,
+      "sha256": "7040daff4b144ee70ed555cb75948f6cf08fc330b95dd108a920cd26d8959752"
+    },
+    {
+      "yol": "veri/oba/ninm4.glb",
+      "boyut": 651820,
+      "sha256": "b1fb6847bc8dca1398d78d2f80f0790267cb35a19e521a613c401785656b22d9"
+    },
+    {
+      "yol": "veri/oba/sham0.bin",
+      "boyut": 4619814,
+      "sha256": "85124119da41407a76c4b5c82be867f96eee3e433d44f27a0e67b2f2ee20b3d1"
+    },
+    {
+      "yol": "veri/oba/sham1.bin",
+      "boyut": 1404387,
+      "sha256": "d63eb8703dd6158ce45d23c965f6ed362a7690ac8e5031c7e0d2ecbaa8224cfb"
+    },
+    {
+      "yol": "veri/oba/sura0.bin",
+      "boyut": 3873006,
+      "sha256": "af1de8fd1558ae8ea10793e13fb219b947f964502c98572717c6c7b430d232f9"
+    },
+    {
+      "yol": "veri/oba/sura1.bin",
+      "boyut": 2788104,
+      "sha256": "32cf0902ac5f9715c44da7d65343cafa310b55c175efee23e6d13b8e6144ec49"
+    },
+    {
+      "yol": "veri/oba/techizatbig0.bin",
+      "boyut": 2257972,
+      "sha256": "24f2167c3ce3ddc1b7bb11271d07760d9cf5f8e499eb1de9552e67667e1cd671"
+    },
+    {
+      "yol": "veri/oba/techizatdagger0.bin",
+      "boyut": 2654807,
+      "sha256": "0a2ec2eedcf09a251a156baf2f9254f5bae034becae7a05d5ef1ec65f98ec72b"
+    },
+    {
+      "yol": "veri/oba/techizatfan0.bin",
+      "boyut": 2298855,
+      "sha256": "1fc062ca9c1dd31863324a12de1af5c8ba5272fc090af24a16e8f7aa17e152b6"
+    },
+    {
+      "yol": "veri/oba/techizatsword0.bin",
+      "boyut": 2940313,
+      "sha256": "3020e2802be07fbb1f544b4046a06ce5c9b50fd8715b29e9ab05209ad5585863"
+    },
+    {
+      "yol": "veri/oba/war0.bin",
+      "boyut": 4522911,
+      "sha256": "52d68e9e9d1569ddb8b8068f6087d0b3a17d83b52c46ddd4faa59409b5bf606a"
+    },
+    {
+      "yol": "veri/oba/war1.bin",
+      "boyut": 1758511,
+      "sha256": "1a0f603645ec925b747ef1b1ba53fd1dc231c4ee22ceb63815a06857edae82b5"
     }
   ],
-  "not": "Beş haritada on dağ patikası, seyir noktaları, anıtsal kapılar ve yeni köprü görünümleri. Işınlayıcıdan Patika hedefini seç."
+  "not": "Beş bölgeye özgü dağlar, yeni evler, surlar ve sürüler. Çanta, beceriler, gölgeler ve arayüz sesleri yenilendi."
 }
