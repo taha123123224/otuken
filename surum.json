@@ -1,7 +1,7 @@
 {
-  "surum": "10.99.0",
-  "tarih": "2026-12-19T06:41:20Z",
-  "notlar": "Bölüm Kapısı meydanın yanına taşındı. Şehir girişleri, Büyük Pazar surları, kuşlar, bölümler ve çanta yenilendi.",
+  "surum": "10.100.0",
+  "tarih": "2026-12-19T06:58:40Z",
+  "notlar": "Yeni Bölüm Kapısı, beş manzara ve altı zindan. Bosslardan %0,5 ihtimalle özel kolye düşer.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -1417,8 +1417,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2394611,
-      "sha256": "30f240415eb5e9bb9d9b799a08eee468e0bc278850a8a288ce7ff6afca996cdb"
+      "boyut": 2405084,
+      "sha256": "172c829c7294cabc88aa8d894bc65939d891e9e4de8d4e037b4549c3f7a42c82"
     },
     {
       "yol": "veri/oba/motion.json",
@@ -1644,7 +1644,47 @@
       "yol": "veri/oba/war1.bin",
       "boyut": 1758511,
       "sha256": "1a0f603645ec925b747ef1b1ba53fd1dc231c4ee22ceb63815a06857edae82b5"
+    },
+    {
+      "yol": "veri/oba/mahzen0.bin",
+      "boyut": 2736633,
+      "sha256": "cdee3996c96a18aec6040e7bea600449e0317549530b6aa03f8ff6f328a14c36"
+    },
+    {
+      "yol": "veri/oba/mahzen1.bin",
+      "boyut": 2588361,
+      "sha256": "f227dec66042e85f90c0ef921561cfee43083957fcb0baf67f96aeeeeaa870d6"
+    },
+    {
+      "yol": "veri/oba/mahzen2.bin",
+      "boyut": 2753242,
+      "sha256": "ce70d2424ec8a788ea7b8d6cc148901ac0ae19dfeb1141f6341a65f9a7934ce7"
+    },
+    {
+      "yol": "veri/oba/mahzen3.bin",
+      "boyut": 1047940,
+      "sha256": "7783f2dd5b3c647f764f9c3f18e281026c8c236b17981e262eec5729d089020d"
+    },
+    {
+      "yol": "veri/oba/mahzen4.bin",
+      "boyut": 2760195,
+      "sha256": "6efe9043d80482d10a91438acf1193e3e08748625c272cd958d8e570b6e6821e"
+    },
+    {
+      "yol": "veri/oba/mahzen5.bin",
+      "boyut": 2294774,
+      "sha256": "b888c7270ac5abf3fbea7561e402f5040d01b25a24c295be6b5bf07c081e4cf8"
+    },
+    {
+      "yol": "veri/oba/mahzen6.bin",
+      "boyut": 1947941,
+      "sha256": "03b0ac61f801ff54617f895a1c80d2651f917357b676fe07c788ec1e091ad804"
+    },
+    {
+      "yol": "veri/atlas100.png",
+      "boyut": 3819008,
+      "sha256": "f878188b52501afd2cbc5b6771e9c8613553305ae9115d4442ae2af09c3be17c"
     }
   ],
-  "not": "Bölüm Kapısı meydanın yanına taşındı. Şehir girişleri, Büyük Pazar surları, kuşlar, bölümler ve çanta yenilendi."
+  "not": "Yeni Bölüm Kapısı, beş manzara ve altı zindan. Bosslardan %0,5 ihtimalle özel kolye düşer."
 }
