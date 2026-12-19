@@ -1,7 +1,7 @@
 {
-  "surum": "10.101.0",
-  "tarih": "2026-12-19T07:10:02Z",
-  "notlar": "Altı zindanda yeni boss salonları ve her bölgeye özel animasyonlu yaratıklar.",
+  "surum": "10.102.0",
+  "tarih": "2026-12-19T11:25:14Z",
+  "notlar": "Ayarlar › Grafik › Arayüz teması bölümüne Triumph2 eklendi.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -1417,8 +1417,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2411757,
-      "sha256": "91e9d4114d068c040848084becbf2e891b0959b66cd8f7bbe2e29ac3fcc1ea41"
+      "boyut": 2810585,
+      "sha256": "aa2e7cbf808b756fd20202b431b7dd5b811f71ad82ffed9e6d00d3dccb88a79c"
     },
     {
       "yol": "veri/oba/motion.json",
@@ -1766,5 +1766,5 @@
       "sha256": "bec3733067d290fe47e79113e8dd049745b0767b27723a52651cc2e92b8a8f3c"
     }
   ],
-  "not": "Altı zindanda yeni boss salonları ve her bölgeye özel animasyonlu yaratıklar."
+  "not": "Ayarlar › Grafik › Arayüz teması bölümüne Triumph2 eklendi."
 }
