@@ -1,7 +1,7 @@
 {
-  "surum": "10.98.0",
-  "tarih": "2026-12-19T06:24:28Z",
-  "notlar": "Beş bölgeye özgü dağlar, yeni evler, surlar ve sürüler. Çanta, beceriler, gölgeler ve arayüz sesleri yenilendi.",
+  "surum": "10.99.0",
+  "tarih": "2026-12-19T06:41:20Z",
+  "notlar": "Bölüm Kapısı meydanın yanına taşındı. Şehir girişleri, Büyük Pazar surları, kuşlar, bölümler ve çanta yenilendi.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -1417,8 +1417,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2386871,
-      "sha256": "2dd2a20b695c74c8a9996bf04bd1dde93ff9a1aa0e0aaf9727130feb9c8a8206"
+      "boyut": 2394611,
+      "sha256": "30f240415eb5e9bb9d9b799a08eee468e0bc278850a8a288ce7ff6afca996cdb"
     },
     {
       "yol": "veri/oba/motion.json",
@@ -1646,5 +1646,5 @@
       "sha256": "1a0f603645ec925b747ef1b1ba53fd1dc231c4ee22ceb63815a06857edae82b5"
     }
   ],
-  "not": "Beş bölgeye özgü dağlar, yeni evler, surlar ve sürüler. Çanta, beceriler, gölgeler ve arayüz sesleri yenilendi."
+  "not": "Bölüm Kapısı meydanın yanına taşındı. Şehir girişleri, Büyük Pazar surları, kuşlar, bölümler ve çanta yenilendi."
 }
