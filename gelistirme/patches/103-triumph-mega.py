@@ -34,7 +34,7 @@ for x103, y103 in [
     ),
     (
         "'seen','story','daily','look'",
-        "'seen','story','daily','look','anitBagis','anitBuffUntil','starterGuide'",
+        "'seen','story','daily','look','anitBagis','anitBuffUntil','starterGuide','isGM'",
     ),
     # Dağ geçiş kapılarının sol/sağ tabanını eğimli zemine tam oturt (havada kalma biter)
     (

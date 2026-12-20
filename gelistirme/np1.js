@@ -220,10 +220,10 @@ function npPlate(g,x,y,o){const f=NP_FR[o.fr]||NP_FR.std,t=o.t||0,T=f.T;g.save()
   if(o.isGM){npDrawGM(g,x,top,t);top-=34;}
   g.restore();return {top};}
 const NPT={t:0};
-function npDrawOther(o,p){NPT.t=performance.now()/1000;const gm=npIsFounder(o.n,o.a||o.acc);const r=npPlate(G,p[0],p[1],{lvl:o.l||1,name:o.n||'Oyuncu',clan:o.kn||null,clanCol:o.kc,fr:NP_FR[o.cf]?o.cf:'std',nameCol:gm?'#ffe38a':(SOC.friends.has(o.u)?'#9ff5c0':null),isGM:gm,t:NPT.t});
+function npDrawOther(o,p){NPT.t=performance.now()/1000;const gm=!!(o.gm||npIsFounder(o.n,o.a||o.acc));const r=npPlate(G,p[0],p[1],{lvl:o.l||1,name:o.n||'Oyuncu',clan:o.kn||null,clanCol:o.kc,fr:NP_FR[o.cf]?o.cf:'std',nameCol:gm?'#ffe38a':(SOC.friends.has(o.u)?'#9ff5c0':null),isGM:gm,t:NPT.t});
   if(CFG.bubbles&&o.sayT>0&&o.say)drawBubble(p[0],r.top-4,o.say);}
 function npDrawMe(p){NPT.t=performance.now()/1000;let y=p[1];drawHpBar(p[0],y+5,54,P.hp/S.maxHp,'#32b862','player');
-  const gm=npIsFounder(P.name,(typeof HS!=='undefined'&&HS&&(HS.name||HS.user))||'');
+  const gm=!!(P.isGM||npIsFounder(P.name,(typeof HS!=='undefined'&&HS&&(HS.name||HS.user))||''));
   const r=npPlate(G,p[0],y,{lvl:P.lvl,name:P.name,clan:P.clan?P.clan.name:null,clanCol:P.clan&&P.clan.color,fr:NP_FR[P.cf]?P.cf:'std',nameCol:gm?'#ffe38a':null,isGM:gm,t:NPT.t});if(CFG.bubbles&&P.sayT>0&&P.say)drawBubble(p[0],r.top-4,P.say);}
 // ---- Görünüm sekmesinde çerçeve seçimi (Karakter penceresinin altına)
 {const rc=renderChar;renderChar=function(){rc.apply(this,arguments);try{const b=document.getElementById('b-char');if(!b||!P)return;const own=['std'].concat(P.cfs||[]);
@@ -231,5 +231,31 @@ function npDrawMe(p){NPT.t=performance.now()/1000;let y=p[1];drawHpBar(p[0],y+5,
   b.insertAdjacentHTML('beforeend',h);}catch(e){}};}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-npcf],[data-npmk]');if(!t||!P)return;
   if(t.dataset.npmk){try{ptOpen('market');PT.mtab='cerceve';ptRender();}catch(x){}return;}const k=t.dataset.npcf;if(k==='std'||(P.cfs||[]).includes(k)){P.cf=k==='std'?null:k;lastPres='';try{save();}catch(x){}renderChar();}});
+// Presence paketine gm bilgisini ekle ki panelden GM verilen kişiyi diğer tüm oyuncular da görsün
+if(typeof myPres==='function'){
+  const oldMP112=myPres;
+  myPres=function(){
+    const o=oldMP112.apply(this,arguments);
+    if(o&&P&&(P.isGM||npIsFounder(P.name,(typeof HS!=='undefined'&&HS&&(HS.name||HS.user))||'')))o.gm=1;
+    return o;
+  };
+}
+// Yeni karakter oluşturma / hesap açma sırasında "Ötüken" ismini yasakla (mevcut kurucu hesap hariç!)
+document.addEventListener('click',e=>{
+  const b=e.target&&e.target.closest&&e.target.closest('#goBtn,#hsRegBtn,[data-act="start"],button');
+  if(!b)return;
+  const txt=(b.textContent||'').toLowerCase();
+  if(!(b.id==='goBtn'||b.id==='hsRegBtn'||txt.includes('maceraya')||txt.includes('kayıt ol')||txt.includes('hesap oluştur')))return;
+  const curAcc=(typeof HS!=='undefined'&&HS&&(HS.name||HS.user))||'';
+  if(npIsFounder('',curAcc))return; // Kurucu kendi hesabıyla giriş yaptıysa izin ver
+  const inp=document.querySelector('#pName,#nameIn,#hsName,input[placeholder*="Ad"],input[placeholder*="Kullanıcı"]');
+  const val=inp?inp.value.trim():'';
+  const norm=val.toLocaleLowerCase('tr').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ç/g,'c');
+  if(norm==='otuken'||norm.includes('otuken')){
+    e.preventDefault();e.stopImmediatePropagation();
+    const msg='⚠️ "Ötüken" ismi kurucu tarafından koruma altındadır, bu isimle kayıt olunamaz veya karakter açılamaz!';
+    try{if(typeof toast==='function')toast('Yasaklı İsim',msg);else alert(msg);}catch(_){alert(msg);}
+  }
+},true);
 {const st=document.createElement('style');st.textContent=`.np-sel{display:flex;flex-wrap:wrap;gap:6px}.np-sel button{padding:5px 10px;border-radius:12px;background:#0c0a08;border:1px solid var(--e);color:#efe2c4;font:600 12px 'Alegreya Sans',sans-serif;cursor:pointer}
 .np-sel button.on{background:linear-gradient(180deg,#3a2a14,#1a1208);box-shadow:0 0 10px color-mix(in srgb,var(--e) 50%,transparent);color:#fff}.np-sel button.mk{border-style:dashed;border-color:#c99a52;color:#ffd88a}`;document.head.appendChild(st);}

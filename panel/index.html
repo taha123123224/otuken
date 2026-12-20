@@ -600,13 +600,14 @@ function renderTabUsers(d){
     <div class="scroll">
       ${list.length?`<table><thead><tr><th>Hesap / Karakter</th><th>Durum</th><th>Sınıf / Seviye</th><th>Bölge / Klan</th><th>Son Görülme</th><th>Yönetim İşlemleri</th></tr></thead><tbody>
         ${list.map(o=>`<tr>
-          <td><b>${esc(o.hesap||o.karakter||'İsimsiz')}</b>${o.karakter&&o.hesap&&o.karakter!==o.hesap?` <span class="note">· ${esc(o.karakter)}</span>`:''}<br><span class="uid">${esc(o.uid)}</span>${o.bekleyen?` <span class="tag gold">🎁 ${o.bekleyen} bekliyor</span>`:''}</td>
+          <td><b>${esc(o.hesap||o.karakter||'İsimsiz')}</b>${o.gm?' <span class="tag gold">👑 GM</span>':''}${o.karakter&&o.hesap&&o.karakter!==o.hesap?` <span class="note">· ${esc(o.karakter)}</span>`:''}<br><span class="uid">${esc(o.uid)}</span>${o.bekleyen?` <span class="tag gold">🎁 ${o.bekleyen} bekliyor</span>`:''}</td>
           <td>${o.yasak?'<span class="tag ban">🚫 Yasaklı</span>':o.cevrimici?`<span class="tag on">● ${esc((o.kanal||'CH1').toUpperCase())}</span>`:'<span class="tag">Çevrimdışı</span>'}</td>
           <td>${esc(CLS_N[o.sinif]||o.sinif||'—')} · <b>Sv. ${o.sv||1}</b></td>
           <td>${esc(ZONE_N[o.bolge]??'—')}${o.klan?` <span class="tag info">&lt;${esc(o.klan)}&gt;</span>`:''}</td>
           <td>${ago(o.son||o.olusturma)}</td>
           <td class="acts">
             <button class="btn sm pri" data-lv="${esc(o.uid)}">⭐ Seviye</button>
+            <button class="btn sm ${o.gm?'ghost':'good'}" data-gm="${esc(o.uid)}" data-gm-on="${o.gm?1:0}">${o.gm?'👑 GM Al':'👑 GM Ver'}</button>
             <button class="btn sm" data-grant="${esc(o.uid)}">💰 Ödül / TL</button>
             ${o.cevrimici?`<button class="btn sm" data-kick="${esc(o.uid)}" title="Sunucudan At">⚡ At</button>`:''}
             ${o.yasak?`<button class="btn sm good" data-unban="${esc(o.uid)}">✅ Yasağı Kaldır</button>`:`<button class="btn sm bad" data-ban="${esc(o.uid)}">🚫 Yasakla</button>`}
@@ -806,9 +807,17 @@ function render(){
   $('#btnQuickGift').onclick=()=>openGrantModal(null);
   if($('#btnOut'))$('#btnOut').onclick=async()=>{try{await api('/admin/cikis',{method:'POST'});}catch(e){}saveTok(null);viewLogin();};
 
-  // Row Actions (Level, Grant, Ban, Unban, Kick)
+  // Row Actions (Level, GM, Grant, Ban, Unban, Kick)
   const findP=uid=>(d.oyuncular||[]).find(x=>x.uid===uid)||null;
   document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>openLevelModal(findP(b.dataset.lv)));
+  document.querySelectorAll('[data-gm]').forEach(b=>b.onclick=async()=>{
+    const p=findP(b.dataset.gm),cur=b.dataset.gmOn==='1',next=!cur;
+    b.disabled=true;
+    const r=await api('/admin/gm',{method:'POST',body:{uid:b.dataset.gm,hesap:(p&&p.hesap)||'',gm:next}});
+    if(!r.ok){b.disabled=false;return toast('GM işlemi başarısız: '+(r.code||'hata'),1);}
+    toast(next?`👑 ${(p&&p.hesap)||'Oyuncu'} artık GM amblemine sahip!`:`GM amblemi kaldırıldı.`);
+    await refreshData();
+  });
   document.querySelectorAll('[data-grant]').forEach(b=>b.onclick=()=>openGrantModal(findP(b.dataset.grant)));
   document.querySelectorAll('[data-ban]').forEach(b=>b.onclick=()=>openBanModal(findP(b.dataset.ban)));
   document.querySelectorAll('[data-kick]').forEach(b=>b.onclick=()=>{const p=findP(b.dataset.kick);doKick(b.dataset.kick,p&&p.hesap);});

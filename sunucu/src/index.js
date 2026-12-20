@@ -133,6 +133,8 @@ export class Dunya {
       if (!AD_RE.test(ad)) return J({ ok: false, code: 'ad_gecersiz' }, 400);
       if (pw.length < 6 || pw.length > 72) return J({ ok: false, code: 'sifre_kisa' }, 400);
       const k = ad.toLocaleLowerCase('tr');
+      const normAd = k.replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ç/g, 'c');
+      if (normAd === 'otuken' || normAd.includes('otuken')) return J({ ok: false, code: 'ad_yasak' }, 403);
       if (await st.get('h:' + k)) return J({ ok: false, code: 'ad_alinmis' }, 409);
       // keep the player's current online identity (friends, clan) when it is really theirs and not yet bound to an account
       let uid = String(b.uid || ''), key = String(b.key || '');
@@ -529,6 +531,8 @@ export class Dunya {
     if (Array.isArray(list) && list.length) this.send(c.ws, { t: 'admGrant', list });
     const duy = await st.get('_adm_duyuru');
     if (duy && duy.metin) this.send(c.ws, { t: 'admDuyuru', id: duy.id, metin: duy.metin, tarih: duy.tarih });
+    const gmRec = await st.get('admgm:' + uid);
+    if (gmRec && gmRec.gm) this.send(c.ws, { t: 'admGm', gm: true });
   }
   async admAck(c, m) {
     const st = this.ctx.storage, uid = c.st.uid; if (!uid) return;
@@ -590,14 +594,19 @@ export class Dunya {
       const clanName = cid => { const c = cid && clans.get(cid); return c && c.name ? String(c.name) : ''; };
       const ensure = uid => {
         let o = byUid.get(uid);
-        if (!o) { o = { uid, hesap: '', karakter: '', sinif: '', sv: 0, bolge: '', kanal: '', cevrimici: false, yasak: null, bekleyen: 0, olusturma: 0, son: 0, klan: '' }; byUid.set(uid, o); }
+        if (!o) { o = { uid, hesap: '', karakter: '', sinif: '', sv: 0, bolge: '', kanal: '', cevrimici: false, yasak: null, gm: false, bekleyen: 0, olusturma: 0, son: 0, klan: '' }; byUid.set(uid, o); }
         return o;
       };
-      // 1) Kayıtlı hesaplar (h:*)
+      // 1) Kayıtlı hesaplar (h:*) + GM listesi (admgm:*)
       const accs = await st.list({ prefix: 'h:' });
       for (const [k, a] of accs) {
         if (!a || !a.uid) continue;
         const o = ensure(a.uid); o.hesap = a.ad || k.slice(2); o.hk = k.slice(2); o.olusturma = a.t || 0;
+      }
+      const gms = await st.list({ prefix: 'admgm:' });
+      for (const [k, g] of gms) {
+        if (!g || !g.gm) continue;
+        const o = ensure(k.slice(6)); o.gm = true;
       }
       // 2) Oyuncu rehberi (d:players/*)
       const pl = await this.col('players');
@@ -757,6 +766,19 @@ export class Dunya {
       if (tgt.hk) await st.delete('ban:h:' + tgt.hk);
       await this.admLogPush('yasakKaldir', tgt.hesap || tgt.uid, 'Yasak kaldırıldı');
       return J({ ok: true });
+    }
+
+    if (p === '/admin/gm' && req.method === 'POST') {
+      const b = await body(); if (!b) return J({ ok: false, code: 'bozuk' }, 400);
+      const tgt = await resolveTarget(b);
+      if (!tgt.uid) return J({ ok: false, code: 'oyuncu_yok' }, 404);
+      const gm = !!b.gm;
+      if (gm) await st.put('admgm:' + tgt.uid, { gm: true, t: now, hesap: tgt.hesap || '' });
+      else await st.delete('admgm:' + tgt.uid);
+      let pushed = 0;
+      for (const tc of this.conns.values()) if (tc.st.uid === tgt.uid) { this.send(tc.ws, { t: 'admGm', gm }); pushed++; }
+      await addLog('gm', tgt.hesap || tgt.uid, gm ? 'GM Yönetici Amblemi verildi' : 'GM Amblemi kaldırıldı');
+      return J({ ok: true, gm, cevrimici: pushed });
     }
 
     if (p === '/admin/at' && req.method === 'POST') {

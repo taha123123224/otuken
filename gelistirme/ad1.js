@@ -94,6 +94,17 @@ function admHook(m){
     try{if(typeof NET!=='undefined'&&NET){NET.dead=1;if(NET.ws)NET.ws.close();}}catch(e){}
     return true;
   }
+  if(m.t==='admGm'){
+    if(P){
+      const was=!!P.isGM;P.isGM=!!m.gm;
+      try{lastPres='';save();}catch(e){}
+      if(was!==P.isGM){
+        try{log(P.isGM?'👑 Yönetici (GM) amblemi hesabına tanımlandı!':'GM amblemi hesabından kaldırıldı.','gold');}catch(e){}
+        try{if(P.isGM)toast('👑 GM Amblemi!','Karakterinin üstünde artık GM amblemi görünüyor.');}catch(e){}
+      }
+    }
+    return true;
+  }
   if(m.t==='admKick'){
     admShowOverlay('Sunucudan Çıkarıldın','Yönetici İşlemi',m.neden||'Yönetici tarafından kanaldan çıkarıldın.',false);
     return true;
