@@ -249,7 +249,7 @@ document.addEventListener('click',e=>{
   const curAcc=(typeof HS!=='undefined'&&HS&&(HS.name||HS.user))||'';
   if(npIsFounder('',curAcc))return; // Kurucu kendi hesabıyla giriş yaptıysa izin ver
   const inp=document.querySelector('#pName,#nameIn,#hsName,input[placeholder*="Ad"],input[placeholder*="Kullanıcı"]');
-  const val=inp?inp.value.trim():'';
+  const val=String((inp&&inp.value)||'').trim();
   const norm=val.toLocaleLowerCase('tr').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ç/g,'c');
   if(norm==='otuken'||norm.includes('otuken')){
     e.preventDefault();e.stopImmediatePropagation();
