@@ -1,5 +1,6 @@
-// ================= GR116 v10.116.1: BAŞLANGIÇ KAMERASI (21° / %103) + 4× ULTRA HD GRAFİK MOTORU =================
-// • Başlangıç kamera açısı 21° (0.3665 rad) ve yakınlığı %103 (1.03) olarak ayarlanır; fareyle yukarı-aşağı ve yatay döndürme serbesttir.
+// ================= GR116 v10.116.2: 21° BAŞLANGIÇ + YUKARI-AŞAĞI BAKIŞ + SABİT %103 YAKINLIK + 4× ULTRA HD =================
+// • Başlangıç kamera açısı 21° (0.3665 rad); fareyle sağ-tık yukarı-aşağı ve yatay bakış serbesttir.
+// • Kamera yakınlığı %103 (1.03) olarak SABİT kalır (fare tekerleği yakınlığı bozmaz).
 // • Çözünürlük ve grafik kalitesi "Sinematik Ultra HD" profiline yükseltilir:
 //   - Yüksek DPI / 2.0x piksel yoğunluğu (4× piksel alanı netliği, bulanık ölçekleme yok)
 //   - 4096×4096 PCFSoftShadowMap yumuşak net gölgeler + tüm dokularda 16× Anizotropik süzme (21° düşük açıda keskin zemin)
@@ -40,11 +41,11 @@ try{
     PRESETS.sinematik=Object.assign({},PRESETS.sinematik,{scale:1.25,shadows:true,bloom:true,ssao:true,grade:true,sharp:true,rays:true,grass:true,clouds:true,rtgi:false});
   }
   if(typeof CFG==='object'&&CFG){
+    CFG.zoom=FIXED_ZOOM;
     if(CFG._gr116!==1){
       CFG._gr116=1;
       CFG._hwSet=1;
       CFG.pitch=FIXED_PITCH_RAD;
-      CFG.zoom=FIXED_ZOOM;
       if(!isTouch){
         Object.assign(CFG,PRESETS.sinematik,{quality:'sinematik',scale:1.25,autoRes:false,sharp:true,grade:true,rtgi:false});
       }else{
@@ -58,7 +59,7 @@ try{
     CAMS.pitch=p0;
     CAMS.pitchT=p0;
   }
-  if(typeof zoomCur!=='undefined')zoomCur=(typeof CFG==='object'&&CFG&&CFG.zoom!=null)?CFG.zoom:FIXED_ZOOM;
+  if(typeof zoomCur!=='undefined')zoomCur=FIXED_ZOOM;
   if(typeof DYN!=='undefined')DYN=1;
 }catch(e){console.warn('gr116 init',e);}
 
@@ -71,7 +72,38 @@ try{
   }
 }catch(e){}
 
-// 3) Fareyle yukarı-aşağı (pitch) ve yatay (yaw) döndürme serbesttir (başlangıç 21° / %103)
+// 3) Kamera yakınlığı (%103) SABİT, fareyle yukarı-aşağı (pitch) ve yatay (yaw) bakış SERBEST!
+if(typeof zoomBy==='function'){
+  zoomBy=function(){
+    CFG.zoom=FIXED_ZOOM;
+    zoomCur=FIXED_ZOOM;
+  };
+}
+if(typeof updateCamera==='function'){
+  const _uc=updateCamera;
+  updateCamera=function(dt){
+    CFG.zoom=FIXED_ZOOM;
+    zoomCur=FIXED_ZOOM;
+    return _uc.apply(this,arguments);
+  };
+}
+if(typeof renderSettings==='function'){
+  const _rset=renderSettings;
+  renderSettings=function(){
+    const r=_rset.apply(this,arguments);
+    try{
+      const b=document.getElementById('setBody');
+      if(!b)return r;
+      const zIn=b.querySelector('input[data-cfg="zoom"]');
+      if(zIn){
+        zIn.value=FIXED_ZOOM;zIn.disabled=true;
+        const o=zIn.parentElement&&zIn.parentElement.querySelector('output');
+        if(o)o.textContent='%103 (Sabit)';
+      }
+    }catch(e){}
+    return r;
+  };
+}
 
 // 4) 4× Piksel Netliği için Çözünürlük (resize) & Ultra HD Gölge/Doku Kalitesi (applyQuality)
 if(typeof resize==='function'){

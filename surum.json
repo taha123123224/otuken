@@ -1,7 +1,7 @@
 {
- "surum": "10.116.1",
- "tarih": "2026-12-20T14:34:51.000Z",
- "notlar": "21° / %103 başlangıç kamerası ile serbest yukarı-aşağı fare döndürme ve 4× Ultra HD grafik",
+ "surum": "10.116.2",
+ "tarih": "2026-12-20T14:38:48.000Z",
+ "notlar": "Kamera yakınlığı %103 sabit, başlangıç 21° ve fareyle yukarı-aşağı bakış aktif + 4× Ultra HD",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
@@ -1417,8 +1417,8 @@
   },
   {
    "yol": "oyna.html",
-   "boyut": 2939821,
-   "sha256": "11189deaf5acda5a64c7094a9014acd86035a338fca69113be84e9716400c1af"
+   "boyut": 2940649,
+   "sha256": "4453914de75d8f1089de9f0b4dbfb67fe599ed4a68e3e1b23722553e065f66c1"
   },
   {
    "yol": "veri/oba/motion.json",
