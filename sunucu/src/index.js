@@ -777,7 +777,7 @@ export class Dunya {
       else await st.delete('admgm:' + tgt.uid);
       let pushed = 0;
       for (const tc of this.conns.values()) if (tc.st.uid === tgt.uid) { this.send(tc.ws, { t: 'admGm', gm }); pushed++; }
-      await addLog('gm', tgt.hesap || tgt.uid, gm ? 'GM Yönetici Amblemi verildi' : 'GM Amblemi kaldırıldı');
+      await this.admLogPush('gm', tgt.hesap || tgt.uid, gm ? 'GM Yönetici Amblemi verildi' : 'GM Amblemi kaldırıldı');
       return J({ ok: true, gm, cevrimici: pushed });
     }
 
