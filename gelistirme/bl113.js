@@ -194,27 +194,41 @@ html body #p-inv .body,html body #p-inv #b-inv{
 }
 .hb-acc-body b{color:#ffe08a}
 
-/* Tek Satır: Sekmeler (I, II, III, IV) + Sırala (Referans Gibi) */
+/* Tek Satır: 4 Çanta Sekmesi (I, II, III, IV) + Sırala */
+html body #p-inv,
+html.uik body #p-inv,
+html.triumph body #p-inv{
+  width:362px!important;max-width:96vw!important;min-width:340px!important;
+}
 .hb-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:6px;
+  display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:6px;width:100%;
 }
-.hb-bar .bagtabs{
-  display:flex!important;gap:4px!important;margin:0!important;flex:1!important;
+.hb-bar .hb-tabs{
+  display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:4px!important;margin:0!important;flex:1!important;min-width:0!important;
 }
-.hb-bar .bagtab{
-  min-width:40px!important;padding:4px 8px!important;border-radius:2px!important;
+.hb-bar .hb-tab{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;
+  min-width:0!important;width:100%!important;height:26px!important;padding:0 4px!important;border-radius:2px!important;
   border:1.5px solid #634f39!important;background:linear-gradient(180deg,#261d15,#16100b)!important;
-  color:#d2be9a!important;font:700 12.5px Cinzel,serif!important;cursor:pointer!important;
+  color:#d2be9a!important;font:700 12px Cinzel,serif!important;cursor:pointer!important;
+  white-space:nowrap!important;box-sizing:border-box!important;
 }
-.hb-bar .bagtab.on,.hb-bar .bagtab.active{
+.hb-bar .hb-tab small{font:700 10px 'Alegreya Sans',sans-serif!important;color:#a89578!important;display:inline!important}
+.hb-bar .hb-tab:hover{border-color:#c8a460!important;color:#fff0cc!important}
+.hb-bar .hb-tab.on{
   border-color:#4fb3aa!important;
   background:linear-gradient(180deg,#1c4a4c,#112e30)!important;
   color:#e8fffc!important;box-shadow:inset 0 0 8px rgba(80,200,190,.32)!important;
 }
+.hb-bar .hb-tab.on small{color:#a8f5ee!important}
+.hb-bar .hb-tab.lock{opacity:.78;border-style:dashed!important}
+.hb-bar .hb-tab.hasnew{border-color:#f0c45a!important;box-shadow:0 0 8px #f0c45a66!important}
+html body #p-inv .bagtabs{display:none!important}
+#tip{z-index:99999!important;pointer-events:none!important}
 .hb-act-btn{
-  padding:4px 10px;border-radius:2px;cursor:pointer;
+  padding:4px 9px;height:26px;border-radius:2px;cursor:pointer;flex:none;
   border:1.5px solid #6e573e;background:linear-gradient(180deg,#2a2017,#18120c);
-  color:#ede0c2;font:700 12px 'Alegreya Sans',sans-serif;white-space:nowrap;
+  color:#ede0c2;font:700 11.5px 'Alegreya Sans',sans-serif;white-space:nowrap;
 }
 .hb-act-btn:hover{border-color:#d8b366;color:#fff2cc}
 
@@ -416,21 +430,51 @@ function bl113StartLoop(){
   pv.raf=requestAnimationFrame(tick);
 }
 
-// Çanta (#p-inv) Hover & Tıklama Tooltip Desteği
+// Çanta (#p-inv) Güvenilir Hover Bilgi Kutusu (itemCard + kuşanılan eşya karşılaştırması)
+function bl113ShowSlotTip(sl,inv){
+  const tipEl=document.getElementById('tip');
+  if(!tipEl||!P||typeof itemCard!=='function')return;
+  if((typeof CTX!=='undefined'&&CTX&&!CTX.hidden)||(typeof DRG!=='undefined'&&DRG))return;
+  const isInv=sl.dataset.inv!=null;
+  const it=isInv?(P.inv&&P.inv[+sl.dataset.inv]):(P.eq&&P.eq[sl.dataset.eq]);
+  if(!it||!ITEMS[it.id]){if(typeof hideTip==='function')hideTip();return;}
+  const d0=ITEMS[it.id],eq=isInv&&d0&&d0.slot?(P.eq&&P.eq[d0.slot]):null;
+  let html='',hasCmp=false;
+  if(eq&&eq!==it){
+    hasCmp=true;
+    html=`<div class="tip-pair"><div class="tip-col">${itemCard(it)}</div><div class="tip-col tip-eq"><div class="tip-eqtag">ŞU AN KUŞANILAN</div>${itemCard(eq)}</div></div>`;
+  }else{
+    html=itemCard(it);
+  }
+  tipEl.className='tip'+(hasCmp?' has-cmp':'');
+  tipEl.innerHTML=html;
+  tipEl.hidden=false;
+  tipEl.dataset.src='slot';
+  const r=sl.getBoundingClientRect(),pr=inv.getBoundingClientRect();
+  const tw=tipEl.offsetWidth||280,th=tipEl.offsetHeight||160;
+  let x=pr.left-tw-14;
+  if(x<10)x=pr.right+14;
+  if(x+tw>innerWidth-10)x=Math.max(10,innerWidth-tw-10);
+  const y=Math.max(10,Math.min(Math.max(10,innerHeight-th-10),r.top-14));
+  tipEl.style.left=x+'px';
+  tipEl.style.top=y+'px';
+}
 function bl113BindTooltip(inv){
   if(inv._bl113Tip)return;
   inv._bl113Tip=1;
-  inv.addEventListener('mousemove',e=>{
+  let lastSl=null;
+  inv.addEventListener('pointermove',e=>{
     const sl=e.target&&e.target.closest&&e.target.closest('[data-inv],[data-eq]');
-    if(!sl||!P){if(typeof hideTip==='function')hideTip();return;}
-    const it=sl.dataset.inv!=null?(P.inv&&P.inv[+sl.dataset.inv]):(P.eq&&P.eq[sl.dataset.eq]);
-    if(it&&typeof showTip==='function'){
-      try{showTip(it,e.clientX,e.clientY);}catch(_){}
-    }else if(typeof hideTip==='function'){
-      hideTip();
+    if(!sl){
+      if(lastSl){lastSl=null;if(typeof hideTip==='function')hideTip();}
+      return;
+    }
+    if(sl!==lastSl||document.getElementById('tip')?.hidden){
+      lastSl=sl;
+      bl113ShowSlotTip(sl,inv);
     }
   });
-  inv.addEventListener('mouseleave',()=>{if(typeof hideTip==='function')hideTip();});
+  inv.addEventListener('pointerleave',()=>{lastSl=null;if(typeof hideTip==='function')hideTip();});
 }
 
 // Gerçek kuşanılmış eşya ikonu + +seviye + efsun yıldızı çizici!
@@ -471,7 +515,8 @@ function bl113HookInv(){
       const inv=document.getElementById('p-inv');
       const body=inv&&(inv.querySelector('#b-inv')||inv.querySelector('.body'));
       const grid=inv&&inv.querySelector('.invgrid');
-      if(!inv||!body||!grid||!P)return out;
+      const gridOrLock=grid||(inv&&inv.querySelector('.baglock'));
+      if(!inv||!body||!gridOrLock||!P)return out;
       bl113BindTooltip(inv);
 
       if(!inv.querySelector('.hb-gem')){
@@ -536,10 +581,27 @@ function bl113HookInv(){
         accBtn.after(ab);afterAcc=ab;
       }
 
-      // 3) Tek Temiz Satır: I / II / III / IV Sekmeleri + Sırala (fazlalık eski çanta başlıklarını gizle)
+      // 3) Tek Temiz Satır: 4 Çanta Sekmesi (I, II, III, IV) + Sırala
       const bar=document.createElement('div');bar.className='hb-bar';
-      const tabs=inv.querySelector('.bagtabs');
-      if(tabs){tabs.style.display='flex';bar.appendChild(tabs);}
+      const tabsWrap=document.createElement('div');tabsWrap.className='hb-tabs';
+      const curPg=typeof BAGPG!=='undefined'?BAGPG:0;
+      const pages=P.bagPages||3;
+      const pageSz=typeof INV_PAGE!=='undefined'?INV_PAGE:45;
+      const rom=['I','II','III','IV'];
+      for(let k=0;k<4;k++){
+        const lock=k>=pages;
+        const sl=P.inv?P.inv.slice(k*pageSz,k*pageSz+pageSz):[];
+        const n=sl.filter(Boolean).length;
+        const hn=sl.some(x=>x&&x._new);
+        const btn=document.createElement('button');
+        btn.type='button';
+        btn.className='hb-tab'+(k===curPg?' on':'')+(lock?' lock':'')+(hn?' hasnew':'');
+        btn.dataset.bagtab=String(k);
+        btn.title=lock?('Kilitli · '+(typeof fmt==='function'&&typeof BAG4_PRICE!=='undefined'?fmt(BAG4_PRICE):'250.000')+' Yang ile açılır'):(n+' / '+pageSz+' dolu');
+        btn.innerHTML=rom[k]+(lock?' 🔒':`<small>${n}</small>`);
+        tabsWrap.appendChild(btn);
+      }
+      bar.appendChild(tabsWrap);
       const sortBtn=document.createElement('button');sortBtn.type='button';sortBtn.className='hb-act-btn';
       sortBtn.textContent='⇅ Sırala';
       sortBtn.onclick=()=>{
@@ -551,17 +613,19 @@ function bl113HookInv(){
           renderInv();
         }
       };
+      // Eski fazlalık .bagtabs / .invbar satırlarını tamamen kaldır (tek temiz 4'lü sekme çubuğu kalsın)
+      body.querySelectorAll('.bagtabs,.invbar').forEach(el=>el.remove());
       bar.appendChild(sortBtn);
       afterAcc.after(bar);
-      // bar ile grid arasında kalan eski fazlalık satırları (ÇANTA 2/135, Binekler vb.) gizle
+      // bar ile gridOrLock arasında kalan eski fazlalık satırları (ÇANTA 2/135, Binekler vb.) gizle
       let sib=bar.nextElementSibling;
-      while(sib&&sib!==grid){
+      while(sib&&sib!==gridOrLock){
         if(!sib.classList.contains('hb-acc-body'))sib.style.display='none';
         sib=sib.nextElementSibling;
       }
 
       // 4) Efsunlu çanta eşyalarına sol altta turkuaz ✦ yıldızları ekle
-      grid.querySelectorAll('.slot[data-inv]').forEach(sl=>{
+      if(grid)grid.querySelectorAll('.slot[data-inv]').forEach(sl=>{
         const idx=+sl.dataset.inv,it=P.inv&&P.inv[idx];
         if(it&&Array.isArray(it.bonus)&&it.bonus.length&&!sl.querySelector('.hb-stars')){
           const sp=document.createElement('span');sp.className='hb-stars';
@@ -573,7 +637,7 @@ function bl113HookInv(){
       // 5) Alt Para Şeridi (TL + Yang) & İpucu Kutusu
       const cur=document.createElement('div');cur.className='hb-cur';
       cur.innerHTML=`<span class="bp"><svg width="16" height="16" viewBox="0 0 24 24" fill="#46c8be"><circle cx="12" cy="12" r="10" fill="#173d40" stroke="#c8a258" stroke-width="2"/><path d="M12 5l4.5 7-4.5 7-4.5-7z" fill="#68f0e4"/></svg> ${fmt(P.tl||0)} TL</span><span class="yg"><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#e6e2d8" stroke="#7a7266" stroke-width="1.8"/><circle cx="10" cy="10" r="3" fill="#ffffff" opacity=".65"/></svg> ${fmt(P.gold||0)} Yang</span>`;
-      grid.after(cur);
+      gridOrLock.after(cur);
 
       const foot=document.createElement('div');foot.className='hb-foot-tip';
       foot.textContent='Bir eşyaya tıkla. Çift tık ya da sağ tık: kullan / kuşan.';

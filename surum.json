@@ -1,7 +1,7 @@
 {
- "surum": "10.115.0",
- "tarih": "2026-12-20T14:00:07.000Z",
- "notlar": "Triumph2 tam arayüz paketi (3B Karakter Seçimi, Giriş, Gelişmiş Beceriler ve Tüm Oyun UI)",
+ "surum": "10.115.1",
+ "tarih": "2026-12-20T14:14:39.000Z",
+ "notlar": "HEYBE 4 çanta sekmesi (I-IV) ve fare üzeri eşya bilgi kutusu (tooltip) düzeltmesi",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
@@ -1417,8 +1417,8 @@
   },
   {
    "yol": "oyna.html",
-   "boyut": 2930629,
-   "sha256": "c21f43251cbe16a14376670c9ae25ddbd71107af525acdc9db7f8fc782ca8803"
+   "boyut": 2933934,
+   "sha256": "6ab88291a4f4d38f9b531732a69d2ce8cc9834695879a6c02b3f17cc79f5650d"
   },
   {
    "yol": "veri/oba/motion.json",
