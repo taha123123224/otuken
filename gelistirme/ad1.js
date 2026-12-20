@@ -25,8 +25,25 @@ function admFlushGrants(){
     const parts=[];
     const yang=Math.max(0,Math.floor(+g.yang||0));
     const tl=Math.max(0,Math.floor(+g.tl||0));
+    const sev=Math.max(0,Math.min(100,Math.floor(+g.seviye||0)));
+    const sevAdd=Math.max(0,Math.min(99,Math.floor(+g.seviyeArtir||0)));
     if(yang>0){P.gold=(P.gold||0)+yang;parts.push(`${fmt(yang)} Yang`);}
     if(tl>0){P.tl=(P.tl||0)+tl;parts.push(`${fmt(tl)} TL`);}
+    if(sev>0||sevAdd>0){
+      const cur=P.lvl||1;
+      const tgt=clamp(sev>0?sev:cur+sevAdd,1,100);
+      if(tgt>cur){
+        const diff=tgt-cur;
+        P.lvl=tgt;P.exp=0;P.statPts=(P.statPts||0)+diff*3;P.skillPts=(P.skillPts||0)+diff;
+        if(typeof maxHp==='function')P.hp=maxHp();
+        if(typeof maxMp==='function')P.mp=maxMp();
+      }else if(tgt<cur){
+        P.lvl=tgt;P.exp=0;
+        if(typeof maxHp==='function')P.hp=Math.min(P.hp,maxHp());
+        if(typeof maxMp==='function')P.mp=Math.min(P.mp,maxMp());
+      }
+      parts.push(`⭐ Seviye ${tgt}`);
+    }
     const pending=[];
     for(const raw of (g.esya||[])){
       if(!raw||!ITEMS[raw.id])continue;

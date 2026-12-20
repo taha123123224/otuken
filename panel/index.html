@@ -393,6 +393,18 @@ function openGrantModal(player){
         <div class="chips">${[50,100,250,500,1000].map(v=>`<button type="button" class="chip" onclick="$('#mgTL').value=${v}">+${fmtN(v)} TL</button>`).join('')}</div>
       </div>
     </div>
+    <div class="grid g2e" style="margin-top:6px">
+      <div>
+        <label class="fld">⭐ Seviye Artır (+Sv.)</label>
+        <input type="number" id="mgLvAdd" min="0" max="99" value="0" step="1">
+        <div class="chips">${[1,5,10,25].map(v=>`<button type="button" class="chip" onclick="$('#mgLvAdd').value=${v};$('#mgLvSet').value=0">+${v} Sv.</button>`).join('')}</div>
+      </div>
+      <div>
+        <label class="fld">👑 Hedef Seviye Yap (En Son: 100)</label>
+        <input type="number" id="mgLvSet" min="0" max="100" value="0" step="1">
+        <div class="chips">${[25,50,75,100].map(v=>`<button type="button" class="chip" onclick="$('#mgLvSet').value=${v};$('#mgLvAdd').value=0">Sv. ${v}${v===100?' MAX':''}</button>`).join('')}</div>
+      </div>
+    </div>
     <label class="fld" style="margin-top:14px">🎁 Hediye Eşya Ekle</label>
     <div style="display:grid;grid-template-columns:1fr 74px 74px auto;gap:6px">
       <select id="mgItem">${itemOptionsHtml()}</select>
@@ -421,10 +433,11 @@ function openGrantModal(player){
   $('#mgSend').onclick=async()=>{
     const whoVal=$('#mgWho').value.trim(),uidVal=whoVal===who?$('#mgUid').value:'';
     const yang=Math.max(0,Math.floor(+$('#mgYang').value||0)),tl=Math.max(0,Math.floor(+$('#mgTL').value||0));
+    const seviye=Math.max(0,Math.min(100,Math.floor(+$('#mgLvSet').value||0))),seviyeArtir=Math.max(0,Math.min(99,Math.floor(+$('#mgLvAdd').value||0)));
     if(!whoVal&&!uidVal)return toast('Önce bir hedef oyuncu yaz.',1);
-    if(!yang&&!tl&&!ST.draftItems.length)return toast('Yang, TL veya en az bir eşya seç.',1);
+    if(!yang&&!tl&&!seviye&&!seviyeArtir&&!ST.draftItems.length)return toast('Yang, TL, Seviye veya en az bir eşya seç.',1);
     $('#mgSend').disabled=true;
-    const r=await api('/admin/odul',{method:'POST',body:{hedef:'tek',uid:uidVal,hesap:whoVal,yang,tl,esya:ST.draftItems,not:$('#mgNot').value.trim()}});
+    const r=await api('/admin/odul',{method:'POST',body:{hedef:'tek',uid:uidVal,hesap:whoVal,yang,tl,seviye,seviyeArtir,esya:ST.draftItems,not:$('#mgNot').value.trim()}});
     if(!r.ok){$('#mgSend').disabled=false;return toast(r.code==='oyuncu_yok'?'Bu isimde kayıtlı/çevrimiçi oyuncu bulunamadı.':'Gönderilemedi: '+r.code,1);}
     closeModal();toast(`Ödül gönderildi! (${r.cevrimici?'Oyuncuya anında ulaştı':'Oyuncu girince teslim edilecek'})`);await refreshData();
   };
@@ -587,6 +600,18 @@ function renderTabOdul(d){
           <label class="fld">💎 Nakit Ötüken TL Ver</label>
           <input type="number" id="ogTL" min="0" max="10000000" value="0" step="10">
           <div class="chips">${[50,250,500,1000].map(v=>`<button type="button" class="chip" onclick="$('#ogTL').value=${v}">${fmtN(v)} TL</button>`).join('')}</div>
+        </div>
+      </div>
+      <div class="grid g2e">
+        <div>
+          <label class="fld">⭐ Seviye Artır (+Sv.)</label>
+          <input type="number" id="ogLvAdd" min="0" max="99" value="0" step="1">
+          <div class="chips">${[1,5,10,25].map(v=>`<button type="button" class="chip" onclick="$('#ogLvAdd').value=${v};$('#ogLvSet').value=0">+${v} Sv.</button>`).join('')}</div>
+        </div>
+        <div>
+          <label class="fld">👑 Hedef Seviye Yap (En Son: 100)</label>
+          <input type="number" id="ogLvSet" min="0" max="100" value="0" step="1">
+          <div class="chips">${[25,50,75,100].map(v=>`<button type="button" class="chip" onclick="$('#ogLvSet').value=${v};$('#ogLvAdd').value=0">Sv. ${v}${v===100?' MAX':''}</button>`).join('')}</div>
         </div>
       </div>
       <label class="fld">🎁 Hediye Eşya Seç & Ekle</label>
@@ -776,10 +801,11 @@ function render(){
     });
     $('#ogSend').onclick=async()=>{
       const mode=$('#ogMode').value,who=$('#ogWho').value.trim(),yang=Math.max(0,Math.floor(+$('#ogYang').value||0)),tl=Math.max(0,Math.floor(+$('#ogTL').value||0));
+      const seviye=Math.max(0,Math.min(100,Math.floor(+$('#ogLvSet').value||0))),seviyeArtir=Math.max(0,Math.min(99,Math.floor(+$('#ogLvAdd').value||0)));
       if(mode==='tek'&&!who)return toast('Hedef oyuncu adı yaz.',1);
-      if(!yang&&!tl&&!ST.draftItems.length)return toast('Yang, TL veya en az bir eşya seç.',1);
+      if(!yang&&!tl&&!seviye&&!seviyeArtir&&!ST.draftItems.length)return toast('Yang, TL, Seviye veya en az bir eşya seç.',1);
       $('#ogSend').disabled=true;
-      const r=await api('/admin/odul',{method:'POST',body:{hedef:mode,hesap:who,yang,tl,esya:ST.draftItems,not:$('#ogNot').value.trim()}});
+      const r=await api('/admin/odul',{method:'POST',body:{hedef:mode,hesap:who,yang,tl,seviye,seviyeArtir,esya:ST.draftItems,not:$('#ogNot').value.trim()}});
       $('#ogSend').disabled=false;
       if(!r.ok)return toast(r.code==='oyuncu_yok'?'Oyuncu bulunamadı.':r.code==='kimse_yok'?'Şu an çevrimiçi oyuncu yok.':'Hata: '+r.code,1);
       toast(`Ödül ${r.gonderilen} oyuncuya gönderildi (${r.cevrimici} çevrimiçi anında aldı)!`);

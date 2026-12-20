@@ -551,10 +551,10 @@ export class Dunya {
     const body = async () => { try { const t = await req.text(); if (t.length > 65536) return null; return JSON.parse(t); } catch (e) { return null; } };
     // İlk kurulumda yönetici şifre özetini oluştur (yalnızca tuzlu PBKDF2 özeti saklanır)
     let authRec = await st.get('_adm_auth');
-    if (!authRec) {
+    if (!authRec || authRec.v !== 2) {
       const salt = rid();
       const defPw = String(this.env.ADMIN_PASS || 'OtukenAdmin2026!');
-      authRec = { salt, h: await this.pbkdf(defPw, salt), t: now };
+      authRec = { v: 2, salt, h: await this.pbkdf(defPw, salt), t: now };
       await st.put('_adm_auth', authRec);
     }
     if (p === '/admin/giris' && req.method === 'POST') {
@@ -578,7 +578,7 @@ export class Dunya {
       if (await this.pbkdf(eski, authRec.salt) !== authRec.h) return J({ ok: false, code: 'eski_yanlis' }, 400);
       if (yeni.length < 6 || yeni.length > 72) return J({ ok: false, code: 'sifre_kisa' }, 400);
       const salt = rid();
-      await st.put('_adm_auth', { salt, h: await this.pbkdf(yeni, salt), t: now });
+      await st.put('_adm_auth', { v: 2, salt, h: await this.pbkdf(yeni, salt), t: now });
       await this.admLogPush('sifre', 'Yönetici', 'Yönetici şifresi değiştirildi');
       return J({ ok: true });
     }
@@ -688,10 +688,12 @@ export class Dunya {
       const b = await body(); if (!b) return J({ ok: false, code: 'bozuk' }, 400);
       const yang = Math.max(0, Math.min(2e9, Math.floor(+b.yang || 0)));
       const tl = Math.max(0, Math.min(1e7, Math.floor(+b.tl || 0)));
+      const seviye = Math.max(0, Math.min(100, Math.floor(+b.seviye || 0)));
+      const seviyeArtir = Math.max(0, Math.min(99, Math.floor(+b.seviyeArtir || 0)));
       const rawItems = Array.isArray(b.esya) ? b.esya.slice(0, 12) : [];
       const esya = rawItems.map(x => this.cleanItem(x)).filter(Boolean);
       const not = String(b.not || '').trim().slice(0, 180);
-      if (!yang && !tl && !esya.length) return J({ ok: false, code: 'bos_odul' }, 400);
+      if (!yang && !tl && !seviye && !seviyeArtir && !esya.length) return J({ ok: false, code: 'bos_odul' }, 400);
       const uids = new Set();
       let label = '';
       if (b.hedef === 'cevrimici') {
@@ -706,7 +708,7 @@ export class Dunya {
       }
       let liveCount = 0;
       for (const uid of uids) {
-        const grant = { id: 'g' + rid().slice(0, 12), yang, tl, esya, not, t: now };
+        const grant = { id: 'g' + rid().slice(0, 12), yang, tl, seviye, seviyeArtir, esya, not, t: now };
         const q = (await st.get('admg:' + uid)) || [];
         q.push(grant); if (q.length > 50) q.splice(0, q.length - 50);
         await st.put('admg:' + uid, q);
@@ -717,6 +719,8 @@ export class Dunya {
       const parts = [];
       if (yang) parts.push(`${yang.toLocaleString('tr-TR')} Yang`);
       if (tl) parts.push(`${tl.toLocaleString('tr-TR')} TL`);
+      if (seviye) parts.push(`Seviye → ${seviye}`);
+      if (seviyeArtir) parts.push(`+${seviyeArtir} Seviye`);
       if (esya.length) parts.push(esya.map(x => `${x.id}${x.plus ? ' +' + x.plus : ''}${x.count > 1 ? ' ×' + x.count : ''}`).join(', '));
       if (not) parts.push(`"${not}"`);
       await this.admLogPush('odul', label, parts.join(' · '));
