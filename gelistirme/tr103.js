@@ -156,7 +156,7 @@ function tr103BuildMonument(){
     P.x=mx*T;P.y=(mz+4.8)*T;
   }
   if(typeof NPCS!=='undefined'&&!NPCS.some(n=>n.id==='anit')){
-    NPCS.push({id:'anit',name:'Ötüken Kadim Anıtı',x:mx*T,y:(mz+3.7)*T,body:'#8a6620',trim:'#ffe28a',skin:'#d8c29d',hair:'#332418',hs:'short',anit:1});
+    NPCS.push({id:'anit',name:'Ötüken Kadim Anıtı',x:mx*T,y:(mz+3.8)*T,body:'#7a241b',trim:'#f0c860',skin:'#d4a27a',hair:'#e2dcd0',hs:'short',robe:true,anit:1});
   }
 }
 
@@ -571,6 +571,11 @@ async function tr103LoadMotion(){
 }
 
 function tr103RegisterGear(){
+  if(typeof k97Role==='function'&&!k97Role._tr109){
+    const oldK97R=k97Role;
+    k97Role=function(n){if(n&&n.id==='anit')return 'elder';return oldK97R.apply(this,arguments);};
+    k97Role._tr109=1;
+  }
   if(typeof ITEMS!=='undefined'){
     if(!ITEMS.w_arcane_sword)ITEMS.w_arcane_sword={id:'w_arcane_sword',name:'Arkan Yıldız Kılıcı',type:'equip',slot:'weapon',sub:'sword',tier:8,lvl:45,uq:true,base:{atk:215,crit:8},price:18000};
     if(!ITEMS.w_arcane_big)ITEMS.w_arcane_big={id:'w_arcane_big',name:'Arkan Ejder Palası',type:'equip',slot:'weapon',sub:'big',tier:8,lvl:45,uq:true,base:{atk:255,crit:6},price:19500};
@@ -694,22 +699,31 @@ if(typeof renderNpc==='function'){
     return oldRN.apply(this,arguments);
   };
 }
-if(typeof buildHuman==='function'){
-  const oldBH106=buildHuman;
-  buildHuman=function(o){
-    const r=oldBH106.apply(this,arguments);
-    if(o&&o.npcRole==='anit'&&r&&r.root){r.root.visible=false;r._tr103Anit=1;}
-    return r;
+// Anıt Bekçisi NPC'si gerçek Triumph2 Bilge (elder) 3B modeliyle görünür durur!
+if(typeof k97Role==='function'){
+  const oldK97R=k97Role;
+  k97Role=function(n){if(n&&n.id==='anit')return 'elder';return oldK97R.apply(this,arguments);};
+}
+// Doğrudan 3B Anıt Heykeline veya Kaidesine tıklayınca da Anıt Bekçisi / Anıt Paneli seçilsin!
+if(typeof pickAt==='function'){
+  const oldPick109=pickAt;
+  pickAt=function(sx,sy){
+    const hit=oldPick109.apply(this,arguments);
+    if(hit)return hit;
+    try{
+      if(typeof screenToWorld==='function'&&typeof NPCS!=='undefined'){
+        const anit=NPCS.find(n=>n.id==='anit');
+        if(anit){
+          const [wx,wy]=screenToWorld(sx,sy);
+          if(Math.hypot(wx-VCX*T,wy-(VCY-1.6)*T)<4.8*T||Math.hypot(wx-anit.x,wy-anit.y)<2.4*T){
+            return {kind:'npc',o:anit};
+          }
+        }
+      }
+    }catch(e){}
+    return hit;
   };
 }
-if(typeof animHuman==='function'){
-  const oldAH107=animHuman;
-  animHuman=function(R,st,dt){
-    if(R&&R._tr103Anit){if(R.root)R.root.visible=false;return;}
-    return oldAH107.apply(this,arguments);
-  };
-}
-
 // Yükleme ekranında (oyuna girmeden önce!) anıt ve yapıları önceden yükle ki ilk kareden hazır görünsün
 if(typeof buildWorldProps==='function'){
   const oldBWP107=buildWorldProps;
@@ -757,7 +771,14 @@ if(typeof buildWorldProps==='function'){
     tr103TickVfx(dt);
     if(state==='play'&&P){
       // Eski kayıtlarda oyuncu anıtın içinde kaldıysa anında önüne çıkar
-      if(Math.hypot(P.x/T-VCX,P.y/T-(VCY-1.6))<3.3&&!P.dead){P.x=VCX*T;P.y=(VCY+3.4)*T;}
+      if(Math.hypot(P.x/T-VCX,P.y/T-(VCY-1.6))<3.1&&!P.dead){P.x=VCX*T;P.y=(VCY+3.8)*T;}
+      // Anıta tıklanıp yürürken yakına gelince kaideye sürtmeden anında paneli aç!
+      if(P.moveTo&&P.moveTo.npc&&P.moveTo.npc.id==='anit'){
+        const an=P.moveTo.npc;
+        if(Math.hypot(P.x-an.x,P.y-an.y)<4.2*T||Math.hypot(P.x-VCX*T,P.y-(VCY-1.6)*T)<5.4*T){
+          P.moveTo=null;if(typeof openNpc==='function')openNpc(an);
+        }
+      }
       if(!TR103.worldLoaded&&!TR103.worldLoading&&typeof DAG96!=='undefined')tr103LoadWorld();
       if(!TR103._mobsStarted){
         TR103._mobsStarted=true;
