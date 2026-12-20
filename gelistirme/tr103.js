@@ -1,6 +1,7 @@
 // ================= TR103 v10.105.0: Triumph2 Mega + Ötüken Kadim Anıtı + Pazar + Başlangıç Rehberi + HD Grafik =================
 const TR103={
   worldLoaded:false,worldLoading:false,motionLoaded:false,gfxUpgraded:false,
+  dgLoaded:false,dgLoading:false,dgBuilt:new Set(),
   mobAssets:{},mobLoading:new Set(),
   vfxReady:false,sigilTex:null,beamTex:null,arcGeo:null,
   sigilPool:[],beamPool:[],arcPool:[],domePool:[],activeVfx:[]
@@ -89,16 +90,109 @@ function tr103BuildMonument(){
   SC.add(G);
   if(typeof PROPS!=='undefined')PROPS.push(G);
   if(typeof pfRegGroup==='function')pfRegGroup(G,16);
-  // Üstüne Triumph2 Altın Anıt Heykeli (n_goldstatue) oturt
-  if(DAG96.assets.n_goldstatue){
-    tr103Place('n_goldstatue',mx,mz,3.1,0,1.72,18,0);
+  // Üstüne Triumph2 Ejderha Anıt Heykeli (n_dragonst) tam kaideye oturt
+  if(DAG96.assets.n_dragonst){
+    tr103Place('n_dragonst',mx,mz,3.1,0,1.76,18,0);
   }
   tr103Block(mx,mz,3.0);
-  LIGHTSRC.push({x:mx,y:my+4.6,z:mz,c:0xffc864,i:2.2,night:1});
-  // Etkileşimli Anıt NPC noktası ekle (tıklama veya E tuşu ile Anıt Hikayesi & Bağış Sıralaması açılır)
+  LIGHTSRC.push({x:mx,y:my+4.8,z:mz,c:0xffc864,i:2.2,night:1});
+  // Etkileşimli Anıt NPC noktası ekle (insan modeli çizilmez, sadece tıklama/E ile Anıt Paneli açılır)
   if(typeof NPCS!=='undefined'&&!NPCS.some(n=>n.id==='anit')){
     NPCS.push({id:'anit',name:'Ötüken Kadim Anıtı',x:mx*T,y:(mz+3.3)*T,body:'#8a6620',trim:'#ffe28a',skin:'#d8c29d',hair:'#332418',hs:'short',anit:1});
   }
+}
+
+// Bölüm Kapısı (Portal) içindeki/yakınındaki alakasız oturak/bankları temizle
+function tr103CleanPortals(){
+  if(typeof BOLUM==='undefined'||!BOLUM.kapi||!BOLUM.kapi.length||typeof SC==='undefined')return;
+  const portals=BOLUM.kapi.map(k=>[k.x,k.z]);
+  const v=new THREE.Vector3(),m4=new THREE.Matrix4(),zero=new THREE.Matrix4().makeScale(0,0,0);
+  SC.traverse(o=>{
+    if(!o.isMesh||!o.name&&!o.isInstancedMesh)return;
+    if(o.isInstancedMesh&&o.count>0){
+      let touched=false;
+      for(let i=0;i<o.count;i++){
+        o.getMatrixAt(i,m4);v.setFromMatrixPosition(m4);
+        if(v.y<1.8&&portals.some(([px,pz])=>Math.hypot(v.x-px,v.z-pz)<5.2)){
+          // Portalın kendi parçası değilse (küçük bank/oturak/prop) gizle
+          const bx=o.geometry&&o.geometry.boundingBox;
+          const maxDim=bx?Math.max(bx.max.x-bx.min.x,bx.max.y-bx.min.y,bx.max.z-bx.min.z):2;
+          if(maxDim<4.2){o.setMatrixAt(i,zero);touched=true;}
+        }
+      }
+      if(touched)o.instanceMatrix.needsUpdate=true;
+    }
+  });
+}
+
+// Tüm zindan koridorlarını ve duvarlarını gerçek Triumph2 taş tapınak/mağara mimarisiyle yenile!
+async function tr103BuildDungeon(dg){
+  if(!dg||TR103.dgBuilt.has(dg.z)||TR103.dgLoading||typeof PACK98==='undefined')return;
+  TR103.dgLoading=true;
+  try{
+    const dKeys=['dg_wall1','dg_wall2','dg_pil1','dg_pil2','dg_fence','dg_arch','dg_stone'];
+    if(!TR103.dgLoaded){
+      await Promise.allSettled(dKeys.map(k=>PACK98[k]?obaGlb(k).then(g=>{if(g&&g.scene)worldAsset96(k,g.scene);}):null));
+      CACHE98.delete('zindan106');
+      TR103.dgLoaded=true;
+    }
+    const wallSrc=DAG96.assets.dg_wall1||DAG96.assets.dg_wall2;
+    const pilSrc=DAG96.assets.dg_pil1||DAG96.assets.dg_pil2;
+    if(!wallSrc)return;
+    const cx=dg.cx,cy=dg.cy,R0=dg.r||54;
+    const x0=Math.max(2,Math.floor(cx-R0-2)),x1=Math.min(MW-3,Math.ceil(cx+R0+2));
+    const y0=Math.max(2,Math.floor(cy-R0-2)),y1=Math.min(MH-3,Math.ceil(cy+R0+2));
+    const wallMats=[],pilMats=[];
+    let idx=0;
+    // Zindan duvar sınırlarını tara (yürünebilir koridora bakan solid===8 hücreleri)
+    for(let z=y0;z<=y1;z+=2)for(let x=x0;x<=x1;x+=2){
+      const ii=z*MW+x;
+      if(ZT[ii]!==dg.z||solid[ii]!==8)continue;
+      // En az bir komşusu açık zemin (solid===0) olmalı ki sadece görünür duvarlara koyalım
+      let openDir=-1;
+      const dirs=[[1,0,0],[-1,0,Math.PI],[0,1,Math.PI/2],[0,-1,-Math.PI/2]];
+      for(const [dx,dz,ang] of dirs){
+        const ni=(z+dz)*MW+(x+dx);
+        if(ZT[ni]===dg.z&&solid[ni]===0){openDir=ang;break;}
+      }
+      if(openDir<0)continue;
+      // Boss salonu (101-boss.py) alanına girme
+      if(dg.bossAt&&Math.hypot(x-dg.bossAt[0],z-dg.bossAt[1])<16)continue;
+      const h=hAt(x+.5,z+.5);
+      const tr=new THREE.Matrix4().makeRotationY(-openDir+Math.PI/2);
+      tr.scale(new THREE.Vector3(3.2/Math.max(.2,wallSrc.dim.x),5.4/Math.max(.2,wallSrc.dim.y),1.8/Math.max(.2,wallSrc.dim.z)));
+      tr.multiply(new THREE.Matrix4().makeTranslation(-wallSrc.ctr.x,-wallSrc.box.min.y,-wallSrc.ctr.z));
+      tr.elements[12]+=x+.5;tr.elements[13]+=h-.45;tr.elements[14]+=z+.5;
+      wallMats.push(tr);
+      if(pilSrc&&(idx%5===0)){
+        const tp=new THREE.Matrix4().makeRotationY(-openDir);
+        tp.scale(new THREE.Vector3(1.5/Math.max(.2,pilSrc.dim.x),5.8/Math.max(.2,pilSrc.dim.y),1.5/Math.max(.2,pilSrc.dim.z)));
+        tp.multiply(new THREE.Matrix4().makeTranslation(-pilSrc.ctr.x,-pilSrc.box.min.y,-pilSrc.ctr.z));
+        tp.elements[12]+=x+.5;tp.elements[13]+=h-.35;tp.elements[14]+=z+.5;
+        pilMats.push(tp);
+        if(idx%10===0)LIGHTSRC.push({x:x+.5,y:h+3.2,z:z+.5,c:dg.z===5?0x7ee89a:dg.z===14?0x7ad8ff:0xffa048,i:1.7});
+      }
+      idx++;
+    }
+    const inst=(src,mats)=>{
+      if(!mats.length)return;
+      src.scene.traverse(o=>{
+        if(!o.isMesh)return;
+        const im=new THREE.InstancedMesh(o.geometry,o.material,mats.length);
+        mats.forEach((m,i)=>im.setMatrixAt(i,m));
+        im.castShadow=false;im.receiveShadow=true;im.computeBoundingSphere();
+        SC.add(im);if(typeof PROPS!=='undefined')PROPS.push(im);
+      });
+    };
+    inst(wallSrc,wallMats);
+    if(pilSrc)inst(pilSrc,pilMats);
+    // Zindan girişine heybetli Triumph2 mağara/tapınak kemeri yerleştir
+    if(DAG96.assets.dg_arch&&dg.entry){
+      const ex=dg.entry[0],ez=dg.entry[1],ang=Math.atan2(cy-ez,cx-ex);
+      tr103Place('dg_arch',ex,ez,7.2,-ang+Math.PI/2,-.4,16,0);
+    }
+    TR103.dgBuilt.add(dg.z);
+  }catch(e){console.warn('tr103Dungeon',e);}finally{TR103.dgLoading=false;}
 }
 
 async function tr103LoadWorld(){
@@ -112,8 +206,9 @@ async function tr103LoadWorld(){
     await Promise.allSettled(want.map(k=>PACK98[k]?obaGlb(k).then(g=>{if(g&&g.scene)worldAsset96(k,g.scene);}):null));
     CACHE98.delete('yapi103_a');CACHE98.delete('yapi103_b');
 
-    // A) ŞEHİR MEYDANI TAM ORTASI: Ötüken Kadim Anıt Heykeli
+    // A) ŞEHİR MEYDANI TAM ORTASI: Ötüken Kadim Anıt Heykeli + Portal önü bank temizliği
     tr103BuildMonument();
+    tr103CleanPortals();
 
     // B) BÜYÜK PAZAR: Daha görkemli, ferah ve simetrik tasarım
     if(typeof PZR!=='undefined'&&PZR.ok){
@@ -519,16 +614,24 @@ tr103RegisterGear();
 // Eski şehir çeşmesini kaldır (tam ortaya Ötüken Kadim Anıt Heykeli gelir)
 if(typeof buildYonganFountain==='function'){buildYonganFountain=function(){return;};}
 
-// Anıt NPC diyalog penceresini bağla
+// Anıt NPC diyalog penceresini bağla (#b-npc!) + anıtın insan modelini gizle
 if(typeof renderNpc==='function'){
   const oldRN=renderNpc;
   renderNpc=function(){
     if(typeof curNpc!=='undefined'&&curNpc&&curNpc.id==='anit'){
       $('#npcTitle').textContent=curNpc.name;
-      $('#npcBody').innerHTML=anitHtml();
+      const b=document.getElementById('b-npc')||document.querySelector('#p-npc .body');
+      if(b)b.innerHTML=anitHtml();
       return;
     }
     return oldRN.apply(this,arguments);
+  };
+}
+if(typeof buildHuman==='function'){
+  const oldBH106=buildHuman;
+  buildHuman=function(o){
+    if(o&&o.npcRole==='anit'){const g=new THREE.Group();g.visible=false;return {root:g};}
+    return oldBH106.apply(this,arguments);
   };
 }
 
@@ -574,7 +677,14 @@ if(typeof renderNpc==='function'){
         setTimeout(tr103UpgradeGfx,1200);
       }
       guideT+=dt;
-      if(guideT>=.6){guideT=0;try{tr103UpdateGuide();}catch(e){}}
+      if(guideT>=.6){
+        guideT=0;
+        try{tr103UpdateGuide();}catch(e){}
+        const curZ=zoneW(P.x,P.y);
+        if(typeof DGZ==='function'&&DGZ(curZ)&&typeof DG!=='undefined'){
+          for(const dk in DG){if(DG[dk]&&DG[dk].z===curZ&&!TR103.dgBuilt.has(curZ))tr103BuildDungeon(DG[dk]);}
+        }
+      }
     }
   };
 }
