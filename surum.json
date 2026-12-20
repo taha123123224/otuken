@@ -1,7 +1,7 @@
 {
- "surum": "10.116.0",
- "tarih": "2026-12-20T14:22:47.000Z",
- "notlar": "Sabit 21° kamera açısı, sabit %103 kamera yakınlığı ve 4× Ultra HD (Sinematik) grafik kalitesi",
+ "surum": "10.116.1",
+ "tarih": "2026-12-20T14:34:51.000Z",
+ "notlar": "21° / %103 başlangıç kamerası ile serbest yukarı-aşağı fare döndürme ve 4× Ultra HD grafik",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
@@ -1417,8 +1417,8 @@
   },
   {
    "yol": "oyna.html",
-   "boyut": 2941182,
-   "sha256": "9bb9d3a815977dbcf15462690bbbcfba42dd419d0b367715c2db22b6509e7fbb"
+   "boyut": 2939821,
+   "sha256": "11189deaf5acda5a64c7094a9014acd86035a338fca69113be84e9716400c1af"
   },
   {
    "yol": "veri/oba/motion.json",

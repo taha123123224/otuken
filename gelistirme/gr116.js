@@ -1,5 +1,5 @@
-// ================= GR116 v10.116.0: SABİT KAMERA (21° / %103) + 4× ULTRA HD GRAFİK MOTORU =================
-// • Kamera açısı 21° (0.3665 rad) ve kamera yakınlığı %103 (1.03) olarak sabitlenir (yatay sağ-tık döndürme korunur).
+// ================= GR116 v10.116.1: BAŞLANGIÇ KAMERASI (21° / %103) + 4× ULTRA HD GRAFİK MOTORU =================
+// • Başlangıç kamera açısı 21° (0.3665 rad) ve yakınlığı %103 (1.03) olarak ayarlanır; fareyle yukarı-aşağı ve yatay döndürme serbesttir.
 // • Çözünürlük ve grafik kalitesi "Sinematik Ultra HD" profiline yükseltilir:
 //   - Yüksek DPI / 2.0x piksel yoğunluğu (4× piksel alanı netliği, bulanık ölçekleme yok)
 //   - 4096×4096 PCFSoftShadowMap yumuşak net gölgeler + tüm dokularda 16× Anizotropik süzme (21° düşük açıda keskin zemin)
@@ -40,11 +40,11 @@ try{
     PRESETS.sinematik=Object.assign({},PRESETS.sinematik,{scale:1.25,shadows:true,bloom:true,ssao:true,grade:true,sharp:true,rays:true,grass:true,clouds:true,rtgi:false});
   }
   if(typeof CFG==='object'&&CFG){
-    CFG.pitch=FIXED_PITCH_RAD;
-    CFG.zoom=FIXED_ZOOM;
     if(CFG._gr116!==1){
       CFG._gr116=1;
       CFG._hwSet=1;
+      CFG.pitch=FIXED_PITCH_RAD;
+      CFG.zoom=FIXED_ZOOM;
       if(!isTouch){
         Object.assign(CFG,PRESETS.sinematik,{quality:'sinematik',scale:1.25,autoRes:false,sharp:true,grade:true,rtgi:false});
       }else{
@@ -54,10 +54,11 @@ try{
     }
   }
   if(typeof CAMS==='object'&&CAMS){
-    CAMS.pitch=FIXED_PITCH_RAD;
-    CAMS.pitchT=FIXED_PITCH_RAD;
+    const p0=(typeof CFG==='object'&&CFG&&CFG.pitch!=null)?CFG.pitch:FIXED_PITCH_RAD;
+    CAMS.pitch=p0;
+    CAMS.pitchT=p0;
   }
-  if(typeof zoomCur!=='undefined')zoomCur=FIXED_ZOOM;
+  if(typeof zoomCur!=='undefined')zoomCur=(typeof CFG==='object'&&CFG&&CFG.zoom!=null)?CFG.zoom:FIXED_ZOOM;
   if(typeof DYN!=='undefined')DYN=1;
 }catch(e){console.warn('gr116 init',e);}
 
@@ -70,33 +71,7 @@ try{
   }
 }catch(e){}
 
-// 3) Kamera açısı (21°) ve yakınlığı (%103) SABİT tut (yatay sağ-tık/tuş döndürme çalışmaya devam eder)
-if(typeof zoomBy==='function'){
-  zoomBy=function(){
-    CFG.zoom=FIXED_ZOOM;
-    zoomCur=FIXED_ZOOM;
-  };
-}
-if(typeof rotBy==='function'){
-  rotBy=function(dx){
-    CAMS.yawT-=dx*.0065;
-    CFG.pitch=FIXED_PITCH_RAD;
-    CAMS.pitchT=FIXED_PITCH_RAD;
-  };
-}
-if(typeof updateCamera==='function'){
-  const _uc=updateCamera;
-  updateCamera=function(dt){
-    CFG.pitch=FIXED_PITCH_RAD;
-    CFG.zoom=FIXED_ZOOM;
-    if(typeof CAMS==='object'&&CAMS){
-      CAMS.pitchT=FIXED_PITCH_RAD;
-      CAMS.pitch=FIXED_PITCH_RAD;
-    }
-    zoomCur=FIXED_ZOOM;
-    return _uc.apply(this,arguments);
-  };
-}
+// 3) Fareyle yukarı-aşağı (pitch) ve yatay (yaw) döndürme serbesttir (başlangıç 21° / %103)
 
 // 4) 4× Piksel Netliği için Çözünürlük (resize) & Ultra HD Gölge/Doku Kalitesi (applyQuality)
 if(typeof resize==='function'){
@@ -155,36 +130,9 @@ if(typeof applyQuality==='function'){
   };
 }
 
-// 5) Ayarlar penceresinde kamera açısı (21° Sabit) ve yakınlığı (%103 Sabit) bilgisini yansıt
-if(typeof renderSettings==='function'){
-  const _rset=renderSettings;
-  renderSettings=function(){
-    const r=_rset.apply(this,arguments);
-    try{
-      const b=document.getElementById('setBody');
-      if(!b)return r;
-      const pIn=b.querySelector('input[data-cfg="pitch"]');
-      if(pIn){
-        pIn.value=FIXED_PITCH_RAD;pIn.disabled=true;
-        const o=pIn.parentElement&&pIn.parentElement.querySelector('output');
-        if(o)o.textContent='21° (Sabit)';
-      }
-      const zIn=b.querySelector('input[data-cfg="zoom"]');
-      if(zIn){
-        zIn.value=FIXED_ZOOM;zIn.disabled=true;
-        const o=zIn.parentElement&&zIn.parentElement.querySelector('output');
-        if(o)o.textContent='%103 (Sabit)';
-      }
-    }catch(e){}
-    return r;
-  };
-}
-
-// Açılışta hemen uygula
+// Açılışta hemen kalite/çözünürlük uygula
 setTimeout(()=>{
   try{
-    CFG.pitch=FIXED_PITCH_RAD;
-    CFG.zoom=FIXED_ZOOM;
     if(typeof applyQuality==='function')applyQuality();
     if(typeof resize==='function')resize();
     if(typeof grAniso==='function')grAniso();
