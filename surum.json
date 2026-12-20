@@ -1,7 +1,7 @@
 {
- "surum": "10.117.0",
- "tarih": "2026-12-20T18:53:20.000Z",
- "notlar": "Film tadında canlı 3B savaşlı hikaye sinematiği (Prologue) ve sıfır UI kirliliği",
+ "surum": "10.118.0",
+ "tarih": "2026-12-20T22:22:55.000Z",
+ "notlar": "5 bölüm için benzersiz harita düzenleri, pürüzsüz düz zeminler (sıfır çukur/gedik) ve yürünerek girilen 3B mağaralar",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
@@ -1417,8 +1417,8 @@
   },
   {
    "yol": "oyna.html",
-   "boyut": 2958098,
-   "sha256": "fc819955d971224a129bc3d0124f906909bb9f9b37828797f099d55147f954c0"
+   "boyut": 2978941,
+   "sha256": "579646641e1c9020a119a731d1520f350fa38db3c3b91dbdd3ee1b9eef8aa575"
   },
   {
    "yol": "veri/oba/motion.json",
