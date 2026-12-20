@@ -1,7 +1,7 @@
 {
- "surum": "10.116.3",
- "tarih": "2026-12-20T15:27:49.000Z",
- "notlar": "60-70+ FPS Net HD optimizasyonu (ağır 4K/SSAO/4096 gölge yükü kaldırıldı, 16x anizotropi + CAS netlik korundu)",
+ "surum": "10.117.0",
+ "tarih": "2026-12-20T18:53:20.000Z",
+ "notlar": "Film tadında canlı 3B savaşlı hikaye sinematiği (Prologue) ve sıfır UI kirliliği",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
@@ -1417,8 +1417,8 @@
   },
   {
    "yol": "oyna.html",
-   "boyut": 2939325,
-   "sha256": "b44209eefc082a5ff952e4e265485f3233ef7bf35d99b7ae9fb05a618969f55f"
+   "boyut": 2958098,
+   "sha256": "fc819955d971224a129bc3d0124f906909bb9f9b37828797f099d55147f954c0"
   },
   {
    "yol": "veri/oba/motion.json",
