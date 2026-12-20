@@ -1,13 +1,12 @@
-// ================= TR103 v10.104.0: Triumph2 Mega Entegrasyon (Düzenli, Çarpışmalı, Doğru Hizalı) =================
+// ================= TR103 v10.105.0: Triumph2 Mega + Ötüken Kadim Anıtı + Pazar + Başlangıç Rehberi + HD Grafik =================
 const TR103={
-  worldLoaded:false,worldLoading:false,motionLoaded:false,
+  worldLoaded:false,worldLoading:false,motionLoaded:false,gfxUpgraded:false,
   mobAssets:{},mobLoading:new Set(),
-  wingAssets:{},wingLoading:new Set(),
   vfxReady:false,sigilTex:null,beamTex:null,arcGeo:null,
   sigilPool:[],beamPool:[],arcPool:[],domePool:[],activeVfx:[]
 };
 
-// ---------------- 1. ÇARPIŞMALI YAPI & BÖLGE YERLEŞİMİ ----------------
+// ---------------- 1. ÇARPIŞMALI YAPI, ANIT HEYKELİ & PAZAR YERLEŞİMİ ----------------
 function tr103Block(cx,cz,rad){
   const r=Math.max(1,Math.ceil(rad));
   for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){
@@ -37,7 +36,6 @@ function tr103OuterSpot(cx,cz,rMin,rMax,seed,clearance=5,placed=[]){
     const rad=rMin+(rMax-rMin)*hash(seed+t*17,BMAP*41+13);
     const x=cx+Math.cos(a)*rad,z=cz+Math.sin(a)*rad;
     if(x<14||z<14||x>MW-14||z>MH-14)continue;
-    // Çevresindeki 5 karelik alanda yol, su, köprü, duvar veya zindan olmamalı!
     let ok=true;
     for(let dy=-clearance;dy<=clearance&&ok;dy+=1)for(let dx=-clearance;dx<=clearance;dx+=1){
       const tx=Math.floor(x+dx),tz=Math.floor(z+dy),ii=tz*MW+tx;
@@ -45,25 +43,20 @@ function tr103OuterSpot(cx,cz,rMin,rMax,seed,clearance=5,placed=[]){
       if(typeof DGZ==='function'&&DGZ(ZT[ii])){ok=false;break;}
     }
     if(!ok)continue;
-    // Şehir surları, Büyük Pazar, kapılar, NPC'ler, evler, dağ geçitleri ve diğer dekorlardan uzak dur
-    if(typeof WL!=='undefined'&&WL.rings&&WL.rings.some(r=>Math.hypot(r.x-x,r.y-z)<r.r+12))continue;
-    if(typeof PZR!=='undefined'&&PZR.ok&&Math.hypot(PZR.x-x,PZR.y-z)<PZR.r+14)continue;
+    if(typeof WL!=='undefined'&&WL.rings&&WL.rings.some(r=>Math.hypot(r.x-x,r.y-z)<r.r+13))continue;
+    if(typeof PZR!=='undefined'&&PZR.ok&&Math.hypot(PZR.x-x,PZR.y-z)<PZR.r+15)continue;
     if(typeof NPCS!=='undefined'&&NPCS.some(n=>Math.hypot(n.x/T-x,n.y/T-z)<10))continue;
-    if(typeof houses!=='undefined'&&houses.some(h=>Math.hypot(h.x-x,h.y-z)<12))continue;
+    if(typeof houses!=='undefined'&&houses.some(h=>Math.hypot(h.x-x,h.y-z)<13))continue;
     if(typeof BOSS_AT!=='undefined'&&Object.values(BOSS_AT).some(b=>Math.hypot(b[0]-x,b[1]-z)<16))continue;
     if(typeof DAG96!=='undefined'&&DAG96.routes){
       let nearRoute=false;
       for(const rt of DAG96.routes){
-        for(let s=0;s<=rt.L;s+=8){
-          const [rx,rz]=rt.point(s);
-          if(Math.hypot(rx-x,rz-z)<12){nearRoute=true;break;}
-        }
+        for(let s=0;s<=rt.L;s+=8){const [rx,rz]=rt.point(s);if(Math.hypot(rx-x,rz-z)<12){nearRoute=true;break;}}
         if(nearRoute)break;
       }
       if(nearRoute)continue;
     }
-    if(placed.some(p=>Math.hypot(p[0]-x,p[1]-z)<16))continue;
-    // Zemin eğimi düz olmalı (tepe/uçurum üstüne koyma)
+    if(placed.some(p=>Math.hypot(p[0]-x,p[1]-z)<18))continue;
     const h0=hAt(x,z);
     if(Math.abs(hAt(x+3,z)-h0)>.55||Math.abs(hAt(x-3,z)-h0)>.55||Math.abs(hAt(x,z+3)-h0)>.55||Math.abs(hAt(x,z-3)-h0)>.55)continue;
     placed.push([x,z]);
@@ -72,67 +65,115 @@ function tr103OuterSpot(cx,cz,rMin,rMax,seed,clearance=5,placed=[]){
   return null;
 }
 
+// Şehir meydanının tam ortasına görkemli "Ötüken Kadim Anıtı" (Mermer-Altın Kaide + Altın Heykel + Meşaleler)
+function tr103BuildMonument(){
+  const mx=VCX,mz=VCY-1.6,my=hAt(mx,mz);
+  const G=new THREE.Group();G.name='OtukenAnit';G.position.set(mx,my,mz);
+  const stoneM=new THREE.MeshStandardMaterial({color:0xc8bda6,roughness:.62,metalness:.08});
+  const darkM=new THREE.MeshStandardMaterial({color:0x4a3d30,roughness:.74,metalness:.14});
+  const goldM=new THREE.MeshStandardMaterial({color:0xe8be5a,emissive:0x4a2f08,emissiveIntensity:.35,roughness:.25,metalness:.86});
+  const glowM=new THREE.MeshBasicMaterial({color:0xffd87a,transparent:true,opacity:.72,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
+  // İki kademeli sekizgen mermer anıt kaidesi + altın şerit
+  const b1=new THREE.Mesh(new THREE.CylinderGeometry(3.15,3.45,.42,8),darkM);b1.position.y=.21;b1.receiveShadow=b1.castShadow=true;G.add(b1);
+  const b2=new THREE.Mesh(new THREE.CylinderGeometry(2.35,2.65,.58,8),stoneM);b2.position.y=.70;b2.receiveShadow=b2.castShadow=true;G.add(b2);
+  const b3=new THREE.Mesh(new THREE.CylinderGeometry(1.55,1.82,.85,8),stoneM);b3.position.y=1.35;b3.receiveShadow=b3.castShadow=true;G.add(b3);
+  const trim=new THREE.Mesh(new THREE.TorusGeometry(2.48,.075,8,16),goldM);trim.rotation.x=Math.PI/2;trim.position.y=.98;G.add(trim);
+  const ring=new THREE.Mesh(new THREE.RingGeometry(3.48,3.72,32),glowM);ring.rotation.x=-Math.PI/2;ring.position.y=.05;G.add(ring);
+  // 4 köşe bronz anıt meşalesi
+  for(let k=0;k<4;k++){
+    const a=k*Math.PI/2+Math.PI/4,px=Math.cos(a)*2.65,pz=Math.sin(a)*2.65;
+    const pil=new THREE.Mesh(new THREE.CylinderGeometry(.13,.18,1.55,8),darkM);pil.position.set(px,.78,pz);pil.castShadow=true;G.add(pil);
+    const bowl=new THREE.Mesh(new THREE.CylinderGeometry(.28,.14,.22,8),goldM);bowl.position.set(px,1.62,pz);G.add(bowl);
+    const fl=new THREE.Mesh(new THREE.ConeGeometry(.18,.42,7),new THREE.MeshBasicMaterial({color:0xffaa38}));fl.position.set(px,1.92,pz);G.add(fl);
+  }
+  SC.add(G);
+  if(typeof PROPS!=='undefined')PROPS.push(G);
+  if(typeof pfRegGroup==='function')pfRegGroup(G,16);
+  // Üstüne Triumph2 Altın Anıt Heykeli (n_goldstatue) oturt
+  if(DAG96.assets.n_goldstatue){
+    tr103Place('n_goldstatue',mx,mz,3.1,0,1.72,18,0);
+  }
+  tr103Block(mx,mz,3.0);
+  LIGHTSRC.push({x:mx,y:my+4.6,z:mz,c:0xffc864,i:2.2,night:1});
+  // Etkileşimli Anıt NPC noktası ekle (tıklama veya E tuşu ile Anıt Hikayesi & Bağış Sıralaması açılır)
+  if(typeof NPCS!=='undefined'&&!NPCS.some(n=>n.id==='anit')){
+    NPCS.push({id:'anit',name:'Ötüken Kadim Anıtı',x:mx*T,y:(mz+3.3)*T,body:'#8a6620',trim:'#ffe28a',skin:'#d8c29d',hair:'#332418',hs:'short',anit:1});
+  }
+}
+
 async function tr103LoadWorld(){
   if(TR103.worldLoaded||TR103.worldLoading||typeof PACK98==='undefined'||!SC)return;
   TR103.worldLoading=true;
   try{
-    const keysA=['ikashop_stall','pshop1','pshop2','pshop3','pshop4','g_forge','g_work','g_altar','g_train','g_sym'];
+    const keysA=['ikashop_stall','pshop1','pshop2','pshop3','pshop4','g_forge','g_work','g_train','g_sym'];
     const keysB=['n_goldstatue','n_haetae','n_dragonst','n_flag_a','n_flag_b','n_flag_c','n_mailbox','z_lion','z_lantern','z_tent_e1','z_tent_war','z_devil_pil','z_house_a','z_house_c'];
     const low=CFG.quality==='dusuk';
-    const want=low?['ikashop_stall','pshop1','pshop2','g_altar','n_flag_a']:keysA.concat(keysB);
+    const want=low?['ikashop_stall','pshop1','pshop2','n_goldstatue','n_flag_a']:keysA.concat(keysB);
     await Promise.allSettled(want.map(k=>PACK98[k]?obaGlb(k).then(g=>{if(g&&g.scene)worldAsset96(k,g.scene);}):null));
     CACHE98.delete('yapi103_a');CACHE98.delete('yapi103_b');
 
-    // A) ŞEHİR MEYDANI MERKEZİ: Eski çeşme kaldırıldı -> Tam ortaya tek, şık ve çarpışmalı Lonca Sunağı / Anıtı!
-    if(DAG96.assets.g_altar){
-      tr103Place('g_altar',VCX,VCY-1.6,5.2,0,-.08,16,2.6);
-      LIGHTSRC.push({x:VCX,y:hAt(VCX,VCY-1.6)+4.2,z:VCY-1.6,c:0xffc66e,i:1.8,night:1});
-    }
+    // A) ŞEHİR MEYDANI TAM ORTASI: Ötüken Kadim Anıt Heykeli
+    tr103BuildMonument();
 
-    // B) BÜYÜK PAZAR: Ferah 2 halkalı düzen + doğru ölçekli Triumph2 tezgahları + kapı yanı bayrakları
+    // B) BÜYÜK PAZAR: Daha görkemli, ferah ve simetrik tasarım
     if(typeof PZR!=='undefined'&&PZR.ok){
-      const cx=PZR.x,cy=PZR.y,r=PZR.r;
+      const cx=PZR.x,cy=PZR.y,r=PZR.r,hy=hAt(cx,cy);
       const stallKeys=['ikashop_stall','pshop1','pshop2','pshop3','pshop4'].filter(k=>DAG96.assets[k]);
       if(stallKeys.length&&PZR.stalls){
         if(PZR._oldStalls)for(const m of PZR._oldStalls)m.visible=false;
         PZR.stalls.forEach((s,k)=>{
           const sk=stallKeys[k%stallKeys.length];
-          tr103Place(sk,s.x,s.y,sk==='ikashop_stall'?2.35:2.05,-s.a+Math.PI,-.05,8,1.1);
+          tr103Place(sk,s.x,s.y,sk==='ikashop_stall'?2.55:2.25,-s.a+Math.PI,-.05,9,1.15);
         });
       }
-      if(DAG96.assets.n_mailbox)tr103Place('n_mailbox',cx+3.6,cy+4.0,1.05,-.4,-.04,10,.6);
+      // Pazar merkez köşkü etrafına altın taş bordür halkası + Haetae muhafız heykelleri
+      const ringM=new THREE.MeshStandardMaterial({color:0xd8aa4c,roughness:.38,metalness:.68});
+      for(const rr of [7.2,18.2]){
+        const rg=new THREE.Mesh(new THREE.RingGeometry(rr,rr+.36,48),ringM);
+        rg.rotation.x=-Math.PI/2;rg.position.set(cx,hy+.04,cy);rg.receiveShadow=true;SC.add(rg);
+      }
+      if(DAG96.assets.n_mailbox)tr103Place('n_mailbox',cx+3.8,cy+4.2,1.1,-.4,-.04,10,.6);
+      for(const sgn of [-1,1]){
+        if(DAG96.assets.n_haetae)tr103Place('n_haetae',cx+sgn*5.2,cy+5.2,1.95,sgn>0?-.5:.5,-.05,10,1.0);
+      }
+      // 4 ana kapı girişine ikili taş fener + imparatorluk bayrakları
       const fKeys=['n_flag_a','n_flag_b','n_flag_c'].filter(k=>DAG96.assets[k]);
-      if(fKeys.length&&PZR.gates){
+      if(PZR.gates){
         PZR.gates.forEach((ga,gi)=>{
-          const fk=fKeys[(gi+BMAP)%fKeys.length];
+          const fk=fKeys.length?fKeys[(gi+BMAP)%fKeys.length]:null;
           for(const sgn of [-1,1]){
-            const ang=ga+sgn*(4.8/(r+.6));
-            tr103Place(fk,cx+Math.cos(ang)*(r-1.6),cy+Math.sin(ang)*(r-1.6),1.25,-ga+Math.PI,-.06,10,.5);
+            const ang=ga+sgn*(4.9/(r+.6));
+            if(fk)tr103Place(fk,cx+Math.cos(ang)*(r-1.7),cy+Math.sin(ang)*(r-1.7),1.35,-ga+Math.PI,-.06,10,.5);
+            if(DAG96.assets.z_lantern){
+              const lx=cx+Math.cos(ga+sgn*(3.8/(r+.6)))*(r-3.5),lz=cy+Math.sin(ga+sgn*(3.8/(r+.6)))*(r-3.5);
+              tr103Place('z_lantern',lx,lz,1.25,-ga,-.05,10,.5);
+              LIGHTSRC.push({x:lx,y:hAt(lx,lz)+2.5,z:lz,c:0xffb454,i:1.35,night:1});
+            }
           }
         });
       }
     }
 
-    // C) ŞEHİR DIŞI & HARİTA ÇEVRESİ DEKORLARI (Şehir içine tek bir büyük dekor konmaz, tüm yollar %100 açık!)
+    // C) ŞEHİR DIŞI & HARİTA ÇEVRESİ BÜYÜK YAPILAR (Orantılı büyük, %100 çarpışmalı, yolları kapatmaz!)
     if(typeof WL!=='undefined'&&WL.rings&&WL.rings.length){
       const placed=[];
       const r0=WL.rings[0];
       const outerProps=[
-        ['g_work',6.4,3.1],
-        ['g_forge',5.2,2.5],
-        ['g_train',6.6,3.1],
-        ['n_goldstatue',2.8,1.4],
-        ['n_dragonst',2.6,1.4],
-        ['g_sym',1.7,.9],
-        [BMAP<=2?'z_tent_e1':BMAP===3?'z_tent_war':'z_devil_pil',4.8,2.3],
-        [BMAP===1?'z_house_a':BMAP===3?'z_house_c':'z_lion',5.0,2.4],
-        ['z_lion',2.5,1.3],
-        [BMAP<=3?'z_tent_e1':'z_devil_pil',4.6,2.2]
+        ['g_work',7.8,3.6],
+        ['g_forge',6.4,3.0],
+        ['g_train',8.0,3.6],
+        ['n_dragonst',3.4,1.6],
+        ['g_sym',1.9,.9],
+        [BMAP<=2?'z_tent_e1':BMAP===3?'z_tent_war':'z_devil_pil',5.6,2.6],
+        [BMAP===1?'z_house_a':BMAP===3?'z_house_c':'z_house_a',7.4,3.4],
+        ['z_house_c',7.4,3.4],
+        ['z_lion',2.9,1.4],
+        [BMAP<=3?'z_tent_e1':'z_devil_pil',5.4,2.5]
       ];
       outerProps.forEach(([k,w,brad],idx)=>{
         if(!DAG96.assets[k])return;
-        const sp=tr103OuterSpot(r0.x,r0.y,r0.r+16,r0.r+56,120+idx*23,5,placed);
-        if(sp)tr103Place(k,sp[0],sp[1],w,sp[2],-.1,16,brad);
+        const sp=tr103OuterSpot(r0.x,r0.y,r0.r+17,r0.r+58,120+idx*23,5,placed);
+        if(sp)tr103Place(k,sp[0],sp[1],w,sp[2],-.1,18,brad);
       });
     }
 
@@ -140,7 +181,128 @@ async function tr103LoadWorld(){
   }catch(e){console.warn('tr103World',e);}finally{TR103.worldLoading=false;}
 }
 
-// ---------------- 2. BÖLGESEL CANAVARLAR & DÜNYA BOSSLARI ----------------
+// ---------------- 2. ÖTÜKEN KADİM ANITI — HİKAYE, BAĞIŞ & SIRALAMA SİSTEMİ ----------------
+const ANIT_KEY='otuken_anit_rank_v1';
+const ANIT_BASE_RANK=[
+  {n:'Bilge Kağan',v:250000},{n:'Kül Tigin',v:180000},{n:'Tonyukuk',v:125000},
+  {n:'Alparslan',v:85000},{n:'Börü Han',v:52000},{n:'Aybars',v:31000},{n:'Selçuk Bey',v:18000}
+];
+function anitLoadRank(){
+  let list=[];
+  try{list=JSON.parse(localStorage.getItem(ANIT_KEY)||'[]');}catch(e){list=[];}
+  if(!Array.isArray(list)||!list.length)list=ANIT_BASE_RANK.map(x=>({...x}));
+  if(P&&P.anitBagis>0){
+    const me=list.find(x=>x.n===P.name);
+    if(me)me.v=Math.max(me.v,P.anitBagis);
+    else list.push({n:P.name,v:P.anitBagis});
+  }
+  list.sort((a,b)=>b.v-a.v);
+  return list.slice(0,10);
+}
+function anitDonate(amt){
+  if(!P||P.gold<amt){log('Anıt bağışı için yeterli Yang yok!','bad');return;}
+  P.gold-=amt;P.anitBagis=(P.anitBagis||0)+amt;
+  const list=anitLoadRank();
+  const me=list.find(x=>x.n===P.name);
+  if(me)me.v=P.anitBagis;else list.push({n:P.name,v:P.anitBagis});
+  list.sort((a,b)=>b.v-a.v);
+  try{localStorage.setItem(ANIT_KEY,JSON.stringify(list.slice(0,15)));}catch(e){}
+  // 20 dakika Anıt Kutsaması (+%10 EXP, +%8 Saldırı/Savunma)
+  P.anitBuffUntil=Date.now()+20*60*1000;
+  try{AU.play('gold');}catch(e){}
+  if(typeof fx2Pillar==='function')fx2Pillar(P.x,P.y,'#ffd86b',4.6);
+  if(typeof fx2Sparks==='function')fx2Sparks(P.x,P.y,'#fff0a8',24,6,1.2);
+  log(`✦ Ötüken Kadim Anıtı'na ${fmt(amt)} Yang bağışladın! (20 dk Anıt Kutsaması aktif)`,'gold');
+  try{save();}catch(e){}
+  if(typeof renderNpc==='function')renderNpc();
+}
+function anitHtml(){
+  const my=P?(P.anitBagis||0):0;
+  const title=my>=100000?'Kadim Hami':my>=25000?'Altın Hayırsever':my>=5000?'Oba Destekçisi':'Yolcu';
+  const buffLeft=P&&P.anitBuffUntil>Date.now()?Math.ceil((P.anitBuffUntil-Date.now())/60000):0;
+  const rank=anitLoadRank();
+  return `<div style="font:500 14px/1.45 'Alegreya Sans',sans-serif;color:#ead9bc">
+    <div style="padding:10px 12px;margin-bottom:10px;border:1px solid #7d5f36;border-left:3px solid #f0c25b;border-radius:6px;background:linear-gradient(135deg,#2d2013,#150f0a)">
+      <div style="font:700 14px Cinzel,serif;color:#ffe29c;margin-bottom:4px">✦ ÖTÜKEN KADİM ANITI'NIN HİKAYESİ</div>
+      <p style="margin:0;color:#dfd0b4;font-size:13px">Gök ile Yer'in birleştiği kutsal Ötüken ovasında, kadim kağanlar karanlık Gölgeler Çağı'nı mühürlemek için bu Altın Anıt'ı dikti. O günden beri obanın her yiğidi, surları ayakta tutmak ve Gök Tengri'nin bereketini çağırmak için anıta adak bırakır. Bağışın hem adını ölümsüz taşlara kazır hem de sana 20 dakikalık <b>Anıt Kutsaması</b> bahşeder.</p>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;margin-bottom:10px;border:1px solid #5e472b;border-radius:6px;background:#1a130d">
+      <div>Toplam Bağışın: <b style="color:#ffd86b">${fmt(my)} Yang</b> · Unvan: <b style="color:#9ef0b8">${title}</b></div>
+      <div style="font-size:12px;color:${buffLeft?'#7effa8':'#bba98c'}">${buffLeft?'✦ Kutsama: '+buffLeft+' dk':'Kutsama pasif'}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px">
+      ${[1000,5000,25000,100000].map(a=>`<button type="button" onclick="anitDonate(${a})" style="padding:8px 4px;border:1px solid #a87f3d;border-radius:5px;background:linear-gradient(180deg,#4c3419,#281a0c);color:#ffe7a6;font:700 13px 'Alegreya Sans',sans-serif;cursor:pointer">+${fmt(a)} Yang</button>`).join('')}
+    </div>
+    <div style="font:700 13px Cinzel,serif;color:#ffd985;margin-bottom:5px">🏆 ANIT BAĞIŞI SIRALAMASI (TOP 10)</div>
+    <div style="max-height:175px;overflow-y:auto;border:1px solid #5a4429;border-radius:6px;background:#130d08">
+      ${rank.map((r,i)=>{
+        const me=P&&r.n===P.name;
+        const med=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'.';
+        return `<div style="display:flex;justify-content:space-between;padding:5px 10px;border-bottom:1px solid #2b2015;background:${me?'rgba(235,185,75,.16)':'transparent'};color:${me?'#fff2be':'#e4d4b7'}"><span><b>${med}</b> ${esc(r.n)}</span><b style="color:#ffd56b">${fmt(r.v)} Yang</b></div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+window.anitDonate=anitDonate;
+
+// ---------------- 3. ZIRHSIZ BAŞLANGIÇ REHBERİ (SİLAHÇI / ZIRHÇI YÖNLENDİRMESİ) ----------------
+function tr103UpdateGuide(){
+  if(!P||state!=='play')return;
+  let box=document.getElementById('tr103Guide');
+  const hasArmor=!!(P.eq&&P.eq.armor);
+  if(P.starterGuide&&hasArmor){
+    P.starterGuide=0;P.gold+=500;P.exp+=120;
+    log('✦ Başlangıç Rehberi tamamlandı! İlk zırhını kuşandın: +500 Yang & +120 EXP','good');
+    try{AU.play('gold');save();}catch(e){}
+    if(box)box.remove();
+    return;
+  }
+  if(!P.starterGuide||P.lvl>4){if(box)box.remove();return;}
+  if(!box){
+    box=document.createElement('div');box.id='tr103Guide';
+    box.style.cssText='position:fixed;right:14px;top:248px;z-index:26;width:236px;padding:10px 12px;border:1px solid #a88342;border-left:3px solid #ffd56b;border-radius:7px;background:linear-gradient(155deg,rgba(36,25,15,.94),rgba(16,11,7,.95));box-shadow:0 6px 18px rgba(0,0,0,.6);font:500 13px/1.35 "Alegreya Sans",sans-serif;color:#f0dfc0';
+    document.body.appendChild(box);
+  }
+  const hasInvArmor=P.inv&&P.inv.some(it=>it&&ITEMS[it.id]&&ITEMS[it.id].slot==='armor');
+  box.innerHTML=`<div style="font:700 12px Cinzel,serif;color:#ffe296;margin-bottom:4px">✦ YENİ SAVAŞÇI REHBERİ</div>
+    <div style="margin-bottom:7px">${hasInvArmor?'2) Çantanı aç (<b>I</b>) ve aldığın <b>zırhı kuşan</b>!':'1) Şu an <b>zırhsızsın</b>! Sistemin verdiği <b>'+fmt(P.gold)+' Yang</b> ile Silahçı/Zırhçıdan ilk zırhını ve silahını al.'}</div>
+    <button type="button" id="tr103GoArms" style="width:100%;padding:6px 8px;border:1px solid #c99d4a;border-radius:4px;background:linear-gradient(180deg,#5b3f1c,#2f1f0d);color:#fff0be;font:700 12px 'Alegreya Sans',sans-serif;cursor:pointer">${hasInvArmor?'Çantayı Aç (I)':'Silahçı / Zırhçıya Git'}</button>`;
+  const btn=box.querySelector('#tr103GoArms');
+  if(btn)btn.onclick=()=>{
+    if(hasInvArmor){if(typeof openPanel==='function')openPanel('inv');return;}
+    const arms=typeof NPCS!=='undefined'&&NPCS.find(n=>n.id==='arms'&&Math.hypot(n.x-P.x,n.y-P.y)<90*T);
+    if(arms){
+      if(Math.hypot(arms.x-P.x,arms.y-P.y)<4*T&&typeof openNpc==='function')openNpc(arms);
+      else{P.moveTo={x:arms.x,y:arms.y+36};log('Silahçı / Zırhçıya yürünülüyor...','sys');}
+    }
+  };
+}
+
+// ---------------- 4. HD GRAFİK KALİTESİ ARTIŞI ----------------
+function tr103UpgradeGfx(){
+  if(TR103.gfxUpgraded||typeof R3==='undefined'||!R3||typeof SC==='undefined'||!SC)return;
+  TR103.gfxUpgraded=true;
+  try{
+    R3.toneMapping=THREE.ACESFilmicToneMapping;
+    R3.toneMappingExposure=1.12;
+    if(CFG.quality!=='dusuk'&&R3.shadowMap){
+      R3.shadowMap.enabled=true;
+      R3.shadowMap.type=THREE.PCFSoftShadowMap;
+    }
+    const maxA=Math.min(16,R3.capabilities.getMaxAnisotropy()||8);
+    SC.traverse(o=>{
+      if(!o.isMesh||!o.material)return;
+      const mats=Array.isArray(o.material)?o.material:[o.material];
+      for(const m of mats){
+        if(m.map&&m.map.anisotropy<maxA){m.map.anisotropy=maxA;m.map.needsUpdate=true;}
+        if(m.normalMap&&m.normalMap.anisotropy<maxA){m.normalMap.anisotropy=maxA;m.normalMap.needsUpdate=true;}
+        if(m.isMeshStandardMaterial&&m.envMap&&m.envMapIntensity<.9)m.envMapIntensity=1.05;
+      }
+    });
+  }catch(e){}
+}
+
+// ---------------- 5. BÖLGESEL CANAVARLAR & DÜNYA BOSSLARI ----------------
 const TR103_MOB_MAP={
   wolf:['m_wolf',1.35],awolf:['m_awolf',1.75],wolfking:['m_awolf',2.85],steppewolf:['m_wolf',1.45],
   boar:['m_boar',1.35],blackbull:['m_boar',2.15],bear:['m_bear',2.25],
@@ -234,108 +396,12 @@ function syncMob103(m,dead){
   return true;
 }
 
-// ---------------- 3. ANİMASYONLU 3B KANATLAR (TAM SIRT ORTASI) & ARCANE/PLECHITO SİLAHLARI ----------------
-const TR103_WINGS=[
-  {id:'wing_dragon',name:'Ejderha Krallığı',col:'#ffae42'},
-  {id:'wing_frost', name:'Buzul Kristal',   col:'#7ae6ff'},
-  {id:'wing_dark',  name:'Kara Tarikat',    col:'#b97aff'},
-  {id:'wing_forest',name:'Orman Ruhu',      col:'#62f09c'},
-  {id:'wing_fox',   name:'Dokuz Kuyruk',    col:'#ff6b57'},
-  {id:'wing_azola', name:'Gök Kubbe',       col:'#82c8ff'},
-  {id:'none',       name:'Gizle',           col:'#999999'}
-];
-const TR103_DEF_WING={war:'wing_dragon',nin:'wing_dark',sura:'wing_fox',sham:'wing_azola'};
-
-function tr103WingId(cls,lkObj){
-  if(lkObj&&lkObj.wing)return lkObj.wing;
-  if(P&&P.look&&P.look.wing)return P.look.wing;
-  return TR103_DEF_WING[cls]||'wing_dragon';
-}
-
-function tr103LoadWing(id){
-  if(!id||id==='none'||TR103.wingAssets[id]||TR103.wingLoading.has(id)||typeof PACK98==='undefined'||!PACK98[id])return;
-  TR103.wingLoading.add(id);
-  obaGlb(id).then(g=>{if(g&&g.scene)TR103.wingAssets[id]=g;}).catch(()=>{}).finally(()=>TR103.wingLoading.delete(id));
-}
-
-function tr103SyncWing(R,st,dt){
-  if(!R||!R.root||!R.hero)return;
-  const isMe=(typeof P!=='undefined'&&P&&R===LIVE.get(P));
-  const wid=isMe?tr103WingId(P.cls,P.look):(st&&st.wing)||TR103_DEF_WING[R.cls]||'none';
-  if(wid==='none'||(st&&st.dead)){
-    if(R._wingGrp)R._wingGrp.visible=false;
-    return;
-  }
-  if(!TR103.wingAssets[wid]){tr103LoadWing(wid);return;}
-  if(R._wingId!==wid){
-    if(R._wingGrp&&R._wingGrp.parent)R._wingGrp.parent.remove(R._wingGrp);
-    R._wingGrp=null;R._wingMx=null;R._wingId=wid;
-    const asset=TR103.wingAssets[wid];
-    const grp=new THREE.Group();grp.name='TR103Wing';
-    const sc=SkeletonUtils.clone(asset.scene);
-    sc.updateMatrixWorld(true);
-    const box=new THREE.Box3(),p=new THREE.Vector3();
-    sc.traverse(o=>{
-      if(!o.isMesh)return;
-      o.castShadow=false;o.receiveShadow=false;o.frustumCulled=false;
-      if(o.material){
-        o.material=o.material.clone();
-        o.material.side=THREE.DoubleSide;
-        if(o.material.emissive&&o.material.emissiveIntensity===0){o.material.emissive.setHex(0x181410);o.material.emissiveIntensity=.35;}
-      }
-      if(o.skeleton)o.skeleton.update();
-      const pos=o.geometry&&o.geometry.attributes&&o.geometry.attributes.position;
-      if(pos){
-        const step=Math.max(1,Math.floor(pos.count/100));
-        for(let i=0;i<pos.count;i+=step){
-          if(o.isSkinnedMesh&&o.getVertexPosition)o.getVertexPosition(i,p);
-          else p.fromBufferAttribute(pos,i);
-          box.expandByPoint(p.applyMatrix4(o.matrixWorld));
-        }
-      }
-    });
-    const dx=Math.max(.05,box.max.x-box.min.x),dy=Math.max(.05,box.max.y-box.min.y),dz=Math.max(.05,box.max.z-box.min.z);
-    const span=Math.max(.2,dx,dy,dz);
-    const ctr=box.getCenter(p);
-    sc.position.sub(ctr);
-    const s=1.42/span;
-    const pivot=new THREE.Group();
-    pivot.add(sc);
-    pivot.scale.setScalar(s);
-    // R.root yerel eksenleri: +X = ileri (yüz), -X = sırt (arka), ±Z = sol-sağ (kanat açıklığı), +Y = yukarı!
-    // En geniş eksen mutlaka Z (sol-sağ), yükseklik Y (yukarı), kalınlık X (ön-arka) olacak şekilde hizala:
-    if(dy<dx&&dy<dz){
-      // Kanat yatay (Y kalınlık) geldiyse dik konuma getir
-      pivot.rotation.z=Math.PI/2;
-    }else if(dx>dz){
-      // Kanat açıklığı X'teyse Z'ye (sol-sağ) çevir
-      pivot.rotation.y=Math.PI/2;
-    }
-    grp.add(pivot);
-    // Tam sırt arkasına (-X), kürek kemiği hizasına (+Y), sol-sağ tam ortaya (Z=0) sabitle!
-    grp.position.set(-.28,1.28,0);
-    R.root.add(grp);
-    R._wingGrp=grp;
-    if(asset.animations&&asset.animations.length){
-      const mx=new THREE.AnimationMixer(sc);
-      const act=mx.clipAction(asset.animations[0]);
-      act.timeScale=.85;act.play();
-      R._wingMx=mx;
-    }
-  }
-  if(R._wingGrp){
-    R._wingGrp.visible=true;
-    R._wingGrp.position.set(-.28,(st&&st.mount)?1.34:1.28,0);
-    if(R._wingMx)R._wingMx.update(Math.min(.06,dt||.016));
-  }
-}
-
-// Triumph2 gerçek sınıf yetenek animasyonlarını (motion103.json) OBA.motion'a yükle
+// ---------------- 6. TRIUMPH2 SINIF YETENEK ANİMASYONLARI & ARCANE/PLECHITO SİLAHLARI ----------------
 async function tr103LoadMotion(){
   if(TR103.motionLoaded||typeof OBA==='undefined'||!OBA.motion)return;
   TR103.motionLoaded=true;
   try{
-    const a=await (await fetch('veri/oba/motion103.json?v=101040')).json();
+    const a=await (await fetch('veri/oba/motion103.json?v=101050')).json();
     const stride=1+4*a.bones.length;
     for(const [cls,set] of Object.entries(a.clips||{})){
       for(const sx of ['m','f']){
@@ -370,40 +436,7 @@ function tr103RegisterGear(){
   }
 }
 
-function tr103HookCharUI(){
-  if(typeof renderChar!=='function')return;
-  const oldRC=renderChar;
-  renderChar=function(){
-    const out=oldRC.apply(this,arguments);
-    try{
-      const el=document.getElementById('p-char');
-      const body=el&&(el.querySelector('.pb')||el);
-      if(body&&P&&!body.querySelector('.tr103-wings')){
-        if(!P.look)P.look={};
-        const cur=tr103WingId(P.cls,P.look);
-        const box=document.createElement('div');
-        box.className='tr103-wings';
-        box.style.cssText='margin-top:10px;padding:8px 10px;border:1px solid #6b5134;border-radius:6px;background:linear-gradient(180deg,#241a12,#140e0a);';
-        box.innerHTML='<div style="font:700 12px Cinzel,serif;color:#ffe2a0;letter-spacing:.04em;margin-bottom:6px">✦ KANAT GÖRÜNÜMÜ</div>'
-          +'<div style="display:flex;flex-wrap:wrap;gap:5px">'+TR103_WINGS.map(w=>
-            `<button type="button" data-wing103="${w.id}" style="padding:4px 8px;border-radius:4px;font:600 11px Alegreya Sans,sans-serif;cursor:pointer;border:1px solid ${cur===w.id?'#ffd97a':'#5a442c'};background:${cur===w.id?'linear-gradient(180deg,#4d361d,#2b1c0e)':'#1c140e'};color:${cur===w.id?'#fff3c8':w.col}">${w.name}</button>`
-          ).join('')+'</div>';
-        box.addEventListener('click',e=>{
-          const b=e.target.closest('[data-wing103]');if(!b||!P)return;
-          const wid=b.dataset.wing103;
-          P.look=P.look||{};P.look.wing=wid;
-          tr103LoadWing(wid);
-          try{save();}catch(_){}
-          renderChar();
-        });
-        body.appendChild(box);
-      }
-    }catch(e){}
-    return out;
-  };
-}
-
-// ---------------- 4. SİHİRLİ & IŞIKLI YETENEK VURUŞ EFEKTLERİ (%100 HAVUZLU) ----------------
+// ---------------- 7. SİHİRLİ & IŞIKLI YETENEK VURUŞ EFEKTLERİ (%100 HAVUZLU) ----------------
 function tr103SigilTex(){
   if(TR103.sigilTex)return TR103.sigilTex;
   const S=256,c=document.createElement('canvas');c.width=c.height=S;
@@ -418,17 +451,10 @@ function tr103SigilTex(){
   g.lineWidth=2.5;
   for(let k=0;k<2;k++){
     g.beginPath();
-    for(let i=0;i<=4;i++){
-      const a=i*Math.PI/2+k*Math.PI/4;
-      const x=cx+Math.cos(a)*95,y=cy+Math.sin(a)*95;
-      if(i===0)g.moveTo(x,y);else g.lineTo(x,y);
-    }
+    for(let i=0;i<=4;i++){const a=i*Math.PI/2+k*Math.PI/4;const x=cx+Math.cos(a)*95,y=cy+Math.sin(a)*95;if(i===0)g.moveTo(x,y);else g.lineTo(x,y);}
     g.stroke();
   }
-  for(let i=0;i<16;i++){
-    const a=i*TAU/16;
-    g.beginPath();g.moveTo(cx+Math.cos(a)*96,cy+Math.sin(a)*96);g.lineTo(cx+Math.cos(a)*114,cy+Math.sin(a)*114);g.stroke();
-  }
+  for(let i=0;i<16;i++){const a=i*TAU/16;g.beginPath();g.moveTo(cx+Math.cos(a)*96,cy+Math.sin(a)*96);g.lineTo(cx+Math.cos(a)*114,cy+Math.sin(a)*114);g.stroke();}
   const tx=new THREE.CanvasTexture(c);tx.needsUpdate=true;
   return TR103.sigilTex=tx;
 }
@@ -455,78 +481,25 @@ function tr103VfxInit(){
   const bGeo=new THREE.CylinderGeometry(.95,1.25,1,24,1,true);
   const aGeo=TR103.arcGeo=new THREE.RingGeometry(.55,1,24,1,-Math.PI*.48,Math.PI*.96);
   const dGeo=new THREE.SphereGeometry(1,18,12,0,TAU,0,Math.PI*.5);
-  for(let i=0;i<6;i++){
-    const m=new THREE.Mesh(sGeo,new THREE.MeshBasicMaterial({map:stex,color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));
-    m.rotation.x=-Math.PI/2;m.renderOrder=8;m.visible=false;SC.add(m);TR103.sigilPool.push(m);
-  }
-  for(let i=0;i<6;i++){
-    const m=new THREE.Mesh(bGeo,new THREE.MeshBasicMaterial({map:btex,color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));
-    m.renderOrder=8;m.visible=false;SC.add(m);TR103.beamPool.push(m);
-  }
-  for(let i=0;i<6;i++){
-    const m=new THREE.Mesh(aGeo,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));
-    m.rotation.x=-Math.PI/2;m.renderOrder=9;m.visible=false;SC.add(m);TR103.arcPool.push(m);
-  }
-  for(let i=0;i<4;i++){
-    const m=new THREE.Mesh(dGeo,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));
-    m.renderOrder=8;m.visible=false;SC.add(m);TR103.domePool.push(m);
-  }
+  for(let i=0;i<6;i++){const m=new THREE.Mesh(sGeo,new THREE.MeshBasicMaterial({map:stex,color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;m.renderOrder=8;m.visible=false;SC.add(m);TR103.sigilPool.push(m);}
+  for(let i=0;i<6;i++){const m=new THREE.Mesh(bGeo,new THREE.MeshBasicMaterial({map:btex,color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));m.renderOrder=8;m.visible=false;SC.add(m);TR103.beamPool.push(m);}
+  for(let i=0;i<6;i++){const m=new THREE.Mesh(aGeo,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;m.renderOrder=9;m.visible=false;SC.add(m);TR103.arcPool.push(m);}
+  for(let i=0;i<4;i++){const m=new THREE.Mesh(dGeo,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));m.renderOrder=8;m.visible=false;SC.add(m);TR103.domePool.push(m);}
 }
 
 function tr103SpawnMagic(cls,sk){
   if(!P||CFG.quality==='dusuk'||!inPlay())return;
   tr103VfxInit();
-  const pal={
-    war:['#ffae38','#ff5522','#fff2b8'],
-    nin:['#3ef2b0','#8c52ff','#d6fff0'],
-    sura:['#b252ff','#ff4878','#ebd0ff'],
-    sham:['#5ee2ff','#ffe066','#7bffb0']
-  }[cls]||['#ffd26b','#ff7a33','#ffffff'];
+  const pal={war:['#ffae38','#ff5522','#fff2b8'],nin:['#3ef2b0','#8c52ff','#d6fff0'],sura:['#b252ff','#ff4878','#ebd0ff'],sham:['#5ee2ff','#ffe066','#7bffb0']}[cls]||['#ffd26b','#ff7a33','#ffffff'];
   const c1=sk.col||pal[0],c2=pal[1];
   const x=P.x*U,z=P.y*U,y0=hW(P.x,P.y),f=P.face;
-
   const sg=TR103.sigilPool.pop();
-  if(sg){
-    sg.material.color.set(c1);sg.material.opacity=.92;sg.visible=true;
-    const rad=Math.max(2.8,Math.min(6.2,(sk.r||95)*U*1.15));
-    TR103.activeVfx.push({m:sg,pool:TR103.sigilPool,t:0,max:.95,upd(o,p){
-      const s=rad*(.35+.65*(1-Math.pow(1-p,3)));
-      sg.position.set(x,y0+.09,z);sg.scale.set(s,s,1);sg.rotation.z=p*2.6;
-      sg.material.opacity=(1-p*p)*.92;
-    }});
-  }
+  if(sg){sg.material.color.set(c1);sg.material.opacity=.92;sg.visible=true;const rad=Math.max(2.8,Math.min(6.2,(sk.r||95)*U*1.15));TR103.activeVfx.push({m:sg,pool:TR103.sigilPool,t:0,max:.95,upd(o,p){const s=rad*(.35+.65*(1-Math.pow(1-p,3)));sg.position.set(x,y0+.09,z);sg.scale.set(s,s,1);sg.rotation.z=p*2.6;sg.material.opacity=(1-p*p)*.92;}});}
   const bm=TR103.beamPool.pop();
-  if(bm){
-    bm.material.color.set(c2);bm.material.opacity=.85;bm.visible=true;
-    const hMax=sk.type==='buff'||sk.type==='heal'?4.8:3.6;
-    TR103.activeVfx.push({m:bm,pool:TR103.beamPool,t:0,max:.78,upd(o,p){
-      const e=1-Math.pow(1-p,2),r2=.75+e*1.55,hh=hMax*(.4+e*.6);
-      bm.position.set(x,y0+hh*.5,z);bm.scale.set(r2,hh,r2);bm.rotation.y=p*5.5;
-      bm.material.opacity=(1-p)*.82;
-    }});
-  }
+  if(bm){bm.material.color.set(c2);bm.material.opacity=.85;bm.visible=true;const hMax=sk.type==='buff'||sk.type==='heal'?4.8:3.6;TR103.activeVfx.push({m:bm,pool:TR103.beamPool,t:0,max:.78,upd(o,p){const e=1-Math.pow(1-p,2),r2=.75+e*1.55,hh=hMax*(.4+e*.6);bm.position.set(x,y0+hh*.5,z);bm.scale.set(r2,hh,r2);bm.rotation.y=p*5.5;bm.material.opacity=(1-p)*.82;}});}
   const ar=TR103.arcPool.pop();
-  if(ar){
-    ar.material.color.set(pal[2]);ar.material.opacity=.95;ar.visible=true;
-    const dist=Math.max(2.2,Math.min(5.8,(sk.r||90)*U));
-    TR103.activeVfx.push({m:ar,pool:TR103.arcPool,t:0,max:.48,upd(o,p){
-      const d=p*dist,s=1.2+p*2.6;
-      ar.position.set(x+Math.cos(f)*d,y0+1.1,z+Math.sin(f)*d);
-      ar.rotation.z=-f;ar.scale.set(s,s,1);
-      ar.material.opacity=(1-p)*.95;
-    }});
-  }
-  if(sk.type==='buff'||sk.type==='spin'||sk.type==='heal'||sk.type==='chain'){
-    const dm=TR103.domePool.pop();
-    if(dm){
-      dm.material.color.set(c1);dm.material.opacity=.36;dm.visible=true;
-      TR103.activeVfx.push({m:dm,pool:TR103.domePool,t:0,max:.65,upd(o,p){
-        const r3=.6+p*4.4;
-        dm.position.set(x,y0+.05,z);dm.scale.set(r3,r3*.75,r3);
-        dm.material.opacity=(1-p)*(1-p)*.38;
-      }});
-    }
-  }
+  if(ar){ar.material.color.set(pal[2]);ar.material.opacity=.95;ar.visible=true;const dist=Math.max(2.2,Math.min(5.8,(sk.r||90)*U));TR103.activeVfx.push({m:ar,pool:TR103.arcPool,t:0,max:.48,upd(o,p){const d=p*dist,s=1.2+p*2.6;ar.position.set(x+Math.cos(f)*d,y0+1.1,z+Math.sin(f)*d);ar.rotation.z=-f;ar.scale.set(s,s,1);ar.material.opacity=(1-p)*.95;}});}
+  if(sk.type==='buff'||sk.type==='spin'||sk.type==='heal'||sk.type==='chain'){const dm=TR103.domePool.pop();if(dm){dm.material.color.set(c1);dm.material.opacity=.36;dm.visible=true;TR103.activeVfx.push({m:dm,pool:TR103.domePool,t:0,max:.65,upd(o,p){const r3=.6+p*4.4;dm.position.set(x,y0+.05,z);dm.scale.set(r3,r3*.75,r3);dm.material.opacity=(1-p)*(1-p)*.38;}});}}
   if(typeof fx2Sparks==='function')fx2Sparks(P.x,P.y,pal[2],20,5.8,1.1);
   if(typeof fx2Flash==='function')fx2Flash(P.x,P.y,c1,2.8,1.2);
 }
@@ -534,8 +507,7 @@ function tr103SpawnMagic(cls,sk){
 function tr103TickVfx(dt){
   if(!TR103.activeVfx.length)return;
   for(let i=TR103.activeVfx.length-1;i>=0;i--){
-    const o=TR103.activeVfx[i];
-    o.t+=dt;const p=o.t/o.max;
+    const o=TR103.activeVfx[i];o.t+=dt;const p=o.t/o.max;
     if(p>=1){o.m.visible=false;o.pool.push(o.m);TR103.activeVfx.splice(i,1);}
     else o.upd(o,p);
   }
@@ -543,11 +515,21 @@ function tr103TickVfx(dt){
 
 // ---------------- BAĞLANTILAR (HOOKS) ----------------
 tr103RegisterGear();
-tr103HookCharUI();
 
-// Eski şehir çeşmesini kaldır (yerine tam ortaya çarpışmalı Triumph2 Lonca Sunağı gelir)
-if(typeof buildYonganFountain==='function'){
-  buildYonganFountain=function(){return;};
+// Eski şehir çeşmesini kaldır (tam ortaya Ötüken Kadim Anıt Heykeli gelir)
+if(typeof buildYonganFountain==='function'){buildYonganFountain=function(){return;};}
+
+// Anıt NPC diyalog penceresini bağla
+if(typeof renderNpc==='function'){
+  const oldRN=renderNpc;
+  renderNpc=function(){
+    if(typeof curNpc!=='undefined'&&curNpc&&curNpc.id==='anit'){
+      $('#npcTitle').textContent=curNpc.name;
+      $('#npcBody').innerHTML=anitHtml();
+      return;
+    }
+    return oldRN.apply(this,arguments);
+  };
 }
 
 // Pazar eski tezgahlarını takip et
@@ -562,16 +544,6 @@ if(typeof buildYonganFountain==='function'){
   }
 }
 
-// Animasyon döngüsüne kanat güncelleyici bağla
-{
-  const oldAH=animHuman;
-  animHuman=function(R,st,dt){
-    const r=oldAH.apply(this,arguments);
-    try{tr103SyncWing(R,st,dt);}catch(e){}
-    return r;
-  };
-}
-
 // Yetenek kullanımında sihirli ışıklı efektleri tetikle
 {
   const oldSk2=typeof sk2Fx==='function'?sk2Fx:null;
@@ -584,8 +556,9 @@ if(typeof buildYonganFountain==='function'){
   }
 }
 
-// Dünya, canavar ve Triumph2 yetenek animasyon paketlerini yükle
+// Dünya, canavar, Triumph2 animasyon, başlangıç rehberi ve HD grafik güncelleyici
 {
+  let guideT=0;
   const oldLf=lfTick;
   lfTick=function(env){
     oldLf.apply(this,arguments);
@@ -597,9 +570,11 @@ if(typeof buildYonganFountain==='function'){
         TR103._mobsStarted=true;
         tr103LoadMobs();
         tr103LoadMotion();
-        tr103LoadWing(tr103WingId(P.cls,P.look));
         tr103VfxInit();
+        setTimeout(tr103UpgradeGfx,1200);
       }
+      guideT+=dt;
+      if(guideT>=.6){guideT=0;try{tr103UpdateGuide();}catch(e){}}
     }
   };
 }

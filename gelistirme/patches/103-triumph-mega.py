@@ -1,4 +1,4 @@
-# 10.103.0 -> 10.104.0: Triumph2 Mega Entegrasyon + Gerçek Sınıf Yetenek Animasyonları
+# 10.104.0 -> 10.105.0: Büyük orantılı evler, tam oturan köprüler, Ötüken Anıtı & Bağış, zırhsız başlangıç, kanat kaldırıldı, HD grafik
 for x103, y103 in [
     (
         "\nboot();\n})();",
@@ -15,6 +15,30 @@ for x103, y103 in [
     (
         " const clips=OBA.motion[R.hc.oba];const clip=(kitKind95(R._wsub)==='big'&&id<3&&clips?.['big'+id])||clips?.['hit'+id];if(!clip)return w;\n",
         " const clips=OBA.motion[R.hc.oba];const clip=(t.anim&&clips?.['sk_'+t.anim.k])||(kitKind95(R._wsub)==='big'&&id<3&&clips?.['big'+id])||clips?.['hit'+id];if(!clip)return w;\n",
+    ),
+    # 1) Eski + yeni tüm köy/şehir evlerini orantılı büyüt (~%22 daha heybetli, aşırı değil)
+    (
+        " const w=(H.W+2.35)*1.06,d=Math.min(H.D+2.1,Math.max(H.D*.9,w*a.dim.z/a.dim.x));\n const height=BI98.height*clamp(w*a.dim.y/a.dim.x*1.43,type==='han'||type==='konak'?7.65:type==='ahir'?4.9:5.75,9.8);\n",
+        " const w=(H.W+3.05)*1.24,d=Math.min(H.D+3.5,Math.max(H.D*1.12,w*a.dim.z/a.dim.x));\n const height=BI98.height*clamp(w*a.dim.y/a.dim.x*1.48,type==='han'||type==='konak'?9.2:type==='ahir'?5.9:7.1,11.8);\n",
+    ),
+    # 2) Köprülerin kıyıya tam oturması (uç uzatma + zemin hizalama + taş kıyı kaidesi)
+    (
+        " const mid=(c.hA+c.hB)/2+.1-sy*(p[48]+p[0])/2;\n const tr=new THREE.Matrix4().makeRotationY(-Math.atan2(c.uy,c.ux));\n tr.multiply(new THREE.Matrix4().set(c.Ld/(dim.x*.962),0,0,0,slope,sy,0,0,0,0,1.13*c.W/dim.z,0,0,0,0,1));\n",
+        " const mid=(c.hA+c.hB)/2-.06-sy*(p[48]+p[0])/2;\n const tr=new THREE.Matrix4().makeRotationY(-Math.atan2(c.uy,c.ux));\n tr.multiply(new THREE.Matrix4().set((c.Ld+1.35)/(dim.x*.962),0,0,0,slope,sy,0,0,0,0,1.18*c.W/dim.z,0,0,0,0,1));\n",
+    ),
+    # 3) Yeni karakter zırhsız + 2.500 Yang + başlangıç rehberi ile başlar
+    (
+        "  P={name,cls,lvl:1,exp:0,str:c.st.str,dex:c.st.dex,vit:c.st.vit,int:c.st.int,statPts:0,skillPts:3,skills:[0,0,0,0],gold:800,",
+        "  P={name,cls,lvl:1,exp:0,str:c.st.str,dex:c.st.dex,vit:c.st.vit,int:c.st.int,statPts:0,skillPts:3,skills:[0,0,0,0],gold:2500,starterGuide:1,anitBagis:0,",
+    ),
+    (
+        "  P.eq.weapon=mkItem(c.start,{nsock:3});P.eq.armor=mkItem('armor0',{nsock:3});",
+        "  P.eq.weapon=mkItem(c.start,{nsock:3});P.eq.armor=null;",
+    ),
+    # 4) Anıt bağışı & başlangıç rehberi kayıtlarda saklansın
+    (
+        "'seen','story','daily','look'",
+        "'seen','story','daily','look','anitBagis','anitBuffUntil','starterGuide'",
     ),
 ]:
     if s.count(x103) != 1:
