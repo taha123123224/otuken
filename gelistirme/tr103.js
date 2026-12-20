@@ -94,9 +94,13 @@ function tr103BuildMonument(){
   if(DAG96.assets.n_dragonst){
     tr103Place('n_dragonst',mx,mz,3.1,0,1.76,18,0);
   }
-  tr103Block(mx,mz,3.0);
+  tr103Block(mx,mz,2.8);
   LIGHTSRC.push({x:mx,y:my+4.8,z:mz,c:0xffc864,i:2.2,night:1});
-  // Etkileşimli Anıt NPC noktası ekle (insan modeli çizilmez, sadece tıklama/E ile Anıt Paneli açılır)
+  // Eğer oyuncu (eski kayıt dahil) anıtın içinde doğduysa hemen önüne al!
+  if(typeof P!=='undefined'&&P&&Math.hypot(P.x/T-mx,P.y/T-mz)<3.8){
+    P.x=mx*T;P.y=(mz+4.8)*T;
+  }
+  // Etkileşimli Anıt NPC noktası ekle (insan modeli gizli, sadece tıklama/E ile Anıt Paneli açılır)
   if(typeof NPCS!=='undefined'&&!NPCS.some(n=>n.id==='anit')){
     NPCS.push({id:'anit',name:'Ötüken Kadim Anıtı',x:mx*T,y:(mz+3.3)*T,body:'#8a6620',trim:'#ffe28a',skin:'#d8c29d',hair:'#332418',hs:'short',anit:1});
   }
@@ -630,8 +634,29 @@ if(typeof renderNpc==='function'){
 if(typeof buildHuman==='function'){
   const oldBH106=buildHuman;
   buildHuman=function(o){
-    if(o&&o.npcRole==='anit'){const g=new THREE.Group();g.visible=false;return {root:g};}
-    return oldBH106.apply(this,arguments);
+    const r=oldBH106.apply(this,arguments);
+    if(o&&o.npcRole==='anit'&&r&&r.root){r.root.visible=false;r._tr103Anit=1;}
+    return r;
+  };
+}
+if(typeof animHuman==='function'){
+  const oldAH107=animHuman;
+  animHuman=function(R,st,dt){
+    if(R&&R._tr103Anit){if(R.root)R.root.visible=false;return;}
+    return oldAH107.apply(this,arguments);
+  };
+}
+
+// Yükleme ekranında (oyuna girmeden önce!) anıt ve yapıları önceden yükle ki ilk kareden hazır görünsün
+if(typeof buildWorldProps==='function'){
+  const oldBWP107=buildWorldProps;
+  buildWorldProps=function(){
+    const res=oldBWP107.apply(this,arguments);
+    try{
+      if(!TR103.worldLoaded&&!TR103.worldLoading&&typeof DAG96!=='undefined')tr103LoadWorld();
+      tr103LoadMotion();
+    }catch(e){}
+    return res;
   };
 }
 
@@ -668,6 +693,8 @@ if(typeof buildHuman==='function'){
     const dt=Math.min(.06,FRAMEDT||.016);
     tr103TickVfx(dt);
     if(state==='play'&&P){
+      // Eski kayıtlarda oyuncu anıtın içinde kaldıysa anında önüne çıkar
+      if(Math.hypot(P.x/T-VCX,P.y/T-(VCY-1.6))<3.3&&!P.dead){P.x=VCX*T;P.y=(VCY+3.4)*T;}
       if(!TR103.worldLoaded&&!TR103.worldLoading&&typeof DAG96!=='undefined')tr103LoadWorld();
       if(!TR103._mobsStarted){
         TR103._mobsStarted=true;

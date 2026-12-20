@@ -50,6 +50,10 @@ for x103, y103 in [
         "function useSkill(i){\n  if(P.dead||state!=='play'||paused)return;",
         "function useSkill(i){\n  if(P.dead||state!=='play'||paused)return;if(P.mounted)dismount();",
     ),
+    (
+        "x:VCX*T+20,y:(VCY+1.6)*T",
+        "x:VCX*T,y:(VCY+4.2)*T",
+    ),
 ]:
     if s.count(x103) != 1:
         raise ValueError("103-triumph-mega.py patch mismatch: " + x103[:80])
