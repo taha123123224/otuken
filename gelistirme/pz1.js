@@ -3,7 +3,7 @@
 // tüccarlar (Bakkal, Silahçı, Kütüphaneci, Balıkçı) ve Pazar Kâhyası. Oyuncular meydanda kendi tezgâhlarını açar:
 // çantalarından eşya seçip fiyat koyarlar; aynı kanaldaki oyuncular tezgâhı açıp satın alır (eşya ve Yang doğrudan el değiştirir).
 // Satıcı çevrimiçi ve meydanda kalmalıdır; meydandan çıkınca tezgâh kapanır.
-const PZR={x:0,y:0,r:34,ok:false};
+const PZR={x:0,y:0,r:42,ok:false};
 const PZ={open:false,title:'',items:[],view:null,at:null,others:new Map(),reg:null,meshes:new Map(),me:null};
 SHOPS.pz={n:'Pazar Kâhyası',items:()=>[]};
 function pzSite(){const S=(MW/2)/440,r=PZR.r,cand=[];
@@ -24,13 +24,16 @@ function pzGen(){const s=pzSite();if(!s){console.warn('pazar: yer yok');return;}
   const blk=(x,y)=>{const i=Math.floor(y)*MW+Math.floor(x);solid[i]=7;};
   // köşk
   for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)blk(cx+dx,cy+dy);
-  PZR.pav=[];for(let k=0;k<4;k++){const a=k/4*TAU+Math.PI/4,x=cx+Math.cos(a)*14,y=cy+Math.sin(a)*14;PZR.pav.push({x,y});for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)blk(x+dx,y+dy);}
-  // tezgâhlar: 10 tane, merkeze bakar
-  PZR.stalls=[];const roles=[['shop','Bakkal Börü'],['arms','Silahçı Temir'],['books','Kitapçı Bilge Ata'],['fish','Balıkçı Yula'],[null],[null],['shop','Baharatçı Ayaz'],[null],['arms','Zırhçı Kutlu'],[null]];
-  const RINGS=[[9.5,8,.2],[20,16,.1],[28.5,24,.05]];let ri=0;
-  for(const [R0,N,off] of RINGS)for(let k=0;k<N;k++){const a=k/N*TAU+off+.39,x=cx+Math.cos(a)*R0,y=cy+Math.sin(a)*R0;if(ground[Math.floor(y)*MW+Math.floor(x)]===1&&R0>12)continue;
-    const role=R0<12?roles[k%roles.length]:[null];PZR.stalls.push({x,y,a,role:role[0]});blk(x,y);blk(x+Math.cos(a+Math.PI/2)*.9,y+Math.sin(a+Math.PI/2)*.9);blk(x-Math.cos(a+Math.PI/2)*.9,y-Math.sin(a+Math.PI/2)*.9);
-    if(role[0]){const nx=x-Math.cos(a)*1.6,ny=y-Math.sin(a)*1.6;NPCS.push({id:role[0],name:role[1],x:nx*T,y:ny*T,body:['#7a2a1e','#2a4a6a','#4a3a6a','#3a5a6a','#6a4a1e'][ri++%5],trim:'#e0b060',skin:'#c99570',hair:'#2a1a10',hs:'short',pz:1});}}
+  PZR.pav=[];for(let k=0;k<4;k++){const a=k/4*TAU+Math.PI/4,x=cx+Math.cos(a)*22.5,y=cy+Math.sin(a)*22.5;PZR.pav.push({x,y});for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)blk(x+dx,y+dy);}
+  // tezgâhlar: 2 ferah, simetrik halka (4 ana kapı caddesi %100 açık!)
+  PZR.stalls=[];const roles=[['shop','Bakkal Börü'],['arms','Silahçı Temir'],['books','Kitapçı Bilge Ata'],['fish','Balıkçı Yula'],['shop','Baharatçı Ayaz'],['arms','Zırhçı Kutlu'],[null],[null]];
+  const RINGS=[[13.5,8,0],[30.5,12,0]];let ri=0;
+  for(const [R0,N,off] of RINGS)for(let k=0;k<N;k++){const a=k/N*TAU+off+.39,x=cx+Math.cos(a)*R0,y=cy+Math.sin(a)*R0;
+    // 4 ana kapı eksenini (0, 90, 180, 270 derece) asla kapatma
+    if([0,Math.PI/2,Math.PI,-Math.PI/2].some(ga=>Math.abs(angDiff(a,ga))<.24))continue;
+    if(ground[Math.floor(y)*MW+Math.floor(x)]===1&&R0>15)continue;
+    const role=R0<16?roles[k%roles.length]:[null];PZR.stalls.push({x,y,a,role:role[0]});blk(x,y);blk(x+Math.cos(a+Math.PI/2)*.9,y+Math.sin(a+Math.PI/2)*.9);blk(x-Math.cos(a+Math.PI/2)*.9,y-Math.sin(a+Math.PI/2)*.9);
+    if(role[0]){const nx=x-Math.cos(a)*1.7,ny=y-Math.sin(a)*1.7;NPCS.push({id:role[0],name:role[1],x:nx*T,y:ny*T,body:['#7a2a1e','#2a4a6a','#4a3a6a','#3a5a6a','#6a4a1e'][ri++%5],trim:'#e0b060',skin:'#c99570',hair:'#2a1a10',hs:'short',pz:1});}}
   NPCS.push({id:'pz',name:'Pazar Kâhyası',x:(cx+.5)*T,y:(cy+4.2)*T,body:'#8a1f1a',trim:'#f0c860',skin:'#c99570',hair:'#d8d0c0',hs:'short',pz:1});
   // 4 ana yön kapısı (düzgün, çakışmasız) ve aralarındaki kesintisiz taş sur halkası
   PZR.gates=[0,Math.PI/2,Math.PI,-Math.PI/2];

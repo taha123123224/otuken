@@ -1,40 +1,71 @@
-// ================= TR103 v10.103.0: Triumph2 Mega Entegrasyon =================
-// 1) Yapı, Pazar & Bölge (ikashop, privateshop, guild, sandworks, npc statues, zone landmarks)
-// 2) Bölgesel Canavarlar & Dünya Bossları (monster, monster2, season1, season2)
-// 3) Animasyonlu 3B Kanatlar (item/wing) & Arcane/Plechito Silahları (item/weapon)
-// 4) Sihirli & Işıklı Yetenek Vuruş Efektleri (%100 havuzlu, sıfır takılma)
+// ================= TR103 v10.104.0: Triumph2 Mega Entegrasyon (Düzenli, Çarpışmalı, Doğru Hizalı) =================
 const TR103={
-  worldLoaded:false,worldLoading:false,
+  worldLoaded:false,worldLoading:false,motionLoaded:false,
   mobAssets:{},mobLoading:new Set(),
   wingAssets:{},wingLoading:new Set(),
   vfxReady:false,sigilTex:null,beamTex:null,arcGeo:null,
   sigilPool:[],beamPool:[],arcPool:[],domePool:[],activeVfx:[]
 };
 
-// ---------------- 1. YAPI, PAZAR & BÖLGE YERLEŞİMİ ----------------
-function tr103Place(key,x,z,width,yaw,yOff=0,regDist=12){
+// ---------------- 1. ÇARPIŞMALI YAPI & BÖLGE YERLEŞİMİ ----------------
+function tr103Block(cx,cz,rad){
+  const r=Math.max(1,Math.ceil(rad));
+  for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){
+    if(Math.hypot(dx,dy)>rad)continue;
+    const tx=Math.floor(cx+dx),tz=Math.floor(cz+dy);
+    if(tx<2||tz<2||tx>=MW-2||tz>=MH-2)continue;
+    const ii=tz*MW+tx;
+    if(ground[ii]!==1&&!BRG[ii])solid[ii]=7;
+  }
+}
+
+function tr103Place(key,x,z,width,yaw,yOff=0,regDist=12,blockRad=0){
   const a=DAG96.assets[key];if(!a)return null;
   const g=dagPlace96(key,x,hAt(x,z)+yOff,z,width,yaw);
   if(g){
     if(typeof PROPS!=='undefined')PROPS.push(g);
     if(typeof pfRegGroup==='function')pfRegGroup(g,regDist);
+    if(blockRad>0)tr103Block(x,z,blockRad);
   }
   return g;
 }
 
-function tr103SpotNear(cx,cz,rMin,rMax,seed,minNpc=4.5,minHouse=6.5,placed=[]){
-  for(let t=0;t<90;t++){
-    const a=((seed*1.618+t*.47)%1)*TAU;
-    const rad=rMin+(rMax-rMin)*hash(seed+t*13,BMAP*31+7);
+// Şehir DIŞINDA, yollardan, kapılardan, pazardan, NPC ve evlerden %100 uzak açık arazi bul
+function tr103OuterSpot(cx,cz,rMin,rMax,seed,clearance=5,placed=[]){
+  for(let t=0;t<140;t++){
+    const a=((seed*1.61803+t*.37)%1)*TAU;
+    const rad=rMin+(rMax-rMin)*hash(seed+t*17,BMAP*41+13);
     const x=cx+Math.cos(a)*rad,z=cz+Math.sin(a)*rad;
-    if(x<8||z<8||x>MW-8||z>MH-8)continue;
-    const i=Math.floor(z)*MW+Math.floor(x);
-    if(solid[i]||BRG[i]||ground[i]===3||ground[i]===4||ground[i]===1)continue;
-    if(typeof k97Open==='function'&&!k97Open(x,z))continue;
-    if(typeof NPCS!=='undefined'&&NPCS.some(n=>Math.hypot(n.x/T-x,n.y/T-z)<minNpc))continue;
-    if(typeof houses!=='undefined'&&houses.some(h=>Math.hypot(h.x-x,h.y-z)<minHouse))continue;
-    if(typeof WL!=='undefined'&&WL.gates&&WL.gates.some(g=>Math.hypot((g.x||0)-x,(g.y||0)-z)<7))continue;
-    if(placed.some(p=>Math.hypot(p[0]-x,p[1]-z)<6.5))continue;
+    if(x<14||z<14||x>MW-14||z>MH-14)continue;
+    // Çevresindeki 5 karelik alanda yol, su, köprü, duvar veya zindan olmamalı!
+    let ok=true;
+    for(let dy=-clearance;dy<=clearance&&ok;dy+=1)for(let dx=-clearance;dx<=clearance;dx+=1){
+      const tx=Math.floor(x+dx),tz=Math.floor(z+dy),ii=tz*MW+tx;
+      if(solid[ii]||BRG[ii]||ground[ii]===1||ground[ii]===2||ground[ii]===3||ground[ii]===4){ok=false;break;}
+      if(typeof DGZ==='function'&&DGZ(ZT[ii])){ok=false;break;}
+    }
+    if(!ok)continue;
+    // Şehir surları, Büyük Pazar, kapılar, NPC'ler, evler, dağ geçitleri ve diğer dekorlardan uzak dur
+    if(typeof WL!=='undefined'&&WL.rings&&WL.rings.some(r=>Math.hypot(r.x-x,r.y-z)<r.r+12))continue;
+    if(typeof PZR!=='undefined'&&PZR.ok&&Math.hypot(PZR.x-x,PZR.y-z)<PZR.r+14)continue;
+    if(typeof NPCS!=='undefined'&&NPCS.some(n=>Math.hypot(n.x/T-x,n.y/T-z)<10))continue;
+    if(typeof houses!=='undefined'&&houses.some(h=>Math.hypot(h.x-x,h.y-z)<12))continue;
+    if(typeof BOSS_AT!=='undefined'&&Object.values(BOSS_AT).some(b=>Math.hypot(b[0]-x,b[1]-z)<16))continue;
+    if(typeof DAG96!=='undefined'&&DAG96.routes){
+      let nearRoute=false;
+      for(const rt of DAG96.routes){
+        for(let s=0;s<=rt.L;s+=8){
+          const [rx,rz]=rt.point(s);
+          if(Math.hypot(rx-x,rz-z)<12){nearRoute=true;break;}
+        }
+        if(nearRoute)break;
+      }
+      if(nearRoute)continue;
+    }
+    if(placed.some(p=>Math.hypot(p[0]-x,p[1]-z)<16))continue;
+    // Zemin eğimi düz olmalı (tepe/uçurum üstüne koyma)
+    const h0=hAt(x,z);
+    if(Math.abs(hAt(x+3,z)-h0)>.55||Math.abs(hAt(x-3,z)-h0)>.55||Math.abs(hAt(x,z+3)-h0)>.55||Math.abs(hAt(x,z-3)-h0)>.55)continue;
     placed.push([x,z]);
     return [x,z,Math.atan2(cx-x,cz-z)];
   }
@@ -45,106 +76,66 @@ async function tr103LoadWorld(){
   if(TR103.worldLoaded||TR103.worldLoading||typeof PACK98==='undefined'||!SC)return;
   TR103.worldLoading=true;
   try{
-    const keysA=['ikashop_stall','ikashop_auc','pshop1','pshop2','pshop3','pshop4','g_forge','g_work','g_altar','g_train','g_sym','sand_deco'];
+    const keysA=['ikashop_stall','pshop1','pshop2','pshop3','pshop4','g_forge','g_work','g_altar','g_train','g_sym'];
     const keysB=['n_goldstatue','n_haetae','n_dragonst','n_flag_a','n_flag_b','n_flag_c','n_mailbox','z_lion','z_lantern','z_tent_e1','z_tent_war','z_devil_pil','z_house_a','z_house_c'];
     const low=CFG.quality==='dusuk';
-    const want=low?['ikashop_stall','pshop1','pshop2','g_altar','n_goldstatue','n_flag_a','z_lion']:keysA.concat(keysB);
+    const want=low?['ikashop_stall','pshop1','pshop2','g_altar','n_flag_a']:keysA.concat(keysB);
     await Promise.allSettled(want.map(k=>PACK98[k]?obaGlb(k).then(g=>{if(g&&g.scene)worldAsset96(k,g.scene);}):null));
     CACHE98.delete('yapi103_a');CACHE98.delete('yapi103_b');
 
-    // A) BÜYÜK PAZAR: ikashop + privateshop_1..4 tezgahları + heykeller + bayraklar + posta kutusu
+    // A) ŞEHİR MEYDANI MERKEZİ: Eski çeşme kaldırıldı -> Tam ortaya tek, şık ve çarpışmalı Lonca Sunağı / Anıtı!
+    if(DAG96.assets.g_altar){
+      tr103Place('g_altar',VCX,VCY-1.6,5.2,0,-.08,16,2.6);
+      LIGHTSRC.push({x:VCX,y:hAt(VCX,VCY-1.6)+4.2,z:VCY-1.6,c:0xffc66e,i:1.8,night:1});
+    }
+
+    // B) BÜYÜK PAZAR: Ferah 2 halkalı düzen + doğru ölçekli Triumph2 tezgahları + kapı yanı bayrakları
     if(typeof PZR!=='undefined'&&PZR.ok){
       const cx=PZR.x,cy=PZR.y,r=PZR.r;
       const stallKeys=['ikashop_stall','pshop1','pshop2','pshop3','pshop4'].filter(k=>DAG96.assets[k]);
       if(stallKeys.length&&PZR.stalls){
-        // Mevcut ahşap tezgahları gerçek Triumph2 pazar tezgahlarıyla değiştir
         if(PZR._oldStalls)for(const m of PZR._oldStalls)m.visible=false;
         PZR.stalls.forEach((s,k)=>{
           const sk=stallKeys[k%stallKeys.length];
-          tr103Place(sk,s.x,s.y,sk==='ikashop_stall'?2.9:2.5,-s.a+Math.PI,-.05,8);
+          tr103Place(sk,s.x,s.y,sk==='ikashop_stall'?2.35:2.05,-s.a+Math.PI,-.05,8,1.1);
         });
       }
-      // Merkez köşk çevresine müzayede süsü, altın heykel, Haetae muhafızları ve posta kutusu
-      if(DAG96.assets.ikashop_auc)tr103Place('ikashop_auc',cx,cy+4.9,1.8,0,-.04,10);
-      if(DAG96.assets.n_mailbox)tr103Place('n_mailbox',cx+2.4,cy+4.2,1.15,-.4,-.04,10);
-      for(const sgn of [-1,1]){
-        if(DAG96.assets.n_haetae)tr103Place('n_haetae',cx+sgn*4.6,cy+4.6,1.9,sgn>0?-.4:.4,-.05,10);
-      }
-      // 4 kapının iki yanına imparatorluk bayrakları (kapı geçidini asla kapatmaz)
+      if(DAG96.assets.n_mailbox)tr103Place('n_mailbox',cx+3.6,cy+4.0,1.05,-.4,-.04,10,.6);
       const fKeys=['n_flag_a','n_flag_b','n_flag_c'].filter(k=>DAG96.assets[k]);
       if(fKeys.length&&PZR.gates){
         PZR.gates.forEach((ga,gi)=>{
           const fk=fKeys[(gi+BMAP)%fKeys.length];
           for(const sgn of [-1,1]){
-            const ang=ga+sgn*(4.6/(r+.6));
-            tr103Place(fk,cx+Math.cos(ang)*(r-1.8),cy+Math.sin(ang)*(r-1.8),1.3,-ga+Math.PI,-.06,10);
+            const ang=ga+sgn*(4.8/(r+.6));
+            tr103Place(fk,cx+Math.cos(ang)*(r-1.6),cy+Math.sin(ang)*(r-1.6),1.25,-ga+Math.PI,-.06,10,.5);
           }
         });
       }
     }
 
-    // B) ŞEHİR MEYDANI & LONCA YAPILARI (WL.rings)
+    // C) ŞEHİR DIŞI & HARİTA ÇEVRESİ DEKORLARI (Şehir içine tek bir büyük dekor konmaz, tüm yollar %100 açık!)
     if(typeof WL!=='undefined'&&WL.rings&&WL.rings.length){
       const placed=[];
       const r0=WL.rings[0];
-      const guildSet=[
-        ['g_forge',5.4],['g_work',6.4],['g_altar',5.2],['g_train',6.8],
-        ['n_goldstatue',2.8],['n_dragonst',2.4],['g_sym',1.7],['sand_deco',2.8]
+      const outerProps=[
+        ['g_work',6.4,3.1],
+        ['g_forge',5.2,2.5],
+        ['g_train',6.6,3.1],
+        ['n_goldstatue',2.8,1.4],
+        ['n_dragonst',2.6,1.4],
+        ['g_sym',1.7,.9],
+        [BMAP<=2?'z_tent_e1':BMAP===3?'z_tent_war':'z_devil_pil',4.8,2.3],
+        [BMAP===1?'z_house_a':BMAP===3?'z_house_c':'z_lion',5.0,2.4],
+        ['z_lion',2.5,1.3],
+        [BMAP<=3?'z_tent_e1':'z_devil_pil',4.6,2.2]
       ];
-      guildSet.forEach(([k,w],idx)=>{
+      outerProps.forEach(([k,w,brad],idx)=>{
         if(!DAG96.assets[k])return;
-        const sp=tr103SpotNear(r0.x,r0.y,Math.max(9,r0.r*.42),Math.max(15,r0.r*.82),100+idx*17,4.5,6.2,placed);
-        if(sp)tr103Place(k,sp[0],sp[1],w,sp[2],-.08,14);
+        const sp=tr103OuterSpot(r0.x,r0.y,r0.r+16,r0.r+56,120+idx*23,5,placed);
+        if(sp)tr103Place(k,sp[0],sp[1],w,sp[2],-.1,16,brad);
       });
-      // Kapı girişlerine taş fenerler ve imparatorluk bayrakları
-      if(WL.gates&&DAG96.assets.z_lantern){
-        WL.gates.forEach((g,gi)=>{
-          if(!g.big)return;
-          const ang=g.a||0,rad=r0.r-2.2;
-          for(const sgn of [-1,1]){
-            const a2=ang+sgn*(4.2/Math.max(10,r0.r));
-            const lx=r0.x+Math.cos(a2)*rad,lz=r0.y+Math.sin(a2)*rad;
-            tr103Place('z_lantern',lx,lz,1.25,-ang,-.05,10);
-            if(gi<2)LIGHTSRC.push({x:lx,y:hAt(lx,lz)+2.4,z:lz,c:0xffb258,i:1.25,night:1});
-          }
-        });
-      }
-      // İkinci kasaba / köy halkalarına bölgesel yapılar ve lonca sembolü
-      for(let ri=1;ri<WL.rings.length;ri++){
-        const rr=WL.rings[ri];
-        const k1=BMAP===1?'z_house_a':BMAP===3?'z_house_c':BMAP===4?'g_altar':'g_forge';
-        if(DAG96.assets[k1]){
-          const sp=tr103SpotNear(rr.x,rr.y,Math.max(7,rr.r*.45),Math.max(12,rr.r*.8),300+ri*29,4.5,6,placed);
-          if(sp)tr103Place(k1,sp[0],sp[1],5.2,sp[2],-.08,14);
-        }
-        if(DAG96.assets.n_flag_b){
-          const sp=tr103SpotNear(rr.x,rr.y,6,11,420+ri*19,4,5,placed);
-          if(sp)tr103Place('n_flag_b',sp[0],sp[1],1.3,sp[2],-.06,12);
-        }
-      }
     }
 
-    // C) BÖLGESEL GEÇİT & ÇEVRE YAPILARI (BMAP 1..5)
-    if(typeof DAG96!=='undefined'&&DAG96.routes){
-      const campKey=BMAP<=2?'z_tent_e1':BMAP===3?'z_tent_war':BMAP>=4?'z_devil_pil':'z_tent_e1';
-      DAG96.routes.forEach((rt,idx)=>{
-        if(DAG96.assets.z_lion){
-          const [px,pz]=rt.point(11);
-          for(const sgn of [-1,1]){
-            const lx=px-sgn*rt.dz*4.8,lz=pz+sgn*rt.dx*4.8;
-            if(!BRG[(lz|0)*MW+(lx|0)]&&ground[(lz|0)*MW+(lx|0)]!==3)
-              tr103Place('z_lion',lx,lz,2.3,Math.atan2(rt.dx,rt.dz)+sgn*Math.PI/2,-.12,12);
-          }
-        }
-        if(DAG96.assets[campKey]){
-          const [cx,cz]=rt.point(rt.L*.45,rt.side*11);
-          const ii=(cz|0)*MW+(cx|0);
-          if(cx>10&&cz>10&&cx<MW-10&&cz<MH-10&&!solid[ii]&&!BRG[ii]&&ground[ii]!==3&&ground[ii]!==4){
-            tr103Place(campKey,cx,cz,campKey==='z_devil_pil'?3.2:4.6,idx*1.1,-.1,14);
-          }
-        }
-      });
-    }
     TR103.worldLoaded=true;
   }catch(e){console.warn('tr103World',e);}finally{TR103.worldLoading=false;}
 }
@@ -175,9 +166,7 @@ function tr103LoadMobs(){
     if(TR103.mobAssets[k]||TR103.mobLoading.has(k)||!PACK98[k])continue;
     TR103.mobLoading.add(k);
     packs.add(PACK98[k][0]);
-    obaGlb(k).then(g=>{
-      if(g&&g.scene)TR103.mobAssets[k]=g;
-    }).catch(()=>{}).finally(()=>TR103.mobLoading.delete(k));
+    obaGlb(k).then(g=>{if(g&&g.scene)TR103.mobAssets[k]=g;}).catch(()=>{}).finally(()=>TR103.mobLoading.delete(k));
   }
   setTimeout(()=>{for(const p of packs)CACHE98.delete(p);},25000);
 }
@@ -216,7 +205,7 @@ function tr103BuildMob(asset,hTarget){
 
 function syncMob103(m,dead){
   if(!m||m.metin||!m.type)return false;
-  if(typeof DGZ==='function'&&DGZ(zoneW(m.x,m.y)))return false; // Zindanlar 100/101 sisteminde kalır
+  if(typeof DGZ==='function'&&DGZ(zoneW(m.x,m.y)))return false;
   const spec=TR103_MOB_MAP[m.type];if(!spec)return false;
   const [key,hTarget]=spec;
   const asset=TR103.mobAssets[key];
@@ -245,7 +234,7 @@ function syncMob103(m,dead){
   return true;
 }
 
-// ---------------- 3. ANİMASYONLU 3B KANATLAR & ARCANE/PLECHITO SİLAHLARI ----------------
+// ---------------- 3. ANİMASYONLU 3B KANATLAR (TAM SIRT ORTASI) & ARCANE/PLECHITO SİLAHLARI ----------------
 const TR103_WINGS=[
   {id:'wing_dragon',name:'Ejderha Krallığı',col:'#ffae42'},
   {id:'wing_frost', name:'Buzul Kristal',   col:'#7ae6ff'},
@@ -266,9 +255,7 @@ function tr103WingId(cls,lkObj){
 function tr103LoadWing(id){
   if(!id||id==='none'||TR103.wingAssets[id]||TR103.wingLoading.has(id)||typeof PACK98==='undefined'||!PACK98[id])return;
   TR103.wingLoading.add(id);
-  obaGlb(id).then(g=>{
-    if(g&&g.scene)TR103.wingAssets[id]=g;
-  }).catch(()=>{}).finally(()=>TR103.wingLoading.delete(id));
+  obaGlb(id).then(g=>{if(g&&g.scene)TR103.wingAssets[id]=g;}).catch(()=>{}).finally(()=>TR103.wingLoading.delete(id));
 }
 
 function tr103SyncWing(R,st,dt){
@@ -307,18 +294,26 @@ function tr103SyncWing(R,st,dt){
         }
       }
     });
-    const dx=Math.max(.1,box.max.x-box.min.x),dy=Math.max(.1,box.max.y-box.min.y),dz=Math.max(.1,box.max.z-box.min.z);
+    const dx=Math.max(.05,box.max.x-box.min.x),dy=Math.max(.05,box.max.y-box.min.y),dz=Math.max(.05,box.max.z-box.min.z);
     const span=Math.max(.2,dx,dy,dz);
     const ctr=box.getCenter(p);
     sc.position.sub(ctr);
-    const s=1.55/span;
+    const s=1.42/span;
     const pivot=new THREE.Group();
     pivot.add(sc);
     pivot.scale.setScalar(s);
-    // Kanat açıklığını her zaman yatay (sol-sağ X ekseni) hizala ve karakterin tam sırt ortasına yerleştir
-    if(dz>dx)pivot.rotation.y=Math.PI/2;
+    // R.root yerel eksenleri: +X = ileri (yüz), -X = sırt (arka), ±Z = sol-sağ (kanat açıklığı), +Y = yukarı!
+    // En geniş eksen mutlaka Z (sol-sağ), yükseklik Y (yukarı), kalınlık X (ön-arka) olacak şekilde hizala:
+    if(dy<dx&&dy<dz){
+      // Kanat yatay (Y kalınlık) geldiyse dik konuma getir
+      pivot.rotation.z=Math.PI/2;
+    }else if(dx>dz){
+      // Kanat açıklığı X'teyse Z'ye (sol-sağ) çevir
+      pivot.rotation.y=Math.PI/2;
+    }
     grp.add(pivot);
-    grp.position.set(0,1.24,-.20);
+    // Tam sırt arkasına (-X), kürek kemiği hizasına (+Y), sol-sağ tam ortaya (Z=0) sabitle!
+    grp.position.set(-.28,1.28,0);
     R.root.add(grp);
     R._wingGrp=grp;
     if(asset.animations&&asset.animations.length){
@@ -330,12 +325,31 @@ function tr103SyncWing(R,st,dt){
   }
   if(R._wingGrp){
     R._wingGrp.visible=true;
+    R._wingGrp.position.set(-.28,(st&&st.mount)?1.34:1.28,0);
     if(R._wingMx)R._wingMx.update(Math.min(.06,dt||.016));
-    else R._wingGrp.rotation.x=Math.sin(performance.now()*.003)*.06;
   }
 }
 
-// Arcane & Plechito silahlarını KIT95 silah sistemine ve eşya kataloğuna ekle
+// Triumph2 gerçek sınıf yetenek animasyonlarını (motion103.json) OBA.motion'a yükle
+async function tr103LoadMotion(){
+  if(TR103.motionLoaded||typeof OBA==='undefined'||!OBA.motion)return;
+  TR103.motionLoaded=true;
+  try{
+    const a=await (await fetch('veri/oba/motion103.json?v=101040')).json();
+    const stride=1+4*a.bones.length;
+    for(const [cls,set] of Object.entries(a.clips||{})){
+      for(const sx of ['m','f']){
+        const k=cls+sx;
+        if(!OBA.motion[k])continue;
+        for(const [name,[duration,s]] of Object.entries(set)){
+          const values=new Int16Array(b64buf(s));
+          OBA.motion[k][name]={duration,values,stride,n:values.length/stride};
+        }
+      }
+    }
+  }catch(e){console.warn('motion103',e);}
+}
+
 function tr103RegisterGear(){
   if(typeof ITEMS!=='undefined'){
     if(!ITEMS.w_arcane_sword)ITEMS.w_arcane_sword={id:'w_arcane_sword',name:'Arkan Yıldız Kılıcı',type:'equip',slot:'weapon',sub:'sword',tier:8,lvl:45,uq:true,base:{atk:215,crit:8},price:18000};
@@ -356,7 +370,6 @@ function tr103RegisterGear(){
   }
 }
 
-// Karakter paneline 1 tıkla Kanat Seçici ekle
 function tr103HookCharUI(){
   if(typeof renderChar!=='function')return;
   const oldRC=renderChar;
@@ -397,14 +410,11 @@ function tr103SigilTex(){
   const g=c.getContext('2d'),cx=S/2,cy=S/2;
   g.clearRect(0,0,S,S);
   const rg=g.createRadialGradient(cx,cy,8,cx,cy,124);
-  rg.addColorStop(0,'rgba(255,255,255,.55)');
-  rg.addColorStop(.45,'rgba(255,255,255,.22)');
-  rg.addColorStop(.82,'rgba(255,255,255,.45)');
-  rg.addColorStop(1,'rgba(255,255,255,0)');
+  rg.addColorStop(0,'rgba(255,255,255,.55)');rg.addColorStop(.45,'rgba(255,255,255,.22)');
+  rg.addColorStop(.82,'rgba(255,255,255,.45)');rg.addColorStop(1,'rgba(255,255,255,0)');
   g.fillStyle=rg;g.fillRect(0,0,S,S);
   g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=3.5;
   for(const rad of [114,96,64,34]){g.beginPath();g.arc(cx,cy,rad,0,TAU);g.stroke();}
-  // 8 köşeli büyülü yıldız & rün çizgileri
   g.lineWidth=2.5;
   for(let k=0;k<2;k++){
     g.beginPath();
@@ -428,16 +438,11 @@ function tr103BeamTex(){
   const c=document.createElement('canvas');c.width=128;c.height=128;
   const g=c.getContext('2d');
   const lg=g.createLinearGradient(0,128,0,0);
-  lg.addColorStop(0,'rgba(255,255,255,0)');
-  lg.addColorStop(.2,'rgba(255,255,255,.9)');
-  lg.addColorStop(.7,'rgba(255,255,255,.45)');
-  lg.addColorStop(1,'rgba(255,255,255,0)');
+  lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(.2,'rgba(255,255,255,.9)');
+  lg.addColorStop(.7,'rgba(255,255,255,.45)');lg.addColorStop(1,'rgba(255,255,255,0)');
   g.fillStyle=lg;g.fillRect(0,0,128,128);
-  // Sarmal parlak ışık şeritleri
   g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=6;
-  for(let i=0;i<4;i++){
-    g.beginPath();g.moveTo(i*32,128);g.lineTo(i*32+48,0);g.stroke();
-  }
+  for(let i=0;i<4;i++){g.beginPath();g.moveTo(i*32,128);g.lineTo(i*32+48,0);g.stroke();}
   const tx=new THREE.CanvasTexture(c);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.needsUpdate=true;
   return TR103.beamTex=tx;
 }
@@ -463,7 +468,7 @@ function tr103VfxInit(){
     m.rotation.x=-Math.PI/2;m.renderOrder=9;m.visible=false;SC.add(m);TR103.arcPool.push(m);
   }
   for(let i=0;i<4;i++){
-    const m=new THREE.Mesh(dGeo,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,wireframe:false}));
+    const m=new THREE.Mesh(dGeo,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));
     m.renderOrder=8;m.visible=false;SC.add(m);TR103.domePool.push(m);
   }
 }
@@ -480,7 +485,6 @@ function tr103SpawnMagic(cls,sk){
   const c1=sk.col||pal[0],c2=pal[1];
   const x=P.x*U,z=P.y*U,y0=hW(P.x,P.y),f=P.face;
 
-  // 1) Dönen Sihirli Yer Rün Mandalı
   const sg=TR103.sigilPool.pop();
   if(sg){
     sg.material.color.set(c1);sg.material.opacity=.92;sg.visible=true;
@@ -491,7 +495,6 @@ function tr103SpawnMagic(cls,sk){
       sg.material.opacity=(1-p*p)*.92;
     }});
   }
-  // 2) Yükselen Sarmal Işık Sütunu (Helix Vortex)
   const bm=TR103.beamPool.pop();
   if(bm){
     bm.material.color.set(c2);bm.material.opacity=.85;bm.visible=true;
@@ -502,7 +505,6 @@ function tr103SpawnMagic(cls,sk){
       bm.material.opacity=(1-p)*.82;
     }});
   }
-  // 3) İleri Fırlayan Parlayan Kılıç / Büyü Hilal Dalgası
   const ar=TR103.arcPool.pop();
   if(ar){
     ar.material.color.set(pal[2]);ar.material.opacity=.95;ar.visible=true;
@@ -514,7 +516,6 @@ function tr103SpawnMagic(cls,sk){
       ar.material.opacity=(1-p)*.95;
     }});
   }
-  // 4) Güçlendirme / Alan Büyüsünde Işıklı Enerji Kubbesi
   if(sk.type==='buff'||sk.type==='spin'||sk.type==='heal'||sk.type==='chain'){
     const dm=TR103.domePool.pop();
     if(dm){
@@ -526,7 +527,6 @@ function tr103SpawnMagic(cls,sk){
       }});
     }
   }
-  // 5) Mevcut havuzlu FX2 kıvılcım + ışık patlamasıyla birleştir
   if(typeof fx2Sparks==='function')fx2Sparks(P.x,P.y,pal[2],20,5.8,1.1);
   if(typeof fx2Flash==='function')fx2Flash(P.x,P.y,c1,2.8,1.2);
 }
@@ -536,9 +536,8 @@ function tr103TickVfx(dt){
   for(let i=TR103.activeVfx.length-1;i>=0;i--){
     const o=TR103.activeVfx[i];
     o.t+=dt;const p=o.t/o.max;
-    if(p>=1){
-      o.m.visible=false;o.pool.push(o.m);TR103.activeVfx.splice(i,1);
-    }else o.upd(o,p);
+    if(p>=1){o.m.visible=false;o.pool.push(o.m);TR103.activeVfx.splice(i,1);}
+    else o.upd(o,p);
   }
 }
 
@@ -546,7 +545,12 @@ function tr103TickVfx(dt){
 tr103RegisterGear();
 tr103HookCharUI();
 
-// Pazar tezgahlarını takip et ki Triumph2 tezgahları gelince eskileri gizleyelim
+// Eski şehir çeşmesini kaldır (yerine tam ortaya çarpışmalı Triumph2 Lonca Sunağı gelir)
+if(typeof buildYonganFountain==='function'){
+  buildYonganFountain=function(){return;};
+}
+
+// Pazar eski tezgahlarını takip et
 {
   const oldPzm=typeof pzStallMesh==='function'?pzStallMesh:null;
   if(oldPzm){
@@ -558,7 +562,7 @@ tr103HookCharUI();
   }
 }
 
-// Animasyon döngüsüne kanat & sihirli efekt güncelleyici bağla
+// Animasyon döngüsüne kanat güncelleyici bağla
 {
   const oldAH=animHuman;
   animHuman=function(R,st,dt){
@@ -580,7 +584,7 @@ tr103HookCharUI();
   }
 }
 
-// Dünya ve canavar paketlerini oyuna girince arka planda yükle + efektleri güncelle
+// Dünya, canavar ve Triumph2 yetenek animasyon paketlerini yükle
 {
   const oldLf=lfTick;
   lfTick=function(env){
@@ -592,6 +596,7 @@ tr103HookCharUI();
       if(!TR103._mobsStarted){
         TR103._mobsStarted=true;
         tr103LoadMobs();
+        tr103LoadMotion();
         tr103LoadWing(tr103WingId(P.cls,P.look));
         tr103VfxInit();
       }

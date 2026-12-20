@@ -1,4 +1,4 @@
-# 10.102.0 -> 10.103.0: Triumph2 Mega Entegrasyon
+# 10.103.0 -> 10.104.0: Triumph2 Mega Entegrasyon + Gerçek Sınıf Yetenek Animasyonları
 for x103, y103 in [
     (
         "\nboot();\n})();",
@@ -11,6 +11,10 @@ for x103, y103 in [
     (
         "if(typeof starTex==='function')starTex();",
         "if(typeof starTex==='function')starTex();\n    if(typeof tr103VfxInit==='function')tr103VfxInit();",
+    ),
+    (
+        " const clips=OBA.motion[R.hc.oba];const clip=(kitKind95(R._wsub)==='big'&&id<3&&clips?.['big'+id])||clips?.['hit'+id];if(!clip)return w;\n",
+        " const clips=OBA.motion[R.hc.oba];const clip=(t.anim&&clips?.['sk_'+t.anim.k])||(kitKind95(R._wsub)==='big'&&id<3&&clips?.['big'+id])||clips?.['hit'+id];if(!clip)return w;\n",
     ),
 ]:
     if s.count(x103) != 1:

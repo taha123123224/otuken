@@ -1,5 +1,5 @@
 {
-  "surum": "10.103.0",
+  "surum": "10.104.0",
   "tarih": "2026-12-19T11:25:14Z",
   "notlar": "Ayarlar › Grafik › Arayüz teması bölümüne Triumph2 eklendi.",
   "minUygulama": "9.0.0",
@@ -1417,8 +1417,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2839734,
-      "sha256": "9ad2b20531f4d07a8a38f3d2c94922d4fd7beecb790fa68846888dfd94ab08d3"
+      "boyut": 2839886,
+      "sha256": "c2f6c1de50b4c5e6e58a6d9ed7347ac0e8ebcec36fcfb1c09fd249ee7e6f896d"
     },
     {
       "yol": "veri/oba/motion.json",
@@ -1804,6 +1804,11 @@
       "yol": "veri/oba/yapi103_b.bin",
       "boyut": 3453141,
       "sha256": "6261a82da3088a82a7e723231e6b5e95e3f0afd8e101f46b92cbd3df63d8c1e1"
+    },
+    {
+      "yol": "veri/oba/motion103.json",
+      "boyut": 162277,
+      "sha256": "a149924be397afad149ee1e27fb71eebaf4eeeaedd15054997b95c171a5e631c"
     }
   ],
   "not": "Ayarlar › Grafik › Arayüz teması bölümüne Triumph2 eklendi."
