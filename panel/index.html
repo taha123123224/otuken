@@ -371,6 +371,46 @@ function itemOptionsHtml(){
   return GIFT_CATALOG.map(cat=>`<optgroup label="${esc(cat.g)}">${cat.items.map(([id,nm])=>`<option value="${esc(id)}">${esc(nm)} (${esc(id)})</option>`).join('')}</optgroup>`).join('');
 }
 
+function openLevelModal(player){
+  const who=player?(player.hesap||player.karakter||player.uid):'';
+  const uid=player?player.uid:'';
+  const curLv=player?(player.sv||1):1;
+  openModal(`
+    <div class="modal-hd"><h3>⭐ Oyuncu Seviyesi Artır / Ayarla (En Son: 100 Sv.)</h3><button class="btn sm ghost" onclick="closeModal()">✕</button></div>
+    <div class="note" style="margin-bottom:10px">Hedef oyuncu: <b style="color:var(--gold-hi)">${esc(who||'Seçilmedi')}</b> · Mevcut Seviye: <b>Sv. ${curLv}</b></div>
+    <label class="fld">Hedef Oyuncu (Hesap adı, Karakter adı veya UID)</label>
+    <input type="text" id="mlWho" value="${esc(who)}" placeholder="Örn: Taha">
+    <input type="hidden" id="mlUid" value="${esc(uid)}">
+    <div class="grid g2e" style="margin-top:8px">
+      <div>
+        <label class="fld">⭐ Seviye Artır (+Sv.)</label>
+        <input type="number" id="mlAdd" min="0" max="99" value="1" step="1">
+        <div class="chips">${[1,5,10,25,50].map(v=>`<button type="button" class="chip" onclick="$('#mlAdd').value=${v};$('#mlSet').value=0">+${v} Sv.</button>`).join('')}</div>
+      </div>
+      <div>
+        <label class="fld">👑 Doğrudan Seviye Yap (1–100)</label>
+        <input type="number" id="mlSet" min="0" max="100" value="0" step="1">
+        <div class="chips">${[25,50,75,100].map(v=>`<button type="button" class="chip" onclick="$('#mlSet').value=${v};$('#mlAdd').value=0">Sv. ${v}${v===100?' MAX':''}</button>`).join('')}</div>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn ghost" onclick="closeModal()">Vazgeç</button>
+      <button class="btn pri" id="mlSend">⭐ Seviyeyi Uygula</button>
+    </div>
+  `);
+  $('#mlSend').onclick=async()=>{
+    const whoVal=$('#mlWho').value.trim(),uidVal=whoVal===who?$('#mlUid').value:'';
+    const seviye=Math.max(0,Math.min(100,Math.floor(+$('#mlSet').value||0)));
+    const seviyeArtir=Math.max(0,Math.min(99,Math.floor(+$('#mlAdd').value||0)));
+    if(!whoVal&&!uidVal)return toast('Önce bir hedef oyuncu yaz.',1);
+    if(!seviye&&!seviyeArtir)return toast('Artırılacak veya ayarlanacak seviye gir (1-100).',1);
+    $('#mlSend').disabled=true;
+    const r=await api('/admin/odul',{method:'POST',body:{hedef:'tek',uid:uidVal,hesap:whoVal,yang:0,tl:0,seviye,seviyeArtir,esya:[],not:seviye?`Seviyen ${seviye} yapıldı!`:`+${seviyeArtir} seviye yükseltildin!`}});
+    if(!r.ok){$('#mlSend').disabled=false;return toast(r.code==='oyuncu_yok'?'Oyuncu bulunamadı.':'Hata: '+r.code,1);}
+    closeModal();toast(seviye?`Seviye ${seviye} olarak ayarlandı!`:`+${seviyeArtir} seviye gönderildi!`);await refreshData();
+  };
+}
+
 function openGrantModal(player){
   ST.draftItems=[];
   const who=player?(player.hesap||player.karakter||player.uid):'';
@@ -553,7 +593,8 @@ function renderTabUsers(d){
         <button class="${ST.filter==='ban'?'on':''}" data-uf="ban">Yasaklı (${(d.oyuncular||[]).filter(x=>x.yasak).length})</button>
       </div>
       <div class="sp"></div>
-      <button class="btn pri" id="uNewGrant">🎁 Yeni Ödül / Hediye</button>
+      <button class="btn pri" id="uNewLv">⭐ Seviye Artır</button>
+      <button class="btn" id="uNewGrant">🎁 Yeni Ödül / Hediye</button>
       <button class="btn bad" id="uNewBan">🚫 Manuel Yasakla</button>
     </div>
     <div class="scroll">
@@ -565,7 +606,8 @@ function renderTabUsers(d){
           <td>${esc(ZONE_N[o.bolge]??'—')}${o.klan?` <span class="tag info">&lt;${esc(o.klan)}&gt;</span>`:''}</td>
           <td>${ago(o.son||o.olusturma)}</td>
           <td class="acts">
-            <button class="btn sm pri" data-grant="${esc(o.uid)}">💰 Ödül / TL / Hediye</button>
+            <button class="btn sm pri" data-lv="${esc(o.uid)}">⭐ Seviye</button>
+            <button class="btn sm" data-grant="${esc(o.uid)}">💰 Ödül / TL</button>
             ${o.cevrimici?`<button class="btn sm" data-kick="${esc(o.uid)}" title="Sunucudan At">⚡ At</button>`:''}
             ${o.yasak?`<button class="btn sm good" data-unban="${esc(o.uid)}">✅ Yasağı Kaldır</button>`:`<button class="btn sm bad" data-ban="${esc(o.uid)}">🚫 Yasakla</button>`}
           </td>
@@ -764,8 +806,9 @@ function render(){
   $('#btnQuickGift').onclick=()=>openGrantModal(null);
   if($('#btnOut'))$('#btnOut').onclick=async()=>{try{await api('/admin/cikis',{method:'POST'});}catch(e){}saveTok(null);viewLogin();};
 
-  // Row Actions (Grant, Ban, Unban, Kick)
+  // Row Actions (Level, Grant, Ban, Unban, Kick)
   const findP=uid=>(d.oyuncular||[]).find(x=>x.uid===uid)||null;
+  document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>openLevelModal(findP(b.dataset.lv)));
   document.querySelectorAll('[data-grant]').forEach(b=>b.onclick=()=>openGrantModal(findP(b.dataset.grant)));
   document.querySelectorAll('[data-ban]').forEach(b=>b.onclick=()=>openBanModal(findP(b.dataset.ban)));
   document.querySelectorAll('[data-kick]').forEach(b=>b.onclick=()=>{const p=findP(b.dataset.kick);doKick(b.dataset.kick,p&&p.hesap);});
@@ -779,6 +822,7 @@ function render(){
   if(ST.tab==='users'){
     const s=$('#uSearch');s.oninput=()=>{ST.q=s.value;const pos=s.selectionStart;render();const n=$('#uSearch');n.focus();n.setSelectionRange(pos,pos);};
     document.querySelectorAll('[data-uf]').forEach(b=>b.onclick=()=>{ST.filter=b.dataset.uf;render();});
+    $('#uNewLv').onclick=()=>openLevelModal(null);
     $('#uNewGrant').onclick=()=>openGrantModal(null);
     $('#uNewBan').onclick=()=>openBanModal(null);
   }
