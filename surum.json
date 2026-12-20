@@ -1,5 +1,5 @@
 {
-  "surum": "10.102.0",
+  "surum": "10.103.0",
   "tarih": "2026-12-19T11:25:14Z",
   "notlar": "Ayarlar › Grafik › Arayüz teması bölümüne Triumph2 eklendi.",
   "minUygulama": "9.0.0",
@@ -357,8 +357,8 @@
     },
     {
       "yol": "LISANSLAR.txt",
-      "boyut": 7426,
-      "sha256": "0a5ded6590e5a73f91da53328696f27e8c87c8191e72872e6f6eb8465236cb48"
+      "boyut": 7520,
+      "sha256": "476c2f7f15132c2afc4b85e278de85140dd9b31b9678619ae27ce596894344ff"
     },
     {
       "yol": "fonts/alegreya-sans-latin-400-normal.woff2",
@@ -1417,8 +1417,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 2810585,
-      "sha256": "aa2e7cbf808b756fd20202b431b7dd5b811f71ad82ffed9e6d00d3dccb88a79c"
+      "boyut": 2839734,
+      "sha256": "9ad2b20531f4d07a8a38f3d2c94922d4fd7beecb790fa68846888dfd94ab08d3"
     },
     {
       "yol": "veri/oba/motion.json",
@@ -1764,6 +1764,46 @@
       "yol": "veri/oba/suru5.bin",
       "boyut": 2688224,
       "sha256": "bec3733067d290fe47e79113e8dd049745b0767b27723a52651cc2e92b8a8f3c"
+    },
+    {
+      "yol": "veri/oba/canavar103_0.bin",
+      "boyut": 2737759,
+      "sha256": "330078c240e5ae400ef75f8216f2d74f04658043087f3afffe80d9ce4de26f3c"
+    },
+    {
+      "yol": "veri/oba/canavar103_1.bin",
+      "boyut": 2968022,
+      "sha256": "6bf351a5988078b060a4b433e09fdb08e5e8873b086c42ec838cca425e8f5cf3"
+    },
+    {
+      "yol": "veri/oba/canavar103_2.bin",
+      "boyut": 2637803,
+      "sha256": "7ca1d6f8bf58879fc437a7076d080c5312bd1a2dc99be2339b8eaf9a7e3ec5f6"
+    },
+    {
+      "yol": "veri/oba/canavar103_3.bin",
+      "boyut": 3531678,
+      "sha256": "5ae7deae032cbf3c6d89f42aa5eea8c70b3141a5197115e67add798e993f6bc4"
+    },
+    {
+      "yol": "veri/oba/ekipman103_0.bin",
+      "boyut": 3203954,
+      "sha256": "fbbb94598ae5153fe603b446362f8ff3f4832fb866b0175e362cbaa0d746d18d"
+    },
+    {
+      "yol": "veri/oba/ekipman103_1.bin",
+      "boyut": 4984437,
+      "sha256": "02787e28d18564661935dd93b02d87f8eeadfb5b987b44ecffb6e25c099e6871"
+    },
+    {
+      "yol": "veri/oba/yapi103_a.bin",
+      "boyut": 4037257,
+      "sha256": "b53fe0fcf034a436b16a088a9d2207eb264ee13b5608bb8af25b0b806813a5bd"
+    },
+    {
+      "yol": "veri/oba/yapi103_b.bin",
+      "boyut": 3453141,
+      "sha256": "6261a82da3088a82a7e723231e6b5e95e3f0afd8e101f46b92cbd3df63d8c1e1"
     }
   ],
   "not": "Ayarlar › Grafik › Arayüz teması bölümüne Triumph2 eklendi."
