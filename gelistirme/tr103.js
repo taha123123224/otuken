@@ -66,43 +66,97 @@ function tr103OuterSpot(cx,cz,rMin,rMax,seed,clearance=5,placed=[]){
   return null;
 }
 
-// Şehir meydanının tam ortasına görkemli "Ötüken Kadim Anıtı" (Mermer-Altın Kaide + Altın Heykel + Meşaleler)
+// HD Kesme Mermer-Taş + Selçuklu Altın Bordürlü Anıt Kaide Dokusu
+let _ANIT_MATS=null;
+function anitMats(){
+  if(_ANIT_MATS)return _ANIT_MATS;
+  const S=256,c=document.createElement('canvas'),n=document.createElement('canvas');
+  c.width=c.height=n.width=n.height=S;
+  const g=c.getContext('2d'),ng=n.getContext('2d');
+  g.fillStyle='#3c3228';g.fillRect(0,0,S,S);
+  ng.fillStyle='#8080ff';ng.fillRect(0,0,S,S);
+  const rows=8,rh=S/rows;
+  for(let r=0;r<rows;r++){
+    const y=r*rh,goldRow=(r===1||r===6);
+    const cols=goldRow?8:4,cw=S/cols,ox=(r%2)*(cw/2);
+    for(let k=-1;k<=cols;k++){
+      const x=k*cw+ox;
+      if(goldRow){
+        g.fillStyle='#4f3c26';g.fillRect(x+1,y+2,cw-2,rh-4);
+        g.strokeStyle='#e2b857';g.lineWidth=2;
+        g.strokeRect(x+4,y+5,cw-8,rh-10);
+        g.fillStyle='#c99a3e';
+        g.beginPath();g.moveTo(x+cw/2,y+7);g.lineTo(x+cw-7,y+rh/2);g.lineTo(x+cw/2,y+rh-7);g.lineTo(x+7,y+rh/2);g.closePath();g.fill();
+        ng.fillStyle='#9c9cff';ng.fillRect(x+4,y+4,cw-8,rh-8);
+      }else{
+        const shade=145+((r*17+k*31)%28);
+        const gr=g.createLinearGradient(x,y,x,y+rh);
+        gr.addColorStop(0,`rgb(${shade+22},${shade+14},${shade-2})`);
+        gr.addColorStop(1,`rgb(${shade-14},${shade-20},${shade-32})`);
+        g.fillStyle=gr;g.fillRect(x+2,y+2,cw-4,rh-4);
+        ng.fillStyle='#80b8ff';ng.fillRect(x+2,y+2,cw-4,2);
+        ng.fillStyle='#8048ff';ng.fillRect(x+2,y+rh-4,cw-4,2);
+      }
+    }
+  }
+  const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;map.wrapS=map.wrapT=THREE.RepeatWrapping;map.repeat.set(3,1);
+  const nrm=new THREE.CanvasTexture(n);nrm.wrapS=nrm.wrapT=THREE.RepeatWrapping;nrm.repeat.set(3,1);
+  const env=typeof ENVMAP!=='undefined'?ENVMAP:null;
+  return _ANIT_MATS={
+    stone:new THREE.MeshStandardMaterial({map,normalMap:nrm,normalScale:new THREE.Vector2(1.1,1.1),roughness:.58,metalness:.14,envMap:env,envMapIntensity:.75}),
+    basalt:new THREE.MeshStandardMaterial({color:0x332b24,roughness:.76,metalness:.18,envMap:env,envMapIntensity:.55}),
+    gold:new THREE.MeshStandardMaterial({color:0xe8be5a,emissive:0x4a2e08,emissiveIntensity:.38,roughness:.24,metalness:.88,envMap:env,envMapIntensity:1.35}),
+    flame:new THREE.MeshBasicMaterial({color:0xffb038})
+  };
+}
+
+// Şehir meydanının tam ortasına görkemli "Ötüken Kadim Anıtı" (HD Oymalı Mermer-Altın Kaide + Ejderha Heykeli + Meşaleler)
 function tr103BuildMonument(){
   const mx=VCX,mz=VCY-1.6,my=hAt(mx,mz);
+  const M=anitMats();
   const G=new THREE.Group();G.name='OtukenAnit';G.position.set(mx,my,mz);
-  const stoneM=new THREE.MeshStandardMaterial({color:0xc8bda6,roughness:.62,metalness:.08});
-  const darkM=new THREE.MeshStandardMaterial({color:0x4a3d30,roughness:.74,metalness:.14});
-  const goldM=new THREE.MeshStandardMaterial({color:0xe8be5a,emissive:0x4a2f08,emissiveIntensity:.35,roughness:.25,metalness:.86});
-  const glowM=new THREE.MeshBasicMaterial({color:0xffd87a,transparent:true,opacity:.72,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
-  // İki kademeli sekizgen mermer anıt kaidesi + altın şerit
-  const b1=new THREE.Mesh(new THREE.CylinderGeometry(3.15,3.45,.42,8),darkM);b1.position.y=.21;b1.receiveShadow=b1.castShadow=true;G.add(b1);
-  const b2=new THREE.Mesh(new THREE.CylinderGeometry(2.35,2.65,.58,8),stoneM);b2.position.y=.70;b2.receiveShadow=b2.castShadow=true;G.add(b2);
-  const b3=new THREE.Mesh(new THREE.CylinderGeometry(1.55,1.82,.85,8),stoneM);b3.position.y=1.35;b3.receiveShadow=b3.castShadow=true;G.add(b3);
-  const trim=new THREE.Mesh(new THREE.TorusGeometry(2.48,.075,8,16),goldM);trim.rotation.x=Math.PI/2;trim.position.y=.98;G.add(trim);
-  const ring=new THREE.Mesh(new THREE.RingGeometry(3.48,3.72,32),glowM);ring.rotation.x=-Math.PI/2;ring.position.y=.05;G.add(ring);
-  // 4 köşe bronz anıt meşalesi
+  // 3 kademeli kesme taş & altın bordürlü sekizgen anıt kaidesi
+  const s1=new THREE.Mesh(new THREE.CylinderGeometry(3.15,3.45,.34,8),M.basalt);s1.position.y=.17;s1.receiveShadow=s1.castShadow=true;G.add(s1);
+  const s2=new THREE.Mesh(new THREE.CylinderGeometry(2.65,2.92,.36,8),M.stone);s2.position.y=.52;s2.receiveShadow=s2.castShadow=true;G.add(s2);
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(1.88,2.15,1.08,8),M.stone);body.position.y=1.22;body.receiveShadow=body.castShadow=true;G.add(body);
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(2.08,1.92,.22,8),M.basalt);cap.position.y=1.84;cap.receiveShadow=cap.castShadow=true;G.add(cap);
+  // Üst ve alt altın korniş halkaları
+  for(const [rr,yy] of [[2.72,.70],[2.06,1.76],[1.96,1.94]]){
+    const tr=new THREE.Mesh(new THREE.TorusGeometry(rr,.065,8,8),M.gold);
+    tr.rotation.x=Math.PI/2;tr.rotation.z=Math.PI/8;tr.position.y=yy;G.add(tr);
+  }
+  // 8 köşe oymalı taş-altın pilastır sütunları
+  for(let k=0;k<8;k++){
+    const a=k*Math.PI/4+Math.PI/8,px=Math.cos(a)*2.04,pz=Math.sin(a)*2.04;
+    const pil=new THREE.Mesh(new THREE.BoxGeometry(.24,1.12,.24),M.basalt);pil.position.set(px,1.22,pz);pil.rotation.y=-a;pil.castShadow=true;G.add(pil);
+    const orb=new THREE.Mesh(new THREE.SphereGeometry(.10,8,6),M.gold);orb.position.set(px,1.88,pz);G.add(orb);
+  }
+  // Zeminde rünlü altın anıt halkası
+  const runeM=new THREE.MeshBasicMaterial({map:tr103SigilTex(),color:0xffd470,transparent:true,opacity:.32,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
+  const rune=new THREE.Mesh(new THREE.PlaneGeometry(7.8,7.8),runeM);rune.rotation.x=-Math.PI/2;rune.position.y=.04;G.add(rune);
+  // 4 köşe bronz mangal meşale sütunu
   for(let k=0;k<4;k++){
-    const a=k*Math.PI/2+Math.PI/4,px=Math.cos(a)*2.65,pz=Math.sin(a)*2.65;
-    const pil=new THREE.Mesh(new THREE.CylinderGeometry(.13,.18,1.55,8),darkM);pil.position.set(px,.78,pz);pil.castShadow=true;G.add(pil);
-    const bowl=new THREE.Mesh(new THREE.CylinderGeometry(.28,.14,.22,8),goldM);bowl.position.set(px,1.62,pz);G.add(bowl);
-    const fl=new THREE.Mesh(new THREE.ConeGeometry(.18,.42,7),new THREE.MeshBasicMaterial({color:0xffaa38}));fl.position.set(px,1.92,pz);G.add(fl);
+    const a=k*Math.PI/2+Math.PI/4,px=Math.cos(a)*2.82,pz=Math.sin(a)*2.82;
+    const pb=new THREE.Mesh(new THREE.CylinderGeometry(.24,.30,.36,8),M.basalt);pb.position.set(px,.18,pz);G.add(pb);
+    const ps=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,1.28,8),M.basalt);ps.position.set(px,.98,pz);ps.castShadow=true;G.add(ps);
+    const bowl=new THREE.Mesh(new THREE.CylinderGeometry(.32,.14,.26,8),M.gold);bowl.position.set(px,1.72,pz);G.add(bowl);
+    const fl=new THREE.Mesh(new THREE.ConeGeometry(.17,.42,7),M.flame);fl.position.set(px,2.04,pz);G.add(fl);
   }
   SC.add(G);
   if(typeof PROPS!=='undefined')PROPS.push(G);
   if(typeof pfRegGroup==='function')pfRegGroup(G,16);
   // Üstüne Triumph2 Ejderha Anıt Heykeli (n_dragonst) tam kaideye oturt
   if(DAG96.assets.n_dragonst){
-    tr103Place('n_dragonst',mx,mz,3.1,0,1.76,18,0);
+    tr103Place('n_dragonst',mx,mz,3.0,0,1.92,18,0);
   }
-  tr103Block(mx,mz,2.8);
+  // Çarpışma yarıçapı 2.4 -> NPC etkileşim noktası 3.7 (karakter tıklayınca asla takılmaz!)
+  tr103Block(mx,mz,2.4);
   LIGHTSRC.push({x:mx,y:my+4.8,z:mz,c:0xffc864,i:2.2,night:1});
-  // Eğer oyuncu (eski kayıt dahil) anıtın içinde doğduysa hemen önüne al!
   if(typeof P!=='undefined'&&P&&Math.hypot(P.x/T-mx,P.y/T-mz)<3.8){
     P.x=mx*T;P.y=(mz+4.8)*T;
   }
-  // Etkileşimli Anıt NPC noktası ekle (insan modeli gizli, sadece tıklama/E ile Anıt Paneli açılır)
   if(typeof NPCS!=='undefined'&&!NPCS.some(n=>n.id==='anit')){
-    NPCS.push({id:'anit',name:'Ötüken Kadim Anıtı',x:mx*T,y:(mz+3.3)*T,body:'#8a6620',trim:'#ffe28a',skin:'#d8c29d',hair:'#332418',hs:'short',anit:1});
+    NPCS.push({id:'anit',name:'Ötüken Kadim Anıtı',x:mx*T,y:(mz+3.7)*T,body:'#8a6620',trim:'#ffe28a',skin:'#d8c29d',hair:'#332418',hs:'short',anit:1});
   }
 }
 
@@ -309,11 +363,12 @@ function anitDonate(amt){
   // 20 dakika Anıt Kutsaması (+%10 EXP, +%8 Saldırı/Savunma)
   P.anitBuffUntil=Date.now()+20*60*1000;
   try{AU.play('gold');}catch(e){}
-  if(typeof fx2Pillar==='function')fx2Pillar(P.x,P.y,'#ffd86b',4.6);
-  if(typeof fx2Sparks==='function')fx2Sparks(P.x,P.y,'#fff0a8',24,6,1.2);
+  try{if(typeof fx2Pillar==='function')fx2Pillar(P.x,P.y,'#ffd86b',4.6);}catch(e){}
+  try{if(typeof fx2Sparks==='function')fx2Sparks(P.x,P.y,'#fff0a8',24,6,1.2);}catch(e){}
   log(`✦ Ötüken Kadim Anıtı'na ${fmt(amt)} Yang bağışladın! (20 dk Anıt Kutsaması aktif)`,'gold');
   try{save();}catch(e){}
-  if(typeof renderNpc==='function')renderNpc();
+  try{if(typeof renderHud==='function')renderHud();}catch(e){}
+  try{if(typeof renderNpc==='function')renderNpc();}catch(e){}
 }
 function anitHtml(){
   const my=P?(P.anitBagis||0):0;
@@ -330,7 +385,7 @@ function anitHtml(){
       <div style="font-size:12px;color:${buffLeft?'#7effa8':'#bba98c'}">${buffLeft?'✦ Kutsama: '+buffLeft+' dk':'Kutsama pasif'}</div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px">
-      ${[1000,5000,25000,100000].map(a=>`<button type="button" onclick="anitDonate(${a})" style="padding:8px 4px;border:1px solid #a87f3d;border-radius:5px;background:linear-gradient(180deg,#4c3419,#281a0c);color:#ffe7a6;font:700 13px 'Alegreya Sans',sans-serif;cursor:pointer">+${fmt(a)} Yang</button>`).join('')}
+      ${[1000,5000,25000,100000].map(a=>`<button type="button" data-anit-amt="${a}" style="padding:8px 4px;border:1px solid #a87f3d;border-radius:5px;background:linear-gradient(180deg,#4c3419,#281a0c);color:#ffe7a6;font:700 13px 'Alegreya Sans',sans-serif;cursor:pointer">+${fmt(a)} Yang</button>`).join('')}
     </div>
     <div style="font:700 13px Cinzel,serif;color:#ffd985;margin-bottom:5px">🏆 ANIT BAĞIŞI SIRALAMASI (TOP 10)</div>
     <div style="max-height:175px;overflow-y:auto;border:1px solid #5a4429;border-radius:6px;background:#130d08">
@@ -618,14 +673,22 @@ tr103RegisterGear();
 // Eski şehir çeşmesini kaldır (tam ortaya Ötüken Kadim Anıt Heykeli gelir)
 if(typeof buildYonganFountain==='function'){buildYonganFountain=function(){return;};}
 
-// Anıt NPC diyalog penceresini bağla (#b-npc!) + anıtın insan modelini gizle
+// Anıt NPC diyalog penceresini bağla (#b-npc!) + bağış butonlarını güvenli dinle + insan modelini gizle
 if(typeof renderNpc==='function'){
   const oldRN=renderNpc;
   renderNpc=function(){
     if(typeof curNpc!=='undefined'&&curNpc&&curNpc.id==='anit'){
       $('#npcTitle').textContent=curNpc.name;
       const b=document.getElementById('b-npc')||document.querySelector('#p-npc .body');
-      if(b)b.innerHTML=anitHtml();
+      if(b){
+        b.innerHTML=anitHtml();
+        b.querySelectorAll('[data-anit-amt]').forEach(btn=>{
+          btn.addEventListener('click',ev=>{
+            ev.preventDefault();ev.stopPropagation();
+            try{anitDonate(+btn.dataset.anitAmt);}catch(e){console.warn('anitDonate',e);}
+          });
+        });
+      }
       return;
     }
     return oldRN.apply(this,arguments);
