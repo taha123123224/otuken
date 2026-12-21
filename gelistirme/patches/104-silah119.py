@@ -17,6 +17,10 @@ for old104, new104 in [
         "const H=R.hc;H.sx=hcParse(o.lk).sex;H.oba=o.tkf.replace(/(_[a-z0-9]+|[0-8])$/,'');\n const lk=hcParse(o.lk);let hair=H.sc.getObjectByName('ObaHair');if(typeof wk119EnsureHeadHair==='function')hair=wk119EnsureHeadHair(H.sc,H.oba,H.bones&&H.bones.Head)||hair;"
     ),
     (
+        "if(src){const sc=SkeletonUtils.clone(src.scene);const root=new THREE.Group(),g=new THREE.Group();g.add(sc);sc.updateMatrixWorld(true);",
+        "if(src){if(/_[a-z0-9]+$/.test(f)&&typeof wk119BakeArmorIcon==='function')return wk119BakeArmorIcon(src,f.replace(/(_[a-z0-9]+|[0-8])$/,''));const sc=SkeletonUtils.clone(src.scene);const root=new THREE.Group(),g=new THREE.Group();g.add(sc);sc.updateMatrixWorld(true);"
+    ),
+    (
         "const want=kitWeapon95(sub,tier,id);const key=TKW.src[want]?want:'w_'+kitKind95(sub)+(tier>=4?1:0),model=TKW.src[key];",
         "const want=kitWeapon95(sub,tier,id);if(want&&!TKW.src[want]&&typeof kitLoad95==='function')kitLoad95(want);const key=TKW.src[want]?want:'w_'+kitKind95(sub)+(tier>=4?1:0),model=TKW.src[key];"
     ),

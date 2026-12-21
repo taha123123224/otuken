@@ -163,6 +163,46 @@ function wk119EnsureHeadHair(sc, baseKey, fallbackHead){
 }
 window.wk119EnsureHeadHair=wk119EnsureHeadHair;
 
+// Market / Envanter 3B zırh & kostüm ikonları için SkinnedMesh'i kafa+saç dahil eksiksiz statik 3B modele çevirir (asla boş küre / kırpılma olmaz!)
+function wk119BakeArmorIcon(src, baseKey){
+  const sc=SkeletonUtils.clone(src.scene);
+  try{wk119EnsureHeadHair(sc, baseKey);}catch(_){}
+  sc.updateMatrixWorld(true);
+  const baked=new THREE.Group(), v=new THREE.Vector3();
+  let L=null, Rr=null;
+  sc.traverse(b=>{if(b.isBone){if(/LeftArm$/i.test(b.name))L=b;if(/RightArm$/i.test(b.name))Rr=b;}});
+  sc.traverse(m=>{
+    if(!m.isMesh||!m.geometry||!m.geometry.attributes||!m.geometry.attributes.position)return;
+    const geom=m.geometry.clone(), pos=geom.attributes.position;
+    if(m.isSkinnedMesh&&m.skeleton){
+      try{
+        m.skeleton.update();
+        for(let i=0;i<pos.count;i++){m.getVertexPosition(i,v);pos.setXYZ(i,v.x,v.y,v.z);}
+        geom.deleteAttribute('skinIndex');geom.deleteAttribute('skinWeight');
+      }catch(_){}
+    }
+    geom.applyMatrix4(m.matrixWorld);
+    geom.computeBoundingBox();geom.computeBoundingSphere();
+    const mkMat=mt=>{if(!mt)return mt;const cm=mt.clone();cm.side=THREE.DoubleSide;if(cm.metalness!=null)cm.metalness=Math.min(cm.metalness,0.35);if(cm.roughness!=null)cm.roughness=Math.max(cm.roughness,0.45);return cm;};
+    const mat=Array.isArray(m.material)?m.material.map(mkMat):mkMat(m.material);
+    const mesh=new THREE.Mesh(geom,mat);
+    mesh.frustumCulled=false;
+    baked.add(mesh);
+  });
+  const root=new THREE.Group(), g=new THREE.Group();
+  g.add(baked);
+  if(L&&Rr){
+    const a=L.getWorldPosition(new THREE.Vector3()), b=Rr.getWorldPosition(new THREE.Vector3());
+    const h=b.sub(a);
+    g.rotation.y=Math.PI-Math.atan2(-h.z,h.x)-0.38;
+  }else{
+    g.rotation.y=-0.38;
+  }
+  root.add(g);
+  return root;
+}
+window.wk119BakeArmorIcon=wk119BakeArmorIcon;
+
 // ---- 2C. GERÇEK 3B TRIUMPH2 MODEL İKONLARI (ico3Obj + otomatik 3B yükleme & tazeleme) ----
 let _wk119RefT=0;
 function wk119RefreshIcons(){
