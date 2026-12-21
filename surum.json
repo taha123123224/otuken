@@ -1,7 +1,7 @@
 {
- "surum": "10.119.0",
- "tarih": "2026-12-21T06:50:46.000Z",
- "notlar": "Kızıl Ejder ve elde görünmeyen silahlar düzeltildi; 40 yeni Triumph2 efsanevi silah/zırh/kostüm + 3B Market & Silahçı TL vitrini eklendi",
+ "surum": "10.119.1",
+ "tarih": "2026-12-21T07:03:51.000Z",
+ "notlar": "Tüm 25 silah ve 16 zırh/kostüme benzersiz 2B ikonlar + 16 farklı 3B zırh/kostüm modeli ve PBR renk tasarımı",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
@@ -1417,8 +1417,8 @@
   },
   {
    "yol": "oyna.html",
-   "boyut": 2997941,
-   "sha256": "fc86a6567eda4db2c0e6aff3c03c726800189058a27f7ca464485a863cee4b40"
+   "boyut": 3006359,
+   "sha256": "9b7f26892f97792e139008134b61bcb261bdaff300a9923b5917412ddc849fa5"
   },
   {
    "yol": "veri/oba/motion.json",

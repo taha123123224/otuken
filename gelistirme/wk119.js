@@ -47,25 +47,25 @@ const WK_WEAPONS=[
 ];
 
 const WK_ARMORS=[
-  // --- EFSANEVİ ZIRHLAR (8 adet — her sınıfa uygun yüksek savunma + HP) ---
-  {id:'a119_ce',   n:'Kristal Kartal Zırhı',      lvl:35, tier:7, def:165, hp:1800, tl:170, cat:'zirh',   rar:'Efsanevi', col:'#6ce6ff', d:'Buz kristalleriyle güçlendirilmiş efsanevi savaş zırhı.'},
-  {id:'a119_dkc',  n:'Karanlık Tarikat Zırhı',    lvl:45, tier:8, def:215, hp:2600, tl:260, cat:'zirh',   rar:'Efsanevi', col:'#c068ff', d:'Kara büyü dirençli, ağır zırhlı tarikat plaka zırhı.'},
-  {id:'a119_yyp',  n:'Yin-Yang Hayalet Zırhı',    lvl:55, tier:8, def:265, hp:3500, tl:360, cat:'zirh',   rar:'Destansı', col:'#7ef5d8', d:'Hafif ama çelikten sağlam destansı Yin-Yang zırhı.'},
-  {id:'a119_hw',   n:'Kızıl Ejder İmparator Zırhı',lvl:65, tier:8, def:325, hp:4600, tl:490, cat:'zirh',   rar:'Destansı', col:'#ff5a36', d:'Ejderha pullarıyla dövülmüş, yüksek can ve savunma veren zırh.'},
-  {id:'a119_ea',   n:'Gök Zümrüt Muhafız Zırhı',  lvl:50, tier:8, def:240, hp:3000, tl:310, cat:'zirh',   rar:'Efsanevi', col:'#5cf096', d:'Ötüken muhafızlarının giydiği zümrüt işlemeli savaş zırhı.'},
-  {id:'a119_rc',   n:'Hakanın Altın Zırhı',       lvl:75, tier:8, def:395, hp:6000, tl:640, cat:'zirh',   rar:'Destansı', col:'#ffd966', d:'Oyunun en güçlü efsanevi altın imparator zırhı.'},
-  {id:'a119_buz',  n:'Buzul Ejderha Zırhı',       lvl:60, tier:8, def:295, hp:4100, tl:420, cat:'zirh',   rar:'Destansı', col:'#80d8ff', d:'Kuzey buzullarından gelen soğuk dirençli ejderha zırhı.'},
-  {id:'a119_boz',  n:'Bozkurt Bey Zırhı',         lvl:40, tier:7, def:190, hp:2200, tl:210, cat:'zirh',   rar:'Efsanevi', col:'#e8b85a', d:'Bozkurt beylerinin kadim zırhı — dengeli savunma ve can.'},
+  // --- EFSANEVİ ZIRHLAR (8 adet — her biri farklı 3B zırh modeli + benzersiz renk/metal/parıltı & özgün ikon!) ---
+  {id:'a119_ce',   n:'Kristal Kartal Zırhı',       lvl:35, tier:7, def:165, hp:1800, tl:170, cat:'zirh',   rar:'Efsanevi', col:'#6ce6ff', armIdx:6, tint:'#62c8f0', em:'#1c6e99', met:.72, style:'crystal', d:'Buz kristalleriyle güçlendirilmiş efsanevi savaş zırhı.'},
+  {id:'a119_dkc',  n:'Karanlık Tarikat Zırhı',     lvl:45, tier:8, def:215, hp:2600, tl:260, cat:'zirh',   rar:'Efsanevi', col:'#c068ff', armIdx:8, tint:'#5a2e7a', em:'#6824b8', met:.65, style:'cult',    d:'Kara büyü dirençli, ağır zırhlı tarikat plaka zırhı.'},
+  {id:'a119_yyp',  n:'Yin-Yang Hayalet Zırhı',     lvl:55, tier:8, def:265, hp:3500, tl:360, cat:'zirh',   rar:'Destansı', col:'#7ef5d8', armIdx:5, tint:'#b8ece2', em:'#229684', met:.58, style:'yinyang', d:'Hafif ama çelikten sağlam destansı Yin-Yang zırhı.'},
+  {id:'a119_hw',   n:'Kızıl Ejder İmparator Zırhı',lvl:65, tier:8, def:325, hp:4600, tl:490, cat:'zirh',   rar:'Destansı', col:'#ff5a36', armIdx:7, tint:'#a82618', em:'#c82e12', met:.78, style:'dragon',  d:'Ejderha pullarıyla dövülmüş, yüksek can ve savunma veren zırh.'},
+  {id:'a119_ea',   n:'Gök Zümrüt Muhafız Zırhı',   lvl:50, tier:8, def:240, hp:3000, tl:310, cat:'zirh',   rar:'Efsanevi', col:'#5cf096', armIdx:4, tint:'#2c8a52', em:'#1c7a42', met:.68, style:'emerald', d:'Ötüken muhafızlarının giydiği zümrüt işlemeli savaş zırhı.'},
+  {id:'a119_rc',   n:'Hakanın Altın Zırhı',        lvl:75, tier:8, def:395, hp:6000, tl:640, cat:'zirh',   rar:'Destansı', col:'#ffd966', armIdx:8, tint:'#dfb042', em:'#a87414', met:.88, style:'gold',    d:'Oyunun en güçlü efsanevi altın imparator zırhı.'},
+  {id:'a119_buz',  n:'Buzul Ejderha Zırhı',        lvl:60, tier:8, def:295, hp:4100, tl:420, cat:'zirh',   rar:'Destansı', col:'#80d8ff', armIdx:7, tint:'#96c8e8', em:'#2c78b8', met:.75, style:'frost',   d:'Kuzey buzullarından gelen soğuk dirençli ejderha zırhı.'},
+  {id:'a119_boz',  n:'Bozkurt Bey Zırhı',          lvl:40, tier:7, def:190, hp:2200, tl:210, cat:'zirh',   rar:'Efsanevi', col:'#e8b85a', armIdx:2, tint:'#8c6234', em:'#684014', met:.62, style:'wolf',    d:'Bozkurt beylerinin kadim zırhı — dengeli savunma ve can.'},
 
-  // --- ÖZEL KOSTÜMLER (8 adet — prestijli görünüm + güçlü savaş bonusları) ---
-  {id:'c119_han',  n:'Bozkurt Han Kostümü',       lvl:1, tier:8, def:140, hp:2000, crit:8,  tl:220, cat:'kostum', rar:'Efsanevi', col:'#ffd26b', d:'Altın omuz işlemeli hükümdar kostümü. 1. seviyeden itibaren kuşanılır!'},
-  {id:'c119_tar',  n:'Karanlık Tarikat Kostümü',  lvl:1, tier:8, def:165, hp:2400, crit:10, tl:290, cat:'kostum', rar:'Efsanevi', col:'#b86bff', d:'Gizemli mor auralı tarikat savaş kostümü.'},
-  {id:'c119_yyp',  n:'Yin-Yang Usta Kostümü',     lvl:1, tier:8, def:185, hp:2800, crit:11, tl:350, cat:'kostum', rar:'Destansı', col:'#62f0dc', d:'Siyah-beyaz denge desenli destansı dövüş ustası kostümü.'},
-  {id:'c119_kiz',  n:'Kızıl Ejder Savaş Kostümü', lvl:1, tier:8, def:215, hp:3400, crit:13, tl:450, cat:'kostum', rar:'Destansı', col:'#ff5838', d:'Kızıl alev detaylı, yüksek can ve kritik veren ejder kostümü.'},
-  {id:'c119_kri',  n:'Kristal Kartal Kostümü',    lvl:1, tier:7, def:150, hp:2100, crit:9,  tl:240, cat:'kostum', rar:'Efsanevi', col:'#6ce6ff', d:'Parlak buz kristali işlemeli asil savaşçı kostümü.'},
-  {id:'c119_gok',  n:'Gök Tengri İmparator Kostümü',lvl:1,tier:8,def:250, hp:4200, crit:15, tl:590, cat:'kostum', rar:'Destansı', col:'#ffe680', d:'Ötüken\'in en nadir hükümdar kostümü — devasa can, savunma ve kritik!'},
-  {id:'c119_zum',  n:'Zümrüt Avcı Kostümü',       lvl:1, tier:7, def:160, hp:2250, crit:10, tl:260, cat:'kostum', rar:'Efsanevi', col:'#56e896', d:'Orman avcılarının şık zümrüt yeşili zırh kostümü.'},
-  {id:'c119_gol',  n:'Gölge Suikastçı Kostümü',   lvl:1, tier:8, def:195, hp:3000, crit:14, tl:390, cat:'kostum', rar:'Destansı', col:'#9c7cff', d:'Karanlıkta parlayan efsanevi suikastçı kostümü.'}
+  // --- ÖZEL KOSTÜMLER (8 adet — her biri farklı 3B kostüm modeli + benzersiz tema rengi & özgün ikon!) ---
+  {id:'c119_han',  n:'Bozkurt Han Kostümü',        lvl:1, tier:8, def:140, hp:2000, crit:8,  tl:220, cat:'kostum', rar:'Efsanevi', col:'#ffd26b', armIdx:1, tint:'#c89638', em:'#784c10', met:.76, style:'han',     d:'Altın omuz işlemeli hükümdar kostümü. 1. seviyeden itibaren kuşanılır!'},
+  {id:'c119_tar',  n:'Karanlık Tarikat Kostümü',   lvl:1, tier:8, def:165, hp:2400, crit:10, tl:290, cat:'kostum', rar:'Efsanevi', col:'#b86bff', armIdx:5, tint:'#3e2258', em:'#7428c8', met:.55, style:'cult',    d:'Gizemli mor auralı tarikat savaş kostümü.'},
+  {id:'c119_yyp',  n:'Yin-Yang Usta Kostümü',      lvl:1, tier:8, def:185, hp:2800, crit:11, tl:350, cat:'kostum', rar:'Destansı', col:'#62f0dc', armIdx:4, tint:'#dce8e6', em:'#1fa896', met:.50, style:'yinyang', d:'Siyah-beyaz denge desenli destansı dövüş ustası kostümü.'},
+  {id:'c119_kiz',  n:'Kızıl Ejder Savaş Kostümü',  lvl:1, tier:8, def:215, hp:3400, crit:13, tl:450, cat:'kostum', rar:'Destansı', col:'#ff5838', armIdx:6, tint:'#9c2018', em:'#c42814', met:.74, style:'dragon',  d:'Kızıl alev detaylı, yüksek can ve kritik veren ejder kostümü.'},
+  {id:'c119_kri',  n:'Kristal Kartal Kostümü',     lvl:1, tier:7, def:150, hp:2100, crit:9,  tl:240, cat:'kostum', rar:'Efsanevi', col:'#6ce6ff', armIdx:2, tint:'#48a8d8', em:'#1c6c9c', met:.70, style:'crystal', d:'Parlak buz kristali işlemeli asil savaşçı kostümü.'},
+  {id:'c119_gok',  n:'Gök Tengri İmparator Kostümü',lvl:1,tier:8, def:250, hp:4200, crit:15, tl:590, cat:'kostum', rar:'Destansı', col:'#ffe680', armIdx:8, tint:'#f0c84a', em:'#b88618', met:.90, style:'gold',    d:'Ötüken\'in en nadir hükümdar kostümü — devasa can, savunma ve kritik!'},
+  {id:'c119_zum',  n:'Zümrüt Avcı Kostümü',        lvl:1, tier:7, def:160, hp:2250, crit:10, tl:260, cat:'kostum', rar:'Efsanevi', col:'#56e896', armIdx:0, tint:'#287a4a', em:'#186c3a', met:.60, style:'emerald', d:'Orman avcılarının şık zümrüt yeşili zırh kostümü.'},
+  {id:'c119_gol',  n:'Gölge Suikastçı Kostümü',    lvl:1, tier:8, def:195, hp:3000, crit:14, tl:390, cat:'kostum', rar:'Destansı', col:'#9c7cff', armIdx:7, tint:'#262238', em:'#5838b8', met:.66, style:'shadow',  d:'Karanlıkta parlayan efsanevi suikastçı kostümü.'}
 ];
 
 const WK_ALL=[...WK_WEAPONS,...WK_ARMORS];
@@ -73,13 +73,13 @@ const WK_MAP={};
 WK_ALL.forEach(w=>WK_MAP[w.id]=w);
 window.WK119={WEAPONS:WK_WEAPONS,ARMORS:WK_ARMORS,ALL:WK_ALL,MAP:WK_MAP};
 
-// ---- 2. ITEMS Kaydı ----
+// ---- 2. ITEMS Kaydı (type: 'weapon' ile doğru silah ikonu + benzersiz 3B zırh/kostüm bağlantısı!) ----
 if(typeof ITEMS!=='undefined'){
   for(const w of WK_WEAPONS){
     const fx=[{k:'crit',v:w.crit}];
     if(w.matk)fx.push({k:'matk',v:Math.round(w.matk*0.35)});
     ITEMS[w.id]={
-      id:w.id,name:w.n,type:'equip',slot:'weapon',sub:w.sub,cls:w.cls,
+      id:w.id,name:w.n,type:'weapon',slot:'weapon',sub:w.sub,cls:w.cls,
       lvl:w.lvl,tier:w.tier,uq:true,atk:w.atk,matk:w.matk||0,
       fixed:fx,price:w.tl*1500,tlPrice:w.tl,pk119:w.pk,rar119:w.rar,col:w.col,d:w.d
     };
@@ -90,9 +90,142 @@ if(typeof ITEMS!=='undefined'){
     ITEMS[a.id]={
       id:a.id,name:a.n,type:'equip',slot:'armor',
       lvl:a.lvl,tier:a.tier,uq:true,def:a.def,
-      fixed:fx,price:a.tl*1500,tlPrice:a.tl,cat119:a.cat,rar119:a.rar,col:a.col,d:a.d
+      fixed:fx,price:a.tl*1500,tlPrice:a.tl,cat119:a.cat,rar119:a.rar,col:a.col,d:a.d,
+      armIdx:a.armIdx,tint119:a.tint,em119:a.em,met119:a.met,style119:a.style
     };
   }
+}
+
+// ---- 2B. HER ZIRH & KOSTÜME FARKLI 3B MODEL (armIdx 0..8) + BENZERSİZ PBR RENK / PARILTI ----
+if(typeof kitArmor95==='function'){
+  const _ka119=kitArmor95;
+  kitArmor95=function(o){
+    if(o&&o.arm&&WK_MAP[o.arm]&&WK_MAP[o.arm].armIdx!=null){
+      const sex=(typeof hcParse==='function'&&o.lk)?hcParse(o.lk).sex:'m';
+      return (o.cls||'war')+sex+WK_MAP[o.arm].armIdx;
+    }
+    return _ka119.apply(this,arguments);
+  };
+}
+
+function wk119TintRig(root,armId){
+  const m119=WK_MAP[armId];
+  if(!root||!m119||!m119.tint)return;
+  const tc=new THREE.Color(m119.tint),ec=new THREE.Color(m119.em||m119.tint);
+  root.traverse(o=>{
+    if(!o.isMesh||!o.material)return;
+    const nm=(o.name||'').toLowerCase();
+    // Yüz / saç / göz / kılıç meshlerine dokunma, sadece zırh/gövdeye uygula
+    if(/head|face|hair|eye|weapon|sword|blade|dagger|fan/i.test(nm))return;
+    const mats=Array.isArray(o.material)?o.material:[o.material];
+    const cloned=mats.map(mat=>{
+      if(!mat)return mat;
+      const cm=mat.clone();
+      if(cm.color)cm.color.lerp(tc,0.68);
+      if(cm.emissive){cm.emissive.copy(ec);cm.emissiveIntensity=0.22;}
+      if(cm.metalness!=null)cm.metalness=Math.max(cm.metalness,m119.met||0.6);
+      if(cm.roughness!=null)cm.roughness=Math.min(cm.roughness,0.42);
+      return cm;
+    });
+    o.material=Array.isArray(o.material)?cloned:cloned[0];
+  });
+}
+
+if(typeof buildHuman==='function'){
+  const _bh119=buildHuman;
+  buildHuman=function(o){
+    const R=_bh119.apply(this,arguments);
+    try{if(R&&R.root&&o&&o.arm&&WK_MAP[o.arm]&&WK_MAP[o.arm].tint)wk119TintRig(R.root,o.arm);}catch(_){}
+    return R;
+  };
+}
+
+// ---- 2C. HER SİLAH, ZIRH & KOSTÜM İÇİN ÖZGÜN, FARKLI 2B İKON ÇİZİCİ ----
+function wk119DrawCustomIcon(d,plus){
+  const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
+  const col=d.col||'#ffe08a';
+  const rg=g.createRadialGradient(32,32,4,32,32,30);
+  rg.addColorStop(0,col+'55');rg.addColorStop(.6,col+'1a');rg.addColorStop(1,'rgba(10,8,6,0)');
+  g.fillStyle=rg;g.fillRect(0,0,64,64);
+
+  if(d.slot==='weapon'){
+    g.save();g.translate(32,32);g.rotate(-Math.PI/4);
+    const isBig=d.sub==='big',isDag=d.sub==='dagger',isFan=d.sub==='fan',isScy=d.id==='w119_yyp_sc';
+    if(isFan){
+      // Süslü Şaman Yelpazesi
+      g.rotate(Math.PI/4);
+      const gr=g.createRadialGradient(0,16,4,0,16,32);gr.addColorStop(0,'#1a120c');gr.addColorStop(.55,col);gr.addColorStop(1,'#ffffff');
+      g.fillStyle=gr;g.beginPath();g.moveTo(0,18);g.arc(0,18,30,-2.45,-.69);g.closePath();g.fill();
+      g.strokeStyle='#1c120a';g.lineWidth=1.8;g.stroke();
+      g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1;
+      for(let k=1;k<6;k++){const a=-2.45+k*(1.76/6);g.beginPath();g.moveTo(0,18);g.lineTo(Math.cos(a)*29,18+Math.sin(a)*29);g.stroke();}
+      g.fillStyle='#f2c864';g.beginPath();g.arc(0,18,4,0,Math.PI*2);g.fill();
+    }else if(isScy){
+      // Ölüm Tırpanı
+      g.strokeStyle='#3c2a1c';g.lineWidth=3.6;g.beginPath();g.moveTo(-22,6);g.lineTo(22,-6);g.stroke();
+      const gr=g.createLinearGradient(0,-20,24,14);gr.addColorStop(0,'#fff');gr.addColorStop(.45,col);gr.addColorStop(1,'#221436');
+      g.fillStyle=gr;g.beginPath();g.moveTo(18,-6);g.quadraticCurveTo(26,-22,4,-24);g.quadraticCurveTo(16,-14,12,-2);g.closePath();g.fill();
+      g.strokeStyle='#140c18';g.lineWidth=1.5;g.stroke();
+    }else{
+      // Kılıç / Dev Pala / Hançer
+      const bw=isBig?7.2:isDag?4.2:5.2,bl=isBig?29:isDag?18:25,hl=isBig?13:isDag?9:11;
+      // Kabza
+      g.fillStyle='#3b2414';g.fillRect(-hl-5,-2,hl,4);
+      g.fillStyle='#e8be5a';g.beginPath();g.arc(-hl-5,0,3.2,0,Math.PI*2);g.fill();
+      // Balçak (koruma)
+      g.fillStyle='#f0c868';g.beginPath();g.roundRect(-6,-bw*1.35,4.2,bw*2.7,2);g.fill();
+      g.fillStyle=col;g.beginPath();g.arc(-3.9,0,2.4,0,Math.PI*2);g.fill();
+      // Namlu (bıçak)
+      const gr=g.createLinearGradient(0,-bw,0,bw);gr.addColorStop(0,'#ffffff');gr.addColorStop(.38,col);gr.addColorStop(1,'#1c1614');
+      g.fillStyle=gr;g.beginPath();
+      g.moveTo(-2,-bw*.72);
+      if(isDag){g.quadraticCurveTo(bl*.5,-bw*1.1,bl,0);g.quadraticCurveTo(bl*.5,bw*.9,-2,bw*.65);}
+      else if(isBig){g.lineTo(bl*.75,-bw*1.05);g.lineTo(bl,0);g.lineTo(bl*.75,bw*1.05);g.lineTo(-2,bw*.72);}
+      else{g.lineTo(bl-5,-bw*.72);g.lineTo(bl,0);g.lineTo(bl-5,bw*.72);g.lineTo(-2,bw*.72);}
+      g.closePath();g.fill();g.strokeStyle='rgba(10,6,4,.85)';g.lineWidth=1.4;g.stroke();
+      // Enerji damarı
+      g.strokeStyle='rgba(255,255,255,.78)';g.lineWidth=1.2;g.beginPath();g.moveTo(1,0);g.lineTo(bl-4,0);g.stroke();
+    }
+    g.restore();
+  }else{
+    // Her Zırh & Kostüm için FARKLI silüet (dragon / crystal / cult / yinyang / gold / emerald / frost / wolf / han / shadow)
+    const st=d.style119||'gold',isCos=d.cat119==='kostum';
+    const gr=g.createLinearGradient(16,10,48,56);
+    gr.addColorStop(0,'#ffffff');gr.addColorStop(.28,col);gr.addColorStop(.78,d.tint119||col);gr.addColorStop(1,'#14100d');
+    g.fillStyle=gr;g.strokeStyle='#120c08';g.lineWidth=1.8;
+    // Gövde + omuzluklar (kostümde uzun pelerin/etek, zırhta geniş çelik omuzluk)
+    g.beginPath();
+    if(isCos){
+      g.moveTo(22,10);g.lineTo(42,10);g.lineTo(54,20);g.lineTo(48,30);g.lineTo(46,54);g.lineTo(35,58);g.lineTo(32,48);g.lineTo(29,58);g.lineTo(18,54);g.lineTo(16,30);g.lineTo(10,20);
+    }else{
+      g.moveTo(21,11);g.lineTo(43,11);g.lineTo(56,18);g.lineTo(50,31);g.lineTo(44,29);g.lineTo(45,52);g.lineTo(32,57);g.lineTo(19,52);g.lineTo(20,29);g.lineTo(14,31);g.lineTo(8,18);
+    }
+    g.closePath();g.fill();g.stroke();
+    // Stil-özel göğüs amblemi / kemer / kristal
+    g.fillStyle='#f6d478';g.fillRect(20,38,24,4);
+    g.fillStyle=st==='dragon'?'#ff3818':st==='crystal'||st==='frost'?'#aef6ff':st==='cult'||st==='shadow'?'#d894ff':st==='emerald'?'#8affb8':'#fff4b8';
+    g.beginPath();
+    if(st==='crystal'||st==='frost'){g.moveTo(32,18);g.lineTo(38,27);g.lineTo(32,36);g.lineTo(26,27);}
+    else if(st==='dragon'){g.moveTo(24,20);g.lineTo(32,26);g.lineTo(40,20);g.lineTo(36,34);g.lineTo(32,30);g.lineTo(28,34);}
+    else if(st==='yinyang'){g.arc(32,27,7,0,Math.PI*2);}
+    else{g.moveTo(32,19);g.lineTo(39,25);g.lineTo(36,34);g.lineTo(28,34);g.lineTo(25,25);}
+    g.closePath();g.fill();g.stroke();
+  }
+  return c;
+}
+
+if(typeof iconCanvas==='function'){
+  const _ic119=iconCanvas;
+  iconCanvas=function(id,plus=0){
+    if(WK_MAP[id]&&ITEMS[id]){
+      const k='wk119_'+id+'_'+(plus>=7?plus:0);
+      if(typeof iconCache!=='undefined'&&iconCache.has(k))return iconCache.get(k);
+      const c=wk119DrawCustomIcon(ITEMS[id],plus);
+      if(typeof iconCache!=='undefined')iconCache.set(k,c);
+      return c;
+    }
+    return _ic119.apply(this,arguments);
+  };
 }
 
 // ---- 3. ELDE GÖRÜNME DÜZELTMESİ (Kızıl Ejder Teberi + Tüm Yeni Triumph2 Silahları) ----
@@ -294,6 +427,12 @@ function wk119LoadRig(itemId){
       baseAp.kit95=pk&&TKW.src[pk]?pk:null;
     }else if(d.slot==='armor'){
       baseAp.arm=itemId;baseAp.plate=d.tier||8;
+      if(typeof kitArmor95==='function'&&typeof kitLoad95==='function'){
+        const ak=kitArmor95(baseAp);
+        if(ak&&typeof TK!=='undefined'&&!TK.src[ak]){
+          kitLoad95(ak).then(()=>{if(PV119.el&&PV119.el.classList.contains('on')&&PV119.itemId===itemId)wk119LoadRig(itemId);});
+        }
+      }
       if(typeof kitLook95==='function')kitLook95(baseAp);
     }
     const R=buildHuman(baseAp);
