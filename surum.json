@@ -1,7 +1,7 @@
 {
- "surum": "10.118.1",
- "tarih": "2026-12-21T06:39:12.000Z",
- "notlar": "Prosedürel 3B mağara kubbeleri kaldırıldı; 5 benzersiz geniş harita ve pürüzsüz düzlükler korundu",
+ "surum": "10.119.0",
+ "tarih": "2026-12-21T06:50:46.000Z",
+ "notlar": "Kızıl Ejder ve elde görünmeyen silahlar düzeltildi; 40 yeni Triumph2 efsanevi silah/zırh/kostüm + 3B Market & Silahçı TL vitrini eklendi",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
@@ -1417,8 +1417,8 @@
   },
   {
    "yol": "oyna.html",
-   "boyut": 2966628,
-   "sha256": "b89f5bd24710295963cb1401a80167a4aba6fed5c3eb2f14b69b3f7e690f9f16"
+   "boyut": 2997941,
+   "sha256": "fc86a6567eda4db2c0e6aff3c03c726800189058a27f7ca464485a863cee4b40"
   },
   {
    "yol": "veri/oba/motion.json",
@@ -1814,6 +1814,21 @@
    "yol": "veri/oba/zindan106.bin",
    "boyut": 1426009,
    "sha256": "cfa0d526cfe0113876bb9a955dbcc6c838af601154f299f14934dadd11af9cc4"
+  },
+  {
+   "yol": "veri/oba/silah119_0.bin",
+   "boyut": 3691976,
+   "sha256": "6442e7bc33ed7735997139eca667a5ed50ff257d52db107605342ae218869c44"
+  },
+  {
+   "yol": "veri/oba/silah119_1.bin",
+   "boyut": 3331760,
+   "sha256": "c6d61c74e6ca3d4c398c482378a636a59a95badfb4c77719a9b08e41c01b451c"
+  },
+  {
+   "yol": "veri/oba/silah119_2.bin",
+   "boyut": 4830500,
+   "sha256": "e744f59d975e5d57d28114da1a807abfc3099eacc8f6e85a55190a8e9ac46f23"
   }
  ],
  "not": "Ayarlar › Grafik › Arayüz teması bölümüne Triumph2 eklendi."
