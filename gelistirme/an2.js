@@ -45,7 +45,8 @@ function a2Grip(R){const w=R.wpn;if(!w||R._wgK===w.uuid)return;R._wgK=w.uuid;if(
   w.traverse(o=>{if(o.isMesh&&o.geometry){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();const b=o.geometry.boundingBox.clone().applyMatrix4(m.multiplyMatrices(inv,o.matrixWorld));bx.union(b);}});
   if(isFinite(bx.min.y))R.wgy=bx.min.y+k*(bx.max.y-bx.min.y)*.5;}
 {const ah=animHero;animHero=function(R,st,dt){const r=ah(R,st,dt);try{if(R.capeG&&R.cls==='war')R.capeG.visible=false;a2Grip(R);
-    if(st&&st.mount&&!st.dead&&R.bones){const L=LIVE.get(P);a2Ride(R,st,!!(L&&L.R===R));if(R.hc&&typeof hcPose==='function')hcPose(R);}}catch(e){if(!A2.err){A2.err=1;console.warn('an2 ride',e);}}return r;};}
+    const hasObaRide=!!(R&&R.oba&&R.hc&&typeof OBA!=='undefined'&&OBA.motion&&OBA.motion[R.hc.oba]&&OBA.motion[R.hc.oba].horseWait);
+    if(st&&st.mount&&!st.dead&&R.bones&&!hasObaRide){const L=LIVE.get(P);a2Ride(R,st,!!(L&&L.R===R));if(R.hc&&typeof hcPose==='function')hcPose(R);}}catch(e){if(!A2.err){A2.err=1;console.warn('an2 ride',e);}}return r;};}
 // ---- boşta kendi kendine hareketler (oyuncu ve diğer oyuncular)
 const A2_IDLE={war:['Sword_Idle','Idle_LookAround_Loop','Idle_FoldArms_Loop','Sword_Idle'],nin:['Idle_LookAround_Loop','Sword_Idle','NinjaJump_Idle_Loop'],
   sura:['Idle_LookAround_Loop','Spell_Simple_Enter','Sword_Idle'],sham:['Idle_LookAround_Loop','Spell_Double_Enter','Idle_FoldArms_Loop']};

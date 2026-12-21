@@ -8,31 +8,31 @@ if(window._BN122_INIT)return;
 window._BN122_INIT=1;
 
 const BN_LIST=[
-  // --- 8 STANDART BİNEK (SEYİS'TEN YANG İLE — 1.8m karaktere orantılı boyut & eyer yüksekliği) ---
-  {k:'horse_m',   pk:'bm_horse_m',   n:'Zırhlı Usta Savaş Atı',    shop:'yang', yang:150000, rar:'Standart', col:'#d8b878', len:2.30, sy:1.38, d:'Zırhlı savaş koşumlu hızlı binek atı. Seyis\'ten Yang ile alınır.'},
-  {k:'horse_ev',  pk:'bm_horse_ev',  n:'Kraliyet Tören Atı',       shop:'yang', yang:250000, rar:'Standart', col:'#e8c888', len:2.32, sy:1.40, d:'Altın eyerli asil kraliyet atı. Seyis\'ten Yang ile alınır.'},
-  {k:'boar2',     pk:'bm_boar2',     n:'Zırhlı Yaban Domuzu',      shop:'yang', yang:350000, rar:'Standart', col:'#c88858', len:2.10, sy:1.12, d:'Savaş zırhlı, güçlü ve dayanıklı bozkır yaban domuzu.'},
-  {k:'bear',      pk:'bm_bear',      n:'Bozkır Savaş Ayısı',       shop:'yang', yang:450000, rar:'Standart', col:'#b88652', len:2.25, sy:1.24, d:'Heybetli dağ ayısı — zorlu arazilerin durdurulamaz bineği.'},
-  {k:'camel',     pk:'bm_camel',     n:'Çöl Kervan Devesi',        shop:'yang', yang:550000, rar:'Standart', col:'#e0b870', len:2.40, sy:1.58, d:'Süslü eğerli çöl devesi — uzun seferlerin yorulmaz yolcusu.'},
-  {k:'reindeer',  pk:'bm_reindeer',  n:'Kuzey Ren Geyiği',         shop:'yang', yang:650000, rar:'Standart', col:'#98d4f0', len:2.28, sy:1.36, d:'Kuzey bozkırlarının çevik ve hızlı ren geyiği.'},
-  {k:'leopard',   pk:'bm_leopard',   n:'Altın Bozkır Leoparı',     shop:'yang', yang:800000, rar:'Standart', col:'#f0c058', len:2.25, sy:1.14, d:'Yıldırım hızında koşan vahşi altın leopar.'},
-  {k:'panda',     pk:'bm_panda',     n:'Savaş Pandası',            shop:'yang', yang:950000, rar:'Standart', col:'#d8e6dc', len:2.18, sy:1.20, d:'Zırhlı ve sevimli ama güçlü savaş pandası.'},
+  // --- 8 STANDART BİNEK (SEYİS'TEN YANG İLE — Triumph2 kaynak GLB gerçek ölçüleri & tek tek doğrulanmış saddle kalibrasyonu) ---
+  {k:'horse_m',   pk:'bm_horse_m',   n:'Zırhlı Usta Savaş Atı',    shop:'yang', yang:150000, rar:'Standart', col:'#d8b878', sc:0.96, ox:0.00,  oy:-0.04, d:'Zırhlı savaş koşumlu hızlı binek atı. Seyis\'ten Yang ile alınır.'},
+  {k:'horse_ev',  pk:'bm_horse_ev',  n:'Kraliyet Tören Atı',       shop:'yang', yang:250000, rar:'Standart', col:'#e8c888', sc:0.96, ox:0.00,  oy:-0.04, d:'Altın eyerli asil kraliyet atı. Seyis\'ten Yang ile alınır.'},
+  {k:'boar2',     pk:'bm_boar2',     n:'Zırhlı Yaban Domuzu',      shop:'yang', yang:350000, rar:'Standart', col:'#c88858', sc:0.96, ox:-0.05, oy:0.03,  d:'Savaş zırhlı, güçlü ve dayanıklı bozkır yaban domuzu.'},
+  {k:'bear',      pk:'bm_bear',      n:'Bozkır Savaş Ayısı',       shop:'yang', yang:450000, rar:'Standart', col:'#b88652', sc:0.96, ox:-0.04, oy:0.06,  d:'Heybetli dağ ayısı — zorlu arazilerin durdurulamaz bineği.'},
+  {k:'camel',     pk:'bm_camel',     n:'Çöl Kervan Devesi',        shop:'yang', yang:550000, rar:'Standart', col:'#e0b870', sc:0.92, ox:0.00,  oy:-0.06, d:'Süslü eğerli çöl devesi — uzun seferlerin yorulmaz yolcusu.'},
+  {k:'reindeer',  pk:'bm_reindeer',  n:'Kuzey Ren Geyiği',         shop:'yang', yang:650000, rar:'Standart', col:'#98d4f0', sc:0.96, ox:-0.03, oy:-0.02, d:'Kuzey bozkırlarının çevik ve hızlı ren geyiği.'},
+  {k:'leopard',   pk:'bm_leopard',   n:'Altın Bozkır Leoparı',     shop:'yang', yang:800000, rar:'Standart', col:'#f0c058', sc:0.96, ox:-0.04, oy:0.04,  d:'Yıldırım hızında koşan vahşi altın leopar.'},
+  {k:'panda',     pk:'bm_panda',     n:'Savaş Pandası',            shop:'yang', yang:950000, rar:'Standart', col:'#d8e6dc', sc:0.96, ox:-0.04, oy:0.04,  d:'Zırhlı ve sevimli ama güçlü savaş pandası.'},
 
-  // --- 14 NADİR & EFSANEVİ MODERN BİNEK (MARKET'TEN TL İLE) ---
-  {k:'lion2',     pk:'bm_lion2',     n:'Zırhlı Savaş Aslanı',      shop:'tl', tl:180, rar:'Nadir',    col:'#e8b048', len:2.35, sy:1.26, d:'Altın savaş zırhlı, gür yeleli bozkır aslanı.'},
-  {k:'lion_w',    pk:'bm_lion_w',    n:'Beyaz İmparator Aslanı',   shop:'tl', tl:220, rar:'Nadir',    col:'#e6f2ff', len:2.38, sy:1.28, d:'Nadir beyaz kürklü asil imparator aslanı.'},
-  {k:'ftiger',    pk:'bm_ftiger',    n:'Ateş Kaplanı',             shop:'tl', tl:240, rar:'Nadir',    col:'#ff7838', len:2.35, sy:1.24, d:'Alev desenli vahşi savaş kaplanı.'},
-  {k:'btiger',    pk:'bm_btiger',    n:'Mavi Buz Kaplanı',         shop:'tl', tl:260, rar:'Nadir',    col:'#58d0ff', len:2.35, sy:1.24, d:'Buzul ışık saçan efsanevi mavi kaplan.'},
-  {k:'wolf21',    pk:'bm_wolf21',    n:'Kuzey Savaş Kurdu',        shop:'tl', tl:280, rar:'Efsanevi', col:'#78c8ff', len:2.40, sy:1.26, d:'Zırhlı dev kuzey kurdu — Bozkurt ruhunun modern bineği.'},
-  {k:'horse_hw',  pk:'bm_horse_hw',  n:'Hayalet Cehennem Atı',     shop:'tl', tl:300, rar:'Efsanevi', col:'#c068ff', len:2.36, sy:1.40, d:'Karanlık alevlerle sarılı hayalet savaş atı.'},
-  {k:'unicorn',   pk:'bm_unicorn',   n:'Efsanevi Tekboynuz',       shop:'tl', tl:340, rar:'Efsanevi', col:'#c8e8ff', len:2.38, sy:1.40, d:'Işık saçan kutsal tekboynuz — hızlı ve asil.'},
-  {k:'sphinx',    pk:'bm_sphinx',    n:'Altın Sfenks',             shop:'tl', tl:380, rar:'Efsanevi', col:'#ffd666', len:2.45, sy:1.34, d:'Kadim altın zırhlı efsanevi Sfenks bineği.'},
-  {k:'crow',      pk:'bm_crow',      n:'Dev Karanlık Kuzgun',      shop:'tl', tl:420, rar:'Efsanevi', col:'#9878ff', len:2.55, sy:1.46, fly:1, flyY:0.42, scMul:1.05, d:'Kanat çırparak süzülen dev karanlık kuzgun.'},
-  {k:'bat22',     pk:'bm_bat22',     n:'Gölge Yarasa',             shop:'tl', tl:440, rar:'Efsanevi', col:'#b858ff', len:2.60, sy:1.48, fly:1, flyY:0.42, scMul:1.05, d:'Gece göklerinin korkusuz dev gölge yarasası.'},
-  {k:'froz_lion', pk:'bm_froz_lion', n:'Buzul Kristal Aslan',      shop:'tl', tl:490, rar:'Destansı', col:'#6ce6ff', len:2.45, sy:1.32, hot:1, d:'Saf buz kristalleriyle kaplı destansı Plechito savaş aslanı.'},
-  {k:'yyp',       pk:'bm_yyp',       n:'Yin-Yang Hayalet Bineği',  shop:'tl', tl:540, rar:'Destansı', col:'#7ef5d8', len:2.48, sy:1.34, hot:1, d:'Denge ve gölge enerjisiyle parlayan modern destansı binek.'},
-  {k:'wdragon',   pk:'bm_wdragon',   n:'Beyaz Buz Ejderhası',      shop:'tl', tl:620, rar:'Destansı', col:'#a8ecff', len:2.95, sy:1.66, fly:1, flyY:0.48, scMul:1.18, dx:0.48, hot:1, d:'Kanatlarıyla göklere yükselen destansı Beyaz Buz Ejderhası!'},
-  {k:'rdragon',   pk:'bm_rdragon',   n:'Kızıl Uçan Ejderha',       shop:'tl', tl:680, rar:'Destansı', col:'#ff5030', len:3.00, sy:1.68, fly:1, flyY:0.48, scMul:1.18, dx:0.48, hot:1, d:'Ötüken\'in zirvesi: alev kanatlı destansı Kızıl Ejderha!'}
+  // --- 14 NADİR & EFSANEVİ MODERN BİNEK (MARKET'TEN TL İLE — Triumph2 kaynak GLB gerçek ölçüleri & tek tek doğrulanmış saddle kalibrasyonu) ---
+  {k:'lion2',     pk:'bm_lion2',     n:'Zırhlı Savaş Aslanı',      shop:'tl', tl:180, rar:'Nadir',    col:'#e8b048', sc:0.96, ox:-0.05, oy:0.06,  d:'Altın savaş zırhlı, gür yeleli bozkır aslanı.'},
+  {k:'lion_w',    pk:'bm_lion_w',    n:'Beyaz İmparator Aslanı',   shop:'tl', tl:220, rar:'Nadir',    col:'#e6f2ff', sc:0.96, ox:-0.04, oy:0.02,  d:'Nadir kar beyazı kürklü asil imparator aslanı.'},
+  {k:'ftiger',    pk:'bm_ftiger',    n:'Ateş Kaplanı',             shop:'tl', tl:240, rar:'Nadir',    col:'#ff7838', sc:0.96, ox:-0.04, oy:-0.02, d:'Alev zırhlı vahşi savaş kaplanı.'},
+  {k:'btiger',    pk:'bm_btiger',    n:'Gölge Zırhlı Kaplan',      shop:'tl', tl:260, rar:'Nadir',    col:'#98b8ff', sc:0.96, ox:-0.04, oy:-0.02, d:'Ağır kara-gümüş savaş zırhlı efsanevi kaplan.'},
+  {k:'wolf21',    pk:'bm_wolf21',    n:'Kuzey Savaş Kurdu',        shop:'tl', tl:280, rar:'Efsanevi', col:'#78c8ff', sc:0.96, ox:-0.06, oy:-0.06, d:'Zırhlı dev kuzey kurdu — Bozkurt ruhunun modern bineği.'},
+  {k:'horse_hw',  pk:'bm_horse_hw',  n:'Hayalet Cehennem Atı',     shop:'tl', tl:300, rar:'Efsanevi', col:'#c068ff', sc:0.96, ox:0.00,  oy:-0.04, d:'Karanlık alevlerle sarılı hayalet savaş atı.'},
+  {k:'unicorn',   pk:'bm_unicorn',   n:'Efsanevi Tekboynuz',       shop:'tl', tl:340, rar:'Efsanevi', col:'#ff8868', sc:0.96, ox:0.00,  oy:-0.04, d:'Kızıl alev boynuzlu kutsal tekboynuz — hızlı ve asil.'},
+  {k:'sphinx',    pk:'bm_sphinx',    n:'Altın Sfenks',             shop:'tl', tl:380, rar:'Efsanevi', col:'#ffd666', sc:0.88, ox:-0.10, oy:-0.08, fly:1, d:'Kadim altın zırhlı, kanat çırparak süzülen efsanevi Sfenks bineği.'},
+  {k:'crow',      pk:'bm_crow',      n:'Dev Karanlık Kuzgun',      shop:'tl', tl:420, rar:'Efsanevi', col:'#9878ff', sc:0.92, ox:-0.03, oy:-0.02, fly:1, d:'Kanat çırparak süzülen dev buz-gölge kuzgunu.'},
+  {k:'bat22',     pk:'bm_bat22',     n:'Gölge Yarasa',             shop:'tl', tl:440, rar:'Efsanevi', col:'#b858ff', sc:0.88, ox:-0.04, oy:-0.05, fly:1, d:'Gece göklerinin korkusuz dev gölge yarasası.'},
+  {k:'froz_lion', pk:'bm_froz_lion', n:'Buzul Kristal Aslan',      shop:'tl', tl:490, rar:'Destansı', col:'#6ce6ff', sc:0.44, y0:0.16,  ox:-0.03, oy:-0.06, hot:1, d:'Saf buz kristalleriyle kaplı destansı Plechito savaş aslanı.'},
+  {k:'yyp',       pk:'bm_yyp',       n:'Yin-Yang Hayalet Bineği',  shop:'tl', tl:540, rar:'Destansı', col:'#7ef5d8', sc:0.35, ox:0.00,  oy:-0.05, hot:1, d:'Denge ve gölge enerjisiyle parlayan modern destansı binek.'},
+  {k:'wdragon',   pk:'bm_wdragon',   n:'Beyaz Buz Ejderhası',      shop:'tl', tl:620, rar:'Destansı', col:'#a8ecff', sc:0.78, ox:-0.18, oy:-0.14, fly:1, hot:1, d:'Kanatlarıyla göklere yükselen destansı Beyaz Buz Ejderhası!'},
+  {k:'rdragon',   pk:'bm_rdragon',   n:'Kızıl Uçan Ejderha',       shop:'tl', tl:680, rar:'Destansı', col:'#ff5030', sc:0.78, ox:-0.18, oy:-0.14, fly:1, hot:1, d:'Ötüken\'in zirvesi: alev kanatlı destansı Kızıl Ejderha!'}
 ];
 
 const BN_MAP={};
@@ -192,36 +192,58 @@ function bn122BuildRig(k, forIcon){
   }
   sc.updateMatrixWorld(true);
 
-  // 1) Orijinal Metin2 'saddle' kemiğini bul ve gerçek orantılı ölçeği hesapla (kitHorse95 ile birebir 1:1!)
+  // 1) Kaynaktaki gerçek Metin2 ölçeğini uygula (sadece 2.3x-2.8x büyük Plechito modelleri kendi sc katsayısıyla normalize edilir)
   const seat=sc.getObjectByName('saddle')||sc.getObjectByName('Saddle')||sc.getObjectByName('Bip01 Spine1');
-  const sp=new THREE.Vector3();
-  if(seat)seat.getWorldPosition(sp);
-  // Standart Metin2 binekleri (sp.y <= 2.3m) zaten birebir gerçek metre ölçeğinde (ride0 = 0.956);
-  // sadece 2x-2.5x büyük Plechito binekleri (froz_lion, yyp) 1.48m eyer yüksekliğine normalize edilir.
-  let scale=0.96*(m.scMul||1);
-  if(seat&&Number.isFinite(sp.y)&&sp.y>2.35){
-    scale=(1.48/sp.y)*(m.scMul||1);
-  }
-  sc.scale.multiplyScalar(scale);
+  const scale=m.sc||0.96;
+  sc.scale.setScalar(scale);
   sc.updateMatrixWorld(true);
 
-  // 2) Bineği yatayda TAM 'saddle' kemiğinin altına (x=0, z=0) + özel ejderha eyer ofsetine (dx) hizala!
+  // 2) Bineği yatayda TAM kalibre edilmiş eyer noktasının (saddle + ox,oz) altına (x=0, z=0) hizala; ayaklar y=0 zemine bassın!
+  const sp=new THREE.Vector3();
+  const ox=m.ox||0, oy=m.oy||0, oz=m.oz||0;
   if(seat){
     seat.getWorldPosition(sp);
-    sc.position.set(-sp.x+(m.dx||0), m.fly?(m.flyY||0.38):0, -sp.z);
+    sc.position.set(-(sp.x+ox), m.y0||0, -(sp.z+oz));
     sc.updateMatrixWorld(true);
     seat.getWorldPosition(sp);
   }else{
-    sp.set(0, m.sy||1.45, 0);
+    sp.set(0, 1.48, 0);
   }
 
-  const seatOff=(Number.isFinite(sp.y)?sp.y:(m.sy||1.45))-1.52-0.12;
   return {
     root, ani:true, mountK:k, saddle:seat||null,
-    seat95:seatOff,
-    ride122:{sc,mx,idleA,runA,seat:seat||null,p:new THREE.Vector3(),speed:0,baseY:sc.position.y,fly:!!m.fly,t:0}
+    seat95:(sp.y+oy)-1.52,
+    ride122:{sc,mx,idleA,runA,seat:seat||null,ox,oy,oz,p:new THREE.Vector3(),speed:0,baseY:sc.position.y,fly:!!m.fly,t:0}
   };
 }
+
+// Binicinin kalça (Hips/pelvis) kemiğini her karede 3 eksende (X,Y,Z) bineğin gerçek 'saddle' noktasına kilitle (sıfır kayma / sıfır havada kalma!)
+const _bnVS=new THREE.Vector3(), _bnVH=new THREE.Vector3(), _bnVO=new THREE.Vector3();
+function bn122SnapRider(R, H){
+  if(!R||!R.root||!H||!H.root)return;
+  const seat=H.saddle||(H.ride122&&H.ride122.seat)||(H.ride95&&H.ride95.seat);
+  const hip=(R.hc&&R.hc.pel)||(R.bones&&R.bones.Hips);
+  if(!seat||!hip){
+    if(Number.isFinite(H.seat95))R.root.position.y+=H.seat95;
+    return;
+  }
+  H.root.updateMatrixWorld(true);
+  R.root.updateMatrixWorld(true);
+  seat.getWorldPosition(_bnVS);
+  if(H.ride122){
+    _bnVO.set(H.ride122.ox||0, H.ride122.oy||0, H.ride122.oz||0).applyQuaternion(H.root.quaternion);
+    _bnVS.add(_bnVO);
+  }
+  hip.getWorldPosition(_bnVH);
+  const dx=_bnVS.x-_bnVH.x, dy=_bnVS.y-_bnVH.y, dz=_bnVS.z-_bnVH.z;
+  if(Number.isFinite(dx)&&Number.isFinite(dy)&&Number.isFinite(dz)){
+    R.root.position.x+=dx;
+    R.root.position.y+=dy;
+    R.root.position.z+=dz;
+    R.root.updateMatrixWorld(true);
+  }
+}
+window.bn122SnapRider=bn122SnapRider;
 
 if(typeof buildMount==='function'){
   const _bm122=buildMount;
@@ -446,10 +468,17 @@ function bn122EnsureModal(){
   window.addEventListener('mouseup',up);window.addEventListener('touchend',up);
 }
 
+function bn122MakeRiderAp(){
+  if(typeof appearP==='function'&&typeof P!=='undefined'&&P)return Object.assign({},appearP());
+  const c0=(typeof CLS!=='undefined'&&CLS.war)||{body:'#4a3828',trim:'#c89e52',skin:'#d8a882',hair:'#241a12',hs:'short'};
+  const ap={cls:'war',pc:1,body:c0.body,trim:c0.trim,skin:c0.skin,hair:c0.hair,hs:c0.hs,lk:'s=f',wsub:'sword',wtier:3};
+  return typeof kitLook95==='function'?kitLook95(ap):ap;
+}
+
 function bn122LoadPreview(k){
   if(!BPV.root)return;
   while(BPV.root.children.length)BPV.root.remove(BPV.root.children[0]);
-  BPV.rig=null;
+  BPV.rig=null;BPV.rider=null;
   const m=BN_MAP[k];if(!m)return;
   if(!BN122.src[m.pk]){
     bn122Load(m.pk).then(()=>{if(BPV.el&&BPV.el.classList.contains('on')&&BPV.key===k)bn122LoadPreview(k);});
@@ -458,10 +487,20 @@ function bn122LoadPreview(k){
   const rig=bn122BuildRig(k,false);
   if(rig&&rig.root){
     BPV.root.add(rig.root);BPV.rig=rig;
-    // Kamerayı bineğin gerçek boyutuna göre otomatik ayarla (ejderha ve kuşlar taşmasın)
-    const dist=m.fly?7.8:(m.k==='camel'||m.k==='sphinx'?6.6:5.6);
-    BPV.cam.position.set(0,dist*0.36,dist);
-    BPV.cam.lookAt(0,1.25,0);
+    // Biniciyi de bineğin üstünde gerçek oturuş pozuyla göster!
+    try{
+      if(typeof buildHuman==='function'){
+        const rd=buildHuman(bn122MakeRiderAp());
+        if(rd&&rd.root){
+          BPV.root.add(rd.root);
+          BPV.rider=rd;
+        }
+      }
+    }catch(_){}
+    const isBig=(m.k==='wdragon'||m.k==='rdragon');
+    const dist=isBig?6.8:(m.fly||m.k==='camel'||m.k==='sphinx'?6.0:5.2);
+    BPV.cam.position.set(0,dist*0.38,dist);
+    BPV.cam.lookAt(0,isBig?1.65:1.35,0);
   }
 }
 
@@ -508,7 +547,14 @@ function bn122Open3D(k){
       if(BPV.rig&&BPV.rig.ride122){
         const a=BPV.rig.ride122;
         if(a.mx)a.mx.update(dt);
-        if(a.fly){a.t+=dt*3;a.sc.position.y=a.baseY+Math.sin(a.t)*0.12;}
+        if(a.fly){a.t+=dt*3;a.sc.position.y=a.baseY+Math.sin(a.t)*0.08;}
+      }
+      if(BPV.rider&&typeof animHuman==='function'){
+        try{
+          BPV.rider.root.position.set(0,0,0);
+          animHuman(BPV.rider,{face:0,walk:0,moving:false,mount:true,mountR:BPV.rig,dead:0},dt);
+          if(BPV.rig)bn122SnapRider(BPV.rider,BPV.rig);
+        }catch(_){}
       }
       BPV.ren.render(BPV.sc,BPV.cam);
     };
@@ -548,4 +594,65 @@ setTimeout(()=>{bn122InitData();bn122MigratePlayer();},450);
     apply();
   }).catch(()=>{});
 })();
+
+// ?bn22=1 (1..11) veya ?bn22=2 (12..22): 22 bineğin tamamını binicili 90° yan profilden tek ekranda doğrulama ızgarası
+if(/[?&]bn22=([12])/.test(location.search)){
+  const pg=RegExp.$1==='2'?2:1;
+  const runSheet=async()=>{
+    if(!BN122.motionReady||typeof HERO==='undefined'||!HERO.src||typeof TK==='undefined'||!TK.src||(!TK.src.warf3&&!TK.src.warm3)||typeof buildHuman!=='function'){
+      setTimeout(runSheet,300);return;
+    }
+    const sub=BN_LIST.slice(pg===1?0:11, pg===1?11:22);
+    await Promise.all(sub.map(m=>bn122Load(m.pk)));
+    const wrap=document.createElement('div');
+    wrap.id='bn22Sheet';
+    wrap.style.cssText='position:fixed;inset:0;z-index:99999;background:#0d0a07;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:6px;padding:8px;font-family:sans-serif';
+    document.body.appendChild(wrap);
+    const ren=new THREE.WebGLRenderer({antialias:true,alpha:false});
+    ren.setSize(320,230,false);
+    ren.outputColorSpace=THREE.SRGBColorSpace;
+    ren.toneMapping=THREE.ACESFilmicToneMapping;
+    ren.toneMappingExposure=1.25;
+    for(let i=0;i<sub.length;i++){
+      const m=sub[i], sc=new THREE.Scene();
+      sc.background=new THREE.Color(0x1b140e);
+      sc.add(new THREE.AmbientLight(0xffefd6,1.45));
+      const dl=new THREE.DirectionalLight(0xfff4de,2.3);dl.position.set(2,5,6);sc.add(dl);
+      const fl=new THREE.Mesh(new THREE.PlaneGeometry(8,4),new THREE.MeshBasicMaterial({color:0x2b2118,side:THREE.DoubleSide}));
+      fl.rotation.x=-Math.PI/2;sc.add(fl);
+      const line=new THREE.Mesh(new THREE.BoxGeometry(6,0.025,0.05),new THREE.MeshBasicMaterial({color:0x8a6a40}));
+      line.position.set(0,0.012,0);sc.add(line);
+      const H=bn122BuildRig(m.k,false);
+      const R=buildHuman(bn122MakeRiderAp());
+      if(H&&H.root)sc.add(H.root);
+      if(R&&R.root){
+        sc.add(R.root);
+        for(let f=0;f<4;f++){
+          if(H)animHorse(H,{face:0,walk:0,moving:false});
+          R.root.position.set(0,0,0);
+          animHuman(R,{face:0,walk:0,moving:false,mount:true,mountR:H,dead:0},0.05);
+          if(H)bn122SnapRider(R,H);
+        }
+      }
+      const cam=new THREE.PerspectiveCamera(30,320/230,0.1,40);
+      const isBig=(m.k==='wdragon'||m.k==='rdragon'||m.k==='camel'||m.k==='sphinx'||m.k==='crow'||m.k==='bat22');
+      const d=isBig?6.4:5.1;
+      cam.position.set(0, isBig?1.75:1.35, d);
+      cam.lookAt(0, isBig?1.65:1.25, 0);
+      ren.render(sc,cam);
+      const cell=document.createElement('div');
+      cell.style.cssText='position:relative;border:1px solid #6b5336;border-radius:4px;overflow:hidden;background:#1b140e';
+      const img=document.createElement('img');
+      img.src=ren.domElement.toDataURL('image/png');
+      img.style.cssText='width:100%;height:100%;object-fit:contain;display:block';
+      const lbl=document.createElement('div');
+      lbl.textContent=`#${(pg===1?1:12)+i} ${m.k} — ${m.n}`;
+      lbl.style.cssText='position:absolute;left:4px;top:3px;padding:2px 6px;background:rgba(0,0,0,.78);color:#ffe29a;font:700 11px sans-serif;border-radius:3px';
+      cell.append(img,lbl);wrap.appendChild(cell);
+    }
+    ren.dispose();
+    wrap.dataset.ready='1';
+  };
+  setTimeout(runSheet,600);
+}
 })();
