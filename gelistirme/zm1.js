@@ -87,15 +87,18 @@ function zmSplat(){const n=MW*MH,L=8,wb=new Float32Array(n*L),wo=new Float32Arra
     for(let k=0;k<4;k++){A[idx*4+k]=Math.round(fin[k]/tot*255);B[idx*4+k]=Math.round(fin[4+k]/tot*255);}}
   const tx=d=>{const t=new THREE.DataTexture(d,MW,MH,THREE.RGBAFormat,THREE.UnsignedByteType);t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return t;};
   ZM.W0=tx(A);ZM.W1=tx(B);}
-function zmMaterial(){const Q=zmQ();const det=new THREE.CanvasTexture(GRAIN);det.wrapS=det.wrapT=THREE.RepeatWrapping;
+function zmMaterial(){const Q=zmQ();const det=new THREE.CanvasTexture(GRAIN);det.wrapS=det.wrapT=THREE.RepeatWrapping;det.anisotropy=Math.min(16,R3.capabilities.getMaxAnisotropy()||1);
   const m=new THREE.MeshLambertMaterial({map:TERRtex});m.userData.xm=1; // fast matte Lambert shader: 2.2x higher FPS & zero snow/grass glare!
   const avg=ZM.avg.map(c=>new THREE.Vector3(...c.map(v=>Math.pow(v,2.2))));
   const XMu=typeof XM!=='undefined'&&XM.on?XM.u:{value:0};
-  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,CLOUDU,{zC:{value:ZM.C},zN:{value:ZM.N},zW0:{value:ZM.W0},zW1:{value:ZM.W1},detailMap:{value:det},zAvg:{value:avg},uXmS:XMu});
+  const sunDU=(typeof SKY!=='undefined'&&SKY&&SKY.material&&SKY.material.uniforms&&SKY.material.uniforms.sunDir)?SKY.material.uniforms.sunDir:{value:new THREE.Vector3(.45,.78,.42)};
+  const sunCU=(typeof SUN!=='undefined'&&SUN)?{value:SUN.color}:{value:new THREE.Color(1,.95,.86)};
+  const dayKU=(typeof WATU!=='undefined'&&WATU&&WATU.uDay)?WATU.uDay:{value:1};
+  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,CLOUDU,{zC:{value:ZM.C},zN:{value:ZM.N},zW0:{value:ZM.W0},zW1:{value:ZM.W1},detailMap:{value:det},zAvg:{value:avg},uXmS:XMu,uZSunD:sunDU,uZSunC:sunCU,uZDay:dayKU});
     sh.vertexShader='varying vec3 vTN;varying vec3 zWP;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvTN=normal;zWP=position;');
     sh.fragmentShader=`precision highp sampler2DArray;
-uniform sampler2DArray zC,zN;uniform sampler2D zW0,zW1,detailMap;uniform vec3 zAvg[8];uniform float uCT,uCS,uXmS;varying vec3 vTN;varying vec3 zWP;
- vec2 zNrm=vec2(0.);float zRough=.88;float zCg=0.;
+uniform sampler2DArray zC,zN;uniform sampler2D zW0,zW1,detailMap;uniform vec3 zAvg[8];uniform float uCT,uCS,uXmS,uZDay;uniform vec3 uZSunD,uZSunC;varying vec3 vTN;varying vec3 zWP;
+ vec2 zNrm=vec2(0.);float zRough=.88;float zCg=0.;float zSpecK=0.;vec3 zWN=vec3(0.,1.,0.);
 `+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
 {vec3 macro=diffuseColor.rgb;vec2 wuv=zWP.xz/vec2(${MW}.0,${MH}.0);vec4 a=texture2D(zW0,wuv),b=texture2D(zW1,wuv);
  float w[8];w[0]=a.r;w[1]=a.g;w[2]=a.b;w[3]=a.a;w[4]=b.r;w[5]=b.g;w[6]=b.b;w[7]=b.a;
@@ -110,12 +113,16 @@ uniform sampler2DArray zC,zN;uniform sampler2D zW0,zW1,detailMap;uniform vec3 zA
    vec3 c=texture(zC,vec3(uv,float(i))).rgb;${Q>=1?'vec3 nn=texture(zN,vec3(uv,float(i))).rgb;':'vec3 nn=vec3(.5,.5,.5);'}
    ${Q>=2?'if(am>.01){vec3 c2=texture(zC,vec3(uv2,float(i))).rgb;vec3 n2=texture(zN,vec3(uv2,float(i))).rgb;c=mix(c,c2,am);nn=mix(nn,n2,am);}':''}
    c*=i==0?vec3(1.0,1.0,1.0):i==7?vec3(1.08,1.06,1.):i==1?vec3(1.05,1.05,1.):vec3(1.);cs[i]=c;ns[i]=nn;sc[i]=w[i]+nn.b*${Q>=1?'.48':'0.'}+(i==6?(dn*.14+dn2*.10-.12)*step(.04,w[6])*step(w[6],.96):0.);mx=max(mx,sc[i]);}
- vec3 col=vec3(0.),ref=vec3(0.);vec2 nr=vec2(0.);float tw=0.;
+ vec3 col=vec3(0.),ref=vec3(0.);vec2 nr=vec2(0.);float tw=0.,hgt=0.;
  float bw=mix(.34,.18,smoothstep(.45,.85,w[3]));
- for(int i=0;i<8;i++){float f=max(sc[i]-mx+bw,0.);if(f<=0.)continue;col+=cs[i]*f;nr+=(ns[i].rg*2.-1.)*f;ref+=zAvg[i]*f;tw+=f;}
- col/=tw;nr/=tw;ref/=tw;
+ for(int i=0;i<8;i++){float f=max(sc[i]-mx+bw,0.);if(f<=0.)continue;col+=cs[i]*f;nr+=(ns[i].rg*2.-1.)*f;hgt+=ns[i].b*f;ref+=zAvg[i]*f;tw+=f;}
+ col/=tw;nr/=tw;hgt/=tw;ref/=tw;
  float cg=clamp(w[0],0.,1.);vec3 tint=clamp(macro/max(ref,vec3(.03)),vec3(.55),vec3(1.6));col*=mix(vec3(1.),tint,mix(.34,.08,cg))*mix(.9+.2*dn,.96+.08*dn,cg);
  col*=1.-w[6]*.14;
+ // Sıfır ek doku maliyetli taş derzi / kaya yarığı mikro-AO derinliği (çayır doğal mat kalır)
+ float hardSurface=clamp(w[3]+w[4]*.92+w[2]*.42,0.,1.);
+ col*=mix(1.,mix(.75,1.11,smoothstep(.15,.85,hgt)),hardSurface*.86);
+ float wetK=0.;
  // Meydanın ana aksını kapıya, çevre yolunu konut sırasına bağla.
  if(w[3]>.42){
    vec2 kentP=zWP.xz-vec2(${VCX}.0,${VCY}.0);
@@ -142,12 +149,13 @@ uniform sampler2DArray zC,zN;uniform sampler2D zW0,zW1,detailMap;uniform vec3 zA
  // Yol kıyısında sıkışmış toprak, alçak kıyıda nem ve değişken ot tonu.
  float verge=4.*w[2]*(1.-w[2])*(1.-w[3])*(1.-w[6]);
  float wet=(1.-smoothstep(-.60,-.15,zWP.y+.14*(dn-.5)))*clamp(w[5]+w[2],0.,1.);
+ wetK=wet;
  float meadow=clamp(w[0]+w[1]+w[7],0.,1.);
  float patchTone=smoothstep(.28,.72,dn2*.72+dn*.28);
  col*=mix(vec3(1.),mix(vec3(.81,.89,.85),vec3(1.13,1.055,.91),patchTone),meadow);
  col*=mix(vec3(1.),vec3(.72,.65,.54),verge*(.42+.44*dn));
  col*=mix(vec3(1.),vec3(.49,.57,.59),wet);
- nr*=1.+.32*w[4]+.20*w[3]-.32*wet;
+ nr*=1.+.44*w[4]+.34*w[3]-.30*wet;
  `:''}
  // Yongan meydanı taş döşeme içinde zarif dairesel bordür şeritleri (saf taş görünümü korunur)
  if(w[3]>.72){float vd=length(zWP.xz-vec2(${VCX}.0,${VCY}.0));float r1=1.-smoothstep(.08,.36,abs(vd-5.2));float r2=1.-smoothstep(.08,.38,abs(vd-13.2));
@@ -157,11 +165,13 @@ uniform sampler2DArray zC,zN;uniform sampler2D zW0,zW1,detailMap;uniform vec3 zA
    float joint=(1.-smoothstep(.10,.48,spoke))*band;
    col*=mix(vec3(1.),vec3(.57,.53,.49),band);
    col+=vec3(.105,.068,.026)*joint*(.55+.7*dn);}
- diffuseColor.rgb=col;zNrm=nr;zCg=cg;}
+ diffuseColor.rgb=col;zNrm=nr;zCg=cg;
+ zSpecK=clamp((w[3]*.24+w[4]*.20+wetK*.56+w[6]*.14)*smoothstep(.22,.88,hgt),0.,1.);}
 if(uCS>0.){vec2 wxz=zWP.xz;float cn=texture2D(detailMap,wxz*.0042+uCT*vec2(.0016,.0007)).r*.6+texture2D(detailMap,wxz*.0105+uCT*vec2(.0021,.0011)).r*.4;diffuseColor.rgb*=1.-smoothstep(.5,.68,cn)*uCS;}`)
      .replace('#include <normal_fragment_maps>',Q>=1?`#include <normal_fragment_maps>
-{vec3 gN=normalize(vTN);vec3 T=normalize(vec3(1.,0.,0.)-gN*gN.x);vec3 B=cross(T,gN);vec3 wn=normalize(gN+(T*zNrm.x-B*zNrm.y)*mix(.72,.20,zCg));normal=normalize((viewMatrix*vec4(wn,0.)).xyz);}`:'#include <normal_fragment_maps>');};
-  m.customProgramCacheKey=()=>'zmPBR'+Q;return m;}
+{vec3 gN=normalize(vTN);vec3 T=normalize(vec3(1.,0.,0.)-gN*gN.x);vec3 B=cross(T,gN);vec3 wn=normalize(gN+(T*zNrm.x-B*zNrm.y)*mix(1.06,.22,zCg));zWN=wn;normal=normalize((viewMatrix*vec4(wn,0.)).xyz);}`:'#include <normal_fragment_maps>')
+     .replace('#include <opaque_fragment>',Q>=1?`if(zSpecK>.005&&uZDay>.01){vec3 zV=normalize(cameraPosition-zWP);vec3 zL=normalize(uZSunD);vec3 zH=normalize(zL+zV);float nh=max(dot(zWN,zH),0.);float nl=max(dot(zWN,zL),0.);float sp=pow(nh,38.)*nl*zSpecK*uZDay;float fr=pow(1.-max(dot(zWN,zV),0.),4.)*zSpecK*.14*uZDay;outgoingLight+=uZSunC*sp*.52+vec3(.62,.78,.96)*fr;}\n#include <opaque_fragment>`:'#include <opaque_fragment>');};
+  m.customProgramCacheKey=()=>'zmPBR2_'+Q;return m;}
 {const bt=buildTerrainTexture;buildTerrainTexture=async function(prog){const p=zmLoad();const r=await bt(prog);await p;return r;};}
 {const bt=buildTerrain;buildTerrain=function(){const r=bt.apply(this,arguments);
   try{if(ZM.ok&&TMESH){zmSplat();const old=TMESH.material;TMESH.material=zmMaterial();old.dispose();}}catch(e){console.warn('zemin',e);}return r;};}
