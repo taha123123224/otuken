@@ -27,12 +27,12 @@ const BN_LIST=[
   {k:'horse_hw',  pk:'bm_horse_hw',  n:'Hayalet Cehennem Atı',     shop:'tl', tl:300, rar:'Efsanevi', col:'#c068ff', len:2.36, sy:1.40, d:'Karanlık alevlerle sarılı hayalet savaş atı.'},
   {k:'unicorn',   pk:'bm_unicorn',   n:'Efsanevi Tekboynuz',       shop:'tl', tl:340, rar:'Efsanevi', col:'#c8e8ff', len:2.38, sy:1.40, d:'Işık saçan kutsal tekboynuz — hızlı ve asil.'},
   {k:'sphinx',    pk:'bm_sphinx',    n:'Altın Sfenks',             shop:'tl', tl:380, rar:'Efsanevi', col:'#ffd666', len:2.45, sy:1.34, d:'Kadim altın zırhlı efsanevi Sfenks bineği.'},
-  {k:'crow',      pk:'bm_crow',      n:'Dev Karanlık Kuzgun',      shop:'tl', tl:420, rar:'Efsanevi', col:'#9878ff', len:2.55, sy:1.46, fly:1, d:'Kanat çırparak süzülen dev karanlık kuzgun.'},
-  {k:'bat22',     pk:'bm_bat22',     n:'Gölge Yarasa',             shop:'tl', tl:440, rar:'Efsanevi', col:'#b858ff', len:2.60, sy:1.48, fly:1, d:'Gece göklerinin korkusuz dev gölge yarasası.'},
+  {k:'crow',      pk:'bm_crow',      n:'Dev Karanlık Kuzgun',      shop:'tl', tl:420, rar:'Efsanevi', col:'#9878ff', len:2.55, sy:1.46, fly:1, flyY:0.42, scMul:1.05, d:'Kanat çırparak süzülen dev karanlık kuzgun.'},
+  {k:'bat22',     pk:'bm_bat22',     n:'Gölge Yarasa',             shop:'tl', tl:440, rar:'Efsanevi', col:'#b858ff', len:2.60, sy:1.48, fly:1, flyY:0.42, scMul:1.05, d:'Gece göklerinin korkusuz dev gölge yarasası.'},
   {k:'froz_lion', pk:'bm_froz_lion', n:'Buzul Kristal Aslan',      shop:'tl', tl:490, rar:'Destansı', col:'#6ce6ff', len:2.45, sy:1.32, hot:1, d:'Saf buz kristalleriyle kaplı destansı Plechito savaş aslanı.'},
   {k:'yyp',       pk:'bm_yyp',       n:'Yin-Yang Hayalet Bineği',  shop:'tl', tl:540, rar:'Destansı', col:'#7ef5d8', len:2.48, sy:1.34, hot:1, d:'Denge ve gölge enerjisiyle parlayan modern destansı binek.'},
-  {k:'wdragon',   pk:'bm_wdragon',   n:'Beyaz Buz Ejderhası',      shop:'tl', tl:620, rar:'Destansı', col:'#a8ecff', len:2.95, sy:1.66, fly:1, hot:1, d:'Kanatlarıyla göklere yükselen destansı Beyaz Buz Ejderhası!'},
-  {k:'rdragon',   pk:'bm_rdragon',   n:'Kızıl Uçan Ejderha',       shop:'tl', tl:680, rar:'Destansı', col:'#ff5030', len:3.00, sy:1.68, fly:1, hot:1, d:'Ötüken\'in zirvesi: alev kanatlı destansı Kızıl Ejderha!'}
+  {k:'wdragon',   pk:'bm_wdragon',   n:'Beyaz Buz Ejderhası',      shop:'tl', tl:620, rar:'Destansı', col:'#a8ecff', len:2.95, sy:1.66, fly:1, flyY:0.48, scMul:1.18, dx:0.48, hot:1, d:'Kanatlarıyla göklere yükselen destansı Beyaz Buz Ejderhası!'},
+  {k:'rdragon',   pk:'bm_rdragon',   n:'Kızıl Uçan Ejderha',       shop:'tl', tl:680, rar:'Destansı', col:'#ff5030', len:3.00, sy:1.68, fly:1, flyY:0.48, scMul:1.18, dx:0.48, hot:1, d:'Ötüken\'in zirvesi: alev kanatlı destansı Kızıl Ejderha!'}
 ];
 
 const BN_MAP={};
@@ -162,7 +162,7 @@ function bn122Preload(shopType){
   next();
 }
 
-// ---- 3. 3B BİNEK OLUŞTURMA & ANİMASYON (buildMount + animHorse) ----
+// ---- 3. 3B BİNEK OLUŞTURMA & ORİJİNAL METİN2 'saddle' KEMİĞİ HİZALAMA (buildMount + animHorse) ----
 function bn122BuildRig(k, forIcon){
   const m=BN_MAP[k]||BN_MAP[LEGACY_MAP[k]];
   if(!m)return null;
@@ -191,43 +191,35 @@ function bn122BuildRig(k, forIcon){
     mx.update(0.05);
   }
   sc.updateMatrixWorld(true);
-  // Gerçek SkinnedMesh sınır kutusunu hesapla ve hedef boyuta ölçekle
-  const box=new THREE.Box3(), v=new THREE.Vector3();
-  sc.traverse(o=>{
-    if(!o.isMesh||!o.geometry||!o.geometry.attributes||!o.geometry.attributes.position)return;
-    const pos=o.geometry.attributes.position;
-    if(o.isSkinnedMesh&&o.skeleton){
-      try{o.skeleton.update();}catch(_){}
-      const step=Math.max(1,Math.floor(pos.count/160));
-      for(let i=0;i<pos.count;i+=step){
-        try{o.getVertexPosition(i,v);v.applyMatrix4(o.matrixWorld);box.expandByPoint(v);}catch(_){}
-      }
-    }else{
-      if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();
-      box.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld));
-    }
-  });
-  const sz=box.getSize(new THREE.Vector3());
-  const maxHoriz=Math.max(sz.x,sz.z,0.2);
-  const scale=(m.len||2.45)/maxHoriz;
+
+  // 1) Orijinal Metin2 'saddle' kemiğini bul ve gerçek orantılı ölçeği hesapla (kitHorse95 ile birebir 1:1!)
+  const seat=sc.getObjectByName('saddle')||sc.getObjectByName('Saddle')||sc.getObjectByName('Bip01 Spine1');
+  const sp=new THREE.Vector3();
+  if(seat)seat.getWorldPosition(sp);
+  // Standart Metin2 binekleri (sp.y <= 2.3m) zaten birebir gerçek metre ölçeğinde (ride0 = 0.956);
+  // sadece 2x-2.5x büyük Plechito binekleri (froz_lion, yyp) 1.48m eyer yüksekliğine normalize edilir.
+  let scale=0.96*(m.scMul||1);
+  if(seat&&Number.isFinite(sp.y)&&sp.y>2.35){
+    scale=(1.48/sp.y)*(m.scMul||1);
+  }
   sc.scale.multiplyScalar(scale);
   sc.updateMatrixWorld(true);
-  const ctr=box.getCenter(new THREE.Vector3()).multiplyScalar(scale);
-  const minY=box.min.y*scale;
-  sc.position.set(-ctr.x, -minY + (m.fly?0.28:0), -ctr.z);
-  sc.updateMatrixWorld(true);
 
-  let seat=sc.getObjectByName('saddle')||sc.getObjectByName('Saddle')||sc.getObjectByName('Bip01 Spine1');
-  let seatY=m.sy||1.36;
+  // 2) Bineği yatayda TAM 'saddle' kemiğinin altına (x=0, z=0) + özel ejderha eyer ofsetine (dx) hizala!
   if(seat){
-    const sp=new THREE.Vector3();seat.getWorldPosition(sp);
-    if(Number.isFinite(sp.y)&&sp.y>0.75&&sp.y<2.2)seatY=sp.y;
+    seat.getWorldPosition(sp);
+    sc.position.set(-sp.x+(m.dx||0), m.fly?(m.flyY||0.38):0, -sp.z);
+    sc.updateMatrixWorld(true);
+    seat.getWorldPosition(sp);
+  }else{
+    sp.set(0, m.sy||1.45, 0);
   }
-  const baseSeatOff=seatY-1.42;
+
+  const seatOff=(Number.isFinite(sp.y)?sp.y:(m.sy||1.45))-1.52-0.12;
   return {
     root, ani:true, mountK:k, saddle:seat||null,
-    seat95:baseSeatOff,
-    ride122:{sc,mx,idleA,runA,speed:0,baseY:sc.position.y,baseSeatOff,fly:!!m.fly,t:0}
+    seat95:seatOff,
+    ride122:{sc,mx,idleA,runA,seat:seat||null,p:new THREE.Vector3(),speed:0,baseY:sc.position.y,fly:!!m.fly,t:0}
   };
 }
 
@@ -256,12 +248,15 @@ if(typeof animHorse==='function'){
       }
       if(a.mx)a.mx.update(dt*(a.speed>0.3?1.15:0.85));
       if(a.fly){
-        a.t+=dt*3.2;
-        const bob=Math.sin(a.t)*0.11;
-        a.sc.position.y=a.baseY+bob;
-        H.seat95=a.baseSeatOff+bob;
-      }else{
-        H.seat95=a.baseSeatOff;
+        a.t+=dt*3.0;
+        a.sc.position.y=a.baseY+Math.sin(a.t)*0.10;
+      }
+      // Her karede gerçek 'saddle' kemiğinin yüksekliğini canlı oku — karakter eyerle birebir senkron oturur!
+      if(a.seat){
+        H.root.updateMatrixWorld(true);
+        a.seat.getWorldPosition(a.p);
+        H.root.worldToLocal(a.p);
+        if(Number.isFinite(a.p.y))H.seat95=a.p.y-1.52-0.12;
       }
       return;
     }
@@ -420,7 +415,13 @@ function bn122LoadPreview(k){
     return;
   }
   const rig=bn122BuildRig(k,false);
-  if(rig&&rig.root){BPV.root.add(rig.root);BPV.rig=rig;}
+  if(rig&&rig.root){
+    BPV.root.add(rig.root);BPV.rig=rig;
+    // Kamerayı bineğin gerçek boyutuna göre otomatik ayarla (ejderha ve kuşlar taşmasın)
+    const dist=m.fly?7.8:(m.k==='camel'||m.k==='sphinx'?6.6:5.6);
+    BPV.cam.position.set(0,dist*0.36,dist);
+    BPV.cam.lookAt(0,1.25,0);
+  }
 }
 
 function bn122Open3D(k){
