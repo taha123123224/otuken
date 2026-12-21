@@ -1,7 +1,7 @@
 {
- "surum": "10.118.0",
- "tarih": "2026-12-20T22:22:55.000Z",
- "notlar": "5 bölüm için benzersiz harita düzenleri, pürüzsüz düz zeminler (sıfır çukur/gedik) ve yürünerek girilen 3B mağaralar",
+ "surum": "10.118.1",
+ "tarih": "2026-12-21T06:39:12.000Z",
+ "notlar": "Prosedürel 3B mağara kubbeleri kaldırıldı; 5 benzersiz geniş harita ve pürüzsüz düzlükler korundu",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
@@ -1417,8 +1417,8 @@
   },
   {
    "yol": "oyna.html",
-   "boyut": 2978941,
-   "sha256": "579646641e1c9020a119a731d1520f350fa38db3c3b91dbdd3ee1b9eef8aa575"
+   "boyut": 2966628,
+   "sha256": "b89f5bd24710295963cb1401a80167a4aba6fed5c3eb2f14b69b3f7e690f9f16"
   },
   {
    "yol": "veri/oba/motion.json",
