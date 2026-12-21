@@ -235,6 +235,47 @@ if(typeof buildMount==='function'){
   };
 }
 
+// Market / Seyis / Envanter binek kart ikonları için SkinnedMesh'i gerçek metre boyutlu statik 3B modele çevir (asla 600m uzak kamerada kaybolmaz!)
+function bn122BakeMountStatic(k){
+  const rig=bn122BuildRig(k,true);
+  if(!rig||!rig.root)return null;
+  rig.root.updateMatrixWorld(true);
+  const baked=new THREE.Group(), v=new THREE.Vector3();
+  rig.root.traverse(m=>{
+    if(!m.isMesh||!m.geometry||!m.geometry.attributes||!m.geometry.attributes.position)return;
+    const geom=m.geometry.clone(), pos=geom.attributes.position;
+    if(m.isSkinnedMesh&&m.skeleton){
+      try{
+        m.skeleton.update();
+        for(let i=0;i<pos.count;i++){m.getVertexPosition(i,v);pos.setXYZ(i,v.x,v.y,v.z);}
+        geom.deleteAttribute('skinIndex');geom.deleteAttribute('skinWeight');
+      }catch(_){}
+    }
+    geom.applyMatrix4(m.matrixWorld);
+    geom.computeBoundingBox();geom.computeBoundingSphere();
+    const mkMat=mt=>{if(!mt)return mt;const cm=mt.clone();cm.side=THREE.DoubleSide;if(cm.metalness!=null)cm.metalness=Math.min(cm.metalness,0.35);if(cm.roughness!=null)cm.roughness=Math.max(cm.roughness,0.45);return cm;};
+    const mat=Array.isArray(m.material)?m.material.map(mkMat):mkMat(m.material);
+    const mesh=new THREE.Mesh(geom,mat);
+    mesh.frustumCulled=false;
+    baked.add(mesh);
+  });
+  return {root:baked};
+}
+
+if(typeof ydPortrait==='function'){
+  const _ydp122=ydPortrait;
+  ydPortrait=function(key,build){
+    if(typeof key==='string'&&key.startsWith('mt_')){
+      const mk=key.slice(3), nk=BN_MAP[mk]?mk:(LEGACY_MAP[mk]||mk);
+      if(BN_MAP[nk]){
+        if(!BN122.src[BN_MAP[nk].pk]){bn122Load(BN_MAP[nk].pk);return null;}
+        return _ydp122(key,()=>bn122BakeMountStatic(nk));
+      }
+    }
+    return _ydp122.apply(this,arguments);
+  };
+}
+
 if(typeof animHorse==='function'){
   const _ah122=animHorse;
   animHorse=function(H,st){
