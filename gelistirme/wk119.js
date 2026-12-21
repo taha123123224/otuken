@@ -121,14 +121,23 @@ function wk119TintRig(root,armId){
     const cloned=mats.map(mat=>{
       if(!mat)return mat;
       const cm=mat.clone();
-      if(cm.color)cm.color.lerp(tc,0.68);
-      if(cm.emissive){cm.emissive.copy(ec);cm.emissiveIntensity=0.22;}
-      if(cm.metalness!=null)cm.metalness=Math.max(cm.metalness,m119.met||0.6);
-      if(cm.roughness!=null)cm.roughness=Math.min(cm.roughness,0.42);
+      if(cm.color)cm.color.lerp(tc,0.72);
+      if(cm.emissive){cm.emissive.copy(ec);cm.emissiveIntensity=0.28;}
+      if(cm.metalness!=null)cm.metalness=Math.max(cm.metalness,m119.met||0.65);
+      if(cm.roughness!=null)cm.roughness=Math.min(cm.roughness,0.38);
       return cm;
     });
     o.material=Array.isArray(o.material)?cloned:cloned[0];
   });
+}
+
+if(typeof obaPrepare==='function'){
+  const _op119=obaPrepare;
+  obaPrepare=function(R,o){
+    const r=_op119.apply(this,arguments);
+    try{if(R&&R.root&&o&&o.arm&&WK_MAP[o.arm]&&WK_MAP[o.arm].tint)wk119TintRig(R.root,o.arm);}catch(_){}
+    return r;
+  };
 }
 
 if(typeof buildHuman==='function'){
@@ -211,6 +220,7 @@ function wk119DrawCustomIcon(d,plus){
     else{g.moveTo(32,19);g.lineTo(39,25);g.lineTo(36,34);g.lineTo(28,34);g.lineTo(25,25);}
     g.closePath();g.fill();g.stroke();
   }
+  c._url=c.toDataURL();
   return c;
 }
 

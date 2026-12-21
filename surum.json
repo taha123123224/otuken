@@ -1,7 +1,7 @@
 {
- "surum": "10.119.1",
- "tarih": "2026-12-21T07:03:51.000Z",
- "notlar": "Tüm 25 silah ve 16 zırh/kostüme benzersiz 2B ikonlar + 16 farklı 3B zırh/kostüm modeli ve PBR renk tasarımı",
+ "surum": "10.119.2",
+ "tarih": "2026-12-21T12:09:35.000Z",
+ "notlar": "Silah/zırh/kostüm kırık ikon (_url) hatası giderildi ve 16 farklı 3B zırh/kostüm PBR tasarımı aktif edildi",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
@@ -1417,8 +1417,8 @@
   },
   {
    "yol": "oyna.html",
-   "boyut": 3006359,
-   "sha256": "9b7f26892f97792e139008134b61bcb261bdaff300a9923b5917412ddc849fa5"
+   "boyut": 3006644,
+   "sha256": "56ef9bd1d60c25070609935cf66cd92b513fa180bb1568cf1aa1b29c72fbf112"
   },
   {
    "yol": "veri/oba/motion.json",
