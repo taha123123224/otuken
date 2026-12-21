@@ -8,64 +8,76 @@
 if(window._WK119_INIT)return;
 window._WK119_INIT=1;
 
-// ---- 1. 40 Yeni Efsanevi / Nadir Triumph2 Eşyası (24 Silah + 8 Zırh + 8 Kostüm) ----
+// ---- 1. 48 Yeni Efsanevi / Nadir Triumph2 Eşyası (32 Farklı 3B Silah + 8 Gerçek 3B Zırh + 8 Gerçek 3B Kostüm) ----
 const WK_WEAPONS=[
-  // --- SAVAŞÇI & SURA TEK EL KILIÇLAR ---
-  {id:'w119_ce_sw',  n:'Kristal Kartal Kılıcı',     cls:['war','sura'], sub:'sword', pk:'w_ce_sword',   lvl:35, tier:7, atk:[235,310], crit:9,  tl:160, rar:'Efsanevi', col:'#6ce6ff', d:'Buzul kristalinden dövülmüş, yüksek kritik vuruşlu efsanevi tek el kılıç.'},
-  {id:'w119_dkc_sw', n:'Karanlık Tarikat Kılıcı',   cls:['war','sura'], sub:'sword', pk:'w_dkc_sword',  lvl:45, tier:8, atk:[295,385], crit:11, tl:240, rar:'Efsanevi', col:'#c068ff', d:'Kadim tarikat rünleriyle mühürlenmiş, zırh delen karanlık kılıç.'},
-  {id:'w119_yyp_sw', n:'Yin-Yang Hayalet Kılıcı',   cls:['war','sura'], sub:'sword', pk:'w_yyp_sword',  lvl:55, tier:8, atk:[355,455], crit:13, tl:340, rar:'Destansı', col:'#7ef5d8', d:'Denge ve gölge gücünü birleştiren destansı hayalet kılıcı.'},
-  {id:'w119_hw_sw',  n:'Kızıl Cehennem Kılıcı',     cls:['war','sura'], sub:'sword', pk:'w_hw_sword',   lvl:65, tier:8, atk:[420,540], crit:15, tl:460, rar:'Destansı', col:'#ff5a36', d:'Kızıl alevlerle yanan, her darbede yüksek hasar veren cehennem kılıcı.'},
-  {id:'w119_ea_sw',  n:'Gök Zümrüt Kılıcı',         cls:['war','sura'], sub:'sword', pk:'w_ea_sword',   lvl:50, tier:8, atk:[325,420], crit:12, tl:290, rar:'Efsanevi', col:'#5cf096', d:'Ötüken zümrütleriyle işlenmiş hafif ve ölümcül savaş kılıcı.'},
-  {id:'w119_rc_sw',  n:'İmparator Altın Kılıcı',    cls:['war','sura'], sub:'sword', pk:'w_rc_sword',   lvl:75, tier:8, atk:[490,630], crit:18, tl:620, rar:'Destansı', col:'#ffd966', d:'Hükümdarlara layık, oyunun en güçlü tek el efsanevi kılıcı.'},
+  // --- SAVAŞÇI & SURA TEK EL KILIÇLAR (10 farklı Triumph2 3B modeli) ---
+  {id:'w119_ce_sw',   n:'Kristal Kartal Kılıcı',      cls:['war','sura'], sub:'sword', pk:'w_ce_sword',   lvl:35, tier:7, atk:[235,310], crit:9,  tl:160, rar:'Efsanevi', col:'#6ce6ff', d:'Buzul kristalinden dövülmüş, yüksek kritik vuruşlu efsanevi tek el kılıç.'},
+  {id:'w119_dkc_sw',  n:'Karanlık Tarikat Kılıcı',    cls:['war','sura'], sub:'sword', pk:'w_dkc_sword',  lvl:45, tier:8, atk:[295,385], crit:11, tl:240, rar:'Efsanevi', col:'#c068ff', d:'Kadim tarikat rünleriyle mühürlenmiş, zırh delen karanlık kılıç.'},
+  {id:'w119_ea_sw',   n:'Gök Zümrüt Kılıcı',          cls:['war','sura'], sub:'sword', pk:'w_ea_sword',   lvl:50, tier:8, atk:[325,420], crit:12, tl:290, rar:'Efsanevi', col:'#5cf096', d:'Ötüken zümrütleriyle işlenmiş hafif ve ölümcül savaş kılıcı.'},
+  {id:'w119_yyp_sw',  n:'Yin-Yang Hayalet Kılıcı',    cls:['war','sura'], sub:'sword', pk:'w_yyp_sword',  lvl:55, tier:8, atk:[355,455], crit:13, tl:340, rar:'Destansı', col:'#7ef5d8', d:'Denge ve gölge gücünü birleştiren destansı hayalet kılıcı.'},
+  {id:'w119_arc_sw',  n:'Arkan Rün Kılıcı',           cls:['war','sura'], sub:'sword', pk:'w_arc_sword',  lvl:60, tier:8, atk:[385,495], crit:14, tl:390, rar:'Destansı', col:'#80b8ff', d:'Saf arkan enerjisiyle parlayan kadim büyü-çelik kılıç.'},
+  {id:'w119_ch25_sw', n:'Kuzey Ayazı Kılıcı',         cls:['war','sura'], sub:'sword', pk:'w_ch25_sword', lvl:62, tier:8, atk:[400,515], crit:14, tl:420, rar:'Destansı', col:'#a8ecff', d:'Ebedi buzullarda dövülmüş, düşmanı donduran ayaz kılıcı.'},
+  {id:'w119_hw_sw',   n:'Kızıl Cehennem Kılıcı',      cls:['war','sura'], sub:'sword', pk:'w_hw_sword',   lvl:65, tier:8, atk:[420,540], crit:15, tl:460, rar:'Destansı', col:'#ff5a36', d:'Kızıl alevlerle yanan, her darbede yüksek hasar veren cehennem kılıcı.'},
+  {id:'w119_hw25_sw', n:'Lanetli Kemik Kılıcı',       cls:['war','sura'], sub:'sword', pk:'w_hw25_sword', lvl:70, tier:8, atk:[455,585], crit:16, tl:530, rar:'Destansı', col:'#ff8844', d:'Karanlık lordların kadim kemik-çelik efsanevi kılıcı.'},
+  {id:'w119_v26_sw',  n:'Kızıl Yakut Şövalye Kılıcı', cls:['war','sura'], sub:'sword', pk:'w_v26_sword',  lvl:72, tier:8, atk:[470,605], crit:17, tl:570, rar:'Destansı', col:'#ff6ea0', d:'Kraliyet yakutuyla işlenmiş zarif ve yıkıcı şövalye kılıcı.'},
+  {id:'w119_rc_sw',   n:'İmparator Altın Kılıcı',     cls:['war','sura'], sub:'sword', pk:'w_rc_sword',   lvl:75, tier:8, atk:[490,630], crit:18, tl:620, rar:'Destansı', col:'#ffd966', d:'Hükümdarlara layık, oyunun en güçlü tek el efsanevi kılıcı.'},
 
-  // --- SAVAŞÇI ÇİFT EL PALA / BALTALAR ---
-  {id:'w119_ce_bg',  n:'Kristal Kartal Palası',     cls:['war'], sub:'big', pk:'w_ce_big',    lvl:35, tier:7, atk:[285,380], crit:8,  tl:175, rar:'Efsanevi', col:'#6ce6ff', d:'Geniş savurma alanına sahip dev kristal çift el pala.'},
-  {id:'w119_dkc_bg', n:'Karanlık Tarikat Palası',   cls:['war'], sub:'big', pk:'w_dkc_big',   lvl:45, tier:8, atk:[355,465], crit:10, tl:260, rar:'Efsanevi', col:'#c068ff', d:'Zırhları parçalayan ağır karanlık tarikat çift el kılıcı.'},
-  {id:'w119_yyp_bg', n:'Yin-Yang Ejder Palası',     cls:['war'], sub:'big', pk:'w_yyp_big',   lvl:55, tier:8, atk:[425,550], crit:12, tl:360, rar:'Destansı', col:'#7ef5d8', d:'İki elle savrulan, devasa hasarlı Yin-Yang ejder palası.'},
-  {id:'w119_yyp_sc', n:'Hayalet Ölüm Tırpanı',      cls:['war'], sub:'big', pk:'w_yyp_scythe',lvl:60, tier:8, atk:[465,605], crit:14, tl:420, rar:'Destansı', col:'#a088ff', d:'Efsanevi uzun saplı gölge tırpanı — toplu savaşların kralı.'},
-  {id:'w119_hw_bg',  n:'Kızıl Ejder Dev Palası',    cls:['war'], sub:'big', pk:'w_hw_big',    lvl:70, tier:8, atk:[530,685], crit:16, tl:540, rar:'Destansı', col:'#ff4e2a', d:'Kızıl Ejder ateşinde dövülmüş devasa yıkım palası.'},
-  {id:'w119_rc_bg',  n:'Hakanın Efsanevi Palası',   cls:['war'], sub:'big', pk:'w_rc_big',    lvl:80, tier:8, atk:[610,780], crit:18, tl:650, rar:'Destansı', col:'#ffe070', d:'Savaşçı sınıfının zirvesi: durdurulamaz çift el imparator palası.'},
+  // --- SAVAŞÇI ÇİFT EL PALA / BALTALAR (7 farklı Triumph2 3B modeli) ---
+  {id:'w119_ce_bg',   n:'Kristal Kartal Palası',      cls:['war'], sub:'big', pk:'w_ce_big',     lvl:35, tier:7, atk:[285,380], crit:8,  tl:175, rar:'Efsanevi', col:'#6ce6ff', d:'Geniş savurma alanına sahip dev kristal çift el pala.'},
+  {id:'w119_dkc_bg',  n:'Karanlık Tarikat Palası',    cls:['war'], sub:'big', pk:'w_dkc_big',    lvl:45, tier:8, atk:[355,465], crit:10, tl:260, rar:'Efsanevi', col:'#c068ff', d:'Zırhları parçalayan ağır karanlık tarikat çift el kılıcı.'},
+  {id:'w119_yyp_bg',  n:'Yin-Yang Ejder Palası',      cls:['war'], sub:'big', pk:'w_yyp_big',    lvl:55, tier:8, atk:[425,550], crit:12, tl:360, rar:'Destansı', col:'#7ef5d8', d:'İki elle savrulan, devasa hasarlı Yin-Yang ejder palası.'},
+  {id:'w119_yyp_sc',  n:'Hayalet Ölüm Tırpanı',       cls:['war'], sub:'big', pk:'w_yyp_scythe', lvl:60, tier:8, atk:[465,605], crit:14, tl:420, rar:'Destansı', col:'#a088ff', d:'Efsanevi uzun saplı gölge tırpanı — toplu savaşların kralı.'},
+  {id:'w119_arc_bg',  n:'Arkan Titan Büyük Kılıcı',   cls:['war'], sub:'big', pk:'w_arc_big',    lvl:65, tier:8, atk:[500,645], crit:15, tl:480, rar:'Destansı', col:'#80b8ff', d:'Devasa arkan rünlü çift el titan savaş kılıcı.'},
+  {id:'w119_hw_bg',   n:'Kızıl Ejder Dev Palası',     cls:['war'], sub:'big', pk:'w_hw_big',     lvl:70, tier:8, atk:[530,685], crit:16, tl:540, rar:'Destansı', col:'#ff4e2a', d:'Kızıl Ejder ateşinde dövülmüş devasa yıkım palası.'},
+  {id:'w119_rc_bg',   n:'Hakanın Efsanevi Palası',    cls:['war'], sub:'big', pk:'w_rc_big',     lvl:80, tier:8, atk:[610,780], crit:18, tl:650, rar:'Destansı', col:'#ffe070', d:'Savaşçı sınıfının zirvesi: durdurulamaz çift el imparator palası.'},
 
-  // --- SURA BÜYÜLÜ KILIÇLAR ---
-  {id:'w119_dkc_su', n:'Tarikat Kara Büyü Kılıcı',  cls:['sura'], sub:'sword', pk:'w_dkc_sura', lvl:45, tier:8, atk:[280,365], matk:185, crit:11, tl:255, rar:'Efsanevi', col:'#c068ff', d:'Suralara özel karanlık büyü gücü yüksek efsanevi kılıç.'},
-  {id:'w119_hw_su',  n:'Cehennem Ruhu Kılıcı',      cls:['sura'], sub:'sword', pk:'w_hw_sura',  lvl:60, tier:8, atk:[390,500], matk:260, crit:14, tl:430, rar:'Destansı', col:'#ff5a36', d:'Kızıl alev ve kara büyüyü birleştiren ölümcül Sura kılıcı.'},
-  {id:'w119_ea_su',  n:'Zümrüt Rün Baltası',        cls:['sura'], sub:'sword', pk:'w_ea_sura',  lvl:50, tier:8, atk:[320,415], matk:215, crit:12, tl:310, rar:'Efsanevi', col:'#5cf096', d:'Kadim rünlerle bezeli hızlı büyü-saldırı Sura silahı.'},
+  // --- SURA BÜYÜLÜ KILIÇLAR (4 farklı Triumph2 3B modeli) ---
+  {id:'w119_dkc_su',  n:'Tarikat Kara Büyü Kılıcı',   cls:['sura'], sub:'sword', pk:'w_dkc_sura', lvl:45, tier:8, atk:[280,365], matk:185, crit:11, tl:255, rar:'Efsanevi', col:'#c068ff', d:'Suralara özel karanlık büyü gücü yüksek efsanevi kılıç.'},
+  {id:'w119_ea_su',   n:'Zümrüt Rün Baltası',         cls:['sura'], sub:'sword', pk:'w_ea_sura',  lvl:50, tier:8, atk:[320,415], matk:215, crit:12, tl:310, rar:'Efsanevi', col:'#5cf096', d:'Kadim rünlerle bezeli hızlı büyü-saldırı Sura silahı.'},
+  {id:'w119_hw_su',   n:'Cehennem Ruhu Kılıcı',       cls:['sura'], sub:'sword', pk:'w_hw_sura',  lvl:60, tier:8, atk:[390,500], matk:260, crit:14, tl:430, rar:'Destansı', col:'#ff5a36', d:'Kızıl alev ve kara büyüyü birleştiren ölümcül Sura kılıcı.'},
+  {id:'w119_arc_su',  n:'Arkan Büyü Lordu Kılıcı',    cls:['sura'], sub:'sword', pk:'w_arc_sura', lvl:70, tier:8, atk:[455,585], matk:320, crit:16, tl:550, rar:'Destansı', col:'#80b8ff', d:'Saf büyü enerjisiyle dövülmüş Sura ustalarının zirve kılıcı.'},
 
-  // --- NİNJA HANÇERLER ---
-  {id:'w119_ce_dg',  n:'Kristal Kartal Hançeri',    cls:['nin'], sub:'dagger', pk:'w_ce_dagger',  lvl:35, tier:7, atk:[215,285], crit:14, tl:160, rar:'Efsanevi', col:'#6ce6ff', d:'Yıldırım hızında vuran buz kristali Ninja hançeri.'},
-  {id:'w119_dkc_dg', n:'Karanlık Tarikat Hançeri',  cls:['nin'], sub:'dagger', pk:'w_dkc_dagger', lvl:45, tier:8, atk:[275,360], crit:16, tl:245, rar:'Efsanevi', col:'#c068ff', d:'Gölgeden kritik vuran zehirli karanlık hançer.'},
-  {id:'w119_yyp_dg', n:'Yin-Yang Gölge Hançeri',    cls:['nin'], sub:'dagger', pk:'w_yyp_dagger', lvl:55, tier:8, atk:[335,435], crit:18, tl:345, rar:'Destansı', col:'#7ef5d8', d:'Yüksek saldırı hızlı destansı Yin-Yang ikiz hançeri.'},
-  {id:'w119_hw_dg',  n:'Kızıl Alev Hançeri',        cls:['nin'], sub:'dagger', pk:'w_hw_dagger',  lvl:65, tier:8, atk:[405,525], crit:20, tl:470, rar:'Destansı', col:'#ff5a36', d:'Alev izi bırakan yüksek kritikli suikastçı hançeri.'},
-  {id:'w119_rc_dg',  n:'İmparator Gölge Hançeri',   cls:['nin'], sub:'dagger', pk:'w_rc_dagger',  lvl:75, tier:8, atk:[475,610], crit:22, tl:610, rar:'Destansı', col:'#ffd966', d:'Ninja sınıfının en ölümcül efsanevi imparator hançeri.'},
+  // --- NİNJA HANÇERLER (8 farklı Triumph2 3B modeli) ---
+  {id:'w119_ce_dg',   n:'Kristal Kartal Hançeri',     cls:['nin'], sub:'dagger', pk:'w_ce_dagger',   lvl:35, tier:7, atk:[215,285], crit:14, tl:160, rar:'Efsanevi', col:'#6ce6ff', d:'Yıldırım hızında vuran buz kristali Ninja hançeri.'},
+  {id:'w119_dkc_dg',  n:'Karanlık Tarikat Hançeri',   cls:['nin'], sub:'dagger', pk:'w_dkc_dagger',  lvl:45, tier:8, atk:[275,360], crit:16, tl:245, rar:'Efsanevi', col:'#c068ff', d:'Gölgeden kritik vuran zehirli karanlık hançer.'},
+  {id:'w119_yyp_dg',  n:'Yin-Yang Gölge Hançeri',     cls:['nin'], sub:'dagger', pk:'w_yyp_dagger',  lvl:55, tier:8, atk:[335,435], crit:18, tl:345, rar:'Destansı', col:'#7ef5d8', d:'Yüksek saldırı hızlı destansı Yin-Yang ikiz hançeri.'},
+  {id:'w119_arc_dg',  n:'Arkan Kristal Hançeri',      cls:['nin'], sub:'dagger', pk:'w_arc_dagger',  lvl:60, tier:8, atk:[370,480], crit:19, tl:400, rar:'Destansı', col:'#80b8ff', d:'Büyülü arkan çeliğinden yapılma keskin suikast hançeri.'},
+  {id:'w119_hw_dg',   n:'Kızıl Alev Hançeri',         cls:['nin'], sub:'dagger', pk:'w_hw_dagger',   lvl:65, tier:8, atk:[405,525], crit:20, tl:470, rar:'Destansı', col:'#ff5a36', d:'Alev izi bırakan yüksek kritikli suikastçı hançeri.'},
+  {id:'w119_hw25_dg', n:'Gece Hayaleti Pençesi',      cls:['nin'], sub:'dagger', pk:'w_hw25_dagger', lvl:70, tier:8, atk:[440,570], crit:21, tl:540, rar:'Destansı', col:'#ff8844', d:'Karanlık gecelerde ölüm saçan kemik-pençe hançer.'},
+  {id:'w119_v26_dg',  n:'Yakut Suikast Hançeri',      cls:['nin'], sub:'dagger', pk:'w_v26_dagger',  lvl:72, tier:8, atk:[455,590], crit:21, tl:575, rar:'Destansı', col:'#ff6ea0', d:'Kızıl yakut işlemeli, kusursuz dengeli hançer.'},
+  {id:'w119_rc_dg',   n:'İmparator Gölge Hançeri',    cls:['nin'], sub:'dagger', pk:'w_rc_dagger',   lvl:75, tier:8, atk:[475,610], crit:22, tl:610, rar:'Destansı', col:'#ffd966', d:'Ninja sınıfının en ölümcül efsanevi imparator hançeri.'},
 
-  // --- ŞAMAN YELPAZELER ---
-  {id:'w119_ce_fn',  n:'Kristal Kartal Yelpazesi',  cls:['sham'], sub:'fan', pk:'w_ce_fan',  lvl:35, tier:7, atk:[205,275], matk:210, crit:10, tl:160, rar:'Efsanevi', col:'#6ce6ff', d:'Buzul rüzgârı çağıran yüksek büyü güçlü Şaman yelpazesi.'},
-  {id:'w119_dkc_fn', n:'Karanlık Tarikat Yelpazesi',cls:['sham'], sub:'fan', pk:'w_dkc_fan', lvl:45, tier:8, atk:[265,345], matk:275, crit:12, tl:245, rar:'Efsanevi', col:'#c068ff', d:'Kadim büyüleri güçlendiren karanlık tarikat yelpazesi.'},
-  {id:'w119_yyp_fn', n:'Yin-Yang Ruh Yelpazesi',    cls:['sham'], sub:'fan', pk:'w_yyp_fan', lvl:55, tier:8, atk:[325,420], matk:345, crit:14, tl:350, rar:'Destansı', col:'#7ef5d8', d:'Ruhani şimşek ve şifa gücünü katlayan destansı yelpaze.'},
-  {id:'w119_hw_fn',  n:'Kızıl Ejder Yelpazesi',     cls:['sham'], sub:'fan', pk:'w_hw_fan',  lvl:65, tier:8, atk:[390,505], matk:420, crit:16, tl:480, rar:'Destansı', col:'#ff5a36', d:'Alev fırtınası koparan efsanevi Kızıl Ejder yelpazesi.'},
-  {id:'w119_rc_fn',  n:'Gök Tengri Yelpazesi',      cls:['sham'], sub:'fan', pk:'w_rc_fan',  lvl:75, tier:8, atk:[460,590], matk:510, crit:18, tl:620, rar:'Destansı', col:'#ffd966', d:'Şaman sınıfının zirvesi: Gök Tengri ışıklı destansı yelpaze.'}
+  // --- ŞAMAN YELPAZELER (8 farklı Triumph2 3B modeli) ---
+  {id:'w119_ce_fn',   n:'Kristal Kartal Yelpazesi',   cls:['sham'], sub:'fan', pk:'w_ce_fan',   lvl:35, tier:7, atk:[205,275], matk:210, crit:10, tl:160, rar:'Efsanevi', col:'#6ce6ff', d:'Buzul rüzgârı çağıran yüksek büyü güçlü Şaman yelpazesi.'},
+  {id:'w119_dkc_fn',  n:'Karanlık Tarikat Yelpazesi', cls:['sham'], sub:'fan', pk:'w_dkc_fan',  lvl:45, tier:8, atk:[265,345], matk:275, crit:12, tl:245, rar:'Efsanevi', col:'#c068ff', d:'Kadim büyüleri güçlendiren karanlık tarikat yelpazesi.'},
+  {id:'w119_yyp_fn',  n:'Yin-Yang Ruh Yelpazesi',     cls:['sham'], sub:'fan', pk:'w_yyp_fan',  lvl:55, tier:8, atk:[325,420], matk:345, crit:14, tl:350, rar:'Destansı', col:'#7ef5d8', d:'Ruhani şimşek ve şifa gücünü katlayan destansı yelpaze.'},
+  {id:'w119_arc_fn',  n:'Arkan Fırtına Yelpazesi',    cls:['sham'], sub:'fan', pk:'w_arc_fan',  lvl:60, tier:8, atk:[355,460], matk:385, crit:15, tl:410, rar:'Destansı', col:'#80b8ff', d:'Arkan rünleriyle bezeli yıldırım yelpazesi.'},
+  {id:'w119_ch25_fn', n:'Kuzey Kar Yelpazesi',        cls:['sham'], sub:'fan', pk:'w_ch25_fan', lvl:62, tier:8, atk:[370,480], matk:400, crit:15, tl:435, rar:'Destansı', col:'#a8ecff', d:'Buz fırtınası koparan kristal tüylü Şaman yelpazesi.'},
+  {id:'w119_hw_fn',   n:'Kızıl Ejder Yelpazesi',      cls:['sham'], sub:'fan', pk:'w_hw_fan',   lvl:65, tier:8, atk:[390,505], matk:420, crit:16, tl:480, rar:'Destansı', col:'#ff5a36', d:'Alev fırtınası koparan efsanevi Kızıl Ejder yelpazesi.'},
+  {id:'w119_hw25_fn', n:'Karanlık Ruh Yelpazesi',     cls:['sham'], sub:'fan', pk:'w_hw25_fan', lvl:70, tier:8, atk:[425,545], matk:465, crit:17, tl:550, rar:'Destansı', col:'#ff8844', d:'Ölümsüz ruhların gücünü taşıyan nadir yelpaze.'},
+  {id:'w119_rc_fn',   n:'Gök Tengri Yelpazesi',       cls:['sham'], sub:'fan', pk:'w_rc_fan',   lvl:75, tier:8, atk:[460,590], matk:510, crit:18, tl:620, rar:'Destansı', col:'#ffd966', d:'Şaman sınıfının zirvesi: Gök Tengri ışıklı destansı yelpaze.'}
 ];
 
 const WK_ARMORS=[
-  // --- EFSANEVİ ZIRHLAR (8 adet — her biri farklı 3B zırh modeli + benzersiz renk/metal/parıltı & özgün ikon!) ---
-  {id:'a119_ce',   n:'Kristal Kartal Zırhı',       lvl:35, tier:7, def:165, hp:1800, tl:170, cat:'zirh',   rar:'Efsanevi', col:'#6ce6ff', armIdx:6, tint:'#62c8f0', em:'#1c6e99', met:.72, style:'crystal', d:'Buz kristalleriyle güçlendirilmiş efsanevi savaş zırhı.'},
-  {id:'a119_dkc',  n:'Karanlık Tarikat Zırhı',     lvl:45, tier:8, def:215, hp:2600, tl:260, cat:'zirh',   rar:'Efsanevi', col:'#c068ff', armIdx:8, tint:'#5a2e7a', em:'#6824b8', met:.65, style:'cult',    d:'Kara büyü dirençli, ağır zırhlı tarikat plaka zırhı.'},
-  {id:'a119_yyp',  n:'Yin-Yang Hayalet Zırhı',     lvl:55, tier:8, def:265, hp:3500, tl:360, cat:'zirh',   rar:'Destansı', col:'#7ef5d8', armIdx:5, tint:'#b8ece2', em:'#229684', met:.58, style:'yinyang', d:'Hafif ama çelikten sağlam destansı Yin-Yang zırhı.'},
-  {id:'a119_hw',   n:'Kızıl Ejder İmparator Zırhı',lvl:65, tier:8, def:325, hp:4600, tl:490, cat:'zirh',   rar:'Destansı', col:'#ff5a36', armIdx:7, tint:'#a82618', em:'#c82e12', met:.78, style:'dragon',  d:'Ejderha pullarıyla dövülmüş, yüksek can ve savunma veren zırh.'},
-  {id:'a119_ea',   n:'Gök Zümrüt Muhafız Zırhı',   lvl:50, tier:8, def:240, hp:3000, tl:310, cat:'zirh',   rar:'Efsanevi', col:'#5cf096', armIdx:4, tint:'#2c8a52', em:'#1c7a42', met:.68, style:'emerald', d:'Ötüken muhafızlarının giydiği zümrüt işlemeli savaş zırhı.'},
-  {id:'a119_rc',   n:'Hakanın Altın Zırhı',        lvl:75, tier:8, def:395, hp:6000, tl:640, cat:'zirh',   rar:'Destansı', col:'#ffd966', armIdx:8, tint:'#dfb042', em:'#a87414', met:.88, style:'gold',    d:'Oyunun en güçlü efsanevi altın imparator zırhı.'},
-  {id:'a119_buz',  n:'Buzul Ejderha Zırhı',        lvl:60, tier:8, def:295, hp:4100, tl:420, cat:'zirh',   rar:'Destansı', col:'#80d8ff', armIdx:7, tint:'#96c8e8', em:'#2c78b8', met:.75, style:'frost',   d:'Kuzey buzullarından gelen soğuk dirençli ejderha zırhı.'},
-  {id:'a119_boz',  n:'Bozkurt Bey Zırhı',          lvl:40, tier:7, def:190, hp:2200, tl:210, cat:'zirh',   rar:'Efsanevi', col:'#e8b85a', armIdx:2, tint:'#8c6234', em:'#684014', met:.62, style:'wolf',    d:'Bozkurt beylerinin kadim zırhı — dengeli savunma ve can.'},
+  // --- EFSANEVİ ZIRHLAR (8 adet — HER BİRİ TRIUMPH2 KAYNAĞINDAN GERÇEK FARKLI 3B ZIRH MODELİ!) ---
+  {id:'a119_boz',  n:'Kuzey Ayaz Muhafız Zırhı',   lvl:35, tier:7, def:165, hp:1800, tl:170, cat:'zirh',   rar:'Efsanevi', col:'#80d8ff', armKey:'snow',     d:'Kuzey dağlarının kürklü ayaz savaşçı zırhı — yüksek soğuk direnci.'},
+  {id:'a119_ce',   n:'Gök Kanatlı Muhafız Zırhı',  lvl:40, tier:7, def:190, hp:2200, tl:210, cat:'zirh',   rar:'Efsanevi', col:'#6ce6ff', armKey:'easter23', d:'Altın ve gümüş işlemeli, hafif ve dayanıklı tören zırhı.'},
+  {id:'a119_dkc',  n:'Kara Yılan Pullu Zırhı',     lvl:45, tier:8, def:215, hp:2600, tl:260, cat:'zirh',   rar:'Efsanevi', col:'#c068ff', armKey:'blksnake', d:'Kara yılan pullarıyla örülmüş, zehir ve büyü dirençli zırh.'},
+  {id:'a119_ea',   n:'Şogun Samuray Zırhı',        lvl:50, tier:8, def:240, hp:3000, tl:310, cat:'zirh',   rar:'Efsanevi', col:'#ff9852', armKey:'samurai',  d:'Uzak Doğu şogunlarının çok katmanlı efsanevi samuray zırhı.'},
+  {id:'a119_yyp',  n:'Karanlık Ruh Şövalye Zırhı', lvl:55, tier:8, def:265, hp:3500, tl:360, cat:'zirh',   rar:'Destansı', col:'#b87cff', armKey:'hallow22', d:'Dikenli gotik omuzluklu karanlık şövalye savaş zırhı.'},
+  {id:'a119_buz',  n:'Gümüş Ejder Plaka Zırhı',    lvl:60, tier:8, def:295, hp:4100, tl:420, cat:'zirh',   rar:'Destansı', col:'#c8e6ff', armKey:'silver17', d:'Parlak gümüş çelikten dövülmüş ağır ejderha plaka zırhı.'},
+  {id:'a119_hw',   n:'İmparator Pwahuang Zırhı',   lvl:65, tier:8, def:335, hp:4800, tl:510, cat:'zirh',   rar:'Destansı', col:'#ff5a36', armKey:'pwahuang', d:'Efsanevi Hwang İmparator zırhı — savaş meydanlarının hakimi.'},
+  {id:'a119_rc',   n:'Hükümdar Kraliyet Zırhı',    lvl:75, tier:8, def:395, hp:6000, tl:640, cat:'zirh',   rar:'Destansı', col:'#ffd966', armKey:'lord',     d:'Oyunun zirvesi: altın işlemeli Hükümdar Lord plaka zırhı.'},
 
-  // --- ÖZEL KOSTÜMLER (8 adet — her biri farklı 3B kostüm modeli + benzersiz tema rengi & özgün ikon!) ---
-  {id:'c119_han',  n:'Bozkurt Han Kostümü',        lvl:1, tier:8, def:140, hp:2000, crit:8,  tl:220, cat:'kostum', rar:'Efsanevi', col:'#ffd26b', armIdx:1, tint:'#c89638', em:'#784c10', met:.76, style:'han',     d:'Altın omuz işlemeli hükümdar kostümü. 1. seviyeden itibaren kuşanılır!'},
-  {id:'c119_tar',  n:'Karanlık Tarikat Kostümü',   lvl:1, tier:8, def:165, hp:2400, crit:10, tl:290, cat:'kostum', rar:'Efsanevi', col:'#b86bff', armIdx:5, tint:'#3e2258', em:'#7428c8', met:.55, style:'cult',    d:'Gizemli mor auralı tarikat savaş kostümü.'},
-  {id:'c119_yyp',  n:'Yin-Yang Usta Kostümü',      lvl:1, tier:8, def:185, hp:2800, crit:11, tl:350, cat:'kostum', rar:'Destansı', col:'#62f0dc', armIdx:4, tint:'#dce8e6', em:'#1fa896', met:.50, style:'yinyang', d:'Siyah-beyaz denge desenli destansı dövüş ustası kostümü.'},
-  {id:'c119_kiz',  n:'Kızıl Ejder Savaş Kostümü',  lvl:1, tier:8, def:215, hp:3400, crit:13, tl:450, cat:'kostum', rar:'Destansı', col:'#ff5838', armIdx:6, tint:'#9c2018', em:'#c42814', met:.74, style:'dragon',  d:'Kızıl alev detaylı, yüksek can ve kritik veren ejder kostümü.'},
-  {id:'c119_kri',  n:'Kristal Kartal Kostümü',     lvl:1, tier:7, def:150, hp:2100, crit:9,  tl:240, cat:'kostum', rar:'Efsanevi', col:'#6ce6ff', armIdx:2, tint:'#48a8d8', em:'#1c6c9c', met:.70, style:'crystal', d:'Parlak buz kristali işlemeli asil savaşçı kostümü.'},
-  {id:'c119_gok',  n:'Gök Tengri İmparator Kostümü',lvl:1,tier:8, def:250, hp:4200, crit:15, tl:590, cat:'kostum', rar:'Destansı', col:'#ffe680', armIdx:8, tint:'#f0c84a', em:'#b88618', met:.90, style:'gold',    d:'Ötüken\'in en nadir hükümdar kostümü — devasa can, savunma ve kritik!'},
-  {id:'c119_zum',  n:'Zümrüt Avcı Kostümü',        lvl:1, tier:7, def:160, hp:2250, crit:10, tl:260, cat:'kostum', rar:'Efsanevi', col:'#56e896', armIdx:0, tint:'#287a4a', em:'#186c3a', met:.60, style:'emerald', d:'Orman avcılarının şık zümrüt yeşili zırh kostümü.'},
-  {id:'c119_gol',  n:'Gölge Suikastçı Kostümü',    lvl:1, tier:8, def:195, hp:3000, crit:14, tl:390, cat:'kostum', rar:'Destansı', col:'#9c7cff', armIdx:7, tint:'#262238', em:'#5838b8', met:.66, style:'shadow',  d:'Karanlıkta parlayan efsanevi suikastçı kostümü.'}
+  // --- ÖZEL KOSTÜMLER (8 adet — HER BİRİ TRIUMPH2 KAYNAĞINDAN GERÇEK FARKLI 3B KOSTÜM MODELİ!) ---
+  {id:'c119_han',  n:'Sultan Kağan Kaftanı',       lvl:1, tier:8, def:145, hp:2100, crit:8,  tl:220, cat:'kostum', rar:'Efsanevi', col:'#ffd26b', armKey:'ramadan20', d:'Görkemli nakışlı hükümdar kaftanı. 1. seviyeden itibaren kuşanılır!'},
+  {id:'c119_kri',  n:'Asil Eskrim Şövalye Kostümü',lvl:1, tier:7, def:150, hp:2200, crit:9,  tl:240, cat:'kostum', rar:'Efsanevi', col:'#78c8ff', armKey:'fencing',   d:'Hızlı ve çevik düellocuların şık eskrimci savaş ceketi.'},
+  {id:'c119_zum',  n:'Venedik Karnaval Kostümü',   lvl:1, tier:7, def:160, hp:2300, crit:10, tl:260, cat:'kostum', rar:'Efsanevi', col:'#56e896', armKey:'carnival',  d:'Süslü pelerinli ve gizemli karnaval ustası kostümü.'},
+  {id:'c119_tar',  n:'Gölge İblis Kostümü',        lvl:1, tier:8, def:170, hp:2500, crit:10, tl:290, cat:'kostum', rar:'Efsanevi', col:'#b86bff', armKey:'hallow1',   d:'Karanlık gecelerden gelen ürkütücü iblis avcısı kostümü.'},
+  {id:'c119_yyp',  n:'Kraliyet Frak Kostümü',      lvl:1, tier:8, def:185, hp:2800, crit:11, tl:350, cat:'kostum', rar:'Destansı', col:'#e8d8b0', armKey:'tailcoat',  d:'Saray soylularının altın düğmeli kraliyet frak kostümü.'},
+  {id:'c119_gol',  n:'Gece Avcısı Kostümü',        lvl:1, tier:8, def:195, hp:3000, crit:13, tl:390, cat:'kostum', rar:'Destansı', col:'#9c7cff', armKey:'hallow2',   d:'Gölgelerde avlanan ustaların efsanevi gece avcısı zırhı.'},
+  {id:'c119_kiz',  n:'Kızıl Kış Hükümdarı Kostümü',lvl:1, tier:8, def:215, hp:3400, crit:14, tl:450, cat:'kostum', rar:'Destansı', col:'#ff5838', armKey:'xmasred',   d:'Kızıl kadife ve beyaz kürklü kış hükümdarı savaş pelerini.'},
+  {id:'c119_gok',  n:'Altın Hilal Han Kostümü',    lvl:1, tier:8, def:250, hp:4200, crit:15, tl:590, cat:'kostum', rar:'Destansı', col:'#ffe680', armKey:'ramadan23', d:'Ötüken\'in en nadir altın hilal kağanlık kostümü — devasa can ve kritik!'}
 ];
 
 const WK_ALL=[...WK_WEAPONS,...WK_ARMORS];
@@ -73,7 +85,7 @@ const WK_MAP={};
 WK_ALL.forEach(w=>WK_MAP[w.id]=w);
 window.WK119={WEAPONS:WK_WEAPONS,ARMORS:WK_ARMORS,ALL:WK_ALL,MAP:WK_MAP};
 
-// ---- 2. ITEMS Kaydı (type: 'weapon' ile doğru silah ikonu + benzersiz 3B zırh/kostüm bağlantısı!) ----
+// ---- 2. ITEMS Kaydı (gerçek 3B Triumph2 silah ve zırh/kostüm bağlantıları!) ----
 if(typeof ITEMS!=='undefined'){
   for(const w of WK_WEAPONS){
     const fx=[{k:'crit',v:w.crit}];
@@ -91,61 +103,21 @@ if(typeof ITEMS!=='undefined'){
       id:a.id,name:a.n,type:'equip',slot:'armor',
       lvl:a.lvl,tier:a.tier,uq:true,def:a.def,
       fixed:fx,price:a.tl*1500,tlPrice:a.tl,cat119:a.cat,rar119:a.rar,col:a.col,d:a.d,
-      armIdx:a.armIdx,tint119:a.tint,em119:a.em,met119:a.met,style119:a.style
+      armKey:a.armKey
     };
   }
 }
 
-// ---- 2B. HER ZIRH & KOSTÜME FARKLI 3B MODEL (armIdx 0..8) + BENZERSİZ PBR RENK / PARILTI ----
+// ---- 2B. HER ZIRH & KOSTÜME TRIUMPH2 KAYNAĞINDAN GERÇEK FARKLI 3B MODEL (SAHTE RENK BOYAMA YOK!) ----
 if(typeof kitArmor95==='function'){
   const _ka119=kitArmor95;
   kitArmor95=function(o){
-    if(o&&o.arm&&WK_MAP[o.arm]&&WK_MAP[o.arm].armIdx!=null){
-      const sex=(typeof hcParse==='function'&&o.lk)?hcParse(o.lk).sex:'m';
-      return (o.cls||'war')+sex+WK_MAP[o.arm].armIdx;
+    if(o&&o.arm&&WK_MAP[o.arm]&&WK_MAP[o.arm].armKey){
+      const c=(o.cls||'war');
+      const k=c+'m_'+WK_MAP[o.arm].armKey;
+      if(typeof PACK98!=='undefined'&&PACK98[k])return k;
     }
     return _ka119.apply(this,arguments);
-  };
-}
-
-function wk119TintRig(root,armId){
-  const m119=WK_MAP[armId];
-  if(!root||!m119||!m119.tint)return;
-  const tc=new THREE.Color(m119.tint),ec=new THREE.Color(m119.em||m119.tint);
-  root.traverse(o=>{
-    if(!o.isMesh||!o.material)return;
-    const nm=(o.name||'').toLowerCase();
-    // Yüz / saç / göz / kılıç meshlerine dokunma, sadece zırh/gövdeye uygula
-    if(/head|face|hair|eye|weapon|sword|blade|dagger|fan/i.test(nm))return;
-    const mats=Array.isArray(o.material)?o.material:[o.material];
-    const cloned=mats.map(mat=>{
-      if(!mat)return mat;
-      const cm=mat.clone();
-      if(cm.color)cm.color.lerp(tc,0.72);
-      if(cm.emissive){cm.emissive.copy(ec);cm.emissiveIntensity=0.28;}
-      if(cm.metalness!=null)cm.metalness=Math.max(cm.metalness,m119.met||0.65);
-      if(cm.roughness!=null)cm.roughness=Math.min(cm.roughness,0.38);
-      return cm;
-    });
-    o.material=Array.isArray(o.material)?cloned:cloned[0];
-  });
-}
-
-if(typeof obaPrepare==='function'){
-  const _op119=obaPrepare;
-  obaPrepare=function(R,o){
-    const r=_op119.apply(this,arguments);
-    try{if(R&&R.root&&o&&o.arm&&WK_MAP[o.arm]&&WK_MAP[o.arm].tint)wk119TintRig(R.root,o.arm);}catch(_){}
-    return r;
-  };
-}
-
-if(typeof buildHuman==='function'){
-  const _bh119=buildHuman;
-  buildHuman=function(o){
-    const R=_bh119.apply(this,arguments);
-    try{if(R&&R.root&&o&&o.arm&&WK_MAP[o.arm]&&WK_MAP[o.arm].tint)wk119TintRig(R.root,o.arm);}catch(_){}
-    return R;
   };
 }
 
@@ -160,6 +132,11 @@ function wk119RefreshIcons(){
           if(/^(w119_|a119_|c119_)/.test(k))iconCache.delete(k);
         }
       }
+      if(typeof ICONTEX!=='undefined'){
+        for(const k of Array.from(ICONTEX.keys())){
+          if(/^(w119_|a119_|c119_)/.test(k))ICONTEX.delete(k);
+        }
+      }
       if(typeof MKA!=='undefined'){
         for(const k of Array.from(MKA.keys())){
           if(/^mk119_/.test(k))MKA.delete(k);
@@ -170,38 +147,40 @@ function wk119RefreshIcons(){
       const mg=document.getElementById('mkGrid');
       if(mg&&typeof PT!=='undefined'&&PT.open&&typeof mk3Cards==='function')mg.innerHTML=mk3Cards(PT.mtab||'tum');
     }catch(_){}
-  },220);
+  },180);
 }
+window.wk119RefreshIcons=wk119RefreshIcons;
 
-let _wk119Preloaded=false;
-function wk119PreloadAssets(){
-  if(_wk119Preloaded||typeof kitLoad95!=='function')return;
-  _wk119Preloaded=true;
+const _wk119Queued=new Set();
+function wk119PreloadAssets(prioTab){
+  if(typeof kitLoad95!=='function'||typeof PACK98==='undefined')return;
   const cls=(typeof P!=='undefined'&&P&&P.cls)||'war';
-  const sex=(typeof P!=='undefined'&&P&&P.look&&typeof hcParse==='function')?hcParse(hcLookStr(P.look)).sex:'m';
-  const keys=[];
-  for(const w of WK_WEAPONS)if(w.pk&&!keys.includes(w.pk))keys.push(w.pk);
-  for(let i=0;i<=8;i++){const k=cls+sex+i;if(typeof PACK98!=='undefined'&&PACK98[k])keys.push(k);}
+  const armKeys=WK_ARMORS.map(a=>cls+'m_'+a.armKey).filter(k=>PACK98[k]);
+  const wpnKeys=[];
+  for(const w of WK_WEAPONS)if(w.pk&&PACK98[w.pk]&&!wpnKeys.includes(w.pk))wpnKeys.push(w.pk);
+  const ordered=prioTab==='silah'?[...wpnKeys,...armKeys]:[...armKeys,...wpnKeys];
+  const todo=ordered.filter(k=>!_wk119Queued.has(k)&&!(typeof TK!=='undefined'&&TK.src[k])&&!(typeof TKW!=='undefined'&&TKW.src[k]));
+  if(!todo.length)return;
+  todo.forEach(k=>_wk119Queued.add(k));
   let idx=0;
   const next=()=>{
-    if(idx>=keys.length)return;
-    const batch=keys.slice(idx,idx+4);idx+=4;
+    if(idx>=todo.length)return;
+    const batch=todo.slice(idx,idx+4);idx+=4;
     Promise.all(batch.map(k=>Promise.resolve(kitLoad95(k)).catch(()=>{}))).then(()=>{
       wk119RefreshIcons();
-      setTimeout(next,80);
+      setTimeout(next,60);
     });
   };
   next();
 }
 
-// Gerçek 3B ikon oluşturucu: zırh/kostüm 3B modelini kendi PBR rengiyle fotoğraflar, silahları gerçek Triumph2 GLB'den çeker!
+// Gerçek 3B ikon oluşturucu: her silah ve her zırh/kostüm kendi gerçek Triumph2 3B GLB'sini yükler ve fotoğraflar!
 if(typeof ico3Obj==='function'){
   const _io119=ico3Obj;
   ico3Obj=function(d,plus){
     const obj=_io119.apply(this,arguments);
     try{
       if(d&&WK_MAP[d.id]){
-        if(d.slot==='armor'&&obj)wk119TintRig(obj,d.id);
         if(d.slot==='weapon'&&WK_MAP[d.id].pk&&typeof TKW!=='undefined'&&!TKW.src[WK_MAP[d.id].pk]&&typeof kitLoad95==='function'){
           kitLoad95(WK_MAP[d.id].pk).then(()=>wk119RefreshIcons());
         }
@@ -509,7 +488,7 @@ function wk119BuyTL(itemId){
 if(typeof mk3Cards==='function'){
   const _mc119=mk3Cards;
   mk3Cards=function(t){
-    if(t==='silah'||t==='zirh'||t==='kostum'||t==='tum')wk119PreloadAssets();
+    if(t==='silah'||t==='zirh'||t==='kostum'||t==='tum')wk119PreloadAssets(t);
     let html=_mc119.apply(this,arguments);
     try{
       html=html.replace(/data-buy="(mk119_[^"]+)"/g,(m,mkId)=>{

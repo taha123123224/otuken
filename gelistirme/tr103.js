@@ -586,6 +586,8 @@ function tr103RegisterGear(){
     const oldW=kitWeapon95;
     kitWeapon95=function(sub,tier,id){
       const sid=String(id||'');
+      if(window.WK119&&window.WK119.MAP&&window.WK119.MAP[sid]&&window.WK119.MAP[sid].pk&&PACK98[window.WK119.MAP[sid].pk])return window.WK119.MAP[sid].pk;
+      if(sid.startsWith('u_fi_'))return oldW.apply(this,arguments);
       const kind=typeof kitKind95==='function'?kitKind95(sub):sub;
       if(sid.startsWith('w_arcane_')&&PACK98['w_arc_'+kind])return 'w_arc_'+kind;
       if((tier|0)>=7&&PACK98['w_arc_'+kind])return (P&&P.cls==='sura'&&kind==='sword'&&PACK98.w_arc_sura)?'w_arc_sura':'w_arc_'+kind;
