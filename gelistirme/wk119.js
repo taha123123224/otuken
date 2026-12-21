@@ -108,18 +108,60 @@ if(typeof ITEMS!=='undefined'){
   }
 }
 
-// ---- 2B. HER ZIRH & KOSTÜME TRIUMPH2 KAYNAĞINDAN GERÇEK FARKLI 3B MODEL (SAHTE RENK BOYAMA YOK!) ----
+// ---- 2B. HER ZIRH & KOSTÜME TRIUMPH2 KAYNAĞINDAN CİNSİYETE (E/K) GÖRE GERÇEK FARKLI 3B MODEL ----
 if(typeof kitArmor95==='function'){
   const _ka119=kitArmor95;
   kitArmor95=function(o){
     if(o&&o.arm&&WK_MAP[o.arm]&&WK_MAP[o.arm].armKey){
       const c=(o.cls||'war');
-      const k=c+'m_'+WK_MAP[o.arm].armKey;
+      const sex=(typeof hcParse==='function'&&o.lk)?hcParse(o.lk).sex:'m';
+      const k=c+sex+'_'+WK_MAP[o.arm].armKey;
       if(typeof PACK98!=='undefined'&&PACK98[k])return k;
+      const km=c+'m_'+WK_MAP[o.arm].armKey;
+      if(typeof PACK98!=='undefined'&&PACK98[km])return km;
     }
     return _ka119.apply(this,arguments);
   };
 }
+
+// Triumph2 zırh/kostümlerinde eksik saç (ObaHair) veya yüz meshini karakterin kendi sınıf/cinsiyet başından otomatik bağla!
+function wk119EnsureHeadHair(sc, baseKey, fallbackHead){
+  if(!sc||typeof TK==='undefined'||!TK.src)return null;
+  const baseSrc=TK.src[baseKey+'3']||TK.src[baseKey+'0']||TK.src[baseKey+'1']||TK.src[baseKey+'2'];
+  if(!baseSrc||!baseSrc.scene)return sc.getObjectByName('ObaHair')||null;
+  let hair=sc.getObjectByName('ObaHair');
+  let hasFace=false;
+  sc.traverse(x=>{if(x.isMesh&&/face/i.test(x.name||''))hasFace=true;});
+  if(hair&&hasFace)return hair;
+  const bind={};
+  let headBone=fallbackHead||null;
+  sc.traverse(n=>{
+    if(n.isBone){
+      bind[n.name]=n;
+      if(!headBone&&/head$/i.test(n.name))headBone=n;
+    }
+  });
+  let addedHair=hair;
+  baseSrc.scene.traverse(n=>{
+    if(!n.isSkinnedMesh)return;
+    const nm=n.name||'';
+    const isH=(nm==='ObaHair'||/hair/i.test(nm));
+    const isF=(/face/i.test(nm)||(baseKey==='warm'&&nm==='Object05'));
+    if((isH&&!addedHair)||(isF&&!hasFace)){
+      const bones=n.skeleton.bones.map(b=>bind[b.name]||headBone||b);
+      const mat=Array.isArray(n.material)?n.material.map(m=>m&&m.clone?m.clone():m):(n.material&&n.material.clone?n.material.clone():n.material);
+      const x=new THREE.SkinnedMesh(n.geometry,mat);
+      x.name=isH?'ObaHair':nm;
+      x.bind(new THREE.Skeleton(bones,n.skeleton.boneInverses),n.bindMatrix);
+      x.castShadow=true;x.receiveShadow=true;x.frustumCulled=false;
+      sc.add(x);
+      if(isH)addedHair=x;
+      if(isF)hasFace=true;
+    }
+  });
+  return addedHair;
+}
+window.wk119EnsureHeadHair=wk119EnsureHeadHair;
 
 // ---- 2C. GERÇEK 3B TRIUMPH2 MODEL İKONLARI (ico3Obj + otomatik 3B yükleme & tazeleme) ----
 let _wk119RefT=0;
@@ -155,7 +197,8 @@ const _wk119Queued=new Set();
 function wk119PreloadAssets(prioTab){
   if(typeof kitLoad95!=='function'||typeof PACK98==='undefined')return;
   const cls=(typeof P!=='undefined'&&P&&P.cls)||'war';
-  const armKeys=WK_ARMORS.map(a=>cls+'m_'+a.armKey).filter(k=>PACK98[k]);
+  const sex=(typeof P!=='undefined'&&P&&P.look&&typeof hcParse==='function'&&typeof hcLookStr==='function')?hcParse(hcLookStr(P.look)).sex:'m';
+  const armKeys=WK_ARMORS.map(a=>cls+sex+'_'+a.armKey).filter(k=>PACK98[k]);
   const wpnKeys=[];
   for(const w of WK_WEAPONS)if(w.pk&&PACK98[w.pk]&&!wpnKeys.includes(w.pk))wpnKeys.push(w.pk);
   const ordered=prioTab==='silah'?[...wpnKeys,...armKeys]:[...armKeys,...wpnKeys];

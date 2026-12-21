@@ -1,5 +1,5 @@
 {
-  "surum": "10.120.0",
+  "surum": "10.121.0",
   "tarih": "2026-12-21T13:17:26.000Z",
   "notlar": "Tüm 25 Triumph2 silahı ve 16 zırh/kostüm için gerçek 3B GLB modelinden otomatik çekilen gerçek ikonlar",
   "minUygulama": "9.0.0",
@@ -167,8 +167,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 3009645,
-      "sha256": "1165c222b6c92f2a31fc6ddd5fd6d7dfd594e7e40456f3ffc97402197a51a9e6"
+      "boyut": 3014884,
+      "sha256": "c3c356e6bf0e0445be5557f7675458aebb9189ea558ac1123c38295329726101"
     },
     {
       "yol": "ses/boss1.ogg",
@@ -1206,44 +1206,84 @@
       "sha256": "cfa0d526cfe0113876bb9a955dbcc6c838af601154f299f14934dadd11af9cc4"
     },
     {
-      "yol": "veri/oba/zirh120_nin0.bin",
+      "yol": "veri/oba/zirh120_ninf0.bin",
       "boyut": 4091682,
-      "sha256": "b81deac13b94d8878729904f2cc070039c3be415b21f4f05cb1d6beced0b173d"
+      "sha256": "604c836efd0fc32f53ca1f20e6f9f2104814d6a22e00c675a0714e830e405b65"
     },
     {
-      "yol": "veri/oba/zirh120_nin1.bin",
+      "yol": "veri/oba/zirh120_ninf1.bin",
       "boyut": 3843516,
-      "sha256": "6e64b439963a81cac6028732af9774f3ad1da7bfde5895f2b7817d3a0494a9e1"
+      "sha256": "a974b3c7a479b72d2ee2ef2ca10443adac1f533c6800697e08985f53d90ed24f"
     },
     {
-      "yol": "veri/oba/zirh120_sham0.bin",
+      "yol": "veri/oba/zirh120_ninm0.bin",
+      "boyut": 4235529,
+      "sha256": "f685f3a335e683ae2a3d60774b96a1847f3f282a45f1051d093acf5950a456e3"
+    },
+    {
+      "yol": "veri/oba/zirh120_ninm1.bin",
+      "boyut": 3509977,
+      "sha256": "d70452c13d21e7ec4999b78f214b62bf65f40a2a2e1d454755a26230c11b0bbd"
+    },
+    {
+      "yol": "veri/oba/zirh120_shamf0.bin",
       "boyut": 4004988,
-      "sha256": "cdf41119e486ccde566b6efdc000825dc6349fc4fc9768faa3e0e2f3e13de9e1"
+      "sha256": "cebee57c7b8c5933b3909fbdf049c455c618714201f0d3fd81f6c24915584496"
     },
     {
-      "yol": "veri/oba/zirh120_sham1.bin",
+      "yol": "veri/oba/zirh120_shamf1.bin",
       "boyut": 3897490,
-      "sha256": "190cd8b216ddf7b74bc76641364e14409fca8ea02e18235b61c85e468c5739db"
+      "sha256": "c086028f3fad12930021f9426245a11be41c7d18f7b4f0efc6f40315afab5217"
     },
     {
-      "yol": "veri/oba/zirh120_sura0.bin",
+      "yol": "veri/oba/zirh120_shamm0.bin",
+      "boyut": 4276458,
+      "sha256": "b4e22c4e9673618f9aa0ead579d7176f278b2e5a8b6669249581475c48aa8f34"
+    },
+    {
+      "yol": "veri/oba/zirh120_shamm1.bin",
+      "boyut": 3672168,
+      "sha256": "cf93a651668874adbf42cdae9b24e43e8c9bc445fce2aa480732772b4c031022"
+    },
+    {
+      "yol": "veri/oba/zirh120_suraf0.bin",
+      "boyut": 4362302,
+      "sha256": "22b199ab71b9eef7ab3c63905512054d7f56a653d82860cb7363da0d455657a8"
+    },
+    {
+      "yol": "veri/oba/zirh120_suraf1.bin",
+      "boyut": 4126268,
+      "sha256": "b4b7ef2d8b67031e8729f70407526ae37cac804bcc3d4804f3f317b440a37222"
+    },
+    {
+      "yol": "veri/oba/zirh120_suram0.bin",
       "boyut": 4295102,
-      "sha256": "65676edaab76b612b5b3d72e04c2739889982a522a58dff872866f245b482329"
+      "sha256": "19091b8641f663a1ed7be0ec903171286a2378907450787528ad7f8cacbe5c69"
     },
     {
-      "yol": "veri/oba/zirh120_sura1.bin",
+      "yol": "veri/oba/zirh120_suram1.bin",
       "boyut": 3640490,
-      "sha256": "de3a78492874acec10516da6b852738cf3ecd50517a172caaadb9f7d4f4849fd"
+      "sha256": "020d50572366567eb63069e3ccf18ac1e12d599e5274a16d2b09a8b599d6bd72"
     },
     {
-      "yol": "veri/oba/zirh120_war0.bin",
+      "yol": "veri/oba/zirh120_warf0.bin",
+      "boyut": 4191234,
+      "sha256": "410c825c70a9caa1934394e50f410f59a1a61c74dab347517df4f6f42787247e"
+    },
+    {
+      "yol": "veri/oba/zirh120_warf1.bin",
+      "boyut": 4075332,
+      "sha256": "bb6db5e2dc956cd57860b06f1c6c30432cecfc58f86ef8e316f92743b3810530"
+    },
+    {
+      "yol": "veri/oba/zirh120_warm0.bin",
       "boyut": 4158663,
-      "sha256": "35b5648d9c3990d60adf0e0197c51db567b22a0df5cae07c0a2f4e4d4d04ffd2"
+      "sha256": "8f207f6d3630d554d70a53bfa6249a2eb1e37a9c10bbf02d4fa0e355026b5ab6"
     },
     {
-      "yol": "veri/oba/zirh120_war1.bin",
+      "yol": "veri/oba/zirh120_warm1.bin",
       "boyut": 3499333,
-      "sha256": "267cb0a19fc06635e7e6a0e347304d9061753900aece6521f575f80556dae181"
+      "sha256": "b8fa5ae3e657eaffa8d5717b8febd39d90c031088e152c912a9bdbdcc68b0714"
     },
     {
       "yol": "veri/otuken_vadi.png",
