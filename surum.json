@@ -1,5 +1,5 @@
 {
-  "surum": "10.121.1",
+  "surum": "10.122.0",
   "tarih": "2026-12-21T13:17:26.000Z",
   "notlar": "Tüm 25 Triumph2 silahı ve 16 zırh/kostüm için gerçek 3B GLB modelinden otomatik çekilen gerçek ikonlar",
   "minUygulama": "9.0.0",
@@ -167,8 +167,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 3016839,
-      "sha256": "5966d589f94bc7191f5c111995620c1f0e6fde29f004dc66254ce359ee8c8739"
+      "boyut": 3043450,
+      "sha256": "d26e914a23ef41fbf5b14fd94fda8d2c7956fb9080c735d90b78d9d74f89c789"
     },
     {
       "yol": "ses/boss1.ogg",
@@ -439,6 +439,21 @@
       "yol": "veri/oba/at0.bin",
       "boyut": 1768007,
       "sha256": "e29ea83086fef25313544b6b40af2f09115de31a633df9bd8d311db57dbbbcca"
+    },
+    {
+      "yol": "veri/oba/binek122_0.bin",
+      "boyut": 4686591,
+      "sha256": "5105527e6dfb712f77f11a4ce9844ee64d7d152ba134267276568ef9a1ed08d7"
+    },
+    {
+      "yol": "veri/oba/binek122_1.bin",
+      "boyut": 4134985,
+      "sha256": "2137f69e21a8f16013d155fcd788ee5a697e19ec391e9ffcc564525647d5b65c"
+    },
+    {
+      "yol": "veri/oba/binek122_2.bin",
+      "boyut": 4301207,
+      "sha256": "5c4ca8af5c411b73fe866710693a346d8b9b90aa97e121a7644ad3a533ae2a3c"
     },
     {
       "yol": "veri/oba/books.glb",
