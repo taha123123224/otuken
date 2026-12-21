@@ -1,7 +1,7 @@
 {
- "surum": "10.119.2",
- "tarih": "2026-12-21T12:09:35.000Z",
- "notlar": "Silah/zırh/kostüm kırık ikon (_url) hatası giderildi ve 16 farklı 3B zırh/kostüm PBR tasarımı aktif edildi",
+ "surum": "10.119.3",
+ "tarih": "2026-12-21T13:17:26.000Z",
+ "notlar": "Tüm 25 Triumph2 silahı ve 16 zırh/kostüm için gerçek 3B GLB modelinden otomatik çekilen gerçek ikonlar",
  "minUygulama": "9.0.0",
  "indir": "",
  "dosyalar": [
@@ -1417,8 +1417,8 @@
   },
   {
    "yol": "oyna.html",
-   "boyut": 3006644,
-   "sha256": "56ef9bd1d60c25070609935cf66cd92b513fa180bb1568cf1aa1b29c72fbf112"
+   "boyut": 3004251,
+   "sha256": "3ab8fd003e109c5a3dfe0cdf44f3b07041c29dc8417a0415003d48385be47e76"
   },
   {
    "yol": "veri/oba/motion.json",

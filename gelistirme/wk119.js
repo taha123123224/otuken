@@ -149,92 +149,70 @@ if(typeof buildHuman==='function'){
   };
 }
 
-// ---- 2C. HER SİLAH, ZIRH & KOSTÜM İÇİN ÖZGÜN, FARKLI 2B İKON ÇİZİCİ ----
-function wk119DrawCustomIcon(d,plus){
-  const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
-  const col=d.col||'#ffe08a';
-  const rg=g.createRadialGradient(32,32,4,32,32,30);
-  rg.addColorStop(0,col+'55');rg.addColorStop(.6,col+'1a');rg.addColorStop(1,'rgba(10,8,6,0)');
-  g.fillStyle=rg;g.fillRect(0,0,64,64);
-
-  if(d.slot==='weapon'){
-    g.save();g.translate(32,32);g.rotate(-Math.PI/4);
-    const isBig=d.sub==='big',isDag=d.sub==='dagger',isFan=d.sub==='fan',isScy=d.id==='w119_yyp_sc';
-    if(isFan){
-      // Süslü Şaman Yelpazesi
-      g.rotate(Math.PI/4);
-      const gr=g.createRadialGradient(0,16,4,0,16,32);gr.addColorStop(0,'#1a120c');gr.addColorStop(.55,col);gr.addColorStop(1,'#ffffff');
-      g.fillStyle=gr;g.beginPath();g.moveTo(0,18);g.arc(0,18,30,-2.45,-.69);g.closePath();g.fill();
-      g.strokeStyle='#1c120a';g.lineWidth=1.8;g.stroke();
-      g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1;
-      for(let k=1;k<6;k++){const a=-2.45+k*(1.76/6);g.beginPath();g.moveTo(0,18);g.lineTo(Math.cos(a)*29,18+Math.sin(a)*29);g.stroke();}
-      g.fillStyle='#f2c864';g.beginPath();g.arc(0,18,4,0,Math.PI*2);g.fill();
-    }else if(isScy){
-      // Ölüm Tırpanı
-      g.strokeStyle='#3c2a1c';g.lineWidth=3.6;g.beginPath();g.moveTo(-22,6);g.lineTo(22,-6);g.stroke();
-      const gr=g.createLinearGradient(0,-20,24,14);gr.addColorStop(0,'#fff');gr.addColorStop(.45,col);gr.addColorStop(1,'#221436');
-      g.fillStyle=gr;g.beginPath();g.moveTo(18,-6);g.quadraticCurveTo(26,-22,4,-24);g.quadraticCurveTo(16,-14,12,-2);g.closePath();g.fill();
-      g.strokeStyle='#140c18';g.lineWidth=1.5;g.stroke();
-    }else{
-      // Kılıç / Dev Pala / Hançer
-      const bw=isBig?7.2:isDag?4.2:5.2,bl=isBig?29:isDag?18:25,hl=isBig?13:isDag?9:11;
-      // Kabza
-      g.fillStyle='#3b2414';g.fillRect(-hl-5,-2,hl,4);
-      g.fillStyle='#e8be5a';g.beginPath();g.arc(-hl-5,0,3.2,0,Math.PI*2);g.fill();
-      // Balçak (koruma)
-      g.fillStyle='#f0c868';g.beginPath();g.roundRect(-6,-bw*1.35,4.2,bw*2.7,2);g.fill();
-      g.fillStyle=col;g.beginPath();g.arc(-3.9,0,2.4,0,Math.PI*2);g.fill();
-      // Namlu (bıçak)
-      const gr=g.createLinearGradient(0,-bw,0,bw);gr.addColorStop(0,'#ffffff');gr.addColorStop(.38,col);gr.addColorStop(1,'#1c1614');
-      g.fillStyle=gr;g.beginPath();
-      g.moveTo(-2,-bw*.72);
-      if(isDag){g.quadraticCurveTo(bl*.5,-bw*1.1,bl,0);g.quadraticCurveTo(bl*.5,bw*.9,-2,bw*.65);}
-      else if(isBig){g.lineTo(bl*.75,-bw*1.05);g.lineTo(bl,0);g.lineTo(bl*.75,bw*1.05);g.lineTo(-2,bw*.72);}
-      else{g.lineTo(bl-5,-bw*.72);g.lineTo(bl,0);g.lineTo(bl-5,bw*.72);g.lineTo(-2,bw*.72);}
-      g.closePath();g.fill();g.strokeStyle='rgba(10,6,4,.85)';g.lineWidth=1.4;g.stroke();
-      // Enerji damarı
-      g.strokeStyle='rgba(255,255,255,.78)';g.lineWidth=1.2;g.beginPath();g.moveTo(1,0);g.lineTo(bl-4,0);g.stroke();
-    }
-    g.restore();
-  }else{
-    // Her Zırh & Kostüm için FARKLI silüet (dragon / crystal / cult / yinyang / gold / emerald / frost / wolf / han / shadow)
-    const st=d.style119||'gold',isCos=d.cat119==='kostum';
-    const gr=g.createLinearGradient(16,10,48,56);
-    gr.addColorStop(0,'#ffffff');gr.addColorStop(.28,col);gr.addColorStop(.78,d.tint119||col);gr.addColorStop(1,'#14100d');
-    g.fillStyle=gr;g.strokeStyle='#120c08';g.lineWidth=1.8;
-    // Gövde + omuzluklar (kostümde uzun pelerin/etek, zırhta geniş çelik omuzluk)
-    g.beginPath();
-    if(isCos){
-      g.moveTo(22,10);g.lineTo(42,10);g.lineTo(54,20);g.lineTo(48,30);g.lineTo(46,54);g.lineTo(35,58);g.lineTo(32,48);g.lineTo(29,58);g.lineTo(18,54);g.lineTo(16,30);g.lineTo(10,20);
-    }else{
-      g.moveTo(21,11);g.lineTo(43,11);g.lineTo(56,18);g.lineTo(50,31);g.lineTo(44,29);g.lineTo(45,52);g.lineTo(32,57);g.lineTo(19,52);g.lineTo(20,29);g.lineTo(14,31);g.lineTo(8,18);
-    }
-    g.closePath();g.fill();g.stroke();
-    // Stil-özel göğüs amblemi / kemer / kristal
-    g.fillStyle='#f6d478';g.fillRect(20,38,24,4);
-    g.fillStyle=st==='dragon'?'#ff3818':st==='crystal'||st==='frost'?'#aef6ff':st==='cult'||st==='shadow'?'#d894ff':st==='emerald'?'#8affb8':'#fff4b8';
-    g.beginPath();
-    if(st==='crystal'||st==='frost'){g.moveTo(32,18);g.lineTo(38,27);g.lineTo(32,36);g.lineTo(26,27);}
-    else if(st==='dragon'){g.moveTo(24,20);g.lineTo(32,26);g.lineTo(40,20);g.lineTo(36,34);g.lineTo(32,30);g.lineTo(28,34);}
-    else if(st==='yinyang'){g.arc(32,27,7,0,Math.PI*2);}
-    else{g.moveTo(32,19);g.lineTo(39,25);g.lineTo(36,34);g.lineTo(28,34);g.lineTo(25,25);}
-    g.closePath();g.fill();g.stroke();
-  }
-  c._url=c.toDataURL();
-  return c;
+// ---- 2C. GERÇEK 3B TRIUMPH2 MODEL İKONLARI (ico3Obj + otomatik 3B yükleme & tazeleme) ----
+let _wk119RefT=0;
+function wk119RefreshIcons(){
+  clearTimeout(_wk119RefT);
+  _wk119RefT=setTimeout(()=>{
+    try{
+      if(typeof iconCache!=='undefined'){
+        for(const k of Array.from(iconCache.keys())){
+          if(/^(w119_|a119_|c119_)/.test(k))iconCache.delete(k);
+        }
+      }
+      if(typeof MKA!=='undefined'){
+        for(const k of Array.from(MKA.keys())){
+          if(/^mk119_/.test(k))MKA.delete(k);
+        }
+      }
+      if(typeof renderShop==='function'&&typeof isOpen==='function'&&isOpen('shop'))renderShop();
+      if(typeof renderInv==='function'&&typeof isOpen==='function'&&isOpen('inv'))renderInv();
+      const mg=document.getElementById('mkGrid');
+      if(mg&&typeof PT!=='undefined'&&PT.open&&typeof mk3Cards==='function')mg.innerHTML=mk3Cards(PT.mtab||'tum');
+    }catch(_){}
+  },220);
 }
 
-if(typeof iconCanvas==='function'){
-  const _ic119=iconCanvas;
-  iconCanvas=function(id,plus=0){
-    if(WK_MAP[id]&&ITEMS[id]){
-      const k='wk119_'+id+'_'+(plus>=7?plus:0);
-      if(typeof iconCache!=='undefined'&&iconCache.has(k))return iconCache.get(k);
-      const c=wk119DrawCustomIcon(ITEMS[id],plus);
-      if(typeof iconCache!=='undefined')iconCache.set(k,c);
-      return c;
-    }
-    return _ic119.apply(this,arguments);
+let _wk119Preloaded=false;
+function wk119PreloadAssets(){
+  if(_wk119Preloaded||typeof kitLoad95!=='function')return;
+  _wk119Preloaded=true;
+  const cls=(typeof P!=='undefined'&&P&&P.cls)||'war';
+  const sex=(typeof P!=='undefined'&&P&&P.look&&typeof hcParse==='function')?hcParse(hcLookStr(P.look)).sex:'m';
+  const keys=[];
+  for(const w of WK_WEAPONS)if(w.pk&&!keys.includes(w.pk))keys.push(w.pk);
+  for(let i=0;i<=8;i++){const k=cls+sex+i;if(typeof PACK98!=='undefined'&&PACK98[k])keys.push(k);}
+  let idx=0;
+  const next=()=>{
+    if(idx>=keys.length)return;
+    const batch=keys.slice(idx,idx+4);idx+=4;
+    Promise.all(batch.map(k=>Promise.resolve(kitLoad95(k)).catch(()=>{}))).then(()=>{
+      wk119RefreshIcons();
+      setTimeout(next,80);
+    });
+  };
+  next();
+}
+
+// Gerçek 3B ikon oluşturucu: zırh/kostüm 3B modelini kendi PBR rengiyle fotoğraflar, silahları gerçek Triumph2 GLB'den çeker!
+if(typeof ico3Obj==='function'){
+  const _io119=ico3Obj;
+  ico3Obj=function(d,plus){
+    const obj=_io119.apply(this,arguments);
+    try{
+      if(d&&WK_MAP[d.id]){
+        if(d.slot==='armor'&&obj)wk119TintRig(obj,d.id);
+        if(d.slot==='weapon'&&WK_MAP[d.id].pk&&typeof TKW!=='undefined'&&!TKW.src[WK_MAP[d.id].pk]&&typeof kitLoad95==='function'){
+          kitLoad95(WK_MAP[d.id].pk).then(()=>wk119RefreshIcons());
+        }
+        if(d.slot==='armor'&&typeof kitArmor95==='function'&&typeof kitLoad95==='function'){
+          const c=(typeof P!=='undefined'&&P&&P.cls)||'war';
+          const ak=kitArmor95({cls:c,arm:d.id,lk:typeof hcLookStr==='function'&&P?hcLookStr(P.look||{}):''});
+          if(ak&&typeof TK!=='undefined'&&!TK.src[ak])kitLoad95(ak).then(()=>wk119RefreshIcons());
+        }
+      }
+    }catch(_){}
+    return obj;
   };
 }
 
@@ -531,6 +509,7 @@ function wk119BuyTL(itemId){
 if(typeof mk3Cards==='function'){
   const _mc119=mk3Cards;
   mk3Cards=function(t){
+    if(t==='silah'||t==='zirh'||t==='kostum'||t==='tum')wk119PreloadAssets();
     let html=_mc119.apply(this,arguments);
     try{
       html=html.replace(/data-buy="(mk119_[^"]+)"/g,(m,mkId)=>{
@@ -552,6 +531,7 @@ if(typeof renderShop==='function'){
     const r=_rs119.apply(this,arguments);
     try{
       if(!curNpc||curNpc.id!=='arms'||shopTab!=='buy'||!P)return r;
+      wk119PreloadAssets();
       const body=document.getElementById('b-shop');if(!body)return r;
       const myTl=typeof ptTL==='function'?ptTL():(P.tl||0);
       const list=WK_ALL.filter(x=>!x.cls||x.cls.includes(P.cls));
