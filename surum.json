@@ -1,7 +1,7 @@
 {
-  "surum": "10.136.0",
-  "tarih": "2026-12-22T16:52:44Z",
-  "notlar": "Kenar yumuşatma, daha derin ışık/gölge ve sinematik renk; arazide doğal ton değişimi; baştan tasarlanan sinematik hikâye girişi (7 boyalı sahne).",
+  "surum": "10.137.0",
+  "tarih": "2026-12-22T17:56:19Z",
+  "notlar": "Uzak görüş: köyler, ağaçlar, köprüler ve canavarlar 2–3 kat uzaktan görünür, nesneler birden belirmez. Ayarlar › Grafik › Görüş mesafesi.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -167,8 +167,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 3169836,
-      "sha256": "859f66670f333dcce8ed30b5d8e1d4bcd119080a31ea267a0748ab9f0cf12f58"
+      "boyut": 3182701,
+      "sha256": "73cbf19f2837bc05cf1055d9355865dfba07a5e7e249112c31801b8f1f04c158"
     },
     {
       "yol": "ses/boss1.ogg",
