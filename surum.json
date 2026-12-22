@@ -1,7 +1,7 @@
 {
-  "surum": "10.132.0",
-  "tarih": "2026-12-22T12:36:54Z",
-  "notlar": "Dünya Bossu ve klan savaşı. Her gün 13.00, 19.00 ve 22.00’de ortak av, canlı sıralama ve ganimet ödülleri.",
+  "surum": "10.133.0",
+  "tarih": "2026-12-22T12:57:28Z",
+  "notlar": "Windows için Ötüken PC, beş farklı vadi, yeni ağaçlar, karlı ufuk ve yenilenen yerleşimler.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -167,8 +167,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 3136227,
-      "sha256": "88c751ff2811bb0aa004516a691f03e8a4384f95cd367f3ac0f60aba1634791d"
+      "boyut": 3140825,
+      "sha256": "ec49122a7748dd250c68eb2ecc66882bbb7010228c387ebdde6f48aa1d160190"
     },
     {
       "yol": "ses/boss1.ogg",
@@ -1946,5 +1946,5 @@
       "sha256": "0342946407eb75615d321c4765e47873ee6f6be4a7c4d0cffd79e3ff13e498d5"
     }
   ],
-  "not": "Dünya Bossu ve klan savaşı. Her gün 13.00, 19.00 ve 22.00’de ortak av, canlı sıralama ve ganimet ödülleri."
+  "not": "Windows için Ötüken PC, beş farklı vadi, yeni ağaçlar, karlı ufuk ve yenilenen yerleşimler."
 }

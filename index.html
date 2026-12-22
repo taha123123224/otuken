@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="pwa/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="pwa/favicon.png">
 <title>ÖTÜKEN — Bozkırın Efsanesi</title>
-<meta name="description" content="ÖTÜKEN: tarayıcıda oynanan, ücretsiz, çok oyunculu Türk bozkırı MMORPG'si. İndirme yok, hemen oyna.">
+<meta name="description" content="ÖTÜKEN: tarayıcıda oynanan, ücretsiz, çok oyunculu Türk bozkırı MMORPG'si. Tarayıcıda oyna veya Windows sürümünü indir.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{--g1:#ffe9b0;--g2:#e0b060;--g3:#8a5a20;--ink:#e9dcc2;--mut:#a8977a;--bg:#0c0907;--red:#a8331e;--line:#5e4830}
@@ -123,7 +123,17 @@ h2.sec::before,h2.sec::after{content:"";flex:1;height:1px;background:linear-grad
 @media (max-width:1050px){main{grid-template-columns:1fr}.cls{grid-template-columns:repeat(2,1fr)}.guide{grid-template-columns:1fr}.hero .grp img+img{display:none}.hero .grp img{height:44vh;opacity:.55!important}}
 @media (max-width:560px){.cls{grid-template-columns:1fr}nav.top a{padding:12px 9px;font-size:12px}.hero .chars{display:none}.play{min-width:0;padding:0 34px;font-size:24px}}
 </style>
-</head>
+<style>
+.hero .mid{transform:translate(-50%,-50%)}
+.hero .pc133{display:flex;align-items:center;justify-content:center;gap:14px;width:min(268px,78vw);padding:10px 0;margin:14px auto 0;color:#ffe9b6;border:1px solid #c6944d;box-shadow:inset 0 0 0 3px #120f09,0 6px 16px #0009;background:linear-gradient(#453221,#1c140e);font:bold 19px Georgia,serif;letter-spacing:.05em}
+.pc133 small{display:block;margin-top:4px;color:#e0c9a4;font:12px system-ui;letter-spacing:.02em}
+.hero .pc133:hover{filter:brightness(1.24)}
+#indir{scroll-margin-top:72px;margin-bottom:20px}
+#indir .in{padding:16px 22px;line-height:1.55;color:#e2cda6}
+#indir small{display:block;color:#c0ae96}#indir p{margin:4px 0 12px}#indir .btn{display:inline-block;margin-bottom:10px}
+#indir small a,.sub a{text-decoration:underline;color:#ffda91}
+@media(max-height:680px){.hero .play{margin-top:12px}.hero .pc133{margin-top:8px}.hero .srv{margin-top:6px}}
+</style></head>
 <body>
 <header class="hero" id="ana">
   <div class="bg" aria-hidden="true"></div>
@@ -133,12 +143,13 @@ h2.sec::before,h2.sec::after{content:"";flex:1;height:1px;background:linear-grad
     <div class="runes" aria-hidden="true">𐰇𐱅𐰜𐰤</div>
     <div class="tag">Bozkırın Efsanesi</div>
     <a class="play" href="oyna.html" id="oyna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Oyna</a>
-    <div class="sub"><b>Ücretsiz</b> · Tarayıcıda oyna · İndirme yok</div>
+    <a class="pc133" href="indir/Otuken-Kurulum.exe" download><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg><span>Ötüken’i İndir<small>Windows 10 / 11 · 64 bit · 956 KB</small></span></a>
+    <div class="sub"><b>Ücretsiz</b> · <a href="#indir">Kurulum bilgileri</a></div>
     <div class="srv" id="srv"><i></i><span>Sunucu kontrol ediliyor…</span></div>
   </div>
 </header>
 <nav class="top" aria-label="Site">
-  <a href="#ana" class="on">Ana Sayfa</a><a href="#haberler">Haberler</a><a href="#siniflar">Sınıflar</a><a href="#rehber">Rehber</a><a href="#oyun">Oyun</a><a class="np" href="oyna.html">Oyna</a>
+  <a href="#ana" class="on">Ana Sayfa</a><a href="#indir">İndir</a><a href="#haberler">Haberler</a><a href="#siniflar">Sınıflar</a><a href="#rehber">Rehber</a><a href="#oyun">Oyun</a><a class="np" href="oyna.html">Oyna</a>
 </nav>
 <main>
   <aside class="side">
@@ -155,6 +166,11 @@ h2.sec::before,h2.sec::after{content:"";flex:1;height:1px;background:linear-grad
     </div></div>
   </aside>
 
+  <section class="fr" id="indir">
+<h2>Ötüken PC</h2><div class="in"><p>Windows 10 veya 11’de tam ekran oyna. Harita ve oyun güncellemeleri her açılışta otomatik yüklenir.</p>
+<a class="btn" href="indir/Otuken-Kurulum.exe" download>Ötüken’i indir · Windows x64</a>
+<p>Kurulum dosyasını aç ve onayla. Masaüstü kısayolundan başlat. F11 pencere boyutunu değiştirir. Alt + F4 oyunu kapatır.</p>
+<small>İnternet ve <a href="https://developer.microsoft.com/microsoft-edge/webview2/" target="_blank" rel="noopener">Microsoft Edge WebView2</a> gerekir. Kurucu dijital imzasızdır. Tarayıcıdaki misafir kayıtları ayrı tutulur. Karakterlerini kullanmak için aynı hesapla giriş yap.</small></div></section>
   <section id="haberler" class="fr" aria-labelledby="hh"><h2 id="hh">Haberler ve Güncellemeler</h2><div class="in"><div class="parch news" id="news">
     <article><h3><span><i class="badge">Yeni</i><span id="nv">Son güncelleme</span></span><small id="nd"></small></h3><p id="nn">Yükleniyor…</p></article>
     <article><h3><span><i class="badge y">Görsel</i>Yeni pencere teması ve simgeler</span><small>Aralık 2026</small></h3><p>Bütün pencereler bronz köşeli yeni temaya geçti. 73 eşyanın simgesi baştan, ayrıntılı 3B olarak çizildi. Karakter penceresi, sohbet ve Karakterlerim ekranı yenilendi.</p></article>
@@ -214,7 +230,7 @@ h2.sec::before,h2.sec::after{content:"";flex:1;height:1px;background:linear-grad
  catch(e){t.textContent='Sunucuya ulaşılamadı · tek oyunculu oynanabilir';document.getElementById('st1').textContent='Kapalı';}})();
 // menü vurgusu
 (()=>{const ls=[...document.querySelectorAll('nav.top a[href^="#"]')];const ob=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){ls.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}},{rootMargin:'-40% 0px -55% 0px'});
- ['ana','haberler','siniflar','rehber','oyun'].forEach(id=>{const e=document.getElementById(id);e&&ob.observe(e);});})();
+ ['ana','indir','haberler','siniflar','rehber','oyun'].forEach(id=>{const e=document.getElementById(id);e&&ob.observe(e);});})();
 </script>
 <style>@media (orientation:landscape) and (max-height:520px){#kurBan{top:calc(env(safe-area-inset-top,0px) + 10px)!important;bottom:auto!important;left:auto!important;right:calc(env(safe-area-inset-right,0px) + 10px)!important;transform:none!important;width:min(380px,60vw)!important}}</style>
 <div id="kurBan" style="display:none;position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);z-index:9999;align-items:center;gap:12px;padding:10px 12px 10px 10px;border-radius:14px;background:linear-gradient(180deg,#22170cf2,#0c0806f2);border:1px solid #c99d58;box-shadow:0 10px 30px #000d;color:#f4e4bc;font:600 14px system-ui,sans-serif;width:min(460px,92vw);box-sizing:border-box">
