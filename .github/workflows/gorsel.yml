@@ -18,7 +18,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install pillow
-      - run: python araclar/gorsel.py "${{ github.event.inputs.prompt }}" "${{ github.event.inputs.seeds }}"
+      - run: python araclar/gorsel.py "$ISTEM" "$TOHUM"
+        env:
+          ISTEM: ${{ github.event.inputs.prompt }}
+          TOHUM: ${{ github.event.inputs.seeds }}
       - name: Adaylari dala yaz
         run: |
           git config user.name "otuken-gorsel"
