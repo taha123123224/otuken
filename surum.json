@@ -1,7 +1,7 @@
 {
-  "surum": "10.133.0",
-  "tarih": "2026-12-22T12:57:28Z",
-  "notlar": "Windows için Ötüken PC, beş farklı vadi, yeni ağaçlar, karlı ufuk ve yenilenen yerleşimler.",
+  "surum": "10.135.0",
+  "tarih": "2026-12-22T13:19:06Z",
+  "notlar": "Beş bölümde farklı dağ sırtları ve vadi patikaları, 2K çayır dokusu ve yükleme bilgisi.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -167,8 +167,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 3140825,
-      "sha256": "ec49122a7748dd250c68eb2ecc66882bbb7010228c387ebdde6f48aa1d160190"
+      "boyut": 3146738,
+      "sha256": "7631089b4b41449cdba449a2deb36a2f193ada460ad201104151c2f1e1f233b7"
     },
     {
       "yol": "ses/boss1.ogg",
@@ -1944,7 +1944,42 @@
       "yol": "veri/oba126.png",
       "boyut": 2808252,
       "sha256": "0342946407eb75615d321c4765e47873ee6f6be4a7c4d0cffd79e3ff13e498d5"
+    },
+    {
+      "yol": "veri/hd135/LICENSE.txt",
+      "boyut": 92,
+      "sha256": "cbdff23adaab6ac8e5298511f8e3b5400af6f1a1a39712d55047b8c0d46d328e"
+    },
+    {
+      "yol": "veri/hd135/meadow.jpg",
+      "boyut": 2624635,
+      "sha256": "1a2ddfa4652adbe00447b940c40019d46f4b88245bc1b341cdf622c2110b7bc5"
+    },
+    {
+      "yol": "veri/hd135/ridge1.bin",
+      "boyut": 69632,
+      "sha256": "8eeb299af55f314a6d9058fa7cdee80a72288d0c74143f21458b9ddb4a952765"
+    },
+    {
+      "yol": "veri/hd135/ridge2.bin",
+      "boyut": 69632,
+      "sha256": "e5fc6239979a8e0ea6a52700dc5f591363420559c102753898c1c3257f0d20c1"
+    },
+    {
+      "yol": "veri/hd135/ridge3.bin",
+      "boyut": 69632,
+      "sha256": "59f9cbe7173b75fdbadda7e29aaddf434ffabed7bb2e20444c65cef06b183884"
+    },
+    {
+      "yol": "veri/hd135/ridge4.bin",
+      "boyut": 69632,
+      "sha256": "3ba4042fa7bbbb32ea01aa317c499879ba84b640c803c096a344970d2f290870"
+    },
+    {
+      "yol": "veri/hd135/ridge5.bin",
+      "boyut": 69632,
+      "sha256": "86cf904e4b938fb317a2e47ccdf45c351209ff17d9c837c15c1c02ba54375df0"
     }
   ],
-  "not": "Windows için Ötüken PC, beş farklı vadi, yeni ağaçlar, karlı ufuk ve yenilenen yerleşimler."
+  "not": "Beş bölümde farklı dağ sırtları ve vadi patikaları, 2K çayır dokusu ve yükleme bilgisi."
 }
