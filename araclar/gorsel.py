@@ -1,13 +1,18 @@
-# Pollinations.ai (ücretsiz, anahtarsız) ile menü arka planı adayları üretir -> aday/*.webp
-import sys,urllib.parse,urllib.request,io,os,time
+# Pollinations.ai (ücretsiz, anahtarsız) ile görsel adayları üretir -> aday/*.webp
+# Kullanım: gorsel.py "<prompt>" "11,27"  ya da  gorsel.py '[{"ad":"s1","prompt":"...","seed":5}, ...]' ""
+import sys,urllib.parse,urllib.request,io,os,time,json
 from PIL import Image
-prompt=sys.argv[1];seeds=[int(x) for x in sys.argv[2].split(',')]
 os.makedirs('aday',exist_ok=True)
-for sd in seeds:
+if sys.argv[1].lstrip().startswith('['):
+    isler=[(j['ad'],j['prompt'],int(j.get('seed',1))) for j in json.loads(sys.argv[1])]
+else:
+    isler=[('menu_%s'%s,sys.argv[1],int(s)) for s in sys.argv[2].split(',')]
+for ad,prompt,sd in isler:
     u='https://image.pollinations.ai/prompt/'+urllib.parse.quote(prompt)+f'?width=1920&height=1080&nologo=true&seed={sd}&model=flux&enhance=false'
-    for t in range(4):
+    for t in range(5):
         try:
             b=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'otuken'}),timeout=240).read()
-            im=Image.open(io.BytesIO(b)).convert('RGB');im.save(f'aday/menu_{sd}.webp',quality=86);print('ok',sd,im.size);break
+            im=Image.open(io.BytesIO(b)).convert('RGB');im.save(f'aday/{ad}.webp',quality=90);print('ok',ad,im.size);break
         except Exception as e:
-            print('hata',sd,e);time.sleep(20)
+            print('hata',ad,e);time.sleep(25)
+    time.sleep(8)
