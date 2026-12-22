@@ -124,16 +124,70 @@ h2.sec::before,h2.sec::after{content:"";flex:1;height:1px;background:linear-grad
 @media (max-width:560px){.cls{grid-template-columns:1fr}nav.top a{padding:12px 9px;font-size:12px}.hero .chars{display:none}.play{min-width:0;padding:0 34px;font-size:24px}}
 </style>
 <style>
-.hero .mid{transform:translate(-50%,-50%)}
-.hero .pc133{display:flex;align-items:center;justify-content:center;gap:14px;width:min(268px,78vw);padding:10px 0;margin:14px auto 0;color:#ffe9b6;border:1px solid #c6944d;box-shadow:inset 0 0 0 3px #120f09,0 6px 16px #0009;background:linear-gradient(#453221,#1c140e);font:bold 19px Georgia,serif;letter-spacing:.05em}
-.pc133 small{display:block;margin-top:4px;color:#e0c9a4;font:12px system-ui;letter-spacing:.02em}
-.hero .pc133:hover{filter:brightness(1.24)}
-#indir{scroll-margin-top:72px;margin-bottom:20px}
-#indir .in{padding:16px 22px;line-height:1.55;color:#e2cda6}
-#indir small{display:block;color:#c0ae96}#indir p{margin:4px 0 12px}#indir .btn{display:inline-block;margin-bottom:10px}
-#indir small a,.sub a{text-decoration:underline;color:#ffda91}
-@media(max-height:680px){.hero .play{margin-top:12px}.hero .pc133{margin-top:8px}.hero .srv{margin-top:6px}}
-</style></head>
+html{scroll-padding-top:78px}
+main>*{min-width:0}
+.hero .mid{transform:translate(-50%,-50%);width:min(660px,94vw)}
+.hero .mid:before{content:"";position:absolute;inset:-12% -14%;background:radial-gradient(ellipse,#130c06ab 12%,#11090771 48%,transparent 72%);pointer-events:none;z-index:-1}
+.hero .logo{font-size:clamp(46px,9vw,112px)}
+.hero .grp img{max-height:49vw}
+.hero .grp img+img{max-height:39vw}
+.launch{display:flex;justify-content:center;align-items:center;gap:12px;margin:30px auto 0}
+.launch .play{min-width:0;width:218px;height:66px;padding:0 16px;font-size:24px;margin:0;letter-spacing:.11em}
+.launch .pc{width:230px;letter-spacing:.045em}
+.launch .pc:after{background:linear-gradient(180deg,#594026,#2e2114 60%,#25180e);box-shadow:inset 0 0 13px #180f06}
+.launch .pc svg,#indir svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.launch .pc span{display:grid;gap:3px;text-shadow:0 2px 2px #000;font:700 18px/1.15 'Alegreya SC',Georgia,serif}
+.launch small{font:500 12px/1.1 'Alegreya Sans',sans-serif;color:#efd7ac;letter-spacing:.04em}
+.sub a,#indir small a{color:#f6d8a2;text-decoration:underline;text-underline-offset:3px}
+#indir{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px 36px;padding:28px 34px;background:linear-gradient(105deg,#291c11 0%,#17120ef5 65%,#251912ed),url(site/bg.webp) center/cover}
+#indir .install h2{font:700 25px/1.3 'Cinzel',serif;color:#ffe1a1;margin:0 0 8px}
+#indir p{margin:0;color:#e1d4bb;line-height:1.5}
+#indir .btn{width:236px;min-height:54px;margin:0;gap:10px;text-align:center;letter-spacing:.055em}
+#indir ol{grid-column:1/-1;display:grid;list-style:none;grid-template-columns:repeat(3,1fr);padding:18px 0 0;border-top:1px solid #705333;gap:20px;margin:0}
+#indir li{font-size:16px;line-height:1.45;color:#d7c8ae}
+#indir li b{display:block;font:700 17px 'Alegreya SC',Georgia,serif;color:#f4c879;margin-bottom:4px}
+#indir small{grid-column:1/-1;color:#c4b294;line-height:1.5;font-size:14px}
+body nav.top{gap:0}body nav.top a{white-space:nowrap}
+@media(max-width:1050px){
+ main{grid-template-columns:minmax(0,1fr);gap:30px}
+ .side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+ #haberler{grid-row:1}
+ body nav.top a{padding:15px 11px;letter-spacing:.065em}
+}
+@media(max-width:720px){
+ body nav.top{display:grid;padding:4px 6px}
+ body nav.top a,body nav.top .np{text-align:center;font-size:13px;letter-spacing:.02em;margin:0;padding:6px 0}
+ body nav.top a::after{bottom:2px;left:6px;right:6px}
+ body nav.top a[href="#ana"]{display:none}
+ body nav.top a{text-transform:none;font-family:Georgia,serif}
+ body nav.top{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #indir{grid-template-columns:minmax(0,1fr);padding:22px;gap:18px}
+ #indir ol{grid-template-columns:1fr;gap:16px}
+ #indir .btn{width:100%}
+ .news h3{flex-wrap:wrap;gap:4px}
+ .hero .tag{letter-spacing:.2em}
+}
+@media(max-width:560px){
+ body nav.top{grid-template-columns:repeat(3,minmax(0,1fr))}body nav.top a,body nav.top .np{letter-spacing:0;font-size:14px} .side{grid-template-columns:minmax(0,1fr)}
+ .side:first-child .fr:first-child{display:none}
+ .side:last-of-type{gap:28px}
+ .launch{flex-direction:column;margin-top:23px;gap:10px}
+ .launch .play{width:236px;height:58px}
+ body .hero .mid{max-width:96vw}
+ .hero .logo{font-size:clamp(40px,15vw,72px)}
+ .hero .grp img{height:55vw;opacity:.25!important}
+ .hero .chars{display:block}
+ .hero .srv{max-width:96%;margin:10px auto 0}
+ .fr>.in{padding:12px}
+ .fr>h2{font-size:14px;letter-spacing:.04em}
+ .news article{padding:14px}
+ .hero .sub{letter-spacing:0}
+ main{padding:30px 18px}
+}
+@media(max-width:375px){body nav.top a,body nav.top .np{font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){.hero .bg{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
 <body>
 <header class="hero" id="ana">
   <div class="bg" aria-hidden="true"></div>
@@ -142,9 +196,9 @@ h2.sec::before,h2.sec::after{content:"";flex:1;height:1px;background:linear-grad
     <h1 class="logo">ÖTÜKEN</h1>
     <div class="runes" aria-hidden="true">𐰇𐱅𐰜𐰤</div>
     <div class="tag">Bozkırın Efsanesi</div>
-    <a class="play" href="oyna.html" id="oyna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Oyna</a>
-    <a class="pc133" href="indir/Otuken-Kurulum.exe" download><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg><span>Ötüken’i İndir<small>Windows 10 / 11 · 64 bit · 956 KB</small></span></a>
-    <div class="sub"><b>Ücretsiz</b> · <a href="#indir">Kurulum bilgileri</a></div>
+    <div class="launch"><a class="play" href="oyna.html" id="oyna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Oyna</a>
+    <a class="play pc" href="indir/Otuken-Kurulum.exe?v=1.1.0" download="Otuken-Kurulum.exe"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Ötüken’i İndir<small>Windows 10 / 11 · 64 bit</small></span></a></div>
+    <div class="sub"><b>Ücretsiz</b> · Tarayıcıda oyna veya <a href="#indir">kurulum adımlarına bak</a></div>
     <div class="srv" id="srv"><i></i><span>Sunucu kontrol ediliyor…</span></div>
   </div>
 </header>
@@ -166,11 +220,6 @@ h2.sec::before,h2.sec::after{content:"";flex:1;height:1px;background:linear-grad
     </div></div>
   </aside>
 
-  <section class="fr" id="indir">
-<h2>Ötüken PC</h2><div class="in"><p>Windows 10 veya 11’de tam ekran oyna. Harita ve oyun güncellemeleri her açılışta otomatik yüklenir.</p>
-<a class="btn" href="indir/Otuken-Kurulum.exe" download>Ötüken’i indir · Windows x64</a>
-<p>Kurulum dosyasını aç ve onayla. Masaüstü kısayolundan başlat. F11 pencere boyutunu değiştirir. Alt + F4 oyunu kapatır.</p>
-<small>İnternet ve <a href="https://developer.microsoft.com/microsoft-edge/webview2/" target="_blank" rel="noopener">Microsoft Edge WebView2</a> gerekir. Kurucu dijital imzasızdır. Tarayıcıdaki misafir kayıtları ayrı tutulur. Karakterlerini kullanmak için aynı hesapla giriş yap.</small></div></section>
   <section id="haberler" class="fr" aria-labelledby="hh"><h2 id="hh">Haberler ve Güncellemeler</h2><div class="in"><div class="parch news" id="news">
     <article><h3><span><i class="badge">Yeni</i><span id="nv">Son güncelleme</span></span><small id="nd"></small></h3><p id="nn">Yükleniyor…</p></article>
     <article><h3><span><i class="badge y">Görsel</i>Yeni pencere teması ve simgeler</span><small>Aralık 2026</small></h3><p>Bütün pencereler bronz köşeli yeni temaya geçti. 73 eşyanın simgesi baştan, ayrıntılı 3B olarak çizildi. Karakter penceresi, sohbet ve Karakterlerim ekranı yenilendi.</p></article>
@@ -194,6 +243,14 @@ h2.sec::before,h2.sec::after{content:"";flex:1;height:1px;background:linear-grad
     </ul></div></div>
   </aside>
 
+  <section class="fr" id="indir" aria-labelledby="pctitle">
+  <div class="install"><h2 id="pctitle">Ötüken PC</h2><p>Tam ekran başla. Oyun açıldığında güncel sürüm internetten yüklenir.</p></div>
+  <a class="btn" href="indir/Otuken-Kurulum.exe?v=1.1.0" download="Otuken-Kurulum.exe"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Windows için indir</a>
+  <ol><li><b>I　Kurucuyu aç</b>İndirilenler klasöründeki Otuken-Kurulum.exe dosyasını çalıştır.</li>
+  <li><b>II　Kısayollarını seç</b>Masaüstü ve Başlat menüsü seçeneklerini belirle, ardından Kur’a bas.</li>
+  <li><b>III　Oyuna gir</b>Bitir’e bas ve mevcut hesabınla giriş yap. F11 ile pencereye geçebilirsin.</li></ol>
+  <small>Windows 10 veya 11 (64 bit), internet ve <a href="https://developer.microsoft.com/microsoft-edge/webview2/" target="_blank" rel="noopener">Microsoft Edge WebView2</a> gerekir. Kurucu dijital imzasızdır. Tarayıcıdaki misafir kayıtları otomatik taşınmaz.</small>
+</section>
   <h2 class="sec" id="siniflar">Sınıflar</h2>
   <section class="classes" aria-label="Sınıflar"><div class="cls">
     <div class="cl" style="--c:#ff7a4a"><img src="site/k_war.webp" alt="Savaşçı" loading="lazy"><h3>Savaşçı</h3><div class="r">Ön saf · Yakın dövüş</div><p>Ağır zırh, iki elli kılıçlar ve sarsılmaz bir irade. Düşmanın ortasına dalar, hasarı göğüsler.</p><div class="st"><span>Can ●●●●</span><span>Güç ●●●●</span></div></div>
@@ -230,7 +287,7 @@ h2.sec::before,h2.sec::after{content:"";flex:1;height:1px;background:linear-grad
  catch(e){t.textContent='Sunucuya ulaşılamadı · tek oyunculu oynanabilir';document.getElementById('st1').textContent='Kapalı';}})();
 // menü vurgusu
 (()=>{const ls=[...document.querySelectorAll('nav.top a[href^="#"]')];const ob=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){ls.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}},{rootMargin:'-40% 0px -55% 0px'});
- ['ana','indir','haberler','siniflar','rehber','oyun'].forEach(id=>{const e=document.getElementById(id);e&&ob.observe(e);});})();
+ ['ana','haberler','indir','siniflar','rehber','oyun'].forEach(id=>{const e=document.getElementById(id);e&&ob.observe(e);});})();
 </script>
 <style>@media (orientation:landscape) and (max-height:520px){#kurBan{top:calc(env(safe-area-inset-top,0px) + 10px)!important;bottom:auto!important;left:auto!important;right:calc(env(safe-area-inset-right,0px) + 10px)!important;transform:none!important;width:min(380px,60vw)!important}}</style>
 <div id="kurBan" style="display:none;position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);z-index:9999;align-items:center;gap:12px;padding:10px 12px 10px 10px;border-radius:14px;background:linear-gradient(180deg,#22170cf2,#0c0806f2);border:1px solid #c99d58;box-shadow:0 10px 30px #000d;color:#f4e4bc;font:600 14px system-ui,sans-serif;width:min(460px,92vw);box-sizing:border-box">

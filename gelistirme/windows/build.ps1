@@ -15,6 +15,6 @@ try {
  Copy-Item lib\net462\Microsoft.Web.WebView2.Core.dll,lib\net462\Microsoft.Web.WebView2.WinForms.dll,runtimes\win-x64\native\WebView2Loader.dll .
  & $cc /nologo /platform:x64 /target:winexe $icon /out:Otuken.exe /reference:Microsoft.Web.WebView2.Core.dll,Microsoft.Web.WebView2.WinForms.dll "$PSScriptRoot\Game.cs"
  if($LASTEXITCODE){throw 'Game'}
- & $cc /nologo /platform:x64 /target:winexe $icon "/out:$root\indir\Otuken-Kurulum.exe" /resource:Otuken.exe /resource:Microsoft.Web.WebView2.Core.dll /resource:Microsoft.Web.WebView2.WinForms.dll /resource:WebView2Loader.dll /resource:LICENSE.txt "$PSScriptRoot\Setup.cs"
+ & $cc /nologo /platform:x64 /target:winexe $icon "/out:$root\indir\Otuken-Kurulum.exe" /resource:Otuken.exe /resource:Microsoft.Web.WebView2.Core.dll /resource:Microsoft.Web.WebView2.WinForms.dll /resource:WebView2Loader.dll /resource:LICENSE.txt "/resource:$root\gelistirme\masaustu\ikon.png,ikon.png" "$PSScriptRoot\Setup.cs"
  if($LASTEXITCODE){throw 'Installer'}
 } finally {Pop-Location}
