@@ -1,3 +1,4 @@
+import {Hunt} from './raid132.js';
 // ÖTÜKEN oyun sunucusu — Cloudflare Worker + Durable Object
 // Tek bir "Dünya" nesnesi bütün bağlantıları tutar: lobi (kanal sayıları, klan sohbeti, duyurular) ve Kanal 1-4.
 // Oyuncular aynı kanaldaki diğer oyuncuların konumunu/hareketini (presence) görür, olay yayınlar (sohbet, grup, grup tecrübesi)
@@ -221,6 +222,7 @@ export class Dunya {
       return this.send(c.ws, { t: 'welcome', peer: st.peer, uid });
     }
     if (!st.uid) return;
+    if (m.t === 'hunt132') return (this.hunt132 ||= new Hunt(this)).handle(c,m);
     switch (m.t) {
       case 'join': {
         const r = String(m.r); if (!ROOMS.has(r)) return;
