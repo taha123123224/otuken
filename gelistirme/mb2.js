@@ -211,6 +211,8 @@ function mbBuild(){if(!MB.on||MB.built)return;const hud=$('#hud');if(!hud)return
     J.style.left=(jx-r.left)+'px';J.style.top=(jy-r.top)+'px';J.classList.add('on');joy.on=true;joy.x=joy.y=0;if(P){P.moveTo=null;}});
   L.addEventListener('pointermove',e=>{if(e.pointerId!==jid)return;let dx=(e.clientX-jx)/46,dy=(e.clientY-jy)/46;const l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l;}joy.x=dx;joy.y=dy;K.style.transform=`translate(${dx*36}px,${dy*36}px)`;});
   const jend=e=>{if(e.pointerId!==jid)return;jid=null;joy.on=false;joy.x=joy.y=0;K.style.transform='';J.classList.remove('on');home();};
+  // analog bölgesine kısa dokunuş: dünyaya dokunulmuş sayılır (yürü / hedef seç / NPC)
+  let jt=0;L.addEventListener('pointerdown',()=>{jt=performance.now();});L.addEventListener('pointerup',e=>{if(performance.now()-jt<220&&Math.hypot(e.clientX-jx,e.clientY-jy)<8&&state==='play')setTimeout(()=>{try{$('#world').dispatchEvent(new PointerEvent('pointerdown',{clientX:e.clientX,clientY:e.clientY,button:0,buttons:1,pointerId:99,pointerType:'mb',bubbles:true,cancelable:true}));}catch(er){}},0);});
   L.addEventListener('pointerup',jend);L.addEventListener('pointercancel',jend);
   // sağ: düğmeler
   const R=document.createElement('div');R.id='mbR';
@@ -239,10 +241,13 @@ function mbBuild(){if(!MB.on||MB.built)return;const hud=$('#hud');if(!hud)return
   const rot=document.createElement('div');rot.id='mbRot';rot.innerHTML=`<div>${MB_IC.rot}Telefonunu <b>yan çevir</b>.<br><small style="opacity:.75">ÖTÜKEN yatay ekranda oynanır.</small></div>`;document.body.appendChild(rot);
   // kamera: ekranda tek parmakla sürükleyince döner (kısa dokunuş yine yürür / hedef seçer)
   const cvs=$('#world');let cid=null,cx=0,cy=0,mv=0;
-  cvs.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;if(cid===null){cid=e.pointerId;cx=e.clientX;cy=e.clientY;mv=0;}else cid=-1;},true);
+  // dokunuş, parmak kaldırılınca işlenir: kamerayı çevirirken ağaca, NPC'ye ya da yaratığa basılmış sayılmaz
+  let ct=0;cvs.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;if(cid===null){cid=e.pointerId;cx=e.clientX;cy=e.clientY;mv=0;ct=performance.now();
+    if(state==='play'&&pinch.size===0){pinch.set(e.pointerId,[cx,cy]);e.stopImmediatePropagation();}}else cid=-1;},true);
   cvs.addEventListener('pointermove',e=>{if(e.pointerId!==cid||e.pointerType!=='touch')return;const dx=e.clientX-cx,dy=e.clientY-cy;mv+=Math.abs(dx)+Math.abs(dy);cx=e.clientX;cy=e.clientY;
     if(mv>14&&state==='play'){if(P&&P.moveTo&&P.moveTo.x!=null&&!MB.kept){P.moveTo=null;}try{rotBy(dx*1.15,dy*.9);}catch(er){}e.stopImmediatePropagation();}},true);
-  const cend=e=>{if(e.pointerId===cid||cid===-1)cid=null;};addEventListener('pointerup',cend,true);addEventListener('pointercancel',cend,true);
+  const cend=e=>{if(e.pointerId===cid&&e.type==='pointerup'&&mv<=14&&state==='play'&&performance.now()-ct<600)try{cvs.dispatchEvent(new PointerEvent('pointerdown',{clientX:cx,clientY:cy,button:0,buttons:1,pointerId:99,pointerType:'mb',bubbles:true,cancelable:true}));}catch(er){}
+    if(e.pointerId===cid||cid===-1)cid=null;};addEventListener('pointerup',cend,true);addEventListener('pointercancel',cend,true);
   setInterval(mb2Tick,200);}
 
 // Arazi ağı ekran kartına yüklendikten ve parçalara bölündükten sonra işlemcideki kopyası (~60 MB) telefonda serbest bırakılır.

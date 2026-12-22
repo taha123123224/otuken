@@ -6,10 +6,10 @@
 // · Küçük eşyalar ekranda birkaç piksele düştüğü mesafede gizlenir (boy × 100, en az 48 birim).
 // · Sis görüş sınırına bağlanır: yakın %68'i tertemiz, sınırda tam sis; yeni bölge sisin içinde açılır.
 // · Canavar, NPC ve oyuncular UZ.ent biriminden itibaren görünür (önce 38); boss için 1,5 katı.
-// Telefonda (MB.on) ve zindanlarda eski sınırlar geçerlidir. CFG.uz137=false ile kapanır.
+// Zindanlarda eski sınırlar geçerlidir; telefonda (MB.on) daha kısa kendi sınırları vardır (mb3b.js). CFG.uz137=false ile kapanır.
 const UZ={far:{dusuk:130,orta:175,yuksek:235,ultra:285,sinematik:340},ent:{dusuk:40,orta:55,yuksek:75,ultra:90,sinematik:105},
   kinds:new Map(),seen:-1,dg:false,stat:{batch:0,reg:0,fill:0},bad:new WeakSet()};
-const uzOn=()=>CFG.uz137!==false&&!(typeof MB!=='undefined'&&MB.on)&&!UZ.dg&&!(typeof ST!=='undefined'&&ST.on);
+const uzOn=()=>CFG.uz137!==false&&!UZ.dg&&!(typeof ST!=='undefined'&&ST.on);
 const uzFar=()=>UZ.far[CFG.quality]||235;
 {const ae=applyEnv;applyEnv=function(env,tx,tz){const r=ae.apply(this,arguments);UZ.dg=!!(env&&typeof DGENV!=='undefined'&&DGENV[env.z]);
   if(env&&!env.menu&&uzOn()){const F=uzFar();SC.fog.near=F*.68;SC.fog.far=F*1.03;const nf=Math.round(F+45);if(CAM3.far!==nf){CAM3.far=nf;CAM3.updateProjectionMatrix();}}
@@ -48,7 +48,7 @@ function uzBake(C){let nv=0,ni=0;for(const im of C.L){const g=im.geometry,v=g.at
   const G=new THREE.BufferGeometry();for(const k of C.at)G.setAttribute(k,new THREE.BufferAttribute(out[k],C.L[0].geometry.attributes[k].itemSize));G.setIndex(new THREE.BufferAttribute(I,1));G.boundingSphere=C.s.clone();
   const r=C.L[0],m=new THREE.InstancedMesh(G,r.material,1);m.setMatrixAt(0,new THREE.Matrix4());m.boundingSphere=C.s.clone();m.castShadow=false;m.receiveShadow=r.receiveShadow;m.renderOrder=r.renderOrder;m.matrixAutoUpdate=false;m.visible=false;m.name='uz137b';SC.add(m);C.mesh=m;UZB.n++;}
 function uzCells(F,cx,cz){let made=false;UZB.cells.forEach(C=>{C.on=false;if(C.L.length<2){return;}const s=C.s||uzCellSphere(C),d=Math.hypot(s.center.x-cx,s.center.z-cz)-s.radius;
-    if(d<=Math.min(F,Math.max(C.sz*100,48))){let near=false,vis=false;for(const im of C.L){if(im.parent!==SC)near=true;if(im.visible&&im.castShadow)near=true;}
+    if(d<=Math.min(F,Math.max(C.sz*100,48))){let near=false,vis=false;for(const im of C.L){if(im.parent!==SC)near=true;if(im.visible&&im.castShadow&&CFG.shadows)near=true;}
       if(!near){if(!FRUS.intersectsSphere(s)){C.on=true;}else if(C.mesh){C.on=vis=true;}else if(!made){made=true;uzBake(C);C.on=vis=true;}}
       if(C.mesh)C.mesh.visible=vis;}else if(C.mesh)C.mesh.visible=false;});}
 const _uzS=new THREE.Sphere();
@@ -60,7 +60,7 @@ const _uzS=new THREE.Sphere();
   UZ.kinds.forEach(K=>{const L=[];let sig='',n=0;const lim=Math.min(F,Math.max(uzSize(K.regs[0]||_uzD)*100,48));
     for(const im of K.regs){const s=im.boundingSphere;if(!s)continue;if(im.userData.uzC&&im.userData.uzC.on){im.visible=false;continue;}const d=Math.hypot(s.center.x-cx,s.center.z-cz)-s.radius;
       if(d>lim){im.visible=false;continue;}
-      if(im.visible&&im.castShadow)continue; // yakın, gölgeli: kendi ağıyla
+      if(im.visible&&im.castShadow&&CFG.shadows)continue; // yakın, gölgeli: kendi ağıyla
       im.visible=false;if(!FRUS.intersectsSphere(s))continue;L.push(im);n+=im.count;sig+=im.id+':'+im.instanceMatrix.version+',';}
     if(!L.length){if(K.mesh)K.mesh.visible=false;return;}
     if(L.length===1){L[0].visible=true;if(K.mesh)K.mesh.visible=false;nb++;nr++;return;}
@@ -88,9 +88,10 @@ function uzDetail(){const on=uzOn(),L=UZD.L;if(!on){if(UZD.hid){for(const o of L
 {const pc=propCull;propCull=function(){pc.apply(this,arguments);try{uzDetail();}catch(e){}};}
 // Ayarlar › Grafik: görüş mesafesi (Kısa ×0,6 · Normal · Çok uzak ×1,3)
 const UZ_K={kisa:.6,normal:1,uzak:1.3};
-{const f0=Object.assign({},UZ.far);for(const k in f0)Object.defineProperty(UZ.far,k,{get:()=>Math.round(f0[k]*(UZ_K[CFG.uzK]||1))});}
+{if(MB.on){Object.assign(UZ.far,MB.tab?{dusuk:80,orta:115,yuksek:150,ultra:180,sinematik:210}:{dusuk:62,orta:90,yuksek:120,ultra:150,sinematik:170});Object.assign(UZ.ent,MB.tab?{dusuk:32,orta:42,yuksek:52,ultra:60,sinematik:66}:{dusuk:26,orta:34,yuksek:44,ultra:52,sinematik:58});}
+const f0=Object.assign({},UZ.far);for(const k in f0)Object.defineProperty(UZ.far,k,{get:()=>Math.round(f0[k]*(UZ_K[CFG.uzK]||1))});}
 {const rs=renderSettings;renderSettings=function(){const r=rs.apply(this,arguments);try{const b=document.getElementById('setBody'),g=b&&b.querySelector('.gf136Row');
-  if(g&&!b.querySelector('.uz137Row')&&!(typeof MB!=='undefined'&&MB.on)){const d=document.createElement('div');d.className='uz137Row';d.style.cssText=g.style.cssText;
+  if(g&&!b.querySelector('.uz137Row')){const d=document.createElement('div');d.className='uz137Row';d.style.cssText=g.style.cssText;
     d.innerHTML='<span>Görüş mesafesi</span><span style="display:flex;gap:6px">'+[['kisa','Kısa'],['normal','Normal'],['uzak','Çok uzak']].map(([k,t])=>`<button class="btn" data-uzk="${k}">${t}</button>`).join('')+'</span>';
     const up=()=>d.querySelectorAll('[data-uzk]').forEach(x=>{const on=(CFG.uzK||'normal')===x.dataset.uzk;x.style.cssText=on?'background:linear-gradient(#17786f,#0d4a45)!important;border-color:#5fe0cf!important':'';x.setAttribute('aria-pressed',on);});up();
     d.onclick=e=>{const k=e.target.closest('[data-uzk]');if(!k)return;CFG.uzK=k.dataset.uzk;try{saveCfg();}catch(e){}up();};g.after(d);}}catch(e){}return r;};}

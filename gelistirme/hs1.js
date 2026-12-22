@@ -85,7 +85,7 @@ function hsBuild(){if(document.getElementById('hsx'))return;const d=document.cre
   $q('#hsxGuest').onclick=()=>{HS.guest=true;try{sessionStorage.setItem('otk_misafir','1');}catch(e){}hsHide();};
   hsFx();}
 function hsShow(m,msg){hsBuild();const d=document.getElementById('hsx');d.hidden=false;document.body.classList.add('hsx-on');$('#mainmenu').hidden=true;if(m&&HS.setMode)HS.setMode(m);if(msg)d.querySelector('#hsxErr').textContent=msg;
-  setTimeout(()=>{try{d.querySelector('#hsxAd').focus();}catch(e){}},60);hsSrv();}
+  setTimeout(()=>{try{if(!MB.on)d.querySelector('#hsxAd').focus();}catch(e){}},60);hsSrv();}
 function hsHide(){const d=document.getElementById('hsx');if(d){d.classList.add('out');setTimeout(()=>{d.hidden=true;d.classList.remove('out');},420);}document.body.classList.remove('hsx-on');if(state==='menu'){$('#mainmenu').hidden=false;renderMenu();}hsChip();}
 function hsGate(){if(state!=='menu')return;if(!HS.ok&&!HS.guest)hsShow();else hsChip();}
 async function hsSrv(){const el=document.getElementById('hsxSrv');if(!el||!HS.base)return;try{const r=await fetch(HS.base+'/durum',{cache:'no-store'});const j=await r.json();HS.online=j.baglanti||0;el.className='hsx-srv on';el.innerHTML=`<i></i>Sunucu açık · ${HS.online} oyuncu bağlı`;}

@@ -1,7 +1,7 @@
 {
-  "surum": "10.137.0",
-  "tarih": "2026-12-22T17:56:19Z",
-  "notlar": "Uzak görüş: köyler, ağaçlar, köprüler ve canavarlar 2–3 kat uzaktan görünür, nesneler birden belirmez. Ayarlar › Grafik › Görüş mesafesi.",
+  "surum": "10.138.0",
+  "tarih": "2026-12-22T20:02:55Z",
+  "notlar": "Telefon ve tablet sürümü baştan yapıldı: çok daha az indirme ve bellek, yeni dokunmatik düğmeler, ekrana tam oturan pencereler.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -167,8 +167,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 3182701,
-      "sha256": "73cbf19f2837bc05cf1055d9355865dfba07a5e7e249112c31801b8f1f04c158"
+      "boyut": 3231304,
+      "sha256": "6f0d5e4f802bdc2ae473a13c5a308421353f119cf2b15e6e532e3cb2c914413b"
     },
     {
       "yol": "ses/boss1.ogg",
@@ -317,8 +317,8 @@
     },
     {
       "yol": "veri/hani.js",
-      "boyut": 3025040,
-      "sha256": "e574892459694f044c53b128bdcd35de0ec257be40a147ae8b85bd7bf813a19a"
+      "boyut": 3025038,
+      "sha256": "a3eba2be8f50123c05a342bf20356a0bfdf64f8cde43d07b0ec7d41294610720"
     },
     {
       "yol": "veri/hc.js",
@@ -332,8 +332,8 @@
     },
     {
       "yol": "veri/hu.js",
-      "boyut": 1075482,
-      "sha256": "115bec8c75f1da37153684aa4208a0227259f90b82487c6892f533e14eee7dd9"
+      "boyut": 1075480,
+      "sha256": "b774537e8d23a949c705359fb6ff58f4a4a4890413111a3edd10d98c806c2fb4"
     },
     {
       "yol": "veri/ikon4.webp",
@@ -2014,6 +2014,21 @@
       "yol": "veri/sn/s7.webp",
       "boyut": 57008,
       "sha256": "f16595e96e3a631840fc6b143cc34b43a89e10558509ece2852510a88e6171cc"
+    },
+    {
+      "yol": "veri/atlas100.webp",
+      "boyut": 625834,
+      "sha256": "d44cf5117a69c8cfd2b912461511ac8357b181d845620e99b38b034d65455a26"
+    },
+    {
+      "yol": "veri/oba126.webp",
+      "boyut": 365672,
+      "sha256": "0993da3d234ee6f2d03bb4cc9f1b9f7418f5fc1aa534fb52aaa9a0da26a5ecc8"
+    },
+    {
+      "yol": "veri/otuken_vadi.webp",
+      "boyut": 419256,
+      "sha256": "0233e228102ec4dee0d72f1a2fb5c58769006f572b7e0df2ee5c412994ffff2e"
     }
   ],
   "not": "Beş bölümde farklı dağ sırtları ve vadi patikaları, 2K çayır dokusu ve yükleme bilgisi."

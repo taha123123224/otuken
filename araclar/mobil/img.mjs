@@ -1,0 +1,4 @@
+import sharp from 'sharp';import fs from 'fs';const V='/home/claude/otuken/veri/',O='../m/';let a=0,b=0;
+for(const f of fs.readdirSync(V)){if(/^(z_|ph_).*\.webp$/.test(f)){const o=await sharp(V+f).resize(512,512).webp({quality:f.includes('_n')?72:74}).toBuffer();fs.writeFileSync(O+f,o);a+=fs.statSync(V+f).size;b+=o.length}}
+console.log('zemin',a>>10,'→',b>>10);
+for(const f of ['atlas100','oba126','otuken_vadi']){const m=await sharp(V+f+'.png').metadata();const o=await sharp(V+f+'.png').webp({quality:86,alphaQuality:90}).toBuffer();fs.writeFileSync('../'+f+'.webp',o);const w=Math.round(m.width*(f==='oba126'?.6:.6));const p=await sharp(V+f+'.png').resize(w).webp({quality:80}).toBuffer();fs.writeFileSync(O+f+'.webp',p);console.log(f,m.width,m.height,fs.statSync(V+f+'.png').size>>10,'→',o.length>>10,'tel',p.length>>10)}
