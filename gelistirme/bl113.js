@@ -479,7 +479,8 @@ function bl113BindTooltip(inv){
 
 // Gerçek kuşanılmış eşya ikonu + +seviye + efsun yıldızı çizici!
 function bl113RenderEqSlot(sk,it,silSvg){
-  const el=document.createElement('div');
+  const el=document.createElement('button');
+  el.type='button';
   el.className='slot'+(it?' has':'');
   el.dataset.eq=sk;
   if(it&&ITEMS[it.id]){
@@ -640,8 +641,26 @@ function bl113HookInv(){
       gridOrLock.after(cur);
 
       const foot=document.createElement('div');foot.className='hb-foot-tip';
-      foot.textContent='Bir eşyaya tıkla. Çift tık ya da sağ tık: kullan / kuşan.';
+      const selIt=typeof getRef==='function'&&typeof sel!=='undefined'?getRef(sel):null;
+      const selD=selIt&&ITEMS[selIt.id];
+      if(selIt&&selD){
+        const acts=[];
+        if(sel.w==='inv'&&selD.slot)acts.push(`<button type="button" class="btn pri" data-act="equip">Kuşan</button>`);
+        if(sel.w==='eq')acts.push(`<button type="button" class="btn" data-act="unequip">Çıkar</button>`);
+        if(['pot','horse','mountx','pet','elixir','rbook','fbook','pbook','tele','box','gold','efsun'].includes(selD.type))acts.push(`<button type="button" class="btn pri" data-act="use">${selD.type==='mountx'||selD.type==='horse'?'Kullan & Bin':selD.type==='pbook'||selD.type==='rbook'||selD.type==='fbook'?'Oku':'Kullan'}</button>`);
+        if(typeof isOpen==='function'&&isOpen('shop')&&sel.w==='inv')acts.push(`<button type="button" class="btn" data-act="sell">Sat (${fmt(sellPrice(selIt))})</button>`);
+        if(sel.w==='inv')acts.push(`<button type="button" class="btn danger" data-act="${typeof dropConfirm!=='undefined'&&dropConfirm?'dropyes':'drop'}">${typeof dropConfirm!=='undefined'&&dropConfirm?'Emin misin?':'Yok et'}</button>`);
+        foot.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><b style="color:${typeof nameCol==='function'?nameCol(selIt):'#ffe49e'}">${typeof itName==='function'?itName(selIt):selD.name}</b><span style="display:flex;gap:4px;flex-wrap:wrap">${acts.join('')}</span></div>`;
+      }else{
+        foot.textContent='Bir eşyaya tıkla. Çift tık ya da sağ tık: kuşan / kullan.';
+      }
       cur.after(foot);
+      // Altında kalan eski duplike .card bloğunu gizle (bilgi kutusu fareyle yanda ve eylem düğmeleri hemen altta!)
+      let tail=foot.nextElementSibling;
+      while(tail){
+        if(tail.classList&&tail.classList.contains('card'))tail.style.display='none';
+        tail=tail.nextElementSibling;
+      }
 
       if(!inv.hidden)bl113EnsurePreview(stage);
     }catch(e){console.warn('bl113Inv',e);}

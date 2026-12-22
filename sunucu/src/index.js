@@ -226,6 +226,8 @@ export class Dunya {
         const r = String(m.r); if (!ROOMS.has(r)) return;
         if (r !== 'lobby') for (const o of Object.keys(st.rooms)) if (o !== 'lobby' && o !== r) this.leaveRoom(c, o);
         const pr = m.pr && typeof m.pr === 'object' ? m.pr : {};
+        if (pr.p && pr.p.n) st.name = String(pr.p.n).slice(0, 20);
+        else if (pr.n) st.name = String(pr.n).slice(0, 20);
         st.rooms[r] = pr; st.js = st.js || {}; st.js[r] = ++this.jseq; this.save(c);
         const host = this.roomHost(r);
         this.send(c.ws, { t: 'peers', r, host, peers: this.inRoom(r).map(x => this.peerOf(x, r)) });
@@ -267,6 +269,8 @@ export class Dunya {
       case 'pres': {
         const r = String(m.r); if (st.rooms[r] === undefined || !m.pr || typeof m.pr !== 'object') return;
         const cur = st.rooms[r]; for (const k in m.pr) { if (m.pr[k] === null) delete cur[k]; else cur[k] = m.pr[k]; }
+        if (cur.p && cur.p.n) st.name = String(cur.p.n).slice(0, 20);
+        else if (cur.n) st.name = String(cur.n).slice(0, 20);
         const tNow = Date.now(); if (tNow - (st._sv || 0) > 10000) { st._sv = tNow; this.save(c); }
         this.bcast(r, { t: 'pp', r, peer: st.peer, by: st.uid, pr: cur }, st.peer);
         return;
@@ -307,6 +311,7 @@ export class Dunya {
       case 'pzAl': return this.pzAl(c, m);
       case 'pzTahsil': return this.pzTahsil(c, m);
       case 'fnoti': return this.fnoti(c, m);
+      case 'pm': return this.pm(c, m);
       case 'gift': return this.gift(c, m);
       case 'gdrop': return this.gdrop(c, m);
       case 'gpick': return this.gpick(c, m);
@@ -327,6 +332,38 @@ export class Dunya {
     const toUid = String(m.to || ''); if (!toUid || toUid === c.st.uid) return;
     const fromName = String(m.n || 'Bir oyuncu').slice(0, 20), act = m.act === 'acc' ? 'acc' : 'add';
     for (const tc of this.conns.values()) if (tc.st.uid === toUid) this.send(tc.ws, { t: 'fnoti', from: c.st.uid, n: fromName, act });
+  }
+  pm(c, m) {
+    const text = String(m.text || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, 200);
+    if (!text) return;
+    const toUid = String(m.toUid || '').trim();
+    const toNameRaw = String(m.toName || '').trim().slice(0, 20);
+    const toNameLow = toNameRaw.toLocaleLowerCase('tr');
+    const fromName = String(m.fromName || c.st.name || 'Oyuncu').slice(0, 20);
+    const nameOf = x => {
+      if (x.st.name) return x.st.name;
+      for (const r in x.st.rooms || {}) {
+        const pr = x.st.rooms[r];
+        if (pr && pr.p && pr.p.n) return String(pr.p.n).slice(0, 20);
+        if (pr && pr.n) return String(pr.n).slice(0, 20);
+      }
+      return '';
+    };
+    const targets = [];
+    for (const x of this.conns.values()) {
+      if (!x.st.uid || x.st.uid === c.st.uid) continue;
+      if (toUid && x.st.uid === toUid) { targets.push(x); continue; }
+      if (!toUid && toNameLow && nameOf(x).toLocaleLowerCase('tr') === toNameLow) targets.push(x);
+    }
+    if (!targets.length) {
+      return this.send(c.ws, { t: 'pmNo', toUid, toName: toNameRaw, code: 'cevrimdisi' });
+    }
+    const ts = Date.now();
+    const actualUid = targets[0].st.uid;
+    const actualName = nameOf(targets[0]) || toNameRaw || 'Oyuncu';
+    const payload = { t: 'pmIn', fromUid: c.st.uid, fromName, text, ts };
+    for (const tc of targets) this.send(tc.ws, payload);
+    this.send(c.ws, { t: 'pmOk', toUid: actualUid, toName: actualName, text, ts });
   }
   gift(c, m) {
     const q = m.q, toUid = String(m.to || ''), it = this.cleanItem(m.it);

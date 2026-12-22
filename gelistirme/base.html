@@ -4778,10 +4778,10 @@ function itemCard(it,extra=''){const d=ITEMS[it.id];let h=`<div class="card"><di
     let st='';
     if(d.atk){const m=1+it.plus*.11;st+=`<div class="tp-row"><span>Saldırı Değeri</span><b>${Math.round(d.atk[0]*m+it.plus*2)} – ${Math.round(d.atk[1]*m+it.plus*2)}</b></div>`;}
     if(d.def)st+=`<div class="tp-row"><span>Savunma</span><b>+${Math.round(d.def*(1+it.plus*.12)+it.plus*2)}</b></div>`;
-    if(d.base)for(const k in d.base){const b=BON[k],v=Math.round(d.base[k]*(1+it.plus*.1));st+=`<div class="tp-row"><span>${b?b.n:k}</span><b>+${v}${b&&b.p?'%':''}</b></div>`;}
+    if(d.base)for(const k in d.base){const b=BONUS[k],v=Math.round(d.base[k]*(1+it.plus*.1));st+=`<div class="tp-row"><span>${b?b.n:k}</span><b>+${v}${b&&b.p?'%':''}</b></div>`;}
     if(st)h+=`<div class="tp-stats">${st}</div>`;
     if(d.uq){h+=`<div class="tp-uq">✦ ${d.story?'Destan Eşyası':'Benzersiz · '+(DG[d.dg]?DG[d.dg].n:'')}</div>`;for(const f of d.fixed||[])h+=`<div class="tp-fix">✦ ${bonusTxt(f)}</div>`;}
-    if(it.bonus.length){h+='<hr><div class="tp-sec">Efsunlar</div>';for(const b of it.bonus)h+=`<div class="bo">${bonusTxt(b)}</div>`;}
+    if(it.bonus&&it.bonus.length){h+='<hr><div class="tp-sec">Efsunlar</div>';for(const b of it.bonus)h+=`<div class="bo">${bonusTxt(b)}</div>`;}
     if(it.sock&&it.sock.length){h+='<hr><div class="tp-sec">Ruh Taşı Yuvaları</div>';for(const s of it.sock)h+=`<div class="so${s?'':' so-e'}">${s?'◆ '+STONES[s].n+' · '+bonusTxt({k:STONES[s].k,v:STONES[s].v}):'◇ Boş yuva'}</div>`;}
     if(d.set)h+=setHtml(d);
     if(d.lvl>P.lvl)h+=`<div class="tp-req">⚠ Seviyen yetersiz (Sv. ${d.lvl} gerekli)</div>`;
@@ -5075,18 +5075,18 @@ function socAnnIn(msg){const d=msg.data;if(!d||typeof d!=='object')return;if(msg
 function partyMembers(){if(!SOC.party)return [];return [...SOC.others.values()].filter(o=>o.show&&o.pt===SOC.party.id);}
 function partyInvite(peer){const o=SOC.others.get(peer);if(!o||!CR())return;if(!SOC.party)SOC.party={id:'pt-'+(SOC.myPeer||Math.random().toString(36).slice(2,9)),leader:true};
   if(partyMembers().length>=7){log('Grup dolu (en fazla 8 kişi).','bad');return;}
-  CR().emit('party',{t:'inv',to:peer,pid:SOC.party.id,n:P.name}).then(()=>log(`${o.n} gruba davet edildi.`,'sys')).catch(e=>log(e&&e.code==='not_permitted'?'Grup daveti için Katkıda bulunan erişimi gerekir.':'Davet gönderilemedi.','bad'));lastPres='';renderParty();}
+  CR().emit('party',{t:'inv',to:peer,pid:SOC.party.id,n:P.name}).then(()=>log(`${o.n} gruba davet edildi.`,'sys')).catch(e=>log(e&&e.code==='not_permitted'?'Grup daveti için Katkıda bulunan erişimi gerekir.':'Davet gönderilemedi.','bad'));lastPres='';socPushPresNow();renderParty();}
 let pendingInv=null;
 function socPartyIn(msg){const d=msg.data;if(!d||typeof d!=='object'||msg.isMe)return;const pid=typeof d.pid==='string'?d.pid.slice(0,40):null;if(!pid)return;
   if(d.t==='inv'&&d.to===SOC.myPeer){if(!CFG.partyInv||SOC.party){CR().emit('party',{t:'no',to:msg.peer,pid,n:P.name}).catch(()=>{});return;}
-    pendingInv={pid,from:msg.peer,n:cleanName(d.n,14)||'Bir oyuncu'};const el=$('#invite');el.hidden=false;
-    el.innerHTML=`<div class="h3">Grup daveti</div><p class="say"></p><div class="btns" style="justify-content:center"><button class="btn pri" data-inv="yes">Katıl</button><button class="btn" data-inv="no">Reddet</button></div>`;
+    pendingInv={pid,from:msg.peer,n:cleanName(d.n,14)||'Bir oyuncu'};const el=$('#invite');el.hidden=false;el.style.zIndex='9500';
+    el.innerHTML=`<div class="h3">Grup daveti</div><p class="say"></p><div class="btns" style="justify-content:center"><button type="button" class="btn pri" data-inv="yes">Katıl</button><button type="button" class="btn" data-inv="no">Reddet</button></div>`;
     el.querySelector('.say').textContent=`${pendingInv.n} seni grubuna davet ediyor.`;AU.play('quest',{v:.6});setTimeout(()=>{if(pendingInv&&pendingInv.pid===pid){pendingInv=null;el.hidden=true;}},20000);}
-  else if(d.t==='join'&&SOC.party&&pid===SOC.party.id){log(`${cleanName(d.n,14)} gruba katıldı.`,'good');renderParty();}
+  else if(d.t==='join'&&SOC.party&&pid===SOC.party.id){const jo=SOC.others.get(msg.peer);if(jo)jo.pt=pid;log(`${cleanName(d.n,14)} gruba katıldı.`,'good');AU.play('quest',{v:.5});renderParty();}
   else if(d.t==='no'&&d.to===SOC.myPeer){log(`${cleanName(d.n,14)} daveti reddetti.`,'sys');}
-  else if(d.t==='leave'&&SOC.party&&pid===SOC.party.id){log(`${cleanName(d.n,14)} gruptan ayrıldı.`,'sys');setTimeout(renderParty,300);}}
+  else if(d.t==='leave'&&SOC.party&&pid===SOC.party.id){const lo=SOC.others.get(msg.peer);if(lo&&lo.pt===pid)lo.pt=null;log(`${cleanName(d.n,14)} gruptan ayrıldı.`,'sys');renderParty();}}
 function inviteAnswer(yes){const inv=pendingInv;pendingInv=null;$('#invite').hidden=true;if(!inv)return;
-  if(yes){SOC.party={id:inv.pid,leader:false};lastPres='';CR().emit('party',{t:'join',pid:inv.pid,n:P.name}).catch(()=>{});log(`${inv.n} grubuna katıldın.`,'good');AU.play('quest');renderParty();}
+  if(yes){SOC.party={id:inv.pid,leader:false};const ldr=SOC.others.get(inv.from);if(ldr)ldr.pt=inv.pid;lastPres='';socPushPresNow();CR().emit('party',{t:'join',pid:inv.pid,n:P.name}).catch(()=>{});log(`${inv.n} grubuna katıldın.`,'good');toast('Gruba Katıldın',`${inv.n} grubuna dahil oldun.`);AU.play('quest');renderParty();}
   else CR().emit('party',{t:'no',to:inv.from,pid:inv.pid,n:P.name}).catch(()=>{});}
 function partyLeave(silent){if(!SOC.party)return;const pid=SOC.party.id;SOC.party=null;lastPres='';if(CR())CR().emit('party',{t:'leave',pid,n:P.name}).catch(()=>{});if(!silent)log('Gruptan ayrıldın.','sys');renderParty();}
 function partyXp(xp,x,y){if(!SOC.party||!partyMembers().length)return;SOC.pxpAcc+=Math.round(xp*.3);SOC.pxpX=x;SOC.pxpY=y;}
@@ -6149,8 +6149,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(ds.open){togglePanel(ds.open);if(narrow())$('#menu').classList.remove('open');return;}
   if(ds.close){closePanel(ds.close);return;}
   if(ds.bagtab!=null){BAGPG=+ds.bagtab;sel=null;dropConfirm=false;AU.play('click');renderInv();return;}
-  if(ds.inv!=null){const i=+ds.inv;if(P.inv[i]&&P.inv[i]._new)delete P.inv[i]._new;if(!P.inv[i]){sel=null;}else if(sel&&sel.w==='inv'&&sel.i===i&&e.detail===2){const d=ITEMS[P.inv[i].id];if(d.slot)equipIdx(i);else if(['pot','horse','mountx','pet','elixir','rbook','fbook','pbook','tele','box','gold','efsun'].includes(d.type))invAction('use');return;}else sel={w:'inv',i};dropConfirm=false;
-    if(isOpen('smith')&&P.inv[i]&&ITEMS[P.inv[i].id].slot){smithSel={w:'inv',i};renderSmith();}renderInv();return;}
+  if(ds.inv==='yes'||ds.inv==='no'){inviteAnswer(ds.inv==='yes');return;}
+  if(ds.inv!=null){const i=+ds.inv;if(P.inv[i]&&P.inv[i]._new)delete P.inv[i]._new;const nowMs=Date.now(),lc=window._invLastClk,isDbl=!!(P.inv[i]&&((sel&&sel.w==='inv'&&sel.i===i&&e.detail>=2)||(lc&&lc.i===i&&nowMs-lc.t<420)));window._invLastClk={i,t:nowMs};if(!P.inv[i]){sel=null;}else if(isDbl){window._invLastClk=null;const d=ITEMS[P.inv[i].id];sel={w:'inv',i};if(d&&d.slot)equipIdx(i);else if(d&&['pot','horse','mountx','pet','elixir','rbook','fbook','pbook','tele','box','gold','efsun'].includes(d.type))invAction('use');return;}else sel={w:'inv',i};dropConfirm=false;
+    if(isOpen('smith')&&P.inv[i]&&ITEMS[P.inv[i].id]&&ITEMS[P.inv[i].id].slot){smithSel={w:'inv',i};renderSmith();}renderInv();return;}
   if(ds.eq){sel=P.eq[ds.eq]?{w:'eq',k:ds.eq}:null;dropConfirm=false;renderInv();return;}
   if(ds.stat){const k=ds.stat;if(P.statPts>0&&P[k]<90){P[k]++;P.statPts--;calc();refreshUI();}return;}
   if(ds.skup){const i=+ds.skup;if(P.skillPts>0&&P.skills[i]<17){P.skills[i]++;P.skillPts--;if(P.skills[i]===17){toast(`${SKILLS[P.cls][i].n} · M1`,'Artık kitaplarla geliştirebilirsin');AU.play('level');}refreshUI();hud();}return;}
@@ -6166,7 +6167,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(ds.soc){const a=ds.soc;if(a==='create')clanCreate();else if(a==='leave'){SOC.confirm='leave';renderSocial();}else if(a==='disband'){SOC.confirm='disband';renderSocial();}
     else if(a==='leaveyes')clanLeave();else if(a==='disbandyes')clanDisband();else if(a==='cancel'){SOC.confirm=null;renderSocial();}else if(a==='notice')clanNotice();return;}
   if(ds.act==='chat'){openChat();if(narrow())$('#menu').classList.remove('open');return;}
-  if(ds.buy){const d=ITEMS[ds.buy],n=+(ds.n||1),cost=d.price*n;if(P.gold<cost)return;const it=d.slot?mkItem(d.id,{nsock:3}):mkItem(d.id,{count:n});
+  if(ds.buy){const d=ITEMS[ds.buy];if(!d)return;const n=+(ds.n||1),cost=d.price*n;if(P.gold<cost)return;const it=d.slot?mkItem(d.id,{nsock:3}):mkItem(d.id,{count:n});
     if(!addItem(it)){log('Envanterin dolu.','bad');AU.play('err');return;}P.gold-=cost;log(`${d.name}${n>1?' ×'+n:''} satın aldın.`,'gold');AU.play('coin');refreshUI();return;}
   if(ds.sell!=null){const i=+ds.sell,it=P.inv[i];if(!it)return;P.gold+=sellPrice(it);log(`${itName(it)} satıldı: ${fmt(sellPrice(it))} Yang`,'gold');AU.play('coin');P.inv[i]=null;if(sel&&sel.w==='inv'&&sel.i===i)sel=null;refreshUI();return;}
   if(ds.hot){const h=ds.hot;if(h[0]==='s')useSkill(+h[1]);else if(h[0]==='f')useQuick(+h[1]);else usePotion(h);return;}
