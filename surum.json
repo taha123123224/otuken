@@ -1,7 +1,7 @@
 {
-  "surum": "10.128.0",
-  "tarih": "2026-12-22T07:13:23Z",
-  "notlar": "Bozkurt ikonları, harita, çanta, beceri panelleri ve bilgi kutuları yenilendi.",
+  "surum": "10.129.0",
+  "tarih": "2026-12-22T07:31:19Z",
+  "notlar": "Tecrübe çubuğu, giriş ve grafik ayarları yenilendi. Bölüm geçişleri hızlandırıldı.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -167,8 +167,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 3111871,
-      "sha256": "d534e4815c67a8182e78fc4bcdbe17b9667be83e8d7a052e5c0e146907198f5a"
+      "boyut": 3121367,
+      "sha256": "8f3655a53266c1e91c55e047eca9dd7f7deaaf78038f69f44d9cec705a651d5d"
     },
     {
       "yol": "ses/boss1.ogg",
@@ -1946,5 +1946,5 @@
       "sha256": "0342946407eb75615d321c4765e47873ee6f6be4a7c4d0cffd79e3ff13e498d5"
     }
   ],
-  "not": "Bozkurt ikonları, harita, çanta, beceri panelleri ve bilgi kutuları yenilendi."
+  "not": "Tecrübe çubuğu, giriş ve grafik ayarları yenilendi. Bölüm geçişleri hızlandırıldı."
 }
