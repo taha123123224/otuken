@@ -98,3 +98,5 @@ ARAYÜZ TEMASI
 - Kahverengi arayüz teması (veri/uik/*.webp): oyun sahibinin kendi kullanım izni olan "New Style Metin2 UI Set" tasarım setinden çıkarılan parçalar.
 
 veri/giris_bg.webp — ana menü/yükleme arka planı, Pollinations.ai (FLUX) ile üretildi.
+
+veri/sn/s1–s7.webp — sinematik hikâye girişi sahneleri, Pollinations.ai (FLUX) ile üretildi.

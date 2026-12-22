@@ -1,7 +1,7 @@
 {
-  "surum": "10.135.0",
-  "tarih": "2026-12-22T13:19:06Z",
-  "notlar": "Beş bölümde farklı dağ sırtları ve vadi patikaları, 2K çayır dokusu ve yükleme bilgisi.",
+  "surum": "10.136.0",
+  "tarih": "2026-12-22T16:52:44Z",
+  "notlar": "Kenar yumuşatma, daha derin ışık/gölge ve sinematik renk; arazide doğal ton değişimi; baştan tasarlanan sinematik hikâye girişi (7 boyalı sahne).",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -167,8 +167,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 3146738,
-      "sha256": "7631089b4b41449cdba449a2deb36a2f193ada460ad201104151c2f1e1f233b7"
+      "boyut": 3169836,
+      "sha256": "859f66670f333dcce8ed30b5d8e1d4bcd119080a31ea267a0748ab9f0cf12f58"
     },
     {
       "yol": "ses/boss1.ogg",
@@ -1979,6 +1979,41 @@
       "yol": "veri/hd135/ridge5.bin",
       "boyut": 69632,
       "sha256": "86cf904e4b938fb317a2e47ccdf45c351209ff17d9c837c15c1c02ba54375df0"
+    },
+    {
+      "yol": "veri/sn/s1.webp",
+      "boyut": 62104,
+      "sha256": "6cffcbbf0ab5a474665217a6eb92c047dcecf77a2fac6a85003c05bb5960a5e6"
+    },
+    {
+      "yol": "veri/sn/s2.webp",
+      "boyut": 52734,
+      "sha256": "4590f8a1675e9442a1c22ab3977eed2cf7c11677325ac553ea954254bdf16f0d"
+    },
+    {
+      "yol": "veri/sn/s3.webp",
+      "boyut": 62670,
+      "sha256": "96c457b9c12644117d27e5a158ceb809fa2f00bba1c0f19de14599acdf6c653e"
+    },
+    {
+      "yol": "veri/sn/s4.webp",
+      "boyut": 68334,
+      "sha256": "27ca53495bbbd62f008e5cbb682724876af83adff0bdd82fb2dee5ea466b7fa2"
+    },
+    {
+      "yol": "veri/sn/s5.webp",
+      "boyut": 49520,
+      "sha256": "39bd14312dbec0bf97232f627e8aa7d864fb592dfbb7bbaf325ffa2845b8c65d"
+    },
+    {
+      "yol": "veri/sn/s6.webp",
+      "boyut": 50088,
+      "sha256": "1ed71a1894ded91bebf82ebde4b8079a7e766a23da3972bee77f8d3615bc9683"
+    },
+    {
+      "yol": "veri/sn/s7.webp",
+      "boyut": 57008,
+      "sha256": "f16595e96e3a631840fc6b143cc34b43a89e10558509ece2852510a88e6171cc"
     }
   ],
   "not": "Beş bölümde farklı dağ sırtları ve vadi patikaları, 2K çayır dokusu ve yükleme bilgisi."
