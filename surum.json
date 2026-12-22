@@ -1,7 +1,7 @@
 {
-  "surum": "10.127.0",
-  "tarih": "2026-12-22T07:00:27Z",
-  "notlar": "Bozkurt teması, savaş çubuğu, envanter ve bölüm geçişleri yenilendi.",
+  "surum": "10.128.0",
+  "tarih": "2026-12-22T07:13:23Z",
+  "notlar": "Bozkurt ikonları, harita, çanta, beceri panelleri ve bilgi kutuları yenilendi.",
   "minUygulama": "9.0.0",
   "indir": "",
   "dosyalar": [
@@ -167,8 +167,8 @@
     },
     {
       "yol": "oyna.html",
-      "boyut": 3102613,
-      "sha256": "b0f712ba628fcae4b7d5467dab8b572a35bb1aa72e8a001048b10495c21a81d5"
+      "boyut": 3111871,
+      "sha256": "d534e4815c67a8182e78fc4bcdbe17b9667be83e8d7a052e5c0e146907198f5a"
     },
     {
       "yol": "ses/boss1.ogg",
@@ -1946,5 +1946,5 @@
       "sha256": "0342946407eb75615d321c4765e47873ee6f6be4a7c4d0cffd79e3ff13e498d5"
     }
   ],
-  "not": "Bozkurt teması, savaş çubuğu, envanter ve bölüm geçişleri yenilendi."
+  "not": "Bozkurt ikonları, harita, çanta, beceri panelleri ve bilgi kutuları yenilendi."
 }
